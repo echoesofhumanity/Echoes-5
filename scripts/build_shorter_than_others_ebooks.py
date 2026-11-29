@@ -84,6 +84,10 @@ def make_pdf(sections, path):
         if i: story.append(Paragraph("✦",marker))
         stanzas=[stanza for stanza in section.split("\n\n") if stanza.splitlines()]
         for j,stanza in enumerate(stanzas):
+            # Begin the final recollection on a fresh page so the closing passage
+            # and author credit read as one intentional ending, without altering text.
+            if i == len(sections)-1 and stanza.strip().startswith("Once,"):
+                story.append(PageBreak())
             lines=stanza.splitlines()
             poem_paragraph=Paragraph("<br/>".join(escape(line) if line else " " for line in lines),verse)
             if i == len(sections)-1 and j == len(stanzas)-1:
