@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "mode": "prelaunch_catalog",
   "checkout_enabled": false,
   "currency": "EC",
@@ -16,12 +16,13 @@
       "public_preview": "storefront.html#living-blueprint",
       "status": "prelaunch_review",
       "sale_enabled": false,
-      "price_ec": null,
+      "price_ec": 900,
       "license_code": null,
       "territory_policy": null,
       "secure_delivery_asset": null,
       "rights_approval": "pending",
-      "note": "Existing storefront offers free reading; do not expose existing full text as a paid exclusive."
+      "note": "Existing storefront offers free reading; do not expose existing full text as a paid exclusive.",
+      "price_status": "approved_reference_prelaunch"
     },
     {
       "id": "shorter-than-the-others",
@@ -32,12 +33,33 @@
       "public_preview": "literature/shorter-than-the-others.html",
       "status": "prelaunch_review",
       "sale_enabled": false,
-      "price_ec": null,
+      "price_ec": 500,
       "license_code": null,
       "territory_policy": null,
       "secure_delivery_asset": null,
       "rights_approval": "pending",
-      "note": "Source is a publicly readable English literary preview, not a verified protected digital sale file."
+      "note": "Source is a publicly readable English literary preview, not a verified protected digital sale file.",
+      "price_status": "approved_reference_prelaunch"
     }
-  ]
+  ],
+  "pricing": {
+    "status": "approved_reference_prices_prelaunch",
+    "currency": "EC",
+    "usd_reference_per_100_ec": 1,
+    "allocation": {
+      "humanitarian_percent": 97,
+      "operations_percent": 3
+    },
+    "basis": "illustrative_gross_before_taxes_fees_refunds",
+    "checkout_enabled": false,
+    "bundle": {
+      "id": "echoes-literary-duo",
+      "product_ids": [
+        "the-living-blueprint",
+        "shorter-than-the-others"
+      ],
+      "price_ec": 1200,
+      "sale_enabled": false
+    }
+  }
 }
