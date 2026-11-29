@@ -38,8 +38,12 @@
       "territory_policy": null,
       "secure_delivery_asset": null,
       "rights_approval": "pending",
-      "note": "Source is a publicly readable English literary preview, not a verified protected digital sale file.",
-      "price_status": "approved_reference_prelaunch"
+      "note": "Confirmed by publisher: the existing 14-section English work is the complete standalone work intended for sale. PDF/EPUB exports, licensing and private delivery remain pending.",
+      "price_status": "approved_reference_prelaunch",
+      "edition_scope": "standalone_14_section_work",
+      "edition_scope_approved": true,
+      "source_section_count": 14,
+      "source_language": "en"
     }
   ],
   "pricing": {
