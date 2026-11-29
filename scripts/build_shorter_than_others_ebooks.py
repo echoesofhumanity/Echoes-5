@@ -18,7 +18,7 @@ SOURCE = ROOT / "literature/shorter-than-the-others.html"
 OUT = ROOT / "build/private-prelaunch-literary"
 TITLE = "Shorter Than the Others"
 SUBTITLE = "A Story of a Lifetime"
-AUTHOR = "A.E.Evciman"
+AUTHOR = "A. E. Evciman"
 
 class Sections(HTMLParser):
     def __init__(self):
@@ -56,7 +56,7 @@ def make_pdf(sections, path):
     from reportlab.lib.enums import TA_CENTER
     from reportlab.lib.pagesizes import A5
     from reportlab.lib.styles import ParagraphStyle
-    from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, KeepTogether
+    from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, KeepTogether, PageBreak
     from reportlab.pdfbase import pdfmetrics
     from reportlab.pdfbase.ttfonts import TTFont
     fonts = [
@@ -76,15 +76,21 @@ def make_pdf(sections, path):
     sub = ParagraphStyle("Sub",fontName="EditionSerif",fontSize=12,leading=17,alignment=TA_CENTER,spaceAfter=26)
     verse = ParagraphStyle("Verse",fontName="EditionSerif",fontSize=10,leading=16,spaceAfter=12)
     marker = ParagraphStyle("Marker",fontName="EditionSerif",fontSize=10,leading=14,alignment=TA_CENTER,textColor=colors.HexColor("#4c8385"),spaceBefore=18,spaceAfter=14)
-    story=[Spacer(1,65),Paragraph(escape(TITLE.upper()),heading),Paragraph(escape(SUBTITLE),sub),
-           Paragraph("Echoes of Humanity · Literary Editions",sub),Spacer(1,36)]
+    cover_author = ParagraphStyle("CoverAuthor", parent=sub, spaceBefore=40)
+    closing_author = ParagraphStyle("ClosingAuthor", parent=sub, fontSize=10, spaceBefore=18, spaceAfter=0)
+    story=[Spacer(1,95),Paragraph(escape(TITLE.upper()),heading),Paragraph(escape(SUBTITLE),sub),
+           Paragraph("Echoes of Humanity · Literary Editions",sub),Paragraph(escape(AUTHOR),cover_author),PageBreak()]
     for i,section in enumerate(sections):
         if i: story.append(Paragraph("✦",marker))
-        for stanza in section.split("\n\n"):
+        stanzas=[stanza for stanza in section.split("\n\n") if stanza.splitlines()]
+        for j,stanza in enumerate(stanzas):
             lines=stanza.splitlines()
-            if not lines: continue
-            story.append(Paragraph("<br/>".join(escape(line) if line else " " for line in lines),verse))
-    story.extend([Spacer(1,26),Paragraph(escape(AUTHOR),sub)])
+            poem_paragraph=Paragraph("<br/>".join(escape(line) if line else " " for line in lines),verse)
+            if i == len(sections)-1 and j == len(stanzas)-1:
+                # Keep the final stanza and author credit together, avoiding an orphaned signature page.
+                story.append(KeepTogether([poem_paragraph,Paragraph(escape(AUTHOR),closing_author)]))
+            else:
+                story.append(poem_paragraph)
     def footer(canvas,doc):
         canvas.setFont("EditionSerif",8)
         canvas.setFillColor(colors.HexColor("#648084"))
