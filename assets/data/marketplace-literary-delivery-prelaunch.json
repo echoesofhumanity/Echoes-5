@@ -26,7 +26,9 @@
       "malware_scan_status": "pending",
       "file_review_status": "pending",
       "files": [],
-      "note": "Existing public English poem HTML is not a private downloadable sales edition. Verify scope of the intended poetry book."
+      "note": "Publisher confirmed the 14-section source is the complete standalone work. A5 print HTML proof prepared; PDF/EPUB files and private delivery are not yet produced or validated.",
+      "print_proof_html": "literature/shorter-than-the-others-print-edition.html",
+      "print_proof_status": "source_preserved_14_sections_not_pdf_or_epub"
     }
   ],
   "delivery_contract": {
