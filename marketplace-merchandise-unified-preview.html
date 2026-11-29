@@ -6,8 +6,9 @@
 <h1 id="heading">One ecosystem. Two experiences.</h1><p id="intro">Marketplace and Merchandise belong to one Echoes experience. Existing production modules remain intact while the unified storefront is tested.</p><div class="notice" role="status" id="notice">PRELAUNCH · Merchandise uses its existing synthetic cart. Digital literature has no checkout, paid download or EC transfer.</div>
 <div class="grid"><article class="card"><div class="art" aria-hidden="true">✧</div><div class="tag" id="digitalTag">MARKETPLACE · DIGITAL LITERATURE</div><h2 id="digitalTitle">Literary Collection</h2><p id="digitalDesc">The Living Blueprint · 900 EC; Shorter Than the Others · 500 EC. Collection · 1,200 EC. Reference prices only.</p><a class="action" id="digitalLink" href="marketplace-literary-collection-preview.html">Explore digital works</a></article>
 <article class="card"><div class="art" aria-hidden="true">◇</div><div class="tag" id="merchTag">MERCHANDISE · EXISTING MODULE</div><h2 id="merchTitle">Merchandise</h2><p id="merchDesc">Explore the existing merchandise catalogue and its tested synthetic EC cart. Producer and product approvals remain unchanged.</p><a class="action" id="merchLink" href="merchandise.html">Explore merchandise</a></article></div>
+<section class="card" aria-live="polite"><div class="tag">EC · SYNTHETIC CART · READ ONLY</div><h2 style="font-size:28px">Unified cart readiness</h2><p id="cartStatus">Checking the existing Merchandise demo cart. Digital works remain excluded from checkout.</p><div id="cartTotal" style="font-size:26px;color:#8ee8d8">—</div></section>
 <p class="small" id="cartNotice">Integration boundary: this preview unifies discovery and navigation, not transaction authority. The existing Merchandise demo cart is unchanged. Digital products cannot be added to a real or synthetic paid checkout.</p><footer>Echoes of Humanity · Marketplace + Merchandise · Isolated development preview</footer></main>
-<script>
+<script src="assets/js/marketplace-catalog.js"></script><script src="assets/js/marketplace-cart.js"></script><script src="assets/js/marketplace-selection.js"></script><script src="assets/js/marketplace-unified-demo-cart.js"></script><script>
 (function(){"use strict";
 const translations={
 en:["One ecosystem. Two experiences.","Marketplace and Merchandise belong to one Echoes experience. Existing production modules remain intact while the unified storefront is tested.","PRELAUNCH · Merchandise uses its existing synthetic cart. Digital literature has no checkout, paid download or EC transfer.","MARKETPLACE · DIGITAL LITERATURE","Literary Collection","The Living Blueprint · 900 EC; Shorter Than the Others · 500 EC. Collection · 1,200 EC. Reference prices only.","Explore digital works","MERCHANDISE · EXISTING MODULE","Merchandise","Explore the existing merchandise catalogue and its tested synthetic EC cart. Producer and product approvals remain unchanged.","Explore merchandise","Integration boundary: this preview unifies discovery and navigation, not transaction authority. The existing Merchandise demo cart is unchanged. Digital products cannot be added to a real or synthetic paid checkout."],
@@ -24,5 +25,17 @@ const ids=["heading","intro","notice","digitalTag","digitalTitle","digitalDesc",
 const select=document.getElementById("language");let lang="en";try{const saved=localStorage.getItem("echoes_marketplace_language");if(Object.prototype.hasOwnProperty.call(translations,saved))lang=saved}catch(_){}
 function render(){document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";select.value=lang;ids.forEach((id,i)=>document.getElementById(id).textContent=translations[lang][i]);}
 select.addEventListener("change",()=>{lang=select.value;try{localStorage.setItem("echoes_marketplace_language",lang)}catch(_){}render()});render();
+(async()=>{const status=document.getElementById("cartStatus"),total=document.getElementById("cartTotal");try{
+ const [merch,digital]=await Promise.all([
+  window.EchoesMarketplaceCatalog.load("assets/data/marketplace-catalog.json"),
+  fetch("assets/data/marketplace-digital-first-two-prelaunch.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw Error("Digital catalog unavailable");return r.json()})
+ ]);
+ const projected=window.EchoesMarketplaceUnifiedDemoCart.project(merch,digital,
+  window.EchoesMarketplaceSelection.read(),window.EchoesMarketplaceCart);
+ status.textContent="Merchandise demo lines: "+projected.merchandise_lines.length+
+  " · Digital references: "+projected.digital.length+" · Checkout disabled";
+ total.textContent=projected.merchandise_total_ec.toLocaleString()+" EC · DEMO ONLY";
+}catch(e){status.textContent="Read-only cart unavailable. No checkout possible.";total.textContent="—";console.warn("Unified cart projection unavailable",e)}
+})();
 })();
 </script></body></html>
