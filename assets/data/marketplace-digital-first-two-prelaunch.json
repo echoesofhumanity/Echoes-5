@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "mode": "prelaunch_catalog",
+  "checkout_enabled": false,
+  "currency": "EC",
+  "collection_id": "echoes-literary-first-two",
+  "products": [
+    {
+      "id": "the-living-blueprint",
+      "type": "ebook",
+      "title_en": "The Living Blueprint",
+      "title_tr": "İnsanlığın Yaşayan Tasarısı",
+      "source_page": "storefront.html#living-blueprint",
+      "reading_edition_en": "books/the-living-blueprint-en.html",
+      "reading_edition_tr": null,
+      "public_preview": "storefront.html#living-blueprint",
+      "status": "prelaunch_review",
+      "sale_enabled": false,
+      "price_ec": null,
+      "license_code": null,
+      "territory_policy": null,
+      "secure_delivery_asset": null,
+      "rights_approval": "pending",
+      "note": "Existing storefront offers free reading; do not expose existing full text as a paid exclusive."
+    },
+    {
+      "id": "shorter-than-the-others",
+      "type": "ebook",
+      "title_en": "Shorter Than the Others — A Story of a Lifetime",
+      "title_tr": "Süresi Ötekilerden Kısa — Bir Ömür Üzerine Bir Hikâye",
+      "source_page": "literature/shorter-than-the-others.html",
+      "public_preview": "literature/shorter-than-the-others.html",
+      "status": "prelaunch_review",
+      "sale_enabled": false,
+      "price_ec": null,
+      "license_code": null,
+      "territory_policy": null,
+      "secure_delivery_asset": null,
+      "rights_approval": "pending",
+      "note": "Source is a publicly readable English literary preview, not a verified protected digital sale file."
+    }
+  ]
+}
