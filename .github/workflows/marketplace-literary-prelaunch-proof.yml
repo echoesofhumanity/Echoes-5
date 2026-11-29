@@ -30,6 +30,20 @@ jobs:
               assert z.namelist()[0]=='mimetype'
               assert z.read('mimetype')==b'application/epub+zip'
               assert 'OEBPS/book.xhtml' in z.namelist()
+              from xml.etree import ElementTree as ET
+              for item in ('META-INF/container.xml','OEBPS/content.opf','OEBPS/nav.xhtml','OEBPS/book.xhtml'):
+                  ET.fromstring(z.read(item))
+              book=z.read('OEBPS/book.xhtml').decode('utf-8')
+              from html.parser import HTMLParser
+              class Text(HTMLParser):
+                  def __init__(self):
+                      super().__init__(convert_charrefs=True)
+                      self.parts=[]
+                  def handle_data(self,data): self.parts.append(data)
+              from importlib.machinery import SourceFileLoader
+              source=SourceFileLoader('poem_builder','scripts/build_shorter_than_others_ebooks.py').load_module()
+              for section in source.extract():
+                  assert section in book, 'A source section is missing or changed in EPUB'
           print('Basic PDF/EPUB structure checks passed; visual/editorial review remains required')
           PY
       - uses: actions/upload-artifact@v4
