@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "mode": "prelaunch_private_delivery_planning",
+  "public_downloads_enabled": false,
+  "checkout_enabled": false,
+  "required_formats": [
+    "pdf",
+    "epub"
+  ],
+  "deliveries": [
+    {
+      "product_id": "the-living-blueprint",
+      "source_reference": "books/the-living-blueprint-en.html",
+      "storage_visibility": "not_provisioned",
+      "access_mode": "not_configured",
+      "malware_scan_status": "pending",
+      "file_review_status": "pending",
+      "files": [],
+      "note": "Existing public English reading HTML is not a private downloadable sales edition. Turkish edition needs source verification."
+    },
+    {
+      "product_id": "shorter-than-the-others",
+      "source_reference": "literature/shorter-than-the-others.html",
+      "storage_visibility": "not_provisioned",
+      "access_mode": "not_configured",
+      "malware_scan_status": "pending",
+      "file_review_status": "pending",
+      "files": [],
+      "note": "Existing public English poem HTML is not a private downloadable sales edition. Verify scope of the intended poetry book."
+    }
+  ],
+  "delivery_contract": {
+    "require_authenticated_buyer": true,
+    "require_server_verified_entitlement": true,
+    "require_license_and_territory": true,
+    "require_private_object_storage": true,
+    "require_sha256_and_mime_verification": true,
+    "require_malware_scan": true,
+    "short_lived_url_seconds_max": 120,
+    "deny_public_object_keys": true,
+    "deny_public_download_links": true,
+    "refund_revocation_policy": "pending_review"
+  }
+}
