@@ -42,8 +42,11 @@ jobs:
                   def handle_data(self,data): self.parts.append(data)
               from importlib.machinery import SourceFileLoader
               source=SourceFileLoader('poem_builder','scripts/build_shorter_than_others_ebooks.py').load_module()
+              parsed=Text()
+              parsed.feed(book)
+              rendered=''.join(parsed.parts)
               for section in source.extract():
-                  assert section in book, 'A source section is missing or changed in EPUB'
+                  assert section in rendered, 'A source section is missing or changed in EPUB'
           print('Basic PDF/EPUB structure checks passed; visual/editorial review remains required')
           PY
       - uses: actions/upload-artifact@v4
