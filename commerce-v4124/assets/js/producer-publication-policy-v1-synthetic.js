@@ -5,7 +5,7 @@
 (function(root){
 "use strict";
 const roles=Object.freeze(["producer","seller_reviewer","product_reviewer","merchandise_curator","publisher","administrator","oversight"]);
-const actions=Object.freeze(["submit_seller","approve_seller","reject_seller","submit_product","approve_product","reject_product","approve_collection","place","remove","revise_product","revise_images","revise_delivery","revise_commerce","submit_story","approve_story","reject_story"]);
+const actions=Object.freeze(["submit_seller","approve_seller","reject_seller","submit_product","approve_product","reject_product","approve_collection","place","remove","revise_product","revise_images","revise_delivery","revise_commerce","submit_story","approve_story","reject_story","submit_digital_rights","approve_digital_rights","reject_digital_rights"]);
 function fail(message){throw new Error(message)}
 function text(v,max){return typeof v==="string"&&v.trim().length>0&&v.length<=max}
 function actor(a){if(!a||!text(a.id,100)||!Array.isArray(a.roles)||!a.roles.every(r=>roles.includes(r)))fail("Invalid actor");return a}
@@ -41,6 +41,12 @@ function transition(current,a,action,input){
  case "remove":
    if(!current.placed||!(role(a,"publisher")||role(a,"administrator")))fail("Removal denied");
    requireReason();next.placed=false;event="synthetic_removal";break;
+ case "submit_digital_rights":
+   if(!isOwner||!role(a,"producer")||current.productData?.kind!=="digital"||data.consent!==true||!text(data.license,100)||!text(data.territory,200)||!Array.isArray(data.formats)||!data.formats.length||new Set(data.formats).size!==data.formats.length||!data.formats.every(x=>["pdf","epub","mp3","wav","png","jpg","mp4","zip"].includes(x)))fail("Digital rights submission denied");
+   next.digitalRights=Object.freeze({license:data.license.trim(),territory:data.territory.trim(),formats:Object.freeze(data.formats.slice()),consent:true,status:"pending",fileStatus:"server_verification_required"});next.placed=false;event="digital_rights_submitted";break;
+ case "approve_digital_rights":case "reject_digital_rights":
+   if(!reviewer("product_reviewer")||current.productData?.kind!=="digital"||current.digitalRights?.status!=="pending")fail("Digital rights review denied");
+   requireReason();next.digitalRights=Object.freeze({...current.digitalRights,status:action==="approve_digital_rights"?"approved":"rejected"});event=action;break;
  case "submit_story":
    if(!isOwner||!role(a,"producer")||current.product==="none"||!text(data.text,4000)||data.consent!==true||!["en","tr","de","fr","es","pt","ru","zh","ar"].includes(data.language))fail("Story submission denied");
    next.story=Object.freeze({text:data.text.trim(),language:data.language,status:"pending",consent:true});event="story_submitted";break;
@@ -63,7 +69,7 @@ function transition(current,a,action,input){
    if(!text(data.title,100)||!text(data.description,1000)||!["physical","digital"].includes(data.kind)||!["marketplace","merchandise"].includes(data.target))fail("Invalid revision");
    const updated={title:data.title.trim(),description:data.description.trim(),kind:data.kind,target:data.target};
    if(Object.keys(updated).every(k=>updated[k]===current.productData[k]))fail("No change");
-   next.productData=Object.freeze(updated);next.target=updated.target;next.product="pending";next.collection=false;next.placed=false;event="revision_requires_review";break;
+   next.digitalRights=null;next.productData=Object.freeze(updated);next.target=updated.target;next.product="pending";next.collection=false;next.placed=false;event="revision_requires_review";break;
  }
  next.version=current.version+1;
  next.events.push(Object.freeze({sequence:next.version,action:event,actorId:a.id,role:a.roles.slice(),reason:typeof data.reason==="string"?data.reason.trim():null}));
