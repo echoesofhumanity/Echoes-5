@@ -5,7 +5,7 @@
 (function(root){
 "use strict";
 const roles=Object.freeze(["producer","seller_reviewer","product_reviewer","merchandise_curator","publisher","administrator","oversight"]);
-const actions=Object.freeze(["submit_seller","approve_seller","reject_seller","submit_product","approve_product","reject_product","approve_collection","place","remove","revise_product","revise_images","revise_delivery"]);
+const actions=Object.freeze(["submit_seller","approve_seller","reject_seller","submit_product","approve_product","reject_product","approve_collection","place","remove","revise_product","revise_images","revise_delivery","revise_commerce"]);
 function fail(message){throw new Error(message)}
 function text(v,max){return typeof v==="string"&&v.trim().length>0&&v.length<=max}
 function actor(a){if(!a||!text(a.id,100)||!Array.isArray(a.roles)||!a.roles.every(r=>roles.includes(r)))fail("Invalid actor");return a}
@@ -41,6 +41,9 @@ function transition(current,a,action,input){
  case "remove":
    if(!current.placed||!(role(a,"publisher")||role(a,"administrator")))fail("Removal denied");
    requireReason();next.placed=false;event="synthetic_removal";break;
+ case "revise_commerce":
+   if(!isOwner||!role(a,"producer")||current.product==="none")fail("Commerce revision denied");
+   next.placed=false;next.product="pending";next.collection=false;event="commerce_revision_requires_review";break;
  case "revise_delivery":
    if(!isOwner||!role(a,"producer")||current.product==="none"||current.productData?.kind!=="physical")fail("Delivery revision denied");
    next.placed=false;next.product="pending";next.collection=false;event="delivery_revision_requires_review";break;
