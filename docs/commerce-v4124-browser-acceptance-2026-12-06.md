@@ -1,60 +1,69 @@
-# Commerce v4124 acceptance — 6 December 2026
+# Echoes-5 — Final kabul raporu
 
-Source examined: integration/commerce-v4124 at 1366e5bfb7c9590504b9f9c8785f4b09c735af6c.
-Main baseline: 7c086133690e9037e0b6e83e1cb845c19720836c.
+**Tarih:** 6 Aralık 2026, İstanbul.
+**İzin verilen dal:** `integration/commerce-v4124`.
+**İncelenen ve yeniden test edilen kod:** `d0f7af99f581ae18da60584ab645208d6ef3a130`.
+**Karar:** Sentetik yazılım kontrolleri başarılı; koşulsuz final kabul verilmedi. Gerçek cihaz/Safari ve düzeltilmiş görsel değiştirme akışının son tarayıcı doğrulaması açık. Main entegrasyonu yapılmadı.
 
-## Executed evidence
+## Bağlayıcı güvenlik sınırı
 
-- Actual Cloud Browser Chrome against an isolated managed preview of the checkout; no real payments or customer information.
-- Physical Tee 1,990 EC + Academy PDF 700 EC + Media PDF 500 EC: mixed cart total 3,190 EC; country and missing address validation; generated order DEMO-4B117E2F-1D5B-4297-A55B-EDCD54ED711E.
-- Payment simulation: 100,000 → 96,810 EC. Academy independent line refund: +700 → 97,510; Media independent line refund: +500 → 98,010. Refunded Academy access removed while Media access remained. Both ultimately revoked.
-- Physical fulfillment: packed → shipped → delivered → return requested → approved → return shipped → received → refund review → restock approved. Physical refund +1,990 → 100,000 EC; Tee M/Ivory stock restored from 98 to 99.
-- Separate digital order DEMO-ED313B40-22F1-4A88-A1D2-333D1964665F: 900 EC payment simulation and full refund; balance restored from 97,110 to 98,010 at that point in the sequence.
-- Producer UI: create, select six local synthetic PNG images, submit seller, reviewer approval, submit product, reviewer approval, publish. Six thumbnails and published preview appeared. Changing cover revoked publication and returned product to review. Reopening the saved product retained all six decoded 100×100 images, second-image cover selection and V0–V6 version history. Browser policy self-test displayed 13/13.
-- EN/TR/RU/DE/ES/FR/PT/ZH/AR: heading, language and direction switching. Arabic persisted through reload with dir=rtl.
-- Marketplace and Merchandise each checked at 390 and 1440 px iframe viewports in Chrome for all nine languages. Effective layout widths 375 and 1425 px due to scrollbars. After fix scrollWidth equalled clientWidth in all 36 measurements. This is responsive viewport testing, not real handset, touch, iOS or Safari emulation.
-- Visual inspection: deep navy/turquoise atmosphere, illuminated product stage, RTL layout, common navigation and library. Approved producer stories are required; absent approved stories remain a truthful placeholder.
-- Academy and Media entry links were clicked in Cloud Browser; each showed only its own channel PDF in the common catalog.
-- GitHub CI on 361b0d8: isolated PostgreSQL smoke run 47583630943 succeeded. Legacy Chromium mobile/touch + desktop UI smoke run 47583685608, job 145873693497, succeeded. This legacy smoke covers the archived route, not the new commerce route.
-- Root marketplace.html?utm_source=acceptance#library correctly retained query and opened library after redirect following the fix.
-- Node regression: 46 reported tests passed, including nine commerce engine test files and 12 entry-route cases. These are runner counts, not an extension of the historical 88 checks. Producer policy self-test: 13/13. Academy classroom contract tests: 29/29. git diff --check passed.
+Kullanıcının son güvenlik talimatı önceki otomatik Main entegrasyonu yetkisinin yerine geçer. Bütün test koşulları ileride sağlansa bile Main'e yazma, silme, birleştirme veya yayınlama yapılmayacak; ayrıca açık onay beklenecek.
 
-## Fixes
+Çalışma yalnızca belirtilen entegrasyon dalı ve üretimden izole sentetik testlerle sınırlıdır. Test ortamı hazır değilse ana portal onun yerine kullanılmayacak. Oracle, Admin V3, canlı sunucular, mevcut yedekler, gerçek kullanıcı verileri ve güvenlik yapılandırmaları kapsam dışıdır. Güvenlik duvarları ve erişim kısıtlamaları değiştirilmeyecek. Gerçek para işlemleri etkinleştirilmeyecek.
 
-1. Preserve query strings and hash destinations in Marketplace, Merchandise and EC root entry redirects; preserve each storefront entry's intended view and default EC wallet destination.
-2. Fix navigation grid minimum sizing and long translated labels causing horizontal mobile overflow (EN/RU/DE/FR in initial measurement). Give Digital Library a readable 16 px, 44 px minimum navigation control. Wrap long order identifiers.
-3. Retain old implementation tests against explicit legacy reference files; add executable tests for active redirect behavior. Legacy modal test now matches its existing guarded target.showModal call. No test assertions were deleted.
-4. Align the main synthetic workflow with archived reference checks and add active commerce engine/entry/policy checks. Existing legacy Playwright smoke now targets the retained legacy route. Its mobile/touch and desktop execution was subsequently confirmed by CI, as recorded above.
+Bu raporun hazırlandığı turda yalnızca entegrasyon dalı, PR/CI kayıtları ve yerel sentetik testler incelendi; yeni canlı portal veya Main testi yapılmadı. Test kanıtları aşağıda kapsamlarıyla belirtilmiştir.
 
-## Verification limits and remaining acceptance
+## Yeniden çalıştırılan kontroller
 
-Safari/WebKit is not exposed by the selected Cloud Browser; no Safari pass is claimed. Real-device touch/keyboard and iOS behavior remain unverified. Nine-language layout and selected text checks do not constitute full editorial review of every form and status message. All-language end-to-end checkout/refund repetition, image replacement with retained prior-image content, last-item races across browser contexts, and complete all-language checkout/refund dialogs have not yet been verified in this acceptance run. They must not be reported as passed.
+| Kontrol | Sonuç | Kapsam |
+| --- | --- | --- |
+| Commerce ve eski sözleşme regresyonları | 53 geçti, 0 başarısız | Etkin giriş yönlendirmeleri, sentetik motorlar, korunan eski referanslar, kilit ve görsel değiştirme testleri |
+| Academy sınıf sözleşmeleri | 29 geçti, 0 başarısız | Yerel sınıf, medya, yetki ve kesinti sınırları; canlı sınıf sertifikası değildir |
+| Üretici politika öz denetimi | 13/13 geçti | Kendi kendini onaylamama, ayrı inceleyen rolleri, yayın ve revizyon kuralları |
+| GitHub Marketplace Synthetic Tests | Başarılı | Çalışma `47586030997`, kod `d0f7af99f581ae18da60584ab645208d6ef3a130`; sonucu yeniden okundu |
+| GitHub eski Merchandise Chromium testi | Başarılı | Çalışma `47585977593`, kod `6f530fd63b892b642a01a6da491732ac5f6c6e73`; mobil/dokunmatik emülasyonu ve masaüstü, korunan eski sayfa |
 
-Only synthetic/local commerce is implemented and tested here. Server work remains separate: authoritative authentication/RBAC and reviewer identity, atomic multi-user inventory/reservations, transaction idempotency, durable wallet/order ledger, secure payment verification, private files/entitlements/scanning, external carrier and payment-provider refund integration. Browser policy role fixtures and localStorage do not provide production security. No real money capability was enabled.
+Yerel sayımlar farklı test gruplarına aittir. Tarihsel 88 kontrolle toplanarak yeni bir toplam başarı sayısı üretilmedi. Eski sayfanın CI tarayıcı testi, yeni commerce sayfasının tarayıcı testi yerine gösterilmedi.
 
-## Integration gate and rollback
+Yeniden çalıştırma komutları:
 
-Do not merge Main until remaining applicable browser acceptance and CI checks have been completed or explicitly scoped by the owner. This report does not certify final acceptance or production readiness. Main and protected paths must remain unchanged while the gate is open.
+```sh
+node --test tests/*.test.js tests/*.test.mjs tests/commerce-entry-routes.test.cjs commerce-v4124/tests/*.test.cjs
+node --test academy/classroom/*.test.js
+node -e "require('./commerce-v4124/assets/js/producer-publication-policy-v1-synthetic.js'); console.log(globalThis.EchoesProducerPublicationPolicyV1.selfTest())"
+```
 
-Before a later merge, re-read Main and integration heads, verify exact changed paths exclude Oracle, Admin V3 and existing backups, and create a new uniquely named rollback branch at the then-current Main SHA. Use a merge commit with the tested integration head, never force-push Main. After merge, wait for the actual Pages deployment and verify live Marketplace/Merchandise, wallet, library and Academy/Media routes. If failed, revert only that merge commit through a normal commit and re-run live tests; preserve unrelated concurrent changes and all existing backups. The baseline above is evidence, not a claim that a remote rollback branch has already been created.
+## Önceki oturumlarda doğrudan gözlenen tarayıcı sonuçları
 
+Bunlar bu turda tekrar yapılmış fiziksel cihaz testleri değildir. Üretimden izole yönetilen önizlemede Cloud Browser Chrome ile gözlenmiştir; gerçek para veya müşteri bilgisi kullanılmamıştır.
 
-## Follow-up acceptance — same-day continuation
+| Akış | Gözlenen sonuç | Sınır |
+| --- | --- | --- |
+| Fiziksel + Academy + Media karma sepet | Tişört 1.990 + Academy 700 + Media 500 = 3.190 EC; ülke ve eksik adres kontrolü, sipariş numarası oluşturma | İlk tarayıcı kabulü, `1366e5b` tabanı |
+| Karma siparişte bakiye ve bağımsız iadeler | 100.000 → 96.810 → 97.510 → 98.010 EC; iade edilen dijital satırın erişimi kaldırıldı, diğer satır korundu | Sentetik yerel cüzdan/kütüphane |
+| Fiziksel teslimat ve iade | Paket → kargo → teslimat → iade talebi/onayı → geri kargo → teslim alma → inceleme; 1.990 EC iade, bakiye 100.000 EC, M/Fildişi stok 99 | Gerçek taşıyıcı veya depo testi değildir |
+| Dokuz dilde tam dijital iade | EN/TR/RU/DE/ES/FR/PT/ZH/AR: sipariş, ödeme simülasyonu, 900 EC tam iade; her döngüde bakiye 100.000 EC'ye döndü | Yeni kilitleme sonrası Cloud Browser gözlemi |
+| Dokuz dilde bağımsız satır iadeleri | Masaüstü ve 390 px genişlikte Academy 700 + Media 500; 100.000 → 98.800 → 99.500 → 100.000 EC | Aşağıda sipariş kanıtları var; fiziksel cihaz değildir |
+| Marketplace/Merchandise düzeni | Dokuz dil × iki mağaza × 390/1440 px: 36 ölçümde yatay taşma kalmadı; Arapça RTL ve yenilemede dil kalıcılığı | 375/1425 px etkin içerik genişliği; iframe görünüm testi |
+| Arapça iade penceresi | Dış genişlik 337 px, içerik ve kaydırma genişliği 320 px | Yatay iç taşma gözlenmedi |
+| Üretici başvuru ve yayın | Altı PNG, ayrı üretici/ürün inceleme adımları, yayın, kapak değişince yeniden inceleme ve yayından kaldırma | Sentetik rol örnekleri; üretim RBAC değildir |
+| Üretici kaydını yeniden açma | Altı görsel, ikinci görselin kapak seçimi ve V0–V6 geçmişi korundu; altı görselin her biri 100×100 piksel olarak yüklendi | Sonraki yeni görsel değiştirme doğrulamasından ayrıdır |
+| Academy ve Media girişleri | Ortak katalogda yalnızca ilgili kanal ürünü gösterildi; ortak cüzdan/kütüphane bağlantıları görüldü | Ücretli gerçek ders/medya erişimi açılmadı |
+| Estetik ve navigasyon | Lacivert/turkuaz atmosfer, aydınlatılmış sahne, ortak navigasyon, RTL; onaylı hikâye yoksa doğru bekleme metni | Her metnin editoryal dil incelemesi yapıldığı anlamına gelmez |
 
-This section updates the earlier remaining-work list; it does not turn a simulation into physical-device evidence.
+İlk karma sipariş: `DEMO-4B117E2F-1D5B-4297-A55B-EDCD54ED711E`. İlk ayrı 900 EC dijital tam iade: `DEMO-ED313B40-22F1-4A88-A1D2-333D1964665F`.
 
-### Newly completed
+### İki sekmede son stok
 
-- Nine languages: actual Cloud Browser order → payment simulation → full 900 EC refund. Each restored the 100,000 EC baseline.
-- Nine languages on desktop and at 390 px CSS viewport: combined Academy 700 EC + Media 500 EC order, simulated payment, independent Academy refund then Media refund. Each cycle followed 100,000 → 98,800 → 99,500 → 100,000 EC. Arabic RTL refund dialog measured 337 px outer width and 320 px client/scroll width, with no internal horizontal overflow.
-- Real two-tab competition in Cloud Browser, same origin/profile: 98/99 Tee M/Ivory held under DEMO-8F691119-8F51-4611-9B5F-2FEA2825ABAD; both tabs reviewed quantity 1 before near-concurrent confirmations. Exactly one created DEMO-53A78308-47AE-498B-A221-3AE55E10995B; the other displayed “Order could not be saved”. Both test reservations were cancelled; stock returned to 99. This is a same-browser test, not multi-device or multi-user server atomicity.
-- Added a same-origin Web Locks wrapper around 13 order/payment mutation handlers. Unsupported lock environments fail closed. Duplicate pending activation is ignored. Expiry reads no longer perform unsynchronized writes that could overwrite another tab’s order.
-- Found and corrected image replacement failure: duplicate image content caused persistent validation to reject after the visible gallery had already changed. Replacements now prepare/validate all image data, check the product snapshot is current, and save the new revision before mutating the live gallery. Failed validation or storage leaves the current state/image untouched. Successful registry tests confirm old image bytes remain in the previous version.
-- Final local regression: 53 runner results passed, including 4 concurrency/lock cases and 3 gallery replacement cases. Academy classroom: 29/29. Producer policy: 13/13. Inline script syntax and whitespace checks passed.
+98/99 adet M/Fildişi tişört `DEMO-8F691119-8F51-4611-9B5F-2FEA2825ABAD` ile tutuldu. İki sekme kalan tek ürünü önceden inceleyip yakın eşzamanlı onayladı. Yalnızca `DEMO-53A78308-47AE-498B-A221-3AE55E10995B` oluşturuldu; diğer sekme “Order could not be saved” gösterdi. İki rezervasyon iptal edilince stok 99'a döndü.
 
-### Evidence IDs for independent two-line refunds
+Bu kanıt aynı köken/profil içindeki iki sekme içindir. Farklı cihazların veya kullanıcıların üretim stoğunda atomiklik sağlandığını göstermez.
 
-| Language | Desktop order suffix | Mobile-width order suffix |
+### Dokuz dilde bağımsız iade kanıtları
+
+Aşağıdaki her sipariş kimliğinin başında `DEMO-` vardır. Her satırda ayrı 700 ve 500 EC iade gözlendi; son bakiye 100.000 EC oldu.
+
+| Dil | Masaüstü sipariş eki | Mobil genişlik sipariş eki |
 | --- | --- | --- |
 | EN | EF11E930-1B8A-475A-AF18-413A940050C8 | DDA78D60-A807-45AA-9D19-4A15E29B073C |
 | TR | 8ADF08F9-E9AE-4365-96E7-49DB47EBCBDD | B5467103-17DA-49DA-8C9C-2CD82DCF0BAD |
@@ -66,12 +75,38 @@ This section updates the earlier remaining-work list; it does not turn a simulat
 | ZH | 38D90BD2-89A2-4284-A007-5F35BDAEBBA8 | 3165E223-25E4-460D-B8E1-591CB89299A3 |
 | AR | EF377A69-4009-4AE7-AC45-B5F6EE611848 | 8862A2E4-4003-4FC3-98A3-3F3C5E813BF5 |
 
-Each suffix is prefixed with DEMO- in the actual order record. Rows document observed browser output; they are not seeded production orders.
+## Giderilen hatalar
 
-### Concrete blockers remaining
+1. Kök Marketplace/Merchandise/EC girişlerinin sorgu parametrelerini ve `#library`, `#orders`, `#wallet` hedeflerini kaybetmesi giderildi. On iki yürütülebilir giriş testi eklendi.
+2. Uzun çevirilerde navigasyonun mobil yatay taşması düzeltildi; kütüphane düğmesi okunabilir boyuta getirildi ve uzun sipariş kimlikleri sarıldı.
+3. Eski testlerin eski referans sayfalarını denetlediği açıkça belirtildi; yeni girişler için ayrı kontroller eklendi. Etkin kodun testleri Main'e geçmeden PR üzerinde çalışır hale getirildi.
+4. On üç sipariş/ödeme yazma işleyicisi ortak Web Locks kilidine alındı. Kilit yoksa yazma yapılmaz. Aynı düğmenin bekleyen işlemi ikinci kez başlatılmaz. Süresi dolan rezervasyonları okuma işlemi artık başka sekmenin kaydını ezebilecek kilitsiz yazma yapmaz. Dört yeni test geçti.
+5. Yinelenen görsel değiştirme, kalıcı doğrulama başarısız olduğu halde ekrandaki ürünü değiştirebiliyordu. Yeni görsel listesi doğrulanıp kayıt başarılı olduktan sonra ekrana uygulanır; mevcut ürünün değişmediği kontrol edilir ve önceki görsel içeriği geçmişte saklanır. Üç kod/kayıt testi geçti. **Bu son düzeltmenin başarılı yeni dosya yüklemesiyle tarayıcı doğrulaması tamamlanmadı.**
 
-Browser inventory exposes only cloud Chrome. No physical Android/iPhone or Safari connection is available; plugin discovery did not expose a usable real-device provider. No real-device/Safari pass is claimed.
+## Açık doğrulamalar ve engeller
 
-After correcting image replacement, a unique PNG upload was attempted through the supported file chooser. The upload permission gate reported that permission was declined. No workaround or retry was attempted. Therefore the revised replacement path passed code/registry tests but its final successful image replacement in Cloud Browser remains unverified. Earlier six-image upload, publication, cover revision, reopening and version-history checks remain valid for their recorded scope.
+| Açık konu | Durum | Somut neden |
+| --- | --- | --- |
+| Gerçek Android/iPhone testi | Doğrulanmadı | Son cihaz envanterinde yalnızca bulut Chrome vardı; kullanılabilir fiziksel cihaz bağlantısı bulunamadı |
+| Safari/iOS davranışı | Doğrulanmadı | Safari/WebKit veya iPhone bağlantısı sağlanmadı |
+| Düzeltilmiş görsel değiştirme akışında yeni dosyayla son tarayıcı denemesi | Engellendi | Dosya yükleme izin kontrolü yüklemeyi reddetti; tekrar veya dolaylı yöntem denenmedi |
+| Dokuz dilde bütün metinlerin editoryal kontrolü | Tamamlanmadı | İşlem/düzen doğrulaması kapsamlı dil redaksiyonunun yerine geçmez |
+| Main entegrasyonu ve yayın sonrası kontrol | Yapılmadı; yetki yok | Kullanıcının ayrıca açık onayı gerekiyor; testlerin geçmesi otomatik yetki sağlamaz |
 
-Main integration and post-merge live acceptance remain held under the original acceptance condition, including the user's explicit real-device requirement. No merge, deployment, remote rollback branch, real payment enablement or protected-path change is claimed by this continuation.
+Mobil görünüm ve dokunmatik emülasyonu fiziksel cihaz testi olarak sunulamaz. Önceki başarılı altı görsel, kapak ve geçmiş testleri son engellenen yükleme için başarı kanıtı sayılmaz.
+
+## Sunucu gerektiren ve bu kabulün dışında kalan işler
+
+- Sunucunun doğruladığı kimlik, RBAC ve ayrı inceleyen yetkileri.
+- Cihazlar/kullanıcılar arasında atomik stok ve rezervasyon, süre sonu çözümü ve yinelenen işlem koruması.
+- Kalıcı sipariş/cüzdan hareketleri, doğrulanmış ödeme bildirimleri ve ödeme sağlayıcısına iade.
+- Özel dosya depolama, tarama, hak doğrulama ve sunucu kontrollü dijital indirme.
+- Gerçek taşıyıcı, depo ve dış servis bağlantıları.
+
+Yerel depolama, tarayıcı kilidi ve sentetik rol örnekleri bu üretim gereksinimlerini karşılıyor gibi gösterilmez. Bu rapor gerçek ticaret veya para işlemleri için hazır olunduğunu belgelemiyor.
+
+## Sonraki yetkili adım
+
+Yalnızca entegrasyon dalı ve izole sentetik ortamda kalan doğrulamalar sürdürülebilir. Yeni dosya yükleme izni reddedildiği için bu işlem açık yeni yetki olmadan tekrar denenmeyecek. Fiziksel cihaz erişimi sağlanmadıkça cihaz testi açık kalacak.
+
+**Main için yeni açık onay alınmadan hiçbir yazma, silme, birleştirme, geri alma dalı oluşturma, dağıtım veya yayın adımı uygulanmayacak.** Önceki rapordaki koşullu otomatik entegrasyon/geri dönüş programı yürütme yetkisi değildir ve bu güvenlik talimatıyla geçersiz kılınmıştır. Mevcut yedeklere dokunulmayacak.
