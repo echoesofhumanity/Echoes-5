@@ -1,0 +1,2070 @@
+{
+  "date": "2026-12-06",
+  "baseline_main": "1f0934312422f4871fd8b6c0b250e41882c533b7",
+  "branch": "integration/commerce-v4124",
+  "sections": [
+    {
+      "id": "V01",
+      "section": "Ana sayfa, Hakkımızda, Vizyon, Misyon, Manifesto",
+      "status": "İçerik büyük ölçüde mevcut",
+      "current": "Statik sayfalar ve ortak kabuk var; canlı ana sayfa yüklendi. Dil/düzen ve yayın metinleri için son kabul gerekiyor.",
+      "source": "index.html",
+      "remaining": "İçerik sahipliği, ortak menü, 9 dil ve mobil kabul",
+      "server_dependency": "Hayır",
+      "acceptance": "Eksik akış uçtan uca test edilir; hata/ret/tekrar/yenileme ve yetkisiz işlem sınırı doğrulanır. Ekran etiketi değiştirmek kabul değildir."
+    },
+    {
+      "id": "V02",
+      "section": "Projeler",
+      "status": "Tanıtım düzeyi",
+      "current": "Proje yaklaşımı anlatılıyor; gerçek proje oluşturma, ekip atama, ilerleme ve rapor yönetimi bu incelemede doğrulanmadı.",
+      "source": "projects.html",
+      "remaining": "Gerçek proje kayıtları, sorumlu kişi/rol, yayın ve güncelleme zinciri",
+      "server_dependency": "Kalıcı ortak kayıt için evet",
+      "acceptance": "Eksik akış uçtan uca test edilir; hata/ret/tekrar/yenileme ve yetkisiz işlem sınırı doğrulanır. Ekran etiketi değiştirmek kabul değildir."
+    },
+    {
+      "id": "V03",
+      "section": "Gönüllüler ve salkım katılımı",
+      "status": "Tanıtım / iş akışı eksik",
+      "current": "Gönüllülük sayfasında form yok. Kayıt, doğrulama, onay ve görev atama için uçtan uca işleyiş kanıtı yok.",
+      "source": "volunteers.html",
+      "remaining": "Başvuru → teslim → insan onayı → rol/salkım ataması → geri bildirim",
+      "server_dependency": "Evet",
+      "acceptance": "Eksik akış uçtan uca test edilir; hata/ret/tekrar/yenileme ve yetkisiz işlem sınırı doğrulanır. Ekran etiketi değiştirmek kabul değildir."
+    },
+    {
+      "id": "V04",
+      "section": "Dijital vatandaşlık / Join",
+      "status": "Tanıtım / kayıt eksik",
+      "current": "Katılım ve vatandaşlık anlatımı var; Join sayfasında kayıt formu bulunmuyor.",
+      "source": "join.html",
+      "remaining": "Doğrulanmış hesap, kabul/ret, gizlilik, üyelik yaşam döngüsü",
+      "server_dependency": "Evet",
+      "acceptance": "Eksik akış uçtan uca test edilir; hata/ret/tekrar/yenileme ve yetkisiz işlem sınırı doğrulanır. Ekran etiketi değiştirmek kabul değildir."
+    },
+    {
+      "id": "V05",
+      "section": "Humanitarian Action / Response",
+      "status": "Gelecek hizmet / sentetik",
+      "current": "Canlı sayfa Response Center için gelecek hizmet ifadesi kullanıyor. Gerçek vaka kabulü ve güvenli görevli yetkilendirmesi doğrulanmadı.",
+      "source": "humanitarian-action.html",
+      "remaining": "Korunan vaka alımı, yetki, yönlendirme, takip ve denetim; gerçek vaka ile test yapılmaz",
+      "server_dependency": "Evet",
+      "acceptance": "Eksik akış uçtan uca test edilir; hata/ret/tekrar/yenileme ve yetkisiz işlem sınırı doğrulanır. Ekran etiketi değiştirmek kabul değildir."
+    },
+    {
+      "id": "V06",
+      "section": "Echoes Alert ve Echoes Missing",
+      "status": "Plan / prototip",
+      "current": "Koruma ve arama senaryoları var; operasyonel acil destek veya kayıp kişi hizmeti olarak sunulmamalı. Gerçek kişi bilgisiyle test yapılmadı.",
+      "source": "echoes-alert.html",
+      "remaining": "Yetkili bildirim, doğrulama, görünürlük/silme ve güvenli yönlendirme",
+      "server_dependency": "Evet",
+      "acceptance": "Eksik akış uçtan uca test edilir; hata/ret/tekrar/yenileme ve yetkisiz işlem sınırı doğrulanır. Ekran etiketi değiştirmek kabul değildir."
+    },
+    {
+      "id": "V07",
+      "section": "Academy program kataloğu",
+      "status": "Katalog hazır, eğitim açık değil",
+      "current": "8 program, 24 modül; envanterde 1 taslak ders, 0 yayımlanmış ders ve 0 seminer. Bu katalogda gerçek ders medyasıyla yayımlanmış kayıt yok.",
+      "source": "academy/catalog/academy-curriculum-inventory.json",
+      "remaining": "Onaylı özgün dersleri kataloğa ekle; kaynakla draft/published ayrımını doğrula",
+      "server_dependency": "İçerik yayını hayır; öğrenci kaydı evet",
+      "acceptance": "Eksik akış uçtan uca test edilir; hata/ret/tekrar/yenileme ve yetkisiz işlem sınırı doğrulanır. Ekran etiketi değiştirmek kabul değildir."
+    },
+    {
+      "id": "V08",
+      "section": "Learning Lab / öğrenci ve eğitmen sınıfı",
+      "status": "Sentetik demo",
+      "current": "Arayüz örnek ders ve alıştırma içeriyor; gerçek kayıt, video ders, ilerleme ve sertifika etkin değil. Canlı odada sunucu kimliği ve medya yetkisi eksik.",
+      "source": "academy-learning-lab.html",
+      "remaining": "Onaylı ders + öğrenci/eğitmen yetkisi + kalıcı ilerleme/değerlendirme; gerçek canlı ders kabulü",
+      "server_dependency": "Kayıt ve canlı ders için evet",
+      "acceptance": "Eksik akış uçtan uca test edilir; hata/ret/tekrar/yenileme ve yetkisiz işlem sınırı doğrulanır. Ekran etiketi değiştirmek kabul değildir."
+    },
+    {
+      "id": "V09",
+      "section": "Media / Global Media Network / Echoes TV",
+      "status": "Mimari ve tanıtım",
+      "current": "Sayfalar ve kanal yapısı var. Gerçek TV/VOD yayınını, içerik → inceleme → dağıtım zincirini veya otomatik yayın bağlantılarını uçtan uca doğrulamadım.",
+      "source": "media.html",
+      "remaining": "Hakları onaylı gerçek içerik, editör onayı, yayınlama, oynatıcı ve TV now/next",
+      "server_dependency": "Yayın/kalıcı iş akışı için evet",
+      "acceptance": "Eksik akış uçtan uca test edilir; hata/ret/tekrar/yenileme ve yetkisiz işlem sınırı doğrulanır. Ekran etiketi değiştirmek kabul değildir."
+    },
+    {
+      "id": "V10",
+      "section": "Echoes Radio",
+      "status": "Çalışıyor; önceki rapor düzeltildi",
+      "current": "Şarkı adı /radio-now, canlı ve en yüksek eşzamanlı dinleyici /radio-stats uçlarından okunuyor. Kullanıcının 6 Aralık ekranında şarkı ve 1 canlı / 3 tepe dinleyici var. Genel toplam dinleyici değildir. Uçlar geçici erişilemezse boş durum görülebilir.",
+      "source": "radio.html",
+      "remaining": "Kesinti/geri dönüş, 9 dil dinamik durumlar, mobil arka plan ve program akışı kabulü; toplam tekil dinleyici ayrı kapsam",
+      "server_dependency": "Yalnız mevcut sunucunun değişmesi gerekirse",
+      "acceptance": "Eksik akış uçtan uca test edilir; hata/ret/tekrar/yenileme ve yetkisiz işlem sınırı doğrulanır. Ekran etiketi değiştirmek kabul değildir."
+    },
+    {
+      "id": "V11",
+      "section": "Sosyal medya merkezi",
+      "status": "Bağlantılar mevcut",
+      "current": "Kaynakta 10 dış bağlantı var. Bunların varlığı ortak panelden otomatik sosyal yayın yapıldığı anlamına gelmiyor; harici hesaplarda işlem yapılmadı.",
+      "source": "social-media.html",
+      "remaining": "Bağlantı kabulü; ortak içerik yayınlama ayrı platform yetkileriyle doğrulanır",
+      "server_dependency": "Otomasyon için evet",
+      "acceptance": "Eksik akış uçtan uca test edilir; hata/ret/tekrar/yenileme ve yetkisiz işlem sınırı doğrulanır. Ekran etiketi değiştirmek kabul değildir."
+    },
+    {
+      "id": "V12",
+      "section": "Marketplace / Merchandise",
+      "status": "Gelişmiş sentetik mağaza",
+      "current": "Main entegrasyonu ve önceki görsel kabul tamamlandı. Sepet, varyant, yerel stok, sipariş ve iadeler demo motoruyla çalışıyor; gerçek ödeme yetkisi yok.",
+      "source": "commerce-v4124/index.html",
+      "remaining": "Sentetik motoru yetkili kalıcı katalog/stok/sipariş adaptörüne bağla; iki cihaz son stok kabulü",
+      "server_dependency": "Evet",
+      "acceptance": "Eksik akış uçtan uca test edilir; hata/ret/tekrar/yenileme ve yetkisiz işlem sınırı doğrulanır. Ekran etiketi değiştirmek kabul değildir."
+    },
+    {
+      "id": "V13",
+      "section": "EC Digital Economy",
+      "status": "Sentetik cüzdan",
+      "current": "Ödeme ve iade simülasyonları mevcut. Gerçek bakiye yükleme, ödeme sağlayıcısı, kalıcı muhasebe ve çok cihazlı cüzdan doğrulaması ayrı sunucu işidir.",
+      "source": "commerce-v4124/assets/js/ec-demo-payment.js",
+      "remaining": "Yetkili sunucu defteri, idempotency, mutabakat, iade; gerçek para kapalı kalır",
+      "server_dependency": "Evet",
+      "acceptance": "Eksik akış uçtan uca test edilir; hata/ret/tekrar/yenileme ve yetkisiz işlem sınırı doğrulanır. Ekran etiketi değiştirmek kabul değildir."
+    },
+    {
+      "id": "V14",
+      "section": "Üretici paneli ve ürün inceleme",
+      "status": "Sentetik rol akışı",
+      "current": "Altı görsel, onay/yayın/revizyon ve geçmiş mevcut. Kimliği doğrulanmış gerçek üretici/inceleyen yetkileri ve ticari yayın kabulü doğrulanmış değil.",
+      "source": "commerce-v4124/producer-gallery-integration-test.html",
+      "remaining": "Gerçek üretici kimliği, sahiplik, ürün inceleme, 6 görsel geçmişi ve yayın yetkisi",
+      "server_dependency": "Evet",
+      "acceptance": "Eksik akış uçtan uca test edilir; hata/ret/tekrar/yenileme ve yetkisiz işlem sınırı doğrulanır. Ekran etiketi değiştirmek kabul değildir."
+    },
+    {
+      "id": "V15",
+      "section": "Dijital Kütüphanem",
+      "status": "Sentetik kütüphane",
+      "current": "Ödeme/iade simülasyonuyla erişim listesi değişiyor. Gerçek özel dosya indirme ve sunucu hak doğrulaması henüz yok.",
+      "source": "commerce-v4124/assets/js/marketplace-digital-gate.js",
+      "remaining": "Hesaba bağlı satın alma hakkı, korunan dosya erişimi, iade sonrası yetki güncelleme",
+      "server_dependency": "Evet",
+      "acceptance": "Eksik akış uçtan uca test edilir; hata/ret/tekrar/yenileme ve yetkisiz işlem sınırı doğrulanır. Ekran etiketi değiştirmek kabul değildir."
+    },
+    {
+      "id": "V16",
+      "section": "Creator Portal / Editör / EIN asistanı",
+      "status": "Sentetik başvuru ve inceleme",
+      "current": "Giriş, veri tabanı ve dosya inceleme kodu var. Sayfa gerçek eser yüklememe uyarısı veriyor; yayın ve EIN değerlendirmesi kapalı. Bu turda giriş veya dosya işlemi yapılmadı.",
+      "source": "creator-portal.html",
+      "remaining": "Gerçek onaylı içerik zinciri; nihai yayın kararı insanda; asistan çıktısı başarı/karar değildir",
+      "server_dependency": "Evet",
+      "acceptance": "Eksik akış uçtan uca test edilir; hata/ret/tekrar/yenileme ve yetkisiz işlem sınırı doğrulanır. Ekran etiketi değiştirmek kabul değildir."
+    },
+    {
+      "id": "V17",
+      "section": "Partners / sponsorlar",
+      "status": "Tanıtım düzeyi",
+      "current": "İş birliği modeli ve irtibat yolları var. İlgili iletişim zinciri, gönderimi kapalı iletişim sayfasına dayanıyor.",
+      "source": "partners.html",
+      "remaining": "Onaylı kurum kayıtları, başvuru ve inceleme/yayın zinciri",
+      "server_dependency": "Ortak başvuru/kayıt için evet",
+      "acceptance": "Eksik akış uçtan uca test edilir; hata/ret/tekrar/yenileme ve yetkisiz işlem sınırı doğrulanır. Ekran etiketi değiştirmek kabul değildir."
+    },
+    {
+      "id": "V18",
+      "section": "Governance / kurul / Yönetim Merkezi",
+      "status": "Tanıtım ve sentetik pilotlar",
+      "current": "25 koltuk ve salkım yapısı tanımlı. Merkez, kimlik doğrulama, özel toplantı, bağlayıcı oylama, kalıcı görevler ve sunucu denetiminin etkin olmadığını açıkça bildiriyor.",
+      "source": "governance-center.html",
+      "remaining": "Kimlik, temsil/yetki, toplantı/karar/görev kayıtları ve bağlayıcı işlem denetimi",
+      "server_dependency": "Evet",
+      "acceptance": "Eksik akış uçtan uca test edilir; hata/ret/tekrar/yenileme ve yetkisiz işlem sınırı doğrulanır. Ekran etiketi değiştirmek kabul değildir."
+    },
+    {
+      "id": "V19",
+      "section": "Toplantı odası / çeviri pilotları",
+      "status": "Pilot, gerçek oda kabulü açık",
+      "current": "JaaS ve çeşitli altyazı/çeviri denemeleri var. Gerçek üye erişimi, 25 kamera kapasitesi, kayıt/karar kalıcılığı bu denetimde doğrulanmadı; mikrofon/kamera açılmadı.",
+      "source": "governance-center-jaas-v11b.html",
+      "remaining": "Başarılı pilot parçalarını birleştir; üyelik kontrolü, mikrofon, 25 kişi kapasite ve çeviri kalitesi kabulü",
+      "server_dependency": "Canlı oturum ve özel erişim için evet",
+      "acceptance": "Eksik akış uçtan uca test edilir; hata/ret/tekrar/yenileme ve yetkisiz işlem sınırı doğrulanır. Ekran etiketi değiştirmek kabul değildir."
+    },
+    {
+      "id": "V20",
+      "section": "Admin V3 / kod yazmadan yayın",
+      "status": "Kamu okuma adaptörü hazır; gerçek kaynak kabulü bekliyor",
+      "current": "Admin V3 değiştirilmeden, yalnız yayımlanmış içeriklerin seçili alanlarını okuyan ve HTML çalıştırmayan kamu adaptörü Stories girişine bağlandı. Özel kamu sağlayıcısı yoksa alan gizli kalır. Canlı yönetim → kamu yayını henüz doğrulanmadı.",
+      "source": "assets/js/portal-feed.js",
+      "remaining": "Ayrı onaylı public_content_items projeksiyonu ve anonim okuma sağlayıcısı; alan/rol kısıtları, yayın ve geri alma kabulü",
+      "server_dependency": "Mevcut hizmetin doğrulanması gerekir",
+      "acceptance": "Eksik akış uçtan uca test edilir; hata/ret/tekrar/yenileme ve yetkisiz işlem sınırı doğrulanır. Ekran etiketi değiştirmek kabul değildir."
+    },
+    {
+      "id": "V21",
+      "section": "Echoes, Stories, ay/yıl seçkileri, Nexus",
+      "status": "İçerik / tanıtım sayfaları",
+      "current": "Sayfalar ve dil anahtarları var; canlı içerik üretme, aday gösterme, inceleme ve kişisel ağ iş akışlarının tamamı doğrulanmadı.",
+      "source": "echoes.html",
+      "remaining": "Gerçek onaylı hikâye/arşiv, aday gösterme ve Nexus katılım zinciri",
+      "server_dependency": "Kalıcı iş akışı için evet",
+      "acceptance": "Eksik akış uçtan uca test edilir; hata/ret/tekrar/yenileme ve yetkisiz işlem sınırı doğrulanır. Ekran etiketi değiştirmek kabul değildir."
+    },
+    {
+      "id": "V22",
+      "section": "İletişim",
+      "status": "Yerel taslak hazır; gerçek teslimat kapalı",
+      "current": "GET ile URL’ye alan taşıma kaldırıldı. JavaScript çalışmazsa form kapalı. Dokuz dilde yerel hazırlama/kopyalama; kişi, e-posta, konu, görüşme türü ve mesaj korunur. Gönderildi iddiası yok; sunucuya mesaj teslim edilmez.",
+      "source": "sections/contact/section-02.html",
+      "remaining": "Onaylı gerçek alıcı ve teslim hizmeti; sunucu doğrulaması, kötüye kullanım sınırı, kayıt/retention ve teslim alındısı",
+      "server_dependency": "Evet veya yetkili mevcut teslim hizmeti",
+      "acceptance": "Eksik akış uçtan uca test edilir; hata/ret/tekrar/yenileme ve yetkisiz işlem sınırı doğrulanır. Ekran etiketi değiştirmek kabul değildir."
+    },
+    {
+      "id": "V23",
+      "section": "Dokuz dil / mobil / erişilebilirlik",
+      "status": "Büyük ölçüde yapı var; açıklar var",
+      "current": "Önceki kaynak taramasındaki 100 dil–anahtar boşluğu bu dalda tamamlandı; otomatik anahtar kontrolü geçiyor. Gerçek cihaz, ekran okuyucu ve Safari kabulü bekliyor.",
+      "source": "assets/js/i18n.js",
+      "remaining": "9 dil × mobil/masaüstü, Arapça RTL, Chrome/Safari, klavye/odak ve görsel kabul",
+      "server_dependency": "Hayır",
+      "acceptance": "Eksik akış uçtan uca test edilir; hata/ret/tekrar/yenileme ve yetkisiz işlem sınırı doğrulanır. Ekran etiketi değiştirmek kabul değildir."
+    },
+    {
+      "id": "V24",
+      "section": "Arama görünürlüğü / özel alan adı",
+      "status": "Metadata hazır; alan adı ve indeks kabulü bekliyor",
+      "current": "Entegrasyon dalında 24 statik description/OG açıklaması ve 45 sentetik/pilot noindex işareti var. Ortak dil sisteminde başlık/açıklama çevriliyor. Alan adı, canonical, sitemap ve gerçek indeks durumu doğrulanmadı.",
+      "source": "index.html",
+      "remaining": "Seçilen alan adına göre canonical, açıklamalar, sitemap, indeks kapsamı ve HTTPS; müsaitlik doğrulanmadı",
+      "server_dependency": "Alan adı/DNS dış bağımlılığı",
+      "acceptance": "Eksik akış uçtan uca test edilir; hata/ret/tekrar/yenileme ve yetkisiz işlem sınırı doğrulanır. Ekran etiketi değiştirmek kabul değildir."
+    },
+    {
+      "id": "V25",
+      "section": "Çerez / depolama tercihleri",
+      "status": "Kısmen uygulandı; kabul bekliyor",
+      "current": "37 ziyaretçi girişinde dokuz dilde tercih kontrolü; gerekli kullanım korunur, dış dekoratif küre izne bağlandı. Cloud Browser’da ret/yenileme/ayar/değiştirme ve 9 dil/AR RTL kabulü geçti. Asıl politika metni ve tüm dış servis eşleştirmesi açık.",
+      "source": "assets/js/privacy-preferences.js",
+      "remaining": "Mevcut yazılı politika kaynağıyla eşleştir; tüm dış servisleri sınıflandır, izin öncesi ağ ve geri çekme kabulü",
+      "server_dependency": "Ön yüz için hayır",
+      "acceptance": "Eksik akış uçtan uca test edilir; hata/ret/tekrar/yenileme ve yetkisiz işlem sınırı doğrulanır. Ekran etiketi değiştirmek kabul değildir."
+    }
+  ],
+  "html_sources": [
+    {
+      "path": "about.html",
+      "title": "About — Echoes of Humanity",
+      "group": "Portal/content",
+      "kind": "page/fragment",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": false
+    },
+    {
+      "path": "academy-campus.html",
+      "title": "Academy Campus Preview — Echoes of Humanity",
+      "group": "Academy",
+      "kind": "page/fragment",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": false
+    },
+    {
+      "path": "academy-learning-lab.html",
+      "title": "Academy Learning Lab — Synthetic Preview",
+      "group": "Academy",
+      "kind": "page/fragment",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": false
+    },
+    {
+      "path": "academy-program.html",
+      "title": "Program Preview — Echoes Academy",
+      "group": "Academy",
+      "kind": "page/fragment",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": false
+    },
+    {
+      "path": "academy.html",
+      "title": "Academy — Echoes of Humanity",
+      "group": "Academy",
+      "kind": "page/fragment",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": true
+    },
+    {
+      "path": "admin/index.html",
+      "title": "Echoes of Humanity — Admin",
+      "group": "Portal/content",
+      "kind": "page/fragment",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": false
+    },
+    {
+      "path": "admin-v2/index.html",
+      "title": "Echoes of Humanity — Admin",
+      "group": "Portal/content",
+      "kind": "page/fragment",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": false
+    },
+    {
+      "path": "admin-v2/login.html",
+      "title": "Admin Giriş - Echoes of Humanity",
+      "group": "Portal/content",
+      "kind": "page/fragment",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": false
+    },
+    {
+      "path": "books/insanligin-yasayan-tasarisi-tr.html",
+      "title": "İnsanlığın Yaşayan Tasarısı — A.E Evciman",
+      "group": "Portal/content",
+      "kind": "page/fragment",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": false
+    },
+    {
+      "path": "books/the-living-blueprint-en.html",
+      "title": "The Living Blueprint — A.E Evciman",
+      "group": "Portal/content",
+      "kind": "page/fragment",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": false
+    },
+    {
+      "path": "commerce-v4124/index.html",
+      "title": "Echoes | Marketplace",
+      "group": "Commerce",
+      "kind": "page/fragment",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": true
+    },
+    {
+      "path": "commerce-v4124/legacy/ec-wallet-preview.html",
+      "title": "EC Wallet Preview — Echoes of Humanity",
+      "group": "Commerce",
+      "kind": "pilot/test candidate",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": true
+    },
+    {
+      "path": "commerce-v4124/legacy/marketplace.html",
+      "title": "Marketplace — Echoes of Humanity",
+      "group": "Commerce",
+      "kind": "page/fragment",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": false
+    },
+    {
+      "path": "commerce-v4124/legacy/merchandise.html",
+      "title": "Merchandise — Echoes of Humanity",
+      "group": "Commerce",
+      "kind": "page/fragment",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": false
+    },
+    {
+      "path": "commerce-v4124/marketplace-literary-collection-preview.html",
+      "title": "Echoes · Literary Collection · Prelaunch",
+      "group": "Commerce",
+      "kind": "pilot/test candidate",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": false
+    },
+    {
+      "path": "commerce-v4124/marketplace-merchandise-unified-preview.html",
+      "title": "Echoes · Marketplace & Merchandise · Unified Preview",
+      "group": "Commerce",
+      "kind": "pilot/test candidate",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": true
+    },
+    {
+      "path": "commerce-v4124/marketplace-v2-standalone-preview.html",
+      "title": "Echoes Marketplace · Standalone Experience Preview",
+      "group": "Commerce",
+      "kind": "pilot/test candidate",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": false
+    },
+    {
+      "path": "commerce-v4124/producer-gallery-integration-test.html",
+      "title": "Echoes · Unified synthetic product flow",
+      "group": "Commerce",
+      "kind": "pilot/test candidate",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": true
+    },
+    {
+      "path": "commerce-v4124/producer-storefront-integration-test.html",
+      "title": "Echoes · Unified synthetic product flow",
+      "group": "Commerce",
+      "kind": "pilot/test candidate",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": true
+    },
+    {
+      "path": "commerce-v4124/tests/viewport-acceptance.html",
+      "title": "Commerce viewport acceptance",
+      "group": "Commerce",
+      "kind": "pilot/test candidate",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": false
+    },
+    {
+      "path": "components/footer/footer.html",
+      "title": "",
+      "group": "Portal/content",
+      "kind": "page/fragment",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": false
+    },
+    {
+      "path": "components/header/header.html",
+      "title": "",
+      "group": "Portal/content",
+      "kind": "page/fragment",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": false
+    },
+    {
+      "path": "contact.html",
+      "title": "Contact — Echoes of Humanity",
+      "group": "Portal/content",
+      "kind": "page/fragment",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": false
+    },
+    {
+      "path": "creator-editor.html",
+      "title": "Echoes — Editör İnceleme",
+      "group": "Media/creator",
+      "kind": "page/fragment",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": false
+    },
+    {
+      "path": "creator-portal.html",
+      "title": "Echoes Creator Portal — Tasarım Önizlemesi",
+      "group": "Media/creator",
+      "kind": "page/fragment",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": true
+    },
+    {
+      "path": "ec-checkout-test.html",
+      "title": "EC Checkout Test — Echoes",
+      "group": "Commerce",
+      "kind": "pilot/test candidate",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": true
+    },
+    {
+      "path": "ec-wallet-preview.html",
+      "title": "Echoes of Humanity",
+      "group": "Commerce",
+      "kind": "pilot/test candidate",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": false
+    },
+    {
+      "path": "echo-of-month.html",
+      "title": "Echo of the Month — Echoes of Humanity",
+      "group": "Portal/content",
+      "kind": "page/fragment",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": false
+    },
+    {
+      "path": "echo-of-year.html",
+      "title": "Echo of the Year — Echoes of Humanity",
+      "group": "Portal/content",
+      "kind": "page/fragment",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": false
+    },
+    {
+      "path": "echoes-alert.html",
+      "title": "Echoes Alert — Echoes of Humanity",
+      "group": "Response",
+      "kind": "page/fragment",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": false
+    },
+    {
+      "path": "echoes-missing.html",
+      "title": "Echoes Missing — Echoes of Humanity",
+      "group": "Response",
+      "kind": "page/fragment",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": false
+    },
+    {
+      "path": "echoes-response-demo/alert.html",
+      "title": "Echoes Alert — Synthetic Demo",
+      "group": "Response",
+      "kind": "pilot/test candidate",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": false
+    },
+    {
+      "path": "echoes-response-demo/coordinator.html",
+      "title": "Echoes Response — Synthetic Coordinator Lab",
+      "group": "Response",
+      "kind": "pilot/test candidate",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": false
+    },
+    {
+      "path": "echoes-response-demo/missing.html",
+      "title": "Echoes Missing — Synthetic Demo",
+      "group": "Response",
+      "kind": "pilot/test candidate",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": false
+    },
+    {
+      "path": "echoes.html",
+      "title": "Echoes — Echoes of Humanity",
+      "group": "Portal/content",
+      "kind": "page/fragment",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": false
+    },
+    {
+      "path": "governance-argos-phone-captions.html",
+      "title": "Echoes Governance — Beş Dilli Altyazı Önizlemesi",
+      "group": "Governance/meeting",
+      "kind": "page/fragment",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": false
+    },
+    {
+      "path": "governance-browser-stt-pilot.html",
+      "title": "Echoes | Yerel Mikrofon Konuşma Tanıma Pilotu",
+      "group": "Governance/meeting",
+      "kind": "pilot/test candidate",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": false
+    },
+    {
+      "path": "governance-browser-translation-pilot.html",
+      "title": "Echoes | Tarayıcı Çeviri Uyumluluk Pilotu",
+      "group": "Governance/meeting",
+      "kind": "pilot/test candidate",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": false
+    },
+    {
+      "path": "governance-center-caption-overlay-v4.html",
+      "title": "Governance Center V4 — In-Video Caption Layout Pilot | Echoes of Humanity",
+      "group": "Governance/meeting",
+      "kind": "pilot/test candidate",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": false
+    },
+    {
+      "path": "governance-center-demo.html",
+      "title": "Governance Center — Synthetic Working Version | Echoes of Humanity",
+      "group": "Governance/meeting",
+      "kind": "pilot/test candidate",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": false
+    },
+    {
+      "path": "governance-center-immersive-v5.html",
+      "title": "Governance Center V5 — Immersive Meeting Pilot | Echoes of Humanity",
+      "group": "Governance/meeting",
+      "kind": "pilot/test candidate",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": false
+    },
+    {
+      "path": "governance-center-jaas-v10.html",
+      "title": "Governance Center V10 — Council Workspace Pilot | Echoes of Humanity",
+      "group": "Governance/meeting",
+      "kind": "pilot/test candidate",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": false
+    },
+    {
+      "path": "governance-center-jaas-v11b.html",
+      "title": "Governance Center V11-B — Council Roles and Voting Pilot | Echoes of Humanity",
+      "group": "Governance/meeting",
+      "kind": "pilot/test candidate",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": true
+    },
+    {
+      "path": "governance-center-jaas-v12-ct2-pilot.html",
+      "title": "Governance Center V11-B — Council Roles and Voting Pilot | Echoes of Humanity",
+      "group": "Governance/meeting",
+      "kind": "pilot/test candidate",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": true
+    },
+    {
+      "path": "governance-center-jaas-v12.html",
+      "title": "Governance Center V12 — Activity Coordination Pilot | Echoes of Humanity",
+      "group": "Governance/meeting",
+      "kind": "pilot/test candidate",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": false
+    },
+    {
+      "path": "governance-center-jaas-v7.html",
+      "title": "Governance Center V7 — JaaS Integration Pilot | Echoes of Humanity",
+      "group": "Governance/meeting",
+      "kind": "pilot/test candidate",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": false
+    },
+    {
+      "path": "governance-center-jaas-v8.html",
+      "title": "Governance Center V8 — JaaS API Loader Fix | Echoes of Humanity",
+      "group": "Governance/meeting",
+      "kind": "pilot/test candidate",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": true
+    },
+    {
+      "path": "governance-center-multilingual-v3.html",
+      "title": "Governance Center V3 — Five-Language Subtitle Pilot | Echoes of Humanity",
+      "group": "Governance/meeting",
+      "kind": "pilot/test candidate",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": false
+    },
+    {
+      "path": "governance-center-video-v2.html",
+      "title": "Governance Center V2 — Video Integration Test | Echoes of Humanity",
+      "group": "Governance/meeting",
+      "kind": "pilot/test candidate",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": false
+    },
+    {
+      "path": "governance-center.html",
+      "title": "Echoes | Yönetim Merkezi",
+      "group": "Governance/meeting",
+      "kind": "page/fragment",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": false
+    },
+    {
+      "path": "governance-documents.html",
+      "title": "Echoes | Yönetim Belgeleri",
+      "group": "Governance/meeting",
+      "kind": "page/fragment",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": false
+    },
+    {
+      "path": "governance-translation-ct2/meeting.html",
+      "title": "Governance Center V11-B — Council Roles and Voting Pilot | Echoes of Humanity",
+      "group": "Governance/meeting",
+      "kind": "page/fragment",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": true
+    },
+    {
+      "path": "governance-translation-ct2/pilot.html",
+      "title": "Echoes Governance · Live TR→EN Pilot",
+      "group": "Governance/meeting",
+      "kind": "pilot/test candidate",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": false
+    },
+    {
+      "path": "governance-translation-pilot.html",
+      "title": "Echoes Governance · Çeviri Pilotu v2",
+      "group": "Governance/meeting",
+      "kind": "pilot/test candidate",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": false
+    },
+    {
+      "path": "governance-tts-five-language-pilot.html",
+      "title": "Echoes | Five-language TTS Pilot",
+      "group": "Governance/meeting",
+      "kind": "pilot/test candidate",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": false
+    },
+    {
+      "path": "governance-v13b.html",
+      "title": "Echoes · V13-B Sentetik Görev Paneli",
+      "group": "Governance/meeting",
+      "kind": "pilot/test candidate",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": false
+    },
+    {
+      "path": "governance-v14b.html",
+      "title": "Echoes | V14-B Organizasyon Pilot",
+      "group": "Governance/meeting",
+      "kind": "pilot/test candidate",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": false
+    },
+    {
+      "path": "governance-v14c.html",
+      "title": "Echoes V14-C | Görev ve Yetki Pilotu",
+      "group": "Governance/meeting",
+      "kind": "pilot/test candidate",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": false
+    },
+    {
+      "path": "governance-v15.html",
+      "title": "Echoes V15 | Görev Devri ve Hesap Verebilirlik",
+      "group": "Governance/meeting",
+      "kind": "pilot/test candidate",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": true
+    },
+    {
+      "path": "governance.html",
+      "title": "Governance & Transparency — Echoes of Humanity",
+      "group": "Governance/meeting",
+      "kind": "page/fragment",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": false
+    },
+    {
+      "path": "humanitarian-action.html",
+      "title": "Humanitarian Action — Echoes of Humanity",
+      "group": "Portal/content",
+      "kind": "page/fragment",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": false
+    },
+    {
+      "path": "index.html",
+      "title": "Home — Echoes of Humanity",
+      "group": "Portal/content",
+      "kind": "page/fragment",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": false
+    },
+    {
+      "path": "join.html",
+      "title": "Join the Movement — Echoes of Humanity",
+      "group": "Portal/content",
+      "kind": "page/fragment",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": false
+    },
+    {
+      "path": "literature/culture-arts.html",
+      "title": "Culture & Arts — Echoes of Humanity",
+      "group": "Portal/content",
+      "kind": "page/fragment",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": true
+    },
+    {
+      "path": "literature/shorter-than-the-others.html",
+      "title": "Shorter Than the Others — Echoes Literary Editions",
+      "group": "Portal/content",
+      "kind": "page/fragment",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": false
+    },
+    {
+      "path": "living-blueprint-book.html",
+      "title": "İnsanlığın Yaşayan Tasarısı · A. Efe Evciman",
+      "group": "Portal/content",
+      "kind": "page/fragment",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": false
+    },
+    {
+      "path": "manifesto.html",
+      "title": "Manifesto — Echoes of Humanity",
+      "group": "Portal/content",
+      "kind": "page/fragment",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": false
+    },
+    {
+      "path": "marketplace-v2-standalone-preview.html",
+      "title": "Echoes Marketplace · Standalone Experience Preview",
+      "group": "Commerce",
+      "kind": "pilot/test candidate",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": false
+    },
+    {
+      "path": "marketplace.html",
+      "title": "Echoes of Humanity",
+      "group": "Commerce",
+      "kind": "page/fragment",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": false
+    },
+    {
+      "path": "media.html",
+      "title": "Media — Echoes of Humanity",
+      "group": "Media/creator",
+      "kind": "page/fragment",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": true
+    },
+    {
+      "path": "merchandise.html",
+      "title": "Echoes of Humanity",
+      "group": "Commerce",
+      "kind": "page/fragment",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": false
+    },
+    {
+      "path": "mission.html",
+      "title": "Mission — Echoes of Humanity",
+      "group": "Portal/content",
+      "kind": "page/fragment",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": false
+    },
+    {
+      "path": "nexus.html",
+      "title": "Humanity Nexus — Echoes of Humanity",
+      "group": "Portal/content",
+      "kind": "page/fragment",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": false
+    },
+    {
+      "path": "partners.html",
+      "title": "Partners — Echoes of Humanity",
+      "group": "Portal/content",
+      "kind": "page/fragment",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": false
+    },
+    {
+      "path": "producer-end-to-end-v1-synthetic.html",
+      "title": "Echoes · End-to-End Synthetic Workflow",
+      "group": "Commerce",
+      "kind": "pilot/test candidate",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": false
+    },
+    {
+      "path": "producer-image-policy-integration-v1-synthetic-test.html",
+      "title": "Echoes · Synthetic image policy test",
+      "group": "Commerce",
+      "kind": "pilot/test candidate",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": true
+    },
+    {
+      "path": "producer-image-upload-v1-isolated-preview.html",
+      "title": "Echoes · Ürün Görsel Yönetimi · İzole Test",
+      "group": "Commerce",
+      "kind": "pilot/test candidate",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": false
+    },
+    {
+      "path": "producer-product-image-link-v1-synthetic-test.html",
+      "title": "Echoes · Ürün-Görsel Bağlantısı V1 · Sentetik",
+      "group": "Commerce",
+      "kind": "pilot/test candidate",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": true
+    },
+    {
+      "path": "producer-product-portal-v1.html",
+      "title": "Echoes Producer & Product Portal V1 — Synthetic Preview",
+      "group": "Commerce",
+      "kind": "pilot/test candidate",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": false
+    },
+    {
+      "path": "producer-role-policy-v1-synthetic-test.html",
+      "title": "Echoes · Yetki ve Yayın Testi",
+      "group": "Commerce",
+      "kind": "pilot/test candidate",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": false
+    },
+    {
+      "path": "producer-storefront-handoff-v1-synthetic.html",
+      "title": "Echoes · Synthetic Product Handoff",
+      "group": "Commerce",
+      "kind": "pilot/test candidate",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": false
+    },
+    {
+      "path": "producer-storefront-v1-synthetic-preview.html",
+      "title": "Echoes · Synthetic Storefront V1",
+      "group": "Commerce",
+      "kind": "pilot/test candidate",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": false
+    },
+    {
+      "path": "producer-unified-flow-v1-synthetic-test.html",
+      "title": "Echoes · Unified synthetic product flow",
+      "group": "Commerce",
+      "kind": "pilot/test candidate",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": true
+    },
+    {
+      "path": "projects.html",
+      "title": "Projects — Echoes of Humanity",
+      "group": "Portal/content",
+      "kind": "page/fragment",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": false
+    },
+    {
+      "path": "radio-earth-test.html",
+      "title": "Echoes Radio — Rotating Earth Test",
+      "group": "Media/creator",
+      "kind": "pilot/test candidate",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": false
+    },
+    {
+      "path": "radio.html",
+      "title": "Echoes Radio — Echoes of Humanity",
+      "group": "Media/creator",
+      "kind": "page/fragment",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": true
+    },
+    {
+      "path": "sections/about/cta.html",
+      "title": "",
+      "group": "Portal/content",
+      "kind": "page/fragment",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": false
+    },
+    {
+      "path": "sections/about/hero.html",
+      "title": "",
+      "group": "Portal/content",
+      "kind": "page/fragment",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": false
+    },
+    {
+      "path": "sections/about/section-01.html",
+      "title": "",
+      "group": "Portal/content",
+      "kind": "page/fragment",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": false
+    },
+    {
+      "path": "sections/about/section-02.html",
+      "title": "",
+      "group": "Portal/content",
+      "kind": "page/fragment",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": false
+    },
+    {
+      "path": "sections/about/section-03.html",
+      "title": "",
+      "group": "Portal/content",
+      "kind": "page/fragment",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": false
+    },
+    {
+      "path": "sections/academy/cta.html",
+      "title": "",
+      "group": "Academy",
+      "kind": "page/fragment",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": false
+    },
+    {
+      "path": "sections/academy/hero.html",
+      "title": "",
+      "group": "Academy",
+      "kind": "page/fragment",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": false
+    },
+    {
+      "path": "sections/academy/section-01.html",
+      "title": "",
+      "group": "Academy",
+      "kind": "page/fragment",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": false
+    },
+    {
+      "path": "sections/academy/section-02.html",
+      "title": "",
+      "group": "Academy",
+      "kind": "page/fragment",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": false
+    },
+    {
+      "path": "sections/academy/section-03.html",
+      "title": "",
+      "group": "Academy",
+      "kind": "page/fragment",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": false
+    },
+    {
+      "path": "sections/contact/cta.html",
+      "title": "",
+      "group": "Portal/content",
+      "kind": "page/fragment",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": false
+    },
+    {
+      "path": "sections/contact/hero.html",
+      "title": "",
+      "group": "Portal/content",
+      "kind": "page/fragment",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": false
+    },
+    {
+      "path": "sections/contact/section-01.html",
+      "title": "",
+      "group": "Portal/content",
+      "kind": "page/fragment",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": false
+    },
+    {
+      "path": "sections/contact/section-02.html",
+      "title": "",
+      "group": "Portal/content",
+      "kind": "page/fragment",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": false
+    },
+    {
+      "path": "sections/contact/section-03.html",
+      "title": "",
+      "group": "Portal/content",
+      "kind": "page/fragment",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": false
+    },
+    {
+      "path": "sections/echo-of-month/cta.html",
+      "title": "",
+      "group": "Portal/content",
+      "kind": "page/fragment",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": false
+    },
+    {
+      "path": "sections/echo-of-month/hero.html",
+      "title": "",
+      "group": "Portal/content",
+      "kind": "page/fragment",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": false
+    },
+    {
+      "path": "sections/echo-of-month/section-01.html",
+      "title": "",
+      "group": "Portal/content",
+      "kind": "page/fragment",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": false
+    },
+    {
+      "path": "sections/echo-of-month/section-02.html",
+      "title": "",
+      "group": "Portal/content",
+      "kind": "page/fragment",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": false
+    },
+    {
+      "path": "sections/echo-of-month/section-03.html",
+      "title": "",
+      "group": "Portal/content",
+      "kind": "page/fragment",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": false
+    },
+    {
+      "path": "sections/echo-of-year/cta.html",
+      "title": "",
+      "group": "Portal/content",
+      "kind": "page/fragment",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": false
+    },
+    {
+      "path": "sections/echo-of-year/hero.html",
+      "title": "",
+      "group": "Portal/content",
+      "kind": "page/fragment",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": false
+    },
+    {
+      "path": "sections/echo-of-year/section-01.html",
+      "title": "",
+      "group": "Portal/content",
+      "kind": "page/fragment",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": false
+    },
+    {
+      "path": "sections/echo-of-year/section-02.html",
+      "title": "",
+      "group": "Portal/content",
+      "kind": "page/fragment",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": false
+    },
+    {
+      "path": "sections/echo-of-year/section-03.html",
+      "title": "",
+      "group": "Portal/content",
+      "kind": "page/fragment",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": false
+    },
+    {
+      "path": "sections/echoes/cta.html",
+      "title": "",
+      "group": "Portal/content",
+      "kind": "page/fragment",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": false
+    },
+    {
+      "path": "sections/echoes/hero.html",
+      "title": "",
+      "group": "Portal/content",
+      "kind": "page/fragment",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": false
+    },
+    {
+      "path": "sections/echoes/section-01.html",
+      "title": "",
+      "group": "Portal/content",
+      "kind": "page/fragment",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": false
+    },
+    {
+      "path": "sections/echoes/section-02.html",
+      "title": "",
+      "group": "Portal/content",
+      "kind": "page/fragment",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": false
+    },
+    {
+      "path": "sections/echoes/section-03.html",
+      "title": "",
+      "group": "Portal/content",
+      "kind": "page/fragment",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": false
+    },
+    {
+      "path": "sections/governance/cta.html",
+      "title": "",
+      "group": "Governance/meeting",
+      "kind": "page/fragment",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": false
+    },
+    {
+      "path": "sections/governance/hero.html",
+      "title": "",
+      "group": "Governance/meeting",
+      "kind": "page/fragment",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": false
+    },
+    {
+      "path": "sections/governance/section-01.html",
+      "title": "",
+      "group": "Governance/meeting",
+      "kind": "page/fragment",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": false
+    },
+    {
+      "path": "sections/governance/section-02.html",
+      "title": "",
+      "group": "Governance/meeting",
+      "kind": "page/fragment",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": false
+    },
+    {
+      "path": "sections/governance/section-03.html",
+      "title": "",
+      "group": "Governance/meeting",
+      "kind": "page/fragment",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": false
+    },
+    {
+      "path": "sections/home/cta.html",
+      "title": "",
+      "group": "Portal/content",
+      "kind": "page/fragment",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": false
+    },
+    {
+      "path": "sections/home/hero.html",
+      "title": "",
+      "group": "Portal/content",
+      "kind": "page/fragment",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": false
+    },
+    {
+      "path": "sections/home/section-01.html",
+      "title": "",
+      "group": "Portal/content",
+      "kind": "page/fragment",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": false
+    },
+    {
+      "path": "sections/home/section-02.html",
+      "title": "",
+      "group": "Portal/content",
+      "kind": "page/fragment",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": false
+    },
+    {
+      "path": "sections/home/section-03.html",
+      "title": "",
+      "group": "Portal/content",
+      "kind": "page/fragment",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": false
+    },
+    {
+      "path": "sections/humanitarian-action/cta.html",
+      "title": "",
+      "group": "Portal/content",
+      "kind": "page/fragment",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": false
+    },
+    {
+      "path": "sections/humanitarian-action/hero.html",
+      "title": "",
+      "group": "Portal/content",
+      "kind": "page/fragment",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": false
+    },
+    {
+      "path": "sections/humanitarian-action/section-01.html",
+      "title": "",
+      "group": "Portal/content",
+      "kind": "page/fragment",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": false
+    },
+    {
+      "path": "sections/humanitarian-action/section-02.html",
+      "title": "",
+      "group": "Portal/content",
+      "kind": "page/fragment",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": false
+    },
+    {
+      "path": "sections/humanitarian-action/section-03.html",
+      "title": "",
+      "group": "Portal/content",
+      "kind": "page/fragment",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": false
+    },
+    {
+      "path": "sections/join/cta.html",
+      "title": "",
+      "group": "Portal/content",
+      "kind": "page/fragment",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": false
+    },
+    {
+      "path": "sections/join/hero.html",
+      "title": "",
+      "group": "Portal/content",
+      "kind": "page/fragment",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": false
+    },
+    {
+      "path": "sections/join/section-01.html",
+      "title": "",
+      "group": "Portal/content",
+      "kind": "page/fragment",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": false
+    },
+    {
+      "path": "sections/join/section-02.html",
+      "title": "",
+      "group": "Portal/content",
+      "kind": "page/fragment",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": false
+    },
+    {
+      "path": "sections/join/section-03.html",
+      "title": "",
+      "group": "Portal/content",
+      "kind": "page/fragment",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": false
+    },
+    {
+      "path": "sections/manifesto/cta.html",
+      "title": "",
+      "group": "Portal/content",
+      "kind": "page/fragment",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": false
+    },
+    {
+      "path": "sections/manifesto/hero.html",
+      "title": "",
+      "group": "Portal/content",
+      "kind": "page/fragment",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": false
+    },
+    {
+      "path": "sections/manifesto/section-01.html",
+      "title": "",
+      "group": "Portal/content",
+      "kind": "page/fragment",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": false
+    },
+    {
+      "path": "sections/manifesto/section-02.html",
+      "title": "",
+      "group": "Portal/content",
+      "kind": "page/fragment",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": false
+    },
+    {
+      "path": "sections/manifesto/section-03.html",
+      "title": "",
+      "group": "Portal/content",
+      "kind": "page/fragment",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": false
+    },
+    {
+      "path": "sections/marketplace/collections.html",
+      "title": "",
+      "group": "Commerce",
+      "kind": "page/fragment",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": false
+    },
+    {
+      "path": "sections/marketplace/cta.html",
+      "title": "",
+      "group": "Commerce",
+      "kind": "page/fragment",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": false
+    },
+    {
+      "path": "sections/marketplace/economy.html",
+      "title": "",
+      "group": "Commerce",
+      "kind": "page/fragment",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": false
+    },
+    {
+      "path": "sections/marketplace/featured.html",
+      "title": "",
+      "group": "Commerce",
+      "kind": "page/fragment",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": false
+    },
+    {
+      "path": "sections/marketplace/hero.html",
+      "title": "",
+      "group": "Commerce",
+      "kind": "page/fragment",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": false
+    },
+    {
+      "path": "sections/marketplace/library.html",
+      "title": "",
+      "group": "Commerce",
+      "kind": "page/fragment",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": false
+    },
+    {
+      "path": "sections/marketplace/products.html",
+      "title": "",
+      "group": "Commerce",
+      "kind": "page/fragment",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": false
+    },
+    {
+      "path": "sections/marketplace/search.html",
+      "title": "",
+      "group": "Commerce",
+      "kind": "page/fragment",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": false
+    },
+    {
+      "path": "sections/marketplace/section-01.html",
+      "title": "",
+      "group": "Commerce",
+      "kind": "page/fragment",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": false
+    },
+    {
+      "path": "sections/marketplace/section-02.html",
+      "title": "",
+      "group": "Commerce",
+      "kind": "page/fragment",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": false
+    },
+    {
+      "path": "sections/marketplace/section-03.html",
+      "title": "",
+      "group": "Commerce",
+      "kind": "page/fragment",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": false
+    },
+    {
+      "path": "sections/marketplace/storefronts.html",
+      "title": "",
+      "group": "Commerce",
+      "kind": "page/fragment",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": false
+    },
+    {
+      "path": "sections/marketplace/stores.html",
+      "title": "",
+      "group": "Commerce",
+      "kind": "page/fragment",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": false
+    },
+    {
+      "path": "sections/media/cta.html",
+      "title": "",
+      "group": "Media/creator",
+      "kind": "page/fragment",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": false
+    },
+    {
+      "path": "sections/media/hero.html",
+      "title": "",
+      "group": "Media/creator",
+      "kind": "page/fragment",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": false
+    },
+    {
+      "path": "sections/media/section-01.html",
+      "title": "",
+      "group": "Media/creator",
+      "kind": "page/fragment",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": false
+    },
+    {
+      "path": "sections/media/section-02.html",
+      "title": "",
+      "group": "Media/creator",
+      "kind": "page/fragment",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": false
+    },
+    {
+      "path": "sections/media/section-03.html",
+      "title": "",
+      "group": "Media/creator",
+      "kind": "page/fragment",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": false
+    },
+    {
+      "path": "sections/media/section-04.html",
+      "title": "",
+      "group": "Media/creator",
+      "kind": "page/fragment",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": false
+    },
+    {
+      "path": "sections/merchandise/cta.html",
+      "title": "",
+      "group": "Commerce",
+      "kind": "page/fragment",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": false
+    },
+    {
+      "path": "sections/merchandise/hero.html",
+      "title": "",
+      "group": "Commerce",
+      "kind": "page/fragment",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": false
+    },
+    {
+      "path": "sections/merchandise/products.html",
+      "title": "",
+      "group": "Commerce",
+      "kind": "page/fragment",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": false
+    },
+    {
+      "path": "sections/merchandise/section-01.html",
+      "title": "",
+      "group": "Commerce",
+      "kind": "page/fragment",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": false
+    },
+    {
+      "path": "sections/merchandise/section-02.html",
+      "title": "",
+      "group": "Commerce",
+      "kind": "page/fragment",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": false
+    },
+    {
+      "path": "sections/merchandise/section-03.html",
+      "title": "",
+      "group": "Commerce",
+      "kind": "page/fragment",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": false
+    },
+    {
+      "path": "sections/mission/cta.html",
+      "title": "",
+      "group": "Portal/content",
+      "kind": "page/fragment",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": false
+    },
+    {
+      "path": "sections/mission/hero.html",
+      "title": "",
+      "group": "Portal/content",
+      "kind": "page/fragment",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": false
+    },
+    {
+      "path": "sections/mission/section-01.html",
+      "title": "",
+      "group": "Portal/content",
+      "kind": "page/fragment",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": false
+    },
+    {
+      "path": "sections/mission/section-02.html",
+      "title": "",
+      "group": "Portal/content",
+      "kind": "page/fragment",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": false
+    },
+    {
+      "path": "sections/mission/section-03.html",
+      "title": "",
+      "group": "Portal/content",
+      "kind": "page/fragment",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": false
+    },
+    {
+      "path": "sections/nexus/cta.html",
+      "title": "",
+      "group": "Portal/content",
+      "kind": "page/fragment",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": false
+    },
+    {
+      "path": "sections/nexus/hero.html",
+      "title": "",
+      "group": "Portal/content",
+      "kind": "page/fragment",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": false
+    },
+    {
+      "path": "sections/nexus/section-01.html",
+      "title": "",
+      "group": "Portal/content",
+      "kind": "page/fragment",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": false
+    },
+    {
+      "path": "sections/nexus/section-02.html",
+      "title": "",
+      "group": "Portal/content",
+      "kind": "page/fragment",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": false
+    },
+    {
+      "path": "sections/nexus/section-03.html",
+      "title": "",
+      "group": "Portal/content",
+      "kind": "page/fragment",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": false
+    },
+    {
+      "path": "sections/partners/cta.html",
+      "title": "",
+      "group": "Portal/content",
+      "kind": "page/fragment",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": false
+    },
+    {
+      "path": "sections/partners/hero.html",
+      "title": "",
+      "group": "Portal/content",
+      "kind": "page/fragment",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": false
+    },
+    {
+      "path": "sections/partners/partnership-action.html",
+      "title": "",
+      "group": "Portal/content",
+      "kind": "page/fragment",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": false
+    },
+    {
+      "path": "sections/partners/section-01.html",
+      "title": "",
+      "group": "Portal/content",
+      "kind": "page/fragment",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": false
+    },
+    {
+      "path": "sections/partners/section-02.html",
+      "title": "",
+      "group": "Portal/content",
+      "kind": "page/fragment",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": false
+    },
+    {
+      "path": "sections/partners/section-03.html",
+      "title": "",
+      "group": "Portal/content",
+      "kind": "page/fragment",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": false
+    },
+    {
+      "path": "sections/projects/cta.html",
+      "title": "",
+      "group": "Portal/content",
+      "kind": "page/fragment",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": false
+    },
+    {
+      "path": "sections/projects/hero.html",
+      "title": "",
+      "group": "Portal/content",
+      "kind": "page/fragment",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": false
+    },
+    {
+      "path": "sections/projects/section-01.html",
+      "title": "",
+      "group": "Portal/content",
+      "kind": "page/fragment",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": false
+    },
+    {
+      "path": "sections/projects/section-02.html",
+      "title": "",
+      "group": "Portal/content",
+      "kind": "page/fragment",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": false
+    },
+    {
+      "path": "sections/projects/section-03.html",
+      "title": "",
+      "group": "Portal/content",
+      "kind": "page/fragment",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": false
+    },
+    {
+      "path": "sections/social-media/cta.html",
+      "title": "",
+      "group": "Media/creator",
+      "kind": "page/fragment",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": false
+    },
+    {
+      "path": "sections/social-media/hero.html",
+      "title": "",
+      "group": "Media/creator",
+      "kind": "page/fragment",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": false
+    },
+    {
+      "path": "sections/social-media/section-01.html",
+      "title": "",
+      "group": "Media/creator",
+      "kind": "page/fragment",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": false
+    },
+    {
+      "path": "sections/social-media/section-02.html",
+      "title": "",
+      "group": "Media/creator",
+      "kind": "page/fragment",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": false
+    },
+    {
+      "path": "sections/social-media/section-03.html",
+      "title": "",
+      "group": "Media/creator",
+      "kind": "page/fragment",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": false
+    },
+    {
+      "path": "sections/stories/cta.html",
+      "title": "",
+      "group": "Portal/content",
+      "kind": "page/fragment",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": false
+    },
+    {
+      "path": "sections/stories/hero.html",
+      "title": "",
+      "group": "Portal/content",
+      "kind": "page/fragment",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": false
+    },
+    {
+      "path": "sections/stories/section-01.html",
+      "title": "",
+      "group": "Portal/content",
+      "kind": "page/fragment",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": false
+    },
+    {
+      "path": "sections/stories/section-02.html",
+      "title": "",
+      "group": "Portal/content",
+      "kind": "page/fragment",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": false
+    },
+    {
+      "path": "sections/stories/section-03.html",
+      "title": "",
+      "group": "Portal/content",
+      "kind": "page/fragment",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": false
+    },
+    {
+      "path": "sections/vision/cta.html",
+      "title": "",
+      "group": "Portal/content",
+      "kind": "page/fragment",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": false
+    },
+    {
+      "path": "sections/vision/hero.html",
+      "title": "",
+      "group": "Portal/content",
+      "kind": "page/fragment",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": false
+    },
+    {
+      "path": "sections/vision/section-01.html",
+      "title": "",
+      "group": "Portal/content",
+      "kind": "page/fragment",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": false
+    },
+    {
+      "path": "sections/vision/section-02.html",
+      "title": "",
+      "group": "Portal/content",
+      "kind": "page/fragment",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": false
+    },
+    {
+      "path": "sections/vision/section-03.html",
+      "title": "",
+      "group": "Portal/content",
+      "kind": "page/fragment",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": false
+    },
+    {
+      "path": "sections/volunteers/cta.html",
+      "title": "",
+      "group": "Portal/content",
+      "kind": "page/fragment",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": false
+    },
+    {
+      "path": "sections/volunteers/hero.html",
+      "title": "",
+      "group": "Portal/content",
+      "kind": "page/fragment",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": false
+    },
+    {
+      "path": "sections/volunteers/section-01.html",
+      "title": "",
+      "group": "Portal/content",
+      "kind": "page/fragment",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": false
+    },
+    {
+      "path": "sections/volunteers/section-02.html",
+      "title": "",
+      "group": "Portal/content",
+      "kind": "page/fragment",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": false
+    },
+    {
+      "path": "sections/volunteers/section-03.html",
+      "title": "",
+      "group": "Portal/content",
+      "kind": "page/fragment",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": false
+    },
+    {
+      "path": "social-media.html",
+      "title": "Social Media Hub — Echoes of Humanity",
+      "group": "Media/creator",
+      "kind": "page/fragment",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": false
+    },
+    {
+      "path": "storefront.html",
+      "title": "Creator Storefront — Echoes of Humanity",
+      "group": "Portal/content",
+      "kind": "page/fragment",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": false
+    },
+    {
+      "path": "stories.html",
+      "title": "Stories — Echoes of Humanity",
+      "group": "Portal/content",
+      "kind": "page/fragment",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": false
+    },
+    {
+      "path": "vision.html",
+      "title": "Vision — Echoes of Humanity",
+      "group": "Portal/content",
+      "kind": "page/fragment",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": false
+    },
+    {
+      "path": "volunteers.html",
+      "title": "Volunteers — Echoes of Humanity",
+      "group": "Portal/content",
+      "kind": "page/fragment",
+      "verification": "Source presence only; not a pass",
+      "has_local_storage": false
+    }
+  ],
+  "scope": "Source inventory; excluded protected admin/Oracle/backup paths; success requires independent evidence",
+  "privacy_entrypoints": [
+    "about.html",
+    "academy-campus.html",
+    "academy-learning-lab.html",
+    "academy-program.html",
+    "academy.html",
+    "commerce-v4124/index.html",
+    "commerce-v4124/marketplace-literary-collection-preview.html",
+    "commerce-v4124/marketplace-merchandise-unified-preview.html",
+    "commerce-v4124/marketplace-v2-standalone-preview.html",
+    "commerce-v4124/producer-gallery-integration-test.html",
+    "commerce-v4124/producer-storefront-integration-test.html",
+    "contact.html",
+    "creator-editor.html",
+    "creator-portal.html",
+    "echo-of-month.html",
+    "echo-of-year.html",
+    "echoes-alert.html",
+    "echoes-missing.html",
+    "echoes.html",
+    "governance-center.html",
+    "governance-documents.html",
+    "governance.html",
+    "humanitarian-action.html",
+    "index.html",
+    "join.html",
+    "manifesto.html",
+    "media.html",
+    "mission.html",
+    "nexus.html",
+    "partners.html",
+    "projects.html",
+    "radio.html",
+    "social-media.html",
+    "storefront.html",
+    "stories.html",
+    "vision.html",
+    "volunteers.html"
+  ],
+  "validation_update": {
+    "date": "2026-12-06",
+    "general_commerce_tests": {
+      "passed": 82,
+      "failed": 0
+    },
+    "browser": "Isolated Cloud Chrome; not physical Safari/mobile",
+    "privacy": "Reject, persist, grant/withdraw, 9 languages, AR RTL, footer, 320/390px iframe fit, Academy cart survives choices and reload",
+    "limitations": [
+      "Full original cookie policy not retrieved; July 27 prior design found",
+      "No production auth/ledger/stock adapter activation",
+      "No physical device or Safari acceptance",
+      "Radio metadata cannot be verified from this Cloud Browser"
+    ],
+    "availability_fix": "Unapproved digital items stay blocked and show availability text instead of a false quantity-limit message",
+    "content_contact": "7 projection/query/XSS/race/no-GET checks; Cloud Chrome synthetic publication/withdraw/error/AR filtering and 9-language local draft/copy acceptance; no live DB or message delivery"
+  },
+  "content_connection_assessment": {
+    "date": "2026-12-06",
+    "source_revision": "30f5d471d3a4ef8c7f0952499d20d2cd48d2cf2a",
+    "method": "Source inspection; project metadata; explicitly authorized staging Resume; one targeted read-only staging system-catalog SELECT",
+    "projects": [
+      {
+        "ref": "nlawhidxubnmoxtcxbiq",
+        "name": "Echoes of Humanity",
+        "reported_status": "INACTIVE"
+      },
+      {
+        "ref": "ymxpbkviadypsvahrqwt",
+        "name": "echoes-response-staging",
+        "reported_status": "ACTIVE_HEALTHY"
+      }
+    ],
+    "writer_model_from_source": "content_items",
+    "reader_projection_contract": "public_content_items",
+    "reader_projection_exists_live": {
+      "isolated_staging_public": false,
+      "production": "unknown"
+    },
+    "public_provider_configured": false,
+    "server_changes_performed": true,
+    "activation_performed": true,
+    "billing_verified": "organization reports free/tier_free; no plan or paid operation selected",
+    "assessment": "docs/content-connection-assessment-2026-12-06.md",
+    "staging_content_metadata": {
+      "schema": "public",
+      "relations_found": [],
+      "columns_found": 0,
+      "grants_found": 0,
+      "policies_found": 0,
+      "application_rows_read": false,
+      "schema_changes": false,
+      "security_changes": false
+    },
+    "latest_report": "docs/staging-resume-and-content-metadata-2026-12-06.md"
+  },
+  "publication_preflight": {
+    "baseline_integration": "9959e75abdb9913c7321354a27b08154656b43f2",
+    "main_unchanged": "1f0934312422f4871fd8b6c0b250e41882c533b7",
+    "description_pages": 24,
+    "noindex_pages": 45,
+    "inline_script_preservation_checked_html_files": 37,
+    "live_data_or_backups_examined": false,
+    "database_changes": false,
+    "storage_deletion_added": false,
+    "report": "docs/publication-preflight-and-data-preservation.md"
+  },
+  "staging_content_package": {
+    "report": "docs/staging-content-installation-package.md",
+    "applied": false,
+    "local_postgresql_available": false,
+    "http_factory_loaded_but_not_activated": true,
+    "schema_grants_review_needed": true,
+    "sql_execution_verified": false
+  }
+}

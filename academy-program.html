@@ -30,7 +30,9 @@
 .campus-detail>#safeguard{max-width:760px;margin:30px auto 0;text-align:center}
 html[dir=rtl] .campus-detail{text-align:center}
 @media(max-width:700px){.campus-detail{width:calc(100% - 36px);padding-top:40px}.campus-detail>h1{font-size:clamp(2rem,8vw,3rem)}.campus-detail>.notice{margin-block:24px 22px;padding:24px 20px}.campus-detail>.panel{margin-bottom:18px}.campus-detail .panel{padding:26px 22px}.campus-detail .grid{gap:18px}.campus-detail .grid .panel{height:auto}.campus-detail .panel h2{font-size:clamp(1.28rem,5.3vw,1.5rem)}.campus-detail .grid ul,.campus-detail .grid ol{width:fit-content;max-width:100%}}
-</style></head><body data-page="academy-program"><div data-component="header"></div><main class="campus-detail">
+</style><script src="assets/js/privacy-preferences.js"></script>
+<meta property="og:description" content="Planned Echoes Academy program overview. Enrollment and lessons are not open.">
+</head><body data-page="academy-program"><div data-component="header"></div><main class="campus-detail">
 <a class="back" href="academy-campus.html" id="back">← Academy Campus</a>
 <p class="eyebrow" id="eyebrow">Echoes Academy / Planned program</p>
 <h1 id="program-title">Program preview</h1><p class="meta" id="program-meta"></p>
@@ -38,7 +40,7 @@ html[dir=rtl] .campus-detail{text-align:center}
 <section class="panel"><h2 id="about-title">About this program</h2><p id="description"></p></section>
 <div class="grid"><section class="panel"><h2 id="outcomes-title">Proposed learning outcomes</h2><ul id="outcomes"></ul></section><section class="panel"><h2 id="modules-title">Indicative learning modules</h2><ol id="modules"></ol></section></div>
 <p id="safeguard"></p></main><div data-component="footer"></div>
-<script src="assets/js/i18n.js?v=12e62b4"></script><script src="assets/js/navigation.js"></script><script>
+<script src="assets/js/i18n.js?v=publication-preflight-v1"></script><script src="assets/js/navigation.js"></script><script>
 (function(){'use strict';
 Promise.all([fetch('components/header/header.html'),fetch('components/footer/footer.html')]).then(async function(res){const html=await Promise.all(res.map(r=>r.ok?r.text():''));document.querySelector('[data-component="header"]').innerHTML=html[0];document.querySelector('[data-component="footer"]').innerHTML=html[1];document.dispatchEvent(new CustomEvent('echoes:layout-ready'));}).catch(console.warn);
 const slugs=['art-of-being-human','conscious-parenting-child-safeguarding','creativity-economic-opportunity','young-creators-future-media','financial-literacy-everyday-life','responsible-ai-digital-safety','peaceful-dialogue-community-action','communication-across-cultures'];

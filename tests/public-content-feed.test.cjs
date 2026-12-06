@@ -1,0 +1,23 @@
+const {test}=require('node:test');const assert=require('node:assert/strict');const fs=require('node:fs');const vm=require('node:vm');const path=require('node:path');
+const root=path.resolve(__dirname,'..');const box={window:{}};vm.runInNewContext(fs.readFileSync(path.join(root,'assets/js/portal-feed.js'),'utf8'),box);const feed=box.window.EchoesPortalFeed;
+const row={id:'story-1',title:'A shared act of kindness',summary:'Summary',body:'Reader text',status:'published',language:'en',type:'story',owner_email:'private@example.test',file_path:'private/key',review_notes:'not public'};
+test('only matching published rows enter the reader projection and private fields are discarded',()=>{const rows=feed.project([row,{...row,id:'draft',status:'draft'},{...row,id:'other-language',language:'tr'},{...row,id:'audio',type:'audio'}],'en');assert.equal(rows.length,1);assert.deepEqual(Object.keys(rows[0]).sort(),['body','id','language','summary','title','type']);assert.equal(JSON.stringify(rows).includes('private'),false);});
+test('malformed, duplicated and unbounded public responses fail closed',()=>{for(const bad of [null,Array(51).fill(row),[row,row],[{...row,title:''}],[{...row,body:{html:'bad'}}]])assert.throws(()=>feed.project(bad,'en'));assert.throws(()=>feed.project([row],'xx'));});
+test('reader query uses selected columns, exact publication/language/type filters and a result limit',async()=>{const calls=[];const q={};for(const name of ['select','eq','order'])q[name]=(...args)=>{calls.push([name,...args]);return q;};q.limit=async value=>{calls.push(['limit',value]);return {data:[row],error:null};};const client={from:table=>{calls.push(['from',table]);return q;}};const out=await feed.load(client,'en');assert.equal(out.length,1);assert.deepEqual(calls.slice(0,5),[['from','public_content_items'],['select','id,title,summary,body,type,status,language,published_at'],['eq','status','published'],['eq','language','en'],['eq','type','story']]);assert.deepEqual(calls.at(-1),['limit',50]);});
+test('provider errors are never reported as an empty successful publication',async()=>{const q={select(){return this;},eq(){return this;},order(){return this;},limit:async()=>({error:{message:'failure'},data:[]})};await assert.rejects(()=>feed.load({from:()=>q},'en'));await assert.rejects(()=>feed.load(null,'en'));});
+test('reader rendering treats markup as text and uses Arabic reading direction',()=>{
+ class Node{constructor(tag){this.tag=tag;this.children=[];this.style={};}append(n){this.children.push(n);}replaceChildren(){this.children=[];}set innerHTML(_){throw Error('Unsafe HTML injection');}}
+ const doc={createElement:tag=>new Node(tag)};const host=new Node('section');host.ownerDocument=doc;
+ feed.render(host,feed.project([{...row,language:'ar',title:'<img src=x onerror=alert(1)>',body:'<script>bad()</script>'}],'ar'),'ar');
+ assert.equal(host.dir,'rtl');const article=host.children[1].children[0];assert.equal(article.children[0].textContent,'<img src=x onerror=alert(1)>');assert.equal(article.children[2].children[1].textContent,'<script>bad()</script>');
+});
+test('contact cannot submit personal values with GET and remains disabled without its handler',()=>{const html=fs.readFileSync(path.join(root,'sections/contact/section-02.html'),'utf8');assert.match(html,/<form[^>]+method="post"/);assert.match(html,/<fieldset disabled/);assert.doesNotMatch(html,/<form[^>]+method="get"/);assert.ok(fs.readFileSync(path.join(root,'contact.html'),'utf8').includes('assets/js/contact-draft.js'));});
+test('a late earlier-language response cannot overwrite the current reader view',async()=>{
+ const events={};const responses={};
+ class Node{constructor(tag){this.tag=tag;this.children=[];this.style={};}append(n){this.children.push(n);}replaceChildren(){this.children=[];}setAttribute(k,v){this[k]=v;}}
+ const doc={readyState:'loading',documentElement:{lang:'en'},createElement:tag=>new Node(tag),addEventListener:(k,fn)=>events[k]=fn,querySelector:()=>host};const host=new Node('section');host.ownerDocument=doc;
+ const client={from(){let code;const q={select(){return q;},eq(k,v){if(k==='language')code=v;return q;},order(){return q;},limit(){return new Promise(resolve=>responses[code]=resolve);}};return q;}};
+ vm.runInNewContext(fs.readFileSync(path.join(root,'assets/js/portal-feed.js'),'utf8'),{document:doc,window:{EchoesPublicContentClient:client}});
+ const english=events.DOMContentLoaded();doc.documentElement.lang='ar';const arabic=events['echoes:language-change']();responses.ar({data:[{...row,id:'ar',language:'ar',title:'قصة عربية'}],error:null});await arabic;responses.en({data:[row],error:null});await english;
+ assert.equal(host.dir,'rtl');assert.equal(host.children[1].children[0].children[0].textContent,'قصة عربية');
+});

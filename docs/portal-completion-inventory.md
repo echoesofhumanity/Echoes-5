@@ -1,0 +1,167 @@
+# Echoes-5 — bölüm bazlı bitirme kaydı
+
+Tarih: 6 Aralık 2026. Dal: integration/commerce-v4124. Main tabanı: 1f093431. Bu kayıt kabul sertifikası değildir. Gerçek para açılmaz; Oracle, Admin V3, canlı sunucu, mevcut yedek ve gerçek kullanıcı verisi değişmez.
+
+## Önceki rapor düzeltmesi
+
+Şarkı adı /radio-now, canlı ve en yüksek eşzamanlı dinleyici /radio-stats uçlarından okunuyor. Kullanıcının 6 Aralık ekranında şarkı ve 1 canlı / 3 tepe dinleyici var. Genel toplam dinleyici değildir. Uçlar geçici erişilemezse boş durum görülebilir.
+Genel yapılandırmada metadataUrl:null olması radyo.js içindeki bağımsız canlı uçları geçersiz kılmaz. Önceki “metadata bağlantısı eksik” sonucu geri çekildi.
+
+## Bölümler
+
+| ID | Bölüm | Mevcut kanıt / durum | Kalan iş | Sunucu/dış bağımlılık |
+|---|---|---|---|---|
+| V01 | Ana sayfa, Hakkımızda, Vizyon, Misyon, Manifesto | İçerik büyük ölçüde mevcut — Statik sayfalar ve ortak kabuk var; canlı ana sayfa yüklendi. Dil/düzen ve yayın metinleri için son kabul gerekiyor. | İçerik sahipliği, ortak menü, 9 dil ve mobil kabul | Hayır |
+| V02 | Projeler | Tanıtım düzeyi — Proje yaklaşımı anlatılıyor; gerçek proje oluşturma, ekip atama, ilerleme ve rapor yönetimi bu incelemede doğrulanmadı. | Gerçek proje kayıtları, sorumlu kişi/rol, yayın ve güncelleme zinciri | Kalıcı ortak kayıt için evet |
+| V03 | Gönüllüler ve salkım katılımı | Tanıtım / iş akışı eksik — Gönüllülük sayfasında form yok. Kayıt, doğrulama, onay ve görev atama için uçtan uca işleyiş kanıtı yok. | Başvuru → teslim → insan onayı → rol/salkım ataması → geri bildirim | Evet |
+| V04 | Dijital vatandaşlık / Join | Tanıtım / kayıt eksik — Katılım ve vatandaşlık anlatımı var; Join sayfasında kayıt formu bulunmuyor. | Doğrulanmış hesap, kabul/ret, gizlilik, üyelik yaşam döngüsü | Evet |
+| V05 | Humanitarian Action / Response | Gelecek hizmet / sentetik — Canlı sayfa Response Center için gelecek hizmet ifadesi kullanıyor. Gerçek vaka kabulü ve güvenli görevli yetkilendirmesi doğrulanmadı. | Korunan vaka alımı, yetki, yönlendirme, takip ve denetim; gerçek vaka ile test yapılmaz | Evet |
+| V06 | Echoes Alert ve Echoes Missing | Plan / prototip — Koruma ve arama senaryoları var; operasyonel acil destek veya kayıp kişi hizmeti olarak sunulmamalı. Gerçek kişi bilgisiyle test yapılmadı. | Yetkili bildirim, doğrulama, görünürlük/silme ve güvenli yönlendirme | Evet |
+| V07 | Academy program kataloğu | Katalog hazır, eğitim açık değil — 8 program, 24 modül; envanterde 1 taslak ders, 0 yayımlanmış ders ve 0 seminer. Bu katalogda gerçek ders medyasıyla yayımlanmış kayıt yok. | Onaylı özgün dersleri kataloğa ekle; kaynakla draft/published ayrımını doğrula | İçerik yayını hayır; öğrenci kaydı evet |
+| V08 | Learning Lab / öğrenci ve eğitmen sınıfı | Sentetik demo — Arayüz örnek ders ve alıştırma içeriyor; gerçek kayıt, video ders, ilerleme ve sertifika etkin değil. Canlı odada sunucu kimliği ve medya yetkisi eksik. | Onaylı ders + öğrenci/eğitmen yetkisi + kalıcı ilerleme/değerlendirme; gerçek canlı ders kabulü | Kayıt ve canlı ders için evet |
+| V09 | Media / Global Media Network / Echoes TV | Mimari ve tanıtım — Sayfalar ve kanal yapısı var. Gerçek TV/VOD yayınını, içerik → inceleme → dağıtım zincirini veya otomatik yayın bağlantılarını uçtan uca doğrulamadım. | Hakları onaylı gerçek içerik, editör onayı, yayınlama, oynatıcı ve TV now/next | Yayın/kalıcı iş akışı için evet |
+| V10 | Echoes Radio | Çalışıyor; önceki rapor düzeltildi — Şarkı adı /radio-now, canlı ve en yüksek eşzamanlı dinleyici /radio-stats uçlarından okunuyor. Kullanıcının 6 Aralık ekranında şarkı ve 1 canlı / 3 tepe dinleyici var. Genel toplam dinleyici değildir. Uçlar geçici erişilemezse boş durum görülebilir. | Kesinti/geri dönüş, 9 dil dinamik durumlar, mobil arka plan ve program akışı kabulü; toplam tekil dinleyici ayrı kapsam | Yalnız mevcut sunucunun değişmesi gerekirse |
+| V11 | Sosyal medya merkezi | Bağlantılar mevcut — Kaynakta 10 dış bağlantı var. Bunların varlığı ortak panelden otomatik sosyal yayın yapıldığı anlamına gelmiyor; harici hesaplarda işlem yapılmadı. | Bağlantı kabulü; ortak içerik yayınlama ayrı platform yetkileriyle doğrulanır | Otomasyon için evet |
+| V12 | Marketplace / Merchandise | Gelişmiş sentetik mağaza — Main entegrasyonu ve önceki görsel kabul tamamlandı. Sepet, varyant, yerel stok, sipariş ve iadeler demo motoruyla çalışıyor; gerçek ödeme yetkisi yok. | Sentetik motoru yetkili kalıcı katalog/stok/sipariş adaptörüne bağla; iki cihaz son stok kabulü | Evet |
+| V13 | EC Digital Economy | Sentetik cüzdan — Ödeme ve iade simülasyonları mevcut. Gerçek bakiye yükleme, ödeme sağlayıcısı, kalıcı muhasebe ve çok cihazlı cüzdan doğrulaması ayrı sunucu işidir. | Yetkili sunucu defteri, idempotency, mutabakat, iade; gerçek para kapalı kalır | Evet |
+| V14 | Üretici paneli ve ürün inceleme | Sentetik rol akışı — Altı görsel, onay/yayın/revizyon ve geçmiş mevcut. Kimliği doğrulanmış gerçek üretici/inceleyen yetkileri ve ticari yayın kabulü doğrulanmış değil. | Gerçek üretici kimliği, sahiplik, ürün inceleme, 6 görsel geçmişi ve yayın yetkisi | Evet |
+| V15 | Dijital Kütüphanem | Sentetik kütüphane — Ödeme/iade simülasyonuyla erişim listesi değişiyor. Gerçek özel dosya indirme ve sunucu hak doğrulaması henüz yok. | Hesaba bağlı satın alma hakkı, korunan dosya erişimi, iade sonrası yetki güncelleme | Evet |
+| V16 | Creator Portal / Editör / EIN asistanı | Sentetik başvuru ve inceleme — Giriş, veri tabanı ve dosya inceleme kodu var. Sayfa gerçek eser yüklememe uyarısı veriyor; yayın ve EIN değerlendirmesi kapalı. Bu turda giriş veya dosya işlemi yapılmadı. | Gerçek onaylı içerik zinciri; nihai yayın kararı insanda; asistan çıktısı başarı/karar değildir | Evet |
+| V17 | Partners / sponsorlar | Tanıtım düzeyi — İş birliği modeli ve irtibat yolları var. İlgili iletişim zinciri, gönderimi kapalı iletişim sayfasına dayanıyor. | Onaylı kurum kayıtları, başvuru ve inceleme/yayın zinciri | Ortak başvuru/kayıt için evet |
+| V18 | Governance / kurul / Yönetim Merkezi | Tanıtım ve sentetik pilotlar — 25 koltuk ve salkım yapısı tanımlı. Merkez, kimlik doğrulama, özel toplantı, bağlayıcı oylama, kalıcı görevler ve sunucu denetiminin etkin olmadığını açıkça bildiriyor. | Kimlik, temsil/yetki, toplantı/karar/görev kayıtları ve bağlayıcı işlem denetimi | Evet |
+| V19 | Toplantı odası / çeviri pilotları | Pilot, gerçek oda kabulü açık — JaaS ve çeşitli altyazı/çeviri denemeleri var. Gerçek üye erişimi, 25 kamera kapasitesi, kayıt/karar kalıcılığı bu denetimde doğrulanmadı; mikrofon/kamera açılmadı. | Başarılı pilot parçalarını birleştir; üyelik kontrolü, mikrofon, 25 kişi kapasite ve çeviri kalitesi kabulü | Canlı oturum ve özel erişim için evet |
+| V20 | Admin V3 / kod yazmadan yayın | Kamu okuma adaptörü Stories girişine bağlı; sağlayıcı yoksa gizli. Admin V3 korunuyor. | Ayrı anonim public_content_items kaynağı, yetki ve gerçek yayın/geri alma kabulü | Sunucu kabulü gerekli |
+| V21 | Echoes, Stories, ay/yıl seçkileri, Nexus | İçerik / tanıtım sayfaları — Sayfalar ve dil anahtarları var; canlı içerik üretme, aday gösterme, inceleme ve kişisel ağ iş akışlarının tamamı doğrulanmadı. | Gerçek onaylı hikâye/arşiv, aday gösterme ve Nexus katılım zinciri | Kalıcı iş akışı için evet |
+| V22 | İletişim | Dokuz dilde yerel taslak/kopyalama hazır; URL’ye kişisel alan gönderilmez. Gerçek teslimat kapalı. | Onaylı alıcı, güvenli teslim hizmeti, hata/ret ve alındı | Sunucu/hizmet gerekli |
+| V23 | Dokuz dil / mobil / erişilebilirlik | Büyük ölçüde yapı var; açıklar var — Önceki kaynak taramasındaki 100 dil–anahtar boşluğu bu dalda tamamlandı; otomatik anahtar kontrolü geçiyor. Gerçek cihaz, ekran okuyucu ve Safari kabulü bekliyor. | 9 dil × mobil/masaüstü, Arapça RTL, Chrome/Safari, klavye/odak ve görsel kabul | Hayır |
+| V24 | Arama görünürlüğü / özel alan adı | Hazırlık eksik — Kaynakta CNAME, sitemap.xml ve robots.txt yok. 24 kabuğun 22’sinde açıklama, tamamında canonical ve JSON-LD yok. Google görünürlüğü bu denetimde ölçülmedi. | Seçilen alan adına göre canonical, açıklamalar, sitemap, indeks kapsamı ve HTTPS; müsaitlik doğrulanmadı | Alan adı/DNS dış bağımlılığı |
+| V25 | Çerez / depolama tercihleri | Kısmen uygulandı; kabul bekliyor — 23 ziyaretçi girişinde dokuz dilde tercih kontrolü; gerekli kullanım korunur, dış dekoratif küre izne bağlandı. Asıl mevcut politika metni eşleştirmesi ve tüm dış servis kapsamı henüz doğrulanmadı. | Mevcut yazılı politika kaynağıyla eşleştir; tüm dış servisleri sınıflandır, izin öncesi ağ ve geri çekme kabulü | Ön yüz için hayır |
+
+## Demo → gerçek kullanım kuralı
+
+1. Dosya bulunması başarılı demo kabulü değildir. İlgili test komutu, sonuç, revizyon ve kullanıcı akışı kayda girer.
+2. Aynı işin eski varyantları silinmez; çalışan parçalar seçilen tek ziyaretçi girişine bağlanır.
+3. Sentetik veri adaptörü gerçek hizmet adaptöründen ayrıdır. Tarayıcı localStorage, rol seçici veya mock yanıt gerçek hesap/sipariş yetkisi oluşturmaz.
+4. Kalıcı veri gereken akışta yetkili staging üzerinde test edilir; canlı sunucu, güvenlik ve gerçek kullanıcı verisi bu görev kapsamında değiştirilmez.
+5. Gerçek işlem kanıtı gelmeden demo uyarısı kaldırılmaz. Test geçmesi, dosyanın üretimde çalıştığını tek başına kanıtlamaz.
+
+## Uygulama sırası
+
+A. Ortak ziyaretçi katmanı: gizlilik/depolama seçimi, dil tamlığı, navigasyon, erişilebilirlik, hata durumları.
+B. İçerik → insan onayı → kamu yayını: bir örnekle kanıtla, sonra bölüm adaptörleri; Admin V3 korunur.
+C. Academy içerikleri ve Learning Lab: hazır müfredatı mevcut ders yapısıyla eşleştir, yayımlanabilir dersleri belirle; sahte öğrenci kaydı açılmaz.
+D. Commerce/EC/üretici/kütüphane: mevcut başarılı motoru koru, sunucu bağımlılıklarını ayrı staging kapısına bağla.
+E. Katılım/Response/toplantı: başarılı pilot parçaları + yetki ve kayıt + operasyon sorumlusu kabulü.
+F. 9 dil, mobil/masaüstü, gerçek Chrome/Safari, gerileme ve geri dönüş kabulünden sonra Main aktarımı.
+
+## Bu değişiklikte uygulananlar
+
+- Üç eksik radyo dil dosyası ve Media Arapça 13 anahtarı tamamlandı; otomatik anahtar testi var.
+- Ziyaretçi tercih katmanı 23 girişe eklendi; gerekli sepet/cüzdan silinmez, dış dekoratif küre önceden izin ister. Bu, tüm çerez politikasının tamamlandığı iddiası değildir.
+- Asıl yazılı çerez politikası repo ve dosya aramasında kesin olarak bulunamadı. Metin mevcut değil diye sonuç çıkarılmadı; asıl metne bağlama açık iş olarak tutulur.
+- Gerçek para, canlı sunucu, yetki ayarı veya Main yayını değiştirilmedi.
+
+## HTML kaynak envanteri
+
+Tam, makine okunur envanter: portal-completion-inventory.json. Aşağıdaki adaylar yalnız kaynak varlığıdır; başarılı diye işaretlenmemiştir.
+
+| Grup | Kaynak | Tür |
+|---|---|---|
+| Commerce | [commerce-v4124/legacy/ec-wallet-preview.html](../commerce-v4124/legacy/ec-wallet-preview.html) | Yeniden doğrulanacak |
+| Commerce | [commerce-v4124/marketplace-literary-collection-preview.html](../commerce-v4124/marketplace-literary-collection-preview.html) | Yeniden doğrulanacak |
+| Commerce | [commerce-v4124/marketplace-merchandise-unified-preview.html](../commerce-v4124/marketplace-merchandise-unified-preview.html) | Yeniden doğrulanacak |
+| Commerce | [commerce-v4124/marketplace-v2-standalone-preview.html](../commerce-v4124/marketplace-v2-standalone-preview.html) | Yeniden doğrulanacak |
+| Commerce | [commerce-v4124/producer-gallery-integration-test.html](../commerce-v4124/producer-gallery-integration-test.html) | Yeniden doğrulanacak |
+| Commerce | [commerce-v4124/producer-storefront-integration-test.html](../commerce-v4124/producer-storefront-integration-test.html) | Yeniden doğrulanacak |
+| Commerce | [commerce-v4124/tests/viewport-acceptance.html](../commerce-v4124/tests/viewport-acceptance.html) | Yeniden doğrulanacak |
+| Commerce | [ec-checkout-test.html](../ec-checkout-test.html) | Yeniden doğrulanacak |
+| Commerce | [ec-wallet-preview.html](../ec-wallet-preview.html) | Yeniden doğrulanacak |
+| Response | [echoes-response-demo/alert.html](../echoes-response-demo/alert.html) | Yeniden doğrulanacak |
+| Response | [echoes-response-demo/coordinator.html](../echoes-response-demo/coordinator.html) | Yeniden doğrulanacak |
+| Response | [echoes-response-demo/missing.html](../echoes-response-demo/missing.html) | Yeniden doğrulanacak |
+| Governance/meeting | [governance-browser-stt-pilot.html](../governance-browser-stt-pilot.html) | Yeniden doğrulanacak |
+| Governance/meeting | [governance-browser-translation-pilot.html](../governance-browser-translation-pilot.html) | Yeniden doğrulanacak |
+| Governance/meeting | [governance-center-caption-overlay-v4.html](../governance-center-caption-overlay-v4.html) | Yeniden doğrulanacak |
+| Governance/meeting | [governance-center-demo.html](../governance-center-demo.html) | Yeniden doğrulanacak |
+| Governance/meeting | [governance-center-immersive-v5.html](../governance-center-immersive-v5.html) | Yeniden doğrulanacak |
+| Governance/meeting | [governance-center-jaas-v10.html](../governance-center-jaas-v10.html) | Yeniden doğrulanacak |
+| Governance/meeting | [governance-center-jaas-v11b.html](../governance-center-jaas-v11b.html) | Yeniden doğrulanacak |
+| Governance/meeting | [governance-center-jaas-v12-ct2-pilot.html](../governance-center-jaas-v12-ct2-pilot.html) | Yeniden doğrulanacak |
+| Governance/meeting | [governance-center-jaas-v12.html](../governance-center-jaas-v12.html) | Yeniden doğrulanacak |
+| Governance/meeting | [governance-center-jaas-v7.html](../governance-center-jaas-v7.html) | Yeniden doğrulanacak |
+| Governance/meeting | [governance-center-jaas-v8.html](../governance-center-jaas-v8.html) | Yeniden doğrulanacak |
+| Governance/meeting | [governance-center-multilingual-v3.html](../governance-center-multilingual-v3.html) | Yeniden doğrulanacak |
+| Governance/meeting | [governance-center-video-v2.html](../governance-center-video-v2.html) | Yeniden doğrulanacak |
+| Governance/meeting | [governance-translation-ct2/pilot.html](../governance-translation-ct2/pilot.html) | Yeniden doğrulanacak |
+| Governance/meeting | [governance-translation-pilot.html](../governance-translation-pilot.html) | Yeniden doğrulanacak |
+| Governance/meeting | [governance-tts-five-language-pilot.html](../governance-tts-five-language-pilot.html) | Yeniden doğrulanacak |
+| Governance/meeting | [governance-v13b.html](../governance-v13b.html) | Yeniden doğrulanacak |
+| Governance/meeting | [governance-v14b.html](../governance-v14b.html) | Yeniden doğrulanacak |
+| Governance/meeting | [governance-v14c.html](../governance-v14c.html) | Yeniden doğrulanacak |
+| Governance/meeting | [governance-v15.html](../governance-v15.html) | Yeniden doğrulanacak |
+| Commerce | [marketplace-v2-standalone-preview.html](../marketplace-v2-standalone-preview.html) | Yeniden doğrulanacak |
+| Commerce | [producer-end-to-end-v1-synthetic.html](../producer-end-to-end-v1-synthetic.html) | Yeniden doğrulanacak |
+| Commerce | [producer-image-policy-integration-v1-synthetic-test.html](../producer-image-policy-integration-v1-synthetic-test.html) | Yeniden doğrulanacak |
+| Commerce | [producer-image-upload-v1-isolated-preview.html](../producer-image-upload-v1-isolated-preview.html) | Yeniden doğrulanacak |
+| Commerce | [producer-product-image-link-v1-synthetic-test.html](../producer-product-image-link-v1-synthetic-test.html) | Yeniden doğrulanacak |
+| Commerce | [producer-product-portal-v1.html](../producer-product-portal-v1.html) | Yeniden doğrulanacak |
+| Commerce | [producer-role-policy-v1-synthetic-test.html](../producer-role-policy-v1-synthetic-test.html) | Yeniden doğrulanacak |
+| Commerce | [producer-storefront-handoff-v1-synthetic.html](../producer-storefront-handoff-v1-synthetic.html) | Yeniden doğrulanacak |
+| Commerce | [producer-storefront-v1-synthetic-preview.html](../producer-storefront-v1-synthetic-preview.html) | Yeniden doğrulanacak |
+| Commerce | [producer-unified-flow-v1-synthetic-test.html](../producer-unified-flow-v1-synthetic-test.html) | Yeniden doğrulanacak |
+| Media/creator | [radio-earth-test.html](../radio-earth-test.html) | Yeniden doğrulanacak |
+
+## Bu tur yeniden çalıştırılan kanıtlar
+
+| Komut/kapsam | Sonuç | Sınır |
+|---|---|---|
+| node --test tests/*.test.js tests/*.test.mjs tests/*.test.cjs commerce-v4124/tests/*.test.cjs | 59 geçti, 0 başarısız | 6 yeni tercih/dil kontrolü dahil; gerçek para / kalıcı sunucu kabulü değil |
+| node --test academy/classroom/*.test.js academy-tests/live-boundary-contract.test.js | 30 geçti, 0 başarısız | Sentetik sınıf ve canlı sınır sözleşmeleri |
+| node --test docs/tests/*.test.mjs | 7 geçti, 0 başarısız | Çevrimdışı Response sözleşmeleri |
+| Ortak kabuk / seçili dil anahtar taraması | 24 kabukta eksik dil–anahtar eşleşmesi 0 | Dinamik JS metinleri, bütün pilotlar ve çeviri kalite incelemesi dahil değil |
+| Cloud Browser Main/radio.html | Sayfa açıldı; metadata/stats Failed to fetch; WebGL kapalı | Başarısız canlı veri okuması genel sistem arızası sayılmadı; kullanıcı telefon ekranındaki başarı ayrı kanıt |
+
+Gizlilik tercih kodu tarayıcıda henüz kabul edilmedi; yerel DOM benzetimi gerçek Chrome/Safari testi değildir. Yalnız bu tur geçilen testler yazıldı; 43 adayın tümüne başarılı etiketi verilmedi.
+
+## 6 Aralık — izole tarayıcı kabulü ve ikinci uygulama kaydı
+
+- Gizlilik tercihi artık **37 girişte** var: ortak kabuklar, özel Academy/yönetim/creator/alert/missing girişleri ve altı commerce HTML girişi. Asıl Marketplace yönlendirmesinin commerce-v4124/index.html olduğu tarayıcıda görülerek kapsam boşluğu kapatıldı. Kaynak testleri bu yönlendirme hedefini de denetliyor.
+- Cloud Chrome’da ilk seçim/ret, yenilemede koruma, ayarlardan izin verme ve geri çekme, dokuz dilde pencere başlıkları/düğmeleri ve AR RTL doğrulandı.
+- Ortak footer’daki çerez ayarları düğmesi Arapça etiketle ayar penceresini açtı. Özel Academy kampüs/program/Lab ve yönetim merkezi girişlerinde tercih düğmesi görüldü.
+- Aynı tarayıcıda 390 ve 320 piksel iframe genişliklerinde Arapça pencere sınırları ekran içinde kaldı. Bu, fiziksel telefon veya Safari testi değildir.
+- Gizlilik etkileşiminin ilk dokunuşta ana sayfa müziğini başlatma yan etkisi düzeltildi; sıradan etkileşim ve müzik düğmesi davranışı korundu. İzole Audio benzetimi bunu sınar.
+- Academy PDF sentetik sepete eklendi. Dış görsel tercihini açma/kapatma ve yenilemeden sonra **1 × 700 EC** sepet satırı korundu. Gerçek ödeme/EC bakiye işlemi yapılmadı.
+- Hak/yayın koşullarını henüz sağlamayan dijital eserlerde sepet düğmesi kapalı ve dokuz dilde ürün henüz satın alınamaz açıklaması var. Önceden yanlış gösterilen MAX 99 / 50 mesajı bu durumda kullanılmıyor. Yayın kapısı gevşetilmedi; bağımsız Academy ürününün düğmesi çalışıyor.
+- Yeniden regresyon: **62 geçti / 0 başarısız**. Bu sayı önceki 59’un yerine güncel kapsamdır; tarihsel testlere eklenmez.
+- Temmuz 27 geçmiş kaydı, önceden Cookie Policy hazırlandığını ve ilk ziyaret kabul/ret/özelleştirme ile footer Cookie Settings istendiğini doğruluyor. Tam metin hâlâ alınamadı; bellek özeti asıl politika yerine yayımlanmadı.
+- Ana portal, Oracle, Admin V3, canlı sunucu, güvenlik ve gerçek veriler değiştirilmedi. PR #7 taslak olarak kalır; tam politika ve bütün gerçek hizmet kabulü tamamlanmış sayılmaz.
+
+### Dar ekran gezinme düzeltmesi
+
+Asıl commerce girişinde tercih düğmesi alt alışveriş çubuğunun üstüne alındı. Cloud Chrome iframe kontrolü: 320 CSS piksel çerçevede içerik genişliği 305, düğme altı 716, dock üstü 738; 390 çerçevede içerik genişliği 375, düğme altı 716, dock üstü 753. Her iki durumda örtüşme yok. Sayılar bu kabul ortamına aittir; fiziksel cihaz sonucu değildir. Tercih düğmesi metni 14 px yapıldı.
+
+## 6 Aralık — kamu yayın adaptörü ve iletişim hazırlama
+
+- portal-feed.js artık yıldızlı tablo sorgusu/HTML birleştirmesi yapmaz. Ayrı public_content_items kamu projeksiyonundan yalnız id/title/summary/body/type/status/language/published_at alanlarını ister; published/dil/tür süzgeçleri ve 50 kayıt sınırı vardır. Sunucu bağlantısı kurulmadı ve Admin V3 oturumu kullanılmaz.
+- Stories sayfasındaki okuma alanı, doğrulanmış EchoesPublicContentClient sağlayıcısı bulunana kadar gizlidir. Kaynak yokken boş yayın başarısı gösterilmez; mevcut statik içerik korunur.
+- Yerel sentetik kabulde: yayımlanmış metin görüldü, draft satırı görünmedi, HTML/script metin olarak kaldı, yayından çekme/boş sonuç ve hata durumu ayrıldı, Arapça içerik RTL gösterildi. Bu, gerçek Admin V3 → veri tabanı → kamu yayını kabulü değildir.
+- İletişim formunda GET kaldırıldı; işleyici bağlanmadan alanlar kapalıdır. Taslak sadece sayfa belleğinde hazırlanır; kişi/e-posta/konu/görüşme türü/mesaj dahil edilir. Kopyala ve düzenlemeye dönüş çalışır; “gönderilmedi” açıklaması korunur.
+- Cloud Chrome’da dokuz dilde taslak başlığı ve beş alanın korunması doğrulandı; Arapça RTL. İngilizce kopyalama başarı durumu gözlendi. Adres contact.html olarak kaldı, form alanları query string’e dönüşmedi. Gerçek kişi verisi kullanılmadı.
+- Regresyonun güncel kapsamı **69 geçti / 0 başarısız**; önceki 62 bu kapsama dahildir. Yedi yeni kontrol; yayın süzgeci, alan sınırı, veri şekli, sorgu, HTML metni, eski dil yanıtı ve GET/JS sınırını kapsar.
+- Gerçek mesaj teslimi ve anonim kamu projeksiyonu sunucu bağımlılığı olarak açık kalır. Detaylar: public-content-and-contact-contract.md.
+
+## 6 Aralık — mevcut içerik altyapısı kontrolü
+
+Supabase proje listesi ana ve staging projelerini INACTIVE bildirdi. Projeler başlatılmadı; SQL, içerik verisi veya güvenlik ayarı okunmadı/değiştirilmedi. Ana API kökü ile Admin V3 content_items yazarı kaynakta eşleştirildi; public_content_items canlı varlığı ve gerçek anonim sağlayıcı doğrulanamadı. Ayrı VM ilk zorunluluk görünmüyor; mevcut yönetilen API etkin ve yetkili hale gelmeden canlı bağlantı kabulü yapılamaz. Detay ve ayrı sunucu işleri: [content-connection-assessment-2026-12-06.md](content-connection-assessment-2026-12-06.md). Hazırlanan metadata SQL çalıştırılmadı.
+
+## 6 Aralık — metadata, dil ve veri koruma paketi
+
+24 ortak sayfanın statik açıklaması/OG açıklaması hazır; dokuz dilde başlık ve açıklama değişimi ana sayfada Cloud Chrome ile denetlendi. Depolama engelliyken oturum içi dil korunur. 45 pilot/sentetik sayfa noindex taşır; arama sonucu veya erişim güvenliği garantisi verilmez. Güncel regresyon 74 geçti / 0 başarısız. Kaynak uygulama kodu karşılaştırması ve geri dönüş noktaları [publication-preflight-and-data-preservation.md](publication-preflight-and-data-preservation.md) dosyasında. Ana/staging projeleri yeniden INACTIVE bildirildi; başlatma veya veri sorgusu yapılmadı. Veri tabanı/yedek geri yükleme kabulü yapılmadığından sıfır veri kaybı sertifikası verilmez.
+
+## 6 Aralık — açık izinle yalnız staging Resume
+
+Kullanıcının yalnız izole ortam için verdiği ek yetkiyle staging ücretsiz planda yeniden etkinleştirildi ve ACTIVE_HEALTHY doğrulandı. Ana proje INACTIVE kaldı. Yalnız staging sistem kataloğuna uygulanan SELECT, public.content_items/public.public_content_items nesnelerinin bulunmadığını gösterdi. İçerik satırı veya auth kullanıcıları okunmadı. Şema, izin ve uygulama verisi değiştirilmedi. İki yeni içerik nesnesi ve ayrı kamu sağlayıcısı için somut paket/onay sonraki kapıdır. Ayrıntı: [staging-resume-and-content-metadata-2026-12-06.md](staging-resume-and-content-metadata-2026-12-06.md). Önceki INACTIVE kayıtları ilk inceleme anını temsil eder.
+
+## 6 Aralık — izole içerik kurulum paketi
+
+İki yeni nesne ve yalnız bunların kamu okuma izinleri için SQL tasarım/negatif kabul proposal dosyaları hazırlandı; uygulanmadı. Bağımsız HTTP okuyucusu yalnız staging GET endpoint'ine ve publishable anahtara izin verir; factory yüklenmesi bağlantıyı açmaz. Sekiz yeni yerel HTTP/kapsam kontrolüyle güncel toplam 82 geçti / 0 başarısız. Yerel PostgreSQL/CLI bulunmadığından SQL çalıştırma kabulü yapılmadı. Resume izni yeni tablo/RLS/grant izni sayılmadı; ana proje korunuyor. Tam kapsam: [staging-content-installation-package.md](staging-content-installation-package.md).
