@@ -122,3 +122,20 @@ Tam, makine okunur envanter: portal-completion-inventory.json. Aşağıdaki aday
 | Cloud Browser Main/radio.html | Sayfa açıldı; metadata/stats Failed to fetch; WebGL kapalı | Başarısız canlı veri okuması genel sistem arızası sayılmadı; kullanıcı telefon ekranındaki başarı ayrı kanıt |
 
 Gizlilik tercih kodu tarayıcıda henüz kabul edilmedi; yerel DOM benzetimi gerçek Chrome/Safari testi değildir. Yalnız bu tur geçilen testler yazıldı; 43 adayın tümüne başarılı etiketi verilmedi.
+
+## 6 Aralık — izole tarayıcı kabulü ve ikinci uygulama kaydı
+
+- Gizlilik tercihi artık **37 girişte** var: ortak kabuklar, özel Academy/yönetim/creator/alert/missing girişleri ve altı commerce HTML girişi. Asıl Marketplace yönlendirmesinin commerce-v4124/index.html olduğu tarayıcıda görülerek kapsam boşluğu kapatıldı. Kaynak testleri bu yönlendirme hedefini de denetliyor.
+- Cloud Chrome’da ilk seçim/ret, yenilemede koruma, ayarlardan izin verme ve geri çekme, dokuz dilde pencere başlıkları/düğmeleri ve AR RTL doğrulandı.
+- Ortak footer’daki çerez ayarları düğmesi Arapça etiketle ayar penceresini açtı. Özel Academy kampüs/program/Lab ve yönetim merkezi girişlerinde tercih düğmesi görüldü.
+- Aynı tarayıcıda 390 ve 320 piksel iframe genişliklerinde Arapça pencere sınırları ekran içinde kaldı. Bu, fiziksel telefon veya Safari testi değildir.
+- Gizlilik etkileşiminin ilk dokunuşta ana sayfa müziğini başlatma yan etkisi düzeltildi; sıradan etkileşim ve müzik düğmesi davranışı korundu. İzole Audio benzetimi bunu sınar.
+- Academy PDF sentetik sepete eklendi. Dış görsel tercihini açma/kapatma ve yenilemeden sonra **1 × 700 EC** sepet satırı korundu. Gerçek ödeme/EC bakiye işlemi yapılmadı.
+- Hak/yayın koşullarını henüz sağlamayan dijital eserlerde sepet düğmesi kapalı ve dokuz dilde ürün henüz satın alınamaz açıklaması var. Önceden yanlış gösterilen MAX 99 / 50 mesajı bu durumda kullanılmıyor. Yayın kapısı gevşetilmedi; bağımsız Academy ürününün düğmesi çalışıyor.
+- Yeniden regresyon: **62 geçti / 0 başarısız**. Bu sayı önceki 59’un yerine güncel kapsamdır; tarihsel testlere eklenmez.
+- Temmuz 27 geçmiş kaydı, önceden Cookie Policy hazırlandığını ve ilk ziyaret kabul/ret/özelleştirme ile footer Cookie Settings istendiğini doğruluyor. Tam metin hâlâ alınamadı; bellek özeti asıl politika yerine yayımlanmadı.
+- Ana portal, Oracle, Admin V3, canlı sunucu, güvenlik ve gerçek veriler değiştirilmedi. PR #7 taslak olarak kalır; tam politika ve bütün gerçek hizmet kabulü tamamlanmış sayılmaz.
+
+### Dar ekran gezinme düzeltmesi
+
+Asıl commerce girişinde tercih düğmesi alt alışveriş çubuğunun üstüne alındı. Cloud Chrome iframe kontrolü: 320 CSS piksel çerçevede içerik genişliği 305, düğme altı 716, dock üstü 738; 390 çerçevede içerik genişliği 375, düğme altı 716, dock üstü 753. Her iki durumda örtüşme yok. Sayılar bu kabul ortamına aittir; fiziksel cihaz sonucu değildir. Tercih düğmesi metni 14 px yapıldı.

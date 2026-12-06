@@ -247,7 +247,7 @@
       "id": "V25",
       "section": "Çerez / depolama tercihleri",
       "status": "Kısmen uygulandı; kabul bekliyor",
-      "current": "23 ziyaretçi girişinde dokuz dilde tercih kontrolü; gerekli kullanım korunur, dış dekoratif küre izne bağlandı. Asıl mevcut politika metni eşleştirmesi ve tüm dış servis kapsamı henüz doğrulanmadı.",
+      "current": "37 ziyaretçi girişinde dokuz dilde tercih kontrolü; gerekli kullanım korunur, dış dekoratif küre izne bağlandı. Cloud Browser’da ret/yenileme/ayar/değiştirme ve 9 dil/AR RTL kabulü geçti. Asıl politika metni ve tüm dış servis eşleştirmesi açık.",
       "source": "assets/js/privacy-preferences.js",
       "remaining": "Mevcut yazılı politika kaynağıyla eşleştir; tüm dış servisleri sınıflandır, izin öncesi ağ ve geri çekme kabulü",
       "server_dependency": "Ön yüz için hayır",
@@ -1952,5 +1952,60 @@
       "has_local_storage": false
     }
   ],
-  "scope": "Source inventory; excluded protected admin/Oracle/backup paths; success requires independent evidence"
+  "scope": "Source inventory; excluded protected admin/Oracle/backup paths; success requires independent evidence",
+  "privacy_entrypoints": [
+    "about.html",
+    "academy-campus.html",
+    "academy-learning-lab.html",
+    "academy-program.html",
+    "academy.html",
+    "commerce-v4124/index.html",
+    "commerce-v4124/marketplace-literary-collection-preview.html",
+    "commerce-v4124/marketplace-merchandise-unified-preview.html",
+    "commerce-v4124/marketplace-v2-standalone-preview.html",
+    "commerce-v4124/producer-gallery-integration-test.html",
+    "commerce-v4124/producer-storefront-integration-test.html",
+    "contact.html",
+    "creator-editor.html",
+    "creator-portal.html",
+    "echo-of-month.html",
+    "echo-of-year.html",
+    "echoes-alert.html",
+    "echoes-missing.html",
+    "echoes.html",
+    "governance-center.html",
+    "governance-documents.html",
+    "governance.html",
+    "humanitarian-action.html",
+    "index.html",
+    "join.html",
+    "manifesto.html",
+    "media.html",
+    "mission.html",
+    "nexus.html",
+    "partners.html",
+    "projects.html",
+    "radio.html",
+    "social-media.html",
+    "storefront.html",
+    "stories.html",
+    "vision.html",
+    "volunteers.html"
+  ],
+  "validation_update": {
+    "date": "2026-12-06",
+    "general_commerce_tests": {
+      "passed": 62,
+      "failed": 0
+    },
+    "browser": "Isolated Cloud Chrome; not physical Safari/mobile",
+    "privacy": "Reject, persist, grant/withdraw, 9 languages, AR RTL, footer, 320/390px iframe fit, Academy cart survives choices and reload",
+    "limitations": [
+      "Full original cookie policy not retrieved; July 27 prior design found",
+      "No production auth/ledger/stock adapter activation",
+      "No physical device or Safari acceptance",
+      "Radio metadata cannot be verified from this Cloud Browser"
+    ],
+    "availability_fix": "Unapproved digital items stay blocked and show availability text instead of a false quantity-limit message"
+  }
 }

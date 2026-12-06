@@ -44,3 +44,25 @@ test('radio and Media translation keys are present in every required locale',()=
  const media=JSON.parse(fs.readFileSync(path.join(root,`locales/${lang}/pages/media.json`)));for(let i=130;i<=142;i++)assert.ok(media[`section04.text${i}`]?.trim());
  }
 });
+test('privacy pointer and keyboard choices do not resume the soundtrack; ordinary interaction still works',async()=>{
+ const listeners={};let plays=0;
+ class Audio {constructor(){this.paused=true;}addEventListener(){}play(){plays++;return plays===1?Promise.reject(new Error('autoplay blocked')):Promise.resolve();}}
+ const document={body:{dataset:{page:'home'}},readyState:'complete',querySelector:()=>null,addEventListener:(type,fn,capture)=>{listeners[type+(capture?':capture':'')]=fn;},removeEventListener:()=>{}};
+ vm.runInNewContext(fs.readFileSync(path.join(root,'assets/js/symphony.js'),'utf8'),{Audio,document,window:{},console:{info(){}},performance:{now:()=>0},requestAnimationFrame:()=>1,cancelAnimationFrame(){}});
+ await new Promise(setImmediate);assert.equal(plays,1);
+ const privacy={target:{closest:selector=>selector==='#echoes-privacy, [data-privacy-settings]'}};
+ await listeners['pointerdown:capture'](privacy);await listeners['keydown:capture'](privacy);assert.equal(plays,1);
+ await listeners['pointerdown:capture']({target:{closest:()=>false}});assert.equal(plays,2);
+});
+test('custom public entry pages include privacy controls before their application code',()=>{
+ for(const file of ['academy-campus.html','academy-program.html','academy-learning-lab.html','governance-center.html','governance-documents.html','creator-portal.html','creator-editor.html','echoes-alert.html','echoes-missing.html']){
+ const s=fs.readFileSync(path.join(root,file),'utf8');assert.ok(s.indexOf('assets/js/privacy-preferences.js')>=0,file);assert.ok(s.indexOf('assets/js/privacy-preferences.js')<s.indexOf('</head>'),file);
+ }
+});
+test('Marketplace and Merchandise redirect destinations retain the privacy control',()=>{
+ for(const source of ['marketplace.html','merchandise.html']){
+ const s=fs.readFileSync(path.join(root,source),'utf8');const match=s.match(/new URL\("([^\"]+)"/);assert.ok(match,source);
+ const target=fs.readFileSync(path.join(root,match[1]),'utf8');assert.ok(target.includes('../assets/js/privacy-preferences.js'),match[1]);
+ }
+ for(const name of fs.readdirSync(path.join(root,'commerce-v4124')).filter(n=>n.endsWith('.html')))assert.ok(fs.readFileSync(path.join(root,'commerce-v4124',name),'utf8').includes('../assets/js/privacy-preferences.js'),name);
+});

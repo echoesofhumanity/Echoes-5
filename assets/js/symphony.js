@@ -103,6 +103,9 @@
   };
 
   const resumeAfterFirstInteraction = async (event) => {
+    // A privacy choice is not a request to start the soundtrack. Keep the fallback
+    // available for the next ordinary interaction without consuming this choice.
+    if (event.target?.closest?.("#echoes-privacy, [data-privacy-settings]")) return;
     if (event.target && event.target.closest && event.target.closest("[data-symphony-toggle]")) {
       removeAutoplayFallback();
       return;
