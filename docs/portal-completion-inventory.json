@@ -1995,7 +1995,7 @@
   "validation_update": {
     "date": "2026-12-06",
     "general_commerce_tests": {
-      "passed": 74,
+      "passed": 82,
       "failed": 0
     },
     "browser": "Isolated Cloud Chrome; not physical Safari/mobile",
@@ -2058,5 +2058,13 @@
     "database_changes": false,
     "storage_deletion_added": false,
     "report": "docs/publication-preflight-and-data-preservation.md"
+  },
+  "staging_content_package": {
+    "report": "docs/staging-content-installation-package.md",
+    "applied": false,
+    "local_postgresql_available": false,
+    "http_factory_loaded_but_not_activated": true,
+    "schema_grants_review_needed": true,
+    "sql_execution_verified": false
   }
 }

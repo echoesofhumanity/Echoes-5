@@ -161,3 +161,7 @@ Supabase proje listesi ana ve staging projelerini INACTIVE bildirdi. Projeler ba
 ## 6 Aralık — açık izinle yalnız staging Resume
 
 Kullanıcının yalnız izole ortam için verdiği ek yetkiyle staging ücretsiz planda yeniden etkinleştirildi ve ACTIVE_HEALTHY doğrulandı. Ana proje INACTIVE kaldı. Yalnız staging sistem kataloğuna uygulanan SELECT, public.content_items/public.public_content_items nesnelerinin bulunmadığını gösterdi. İçerik satırı veya auth kullanıcıları okunmadı. Şema, izin ve uygulama verisi değiştirilmedi. İki yeni içerik nesnesi ve ayrı kamu sağlayıcısı için somut paket/onay sonraki kapıdır. Ayrıntı: [staging-resume-and-content-metadata-2026-12-06.md](staging-resume-and-content-metadata-2026-12-06.md). Önceki INACTIVE kayıtları ilk inceleme anını temsil eder.
+
+## 6 Aralık — izole içerik kurulum paketi
+
+İki yeni nesne ve yalnız bunların kamu okuma izinleri için SQL tasarım/negatif kabul proposal dosyaları hazırlandı; uygulanmadı. Bağımsız HTTP okuyucusu yalnız staging GET endpoint'ine ve publishable anahtara izin verir; factory yüklenmesi bağlantıyı açmaz. Sekiz yeni yerel HTTP/kapsam kontrolüyle güncel toplam 82 geçti / 0 başarısız. Yerel PostgreSQL/CLI bulunmadığından SQL çalıştırma kabulü yapılmadı. Resume izni yeni tablo/RLS/grant izni sayılmadı; ana proje korunuyor. Tam kapsam: [staging-content-installation-package.md](staging-content-installation-package.md).
