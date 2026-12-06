@@ -71,6 +71,7 @@ body[data-page="academy-campus"] .filters button[aria-pressed="true"]::after{ani
 @media(hover:none) and (pointer:coarse){body[data-page="academy-campus"] .filters button:not([aria-pressed="true"]):active{transform:translateY(-1px);border-color:rgba(95,208,197,.45);transition-duration:650ms}}
 @media(prefers-reduced-motion:reduce){body[data-page="academy-campus"] .filters button,body[data-page="academy-campus"] .filters button::after{animation:none!important;transition:none!important}body[data-page="academy-campus"] .filters button[aria-pressed="true"]{border-color:rgba(95,208,197,.55);box-shadow:0 12px 26px rgba(0,0,0,.17),0 15px 25px -18px rgba(95,208,197,.28)}}
 </style><script src="assets/js/privacy-preferences.js"></script>
+<meta property="og:description" content="Echoes Academy learning campus: schools and proposed programs. Preview only; enrollment is not yet available.">
 </head>
 <body data-page="academy-campus"><div data-component="header"></div><main class="campus">
 <a class="back" href="academy.html">← Echoes Academy</a>
@@ -82,7 +83,7 @@ body[data-page="academy-campus"] .filters button[aria-pressed="true"]::after{ani
 <div class="filters" role="group" aria-label="Filter programs"><button type="button" data-filter="all" aria-pressed="true">All</button><button type="button" data-filter="certificate" aria-pressed="false">Certificates</button><button type="button" data-filter="guided" aria-pressed="false">Guided learning</button><button type="button" data-filter="lab" aria-pressed="false">Creative labs</button></div>
 <p id="count" class="count" aria-live="polite"></p><div id="programs" class="grid"></div><p id="empty">No programs match your search.</p></section>
 <footer class="footer">Echoes of Humanity · One World. One Human Family. · Preview data only; no personal information is collected by this page.</footer>
-</main><div data-component="footer"></div><script src="assets/js/i18n.js?v=12e62b4"></script><script src="assets/js/navigation.js"></script><script src="assets/js/echoes-universe.js"></script><script src="assets/js/symphony.js"></script><script>
+</main><div data-component="footer"></div><script src="assets/js/i18n.js?v=publication-preflight-v1"></script><script src="assets/js/navigation.js"></script><script src="assets/js/echoes-universe.js"></script><script src="assets/js/symphony.js"></script><script>
 (function(){'use strict';
 Promise.all([fetch('components/header/header.html'),fetch('components/footer/footer.html')]).then(async responses=>{if(responses.some(r=>!r.ok))throw Error('Shared components unavailable');const html=await Promise.all(responses.map(r=>r.text()));document.querySelector('[data-component="header"]').innerHTML=html[0];document.querySelector('[data-component="footer"]').innerHTML=html[1];document.dispatchEvent(new CustomEvent('echoes:layout-ready'));}).catch(console.error);
 const schools=[

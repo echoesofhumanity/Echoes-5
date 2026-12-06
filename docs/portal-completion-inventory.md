@@ -153,3 +153,7 @@ Asıl commerce girişinde tercih düğmesi alt alışveriş çubuğunun üstüne
 ## 6 Aralık — mevcut içerik altyapısı kontrolü
 
 Supabase proje listesi ana ve staging projelerini INACTIVE bildirdi. Projeler başlatılmadı; SQL, içerik verisi veya güvenlik ayarı okunmadı/değiştirilmedi. Ana API kökü ile Admin V3 content_items yazarı kaynakta eşleştirildi; public_content_items canlı varlığı ve gerçek anonim sağlayıcı doğrulanamadı. Ayrı VM ilk zorunluluk görünmüyor; mevcut yönetilen API etkin ve yetkili hale gelmeden canlı bağlantı kabulü yapılamaz. Detay ve ayrı sunucu işleri: [content-connection-assessment-2026-12-06.md](content-connection-assessment-2026-12-06.md). Hazırlanan metadata SQL çalıştırılmadı.
+
+## 6 Aralık — metadata, dil ve veri koruma paketi
+
+24 ortak sayfanın statik açıklaması/OG açıklaması hazır; dokuz dilde başlık ve açıklama değişimi ana sayfada Cloud Chrome ile denetlendi. Depolama engelliyken oturum içi dil korunur. 45 pilot/sentetik sayfa noindex taşır; arama sonucu veya erişim güvenliği garantisi verilmez. Güncel regresyon 74 geçti / 0 başarısız. Kaynak uygulama kodu karşılaştırması ve geri dönüş noktaları [publication-preflight-and-data-preservation.md](publication-preflight-and-data-preservation.md) dosyasında. Ana/staging projeleri yeniden INACTIVE bildirildi; başlatma veya veri sorgusu yapılmadı. Veri tabanı/yedek geri yükleme kabulü yapılmadığından sıfır veri kaybı sertifikası verilmez.

@@ -3,6 +3,7 @@
 
   const DEFAULT_LANGUAGE = "en";
   const STORAGE_KEY = "echoes.language";
+  let memoryLanguage = null;
 
   const LANGUAGES = Object.freeze({
     en: { label: "English", dir: "ltr", active: true },
@@ -37,6 +38,7 @@
   };
 
   const getLanguage = () => {
+    if (memoryLanguage) return memoryLanguage;
     const stored = getStoredLanguage();
     return isActive(stored) ? stored : DEFAULT_LANGUAGE;
   };
@@ -50,6 +52,7 @@
 
   const setLanguage = (language) => {
     const code = isActive(language) ? normalizeLanguage(language) : DEFAULT_LANGUAGE;
+    memoryLanguage = code;
     try {
       window.localStorage.setItem(STORAGE_KEY, code);
     } catch (error) {}
@@ -105,6 +108,16 @@
       const key = element.dataset.i18n;
       const value = getTranslationValue(selectedSource, key) || getTranslationValue(fallbackSource, key);
       if (typeof value === "string") element.textContent = value;
+    });
+    document.querySelectorAll("[data-i18n-content]").forEach((element) => {
+      const key = element.dataset.i18nContent;
+      const value = getTranslationValue(selectedSource, key) || getTranslationValue(fallbackSource, key);
+      if (typeof value === "string") element.setAttribute("content", value);
+    });
+    document.querySelectorAll("title[data-i18n-title]").forEach((element) => {
+      const key = element.dataset.i18nTitle;
+      const value = getTranslationValue(selectedSource, key) || getTranslationValue(fallbackSource, key);
+      if (typeof value === "string") element.textContent = value + " — Echoes of Humanity";
     });
     document.querySelectorAll("[data-i18n-placeholder]").forEach((element) => {
       const key = element.dataset.i18nPlaceholder;
