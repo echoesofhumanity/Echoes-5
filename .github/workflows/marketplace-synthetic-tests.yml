@@ -1,6 +1,14 @@
 name: Marketplace Synthetic Tests
 
 on:
+  pull_request:
+    paths:
+      - 'commerce-v4124/**'
+      - 'tests/**'
+      - 'marketplace.html'
+      - 'merchandise.html'
+      - 'ec-wallet-preview.html'
+      - '.github/workflows/marketplace-synthetic-tests.yml'
   push:
     branches: [main]
     paths:
