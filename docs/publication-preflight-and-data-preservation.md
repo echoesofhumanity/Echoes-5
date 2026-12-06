@@ -55,3 +55,7 @@ Alan adı değişimi ayrıca planlanır: farklı origin'deki yerel demo sepet/c�
 - https://developers.google.com/search/docs/crawling-indexing/block-indexing
 
 Arama sonucu başlığını/açıklamasını Google seçer; metadata yazılması indekslenme veya sıralama garantisi değildir. noindex görülebilsin diye bu pakette robots.txt ile tarama engeli eklenmedi.
+
+## İzin sonrası güncelleme
+
+Bu paketin ilk kontrolünden sonra kullanıcı yalnız izole staging Resume işlemine açık izin verdi. Staging ACTIVE_HEALTHY oldu; yalnız iki içerik nesnesinin sistem metadata SELECT kontrolü yapıldı. Ana proje INACTIVE kaldı. Şema/izin/uygulama verisi yazılmadı. Ayrıntılı işlem ve sınır kaydı: staging-resume-and-content-metadata-2026-12-06.md. Önceki “başlatılmadı / SQL yapılmadı” ifadeleri bu ek izinden önceki durumu anlatır.

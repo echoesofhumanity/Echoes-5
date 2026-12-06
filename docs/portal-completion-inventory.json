@@ -2012,7 +2012,7 @@
   "content_connection_assessment": {
     "date": "2026-12-06",
     "source_revision": "30f5d471d3a4ef8c7f0952499d20d2cd48d2cf2a",
-    "method": "Supabase list_projects management metadata only; no SQL or application rows",
+    "method": "Source inspection; project metadata; explicitly authorized staging Resume; one targeted read-only staging system-catalog SELECT",
     "projects": [
       {
         "ref": "nlawhidxubnmoxtcxbiq",
@@ -2022,17 +2022,31 @@
       {
         "ref": "ymxpbkviadypsvahrqwt",
         "name": "echoes-response-staging",
-        "reported_status": "INACTIVE"
+        "reported_status": "ACTIVE_HEALTHY"
       }
     ],
     "writer_model_from_source": "content_items",
     "reader_projection_contract": "public_content_items",
-    "reader_projection_exists_live": "unknown",
+    "reader_projection_exists_live": {
+      "isolated_staging_public": false,
+      "production": "unknown"
+    },
     "public_provider_configured": false,
-    "server_changes_performed": false,
-    "activation_performed": false,
-    "billing_verified": false,
-    "assessment": "docs/content-connection-assessment-2026-12-06.md"
+    "server_changes_performed": true,
+    "activation_performed": true,
+    "billing_verified": "organization reports free/tier_free; no plan or paid operation selected",
+    "assessment": "docs/content-connection-assessment-2026-12-06.md",
+    "staging_content_metadata": {
+      "schema": "public",
+      "relations_found": [],
+      "columns_found": 0,
+      "grants_found": 0,
+      "policies_found": 0,
+      "application_rows_read": false,
+      "schema_changes": false,
+      "security_changes": false
+    },
+    "latest_report": "docs/staging-resume-and-content-metadata-2026-12-06.md"
   },
   "publication_preflight": {
     "baseline_integration": "9959e75abdb9913c7321354a27b08154656b43f2",

@@ -157,3 +157,7 @@ Supabase proje listesi ana ve staging projelerini INACTIVE bildirdi. Projeler ba
 ## 6 Aralık — metadata, dil ve veri koruma paketi
 
 24 ortak sayfanın statik açıklaması/OG açıklaması hazır; dokuz dilde başlık ve açıklama değişimi ana sayfada Cloud Chrome ile denetlendi. Depolama engelliyken oturum içi dil korunur. 45 pilot/sentetik sayfa noindex taşır; arama sonucu veya erişim güvenliği garantisi verilmez. Güncel regresyon 74 geçti / 0 başarısız. Kaynak uygulama kodu karşılaştırması ve geri dönüş noktaları [publication-preflight-and-data-preservation.md](publication-preflight-and-data-preservation.md) dosyasında. Ana/staging projeleri yeniden INACTIVE bildirildi; başlatma veya veri sorgusu yapılmadı. Veri tabanı/yedek geri yükleme kabulü yapılmadığından sıfır veri kaybı sertifikası verilmez.
+
+## 6 Aralık — açık izinle yalnız staging Resume
+
+Kullanıcının yalnız izole ortam için verdiği ek yetkiyle staging ücretsiz planda yeniden etkinleştirildi ve ACTIVE_HEALTHY doğrulandı. Ana proje INACTIVE kaldı. Yalnız staging sistem kataloğuna uygulanan SELECT, public.content_items/public.public_content_items nesnelerinin bulunmadığını gösterdi. İçerik satırı veya auth kullanıcıları okunmadı. Şema, izin ve uygulama verisi değiştirilmedi. İki yeni içerik nesnesi ve ayrı kamu sağlayıcısı için somut paket/onay sonraki kapıdır. Ayrıntı: [staging-resume-and-content-metadata-2026-12-06.md](staging-resume-and-content-metadata-2026-12-06.md). Önceki INACTIVE kayıtları ilk inceleme anını temsil eder.
