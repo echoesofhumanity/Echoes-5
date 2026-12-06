@@ -182,6 +182,7 @@
       body[data-page="radio"] #on-air .radio-stat { min-height:60px;padding:9px 6px;border-radius:12px; }
     }
   </style>
+<script src="assets/js/privacy-preferences.js"></script>
 </head>
 <body data-page="radio">
   <div id="radio-splash" hidden aria-label="Echoes Radio opening screen">
@@ -297,6 +298,7 @@
 
 const stage=document.getElementById("radio-earth-stage");
 try{
+await window.EchoesPrivacy.whenExternalVisualsAllowed();
 const THREE=await import("https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.js");
 const scene=new THREE.Scene();
 const camera=new THREE.PerspectiveCamera(34,1,.1,100);camera.position.z=5.3;
