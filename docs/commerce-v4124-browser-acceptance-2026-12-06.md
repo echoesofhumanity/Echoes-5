@@ -110,3 +110,12 @@ Yerel depolama, tarayıcı kilidi ve sentetik rol örnekleri bu üretim gereksin
 Yalnızca entegrasyon dalı ve izole sentetik ortamda kalan doğrulamalar sürdürülebilir. Yeni dosya yükleme izni reddedildiği için bu işlem açık yeni yetki olmadan tekrar denenmeyecek. Fiziksel cihaz erişimi sağlanmadıkça cihaz testi açık kalacak.
 
 **Main için yeni açık onay alınmadan hiçbir yazma, silme, birleştirme, geri alma dalı oluşturma, dağıtım veya yayın adımı uygulanmayacak.** Önceki rapordaki koşullu otomatik entegrasyon/geri dönüş programı yürütme yetkisi değildir ve bu güvenlik talimatıyla geçersiz kılınmıştır. Mevcut yedeklere dokunulmayacak.
+
+
+## Son kullanıcı onayı — Main entegrasyonu
+
+Kullanıcı, izole görsel inceleme bağlantısını aldıktan sonra şu sonucu ve talimatı verdi: “Görsel test başarılı. Şimdi echoes 5 main e entegre edelim.” Bu mesaj, bu commerce entegrasyonu için ayrıca istenen açık Main onayıdır; önceki bekleme koşulu bu işlem kapsamında karşılanmıştır. Oracle, Admin V3, canlı sunucuların yönetimi, mevcut yedekler, gerçek kullanıcı verileri ve güvenlik yapılandırmaları kapsam dışında kalır. Gerçek para kapalıdır.
+
+Kullanıcının görsel kabulü kaydedildi. Kullanılan cihaz modeli, işletim sistemi ve tarayıcı sürümü bildirilmediği için bağımsız Safari veya belirli bir fiziksel cihaz sertifikası üretilmedi. Yeni dosya yüklemesine ilişkin önceki izin reddi aşılmadı; daha önce raporlanan doğrulama sınırları gizlenmedi.
+
+Birleştirme öncesi incelenen başlık 88d442281ab40de42b025971aa469f3b234531a3: GitHub cart-browser ve offline-synthetic-tests başarılı; yerelde 53 regresyon ve 29 Academy testi yeniden geçti. Main tabanı 7c086133690e9037e0b6e83e1cb845c19720836c ile dosya farkında Oracle, Admin V3 veya mevcut yedek yolu bulunmadı. Yeni geri dönüş dalı oluşturulacak; birleştirme ve yayın sonuçları doğrulandıktan sonra PR kaydına eklenecek. Eski bölümdeki “ayrıca onay beklenecek” ifadeleri bu son onay kaydından önceki durumu anlatır; başka Main işlemleri için genel yetki vermez.
