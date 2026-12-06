@@ -149,3 +149,7 @@ Asıl commerce girişinde tercih düğmesi alt alışveriş çubuğunun üstüne
 - Cloud Chrome’da dokuz dilde taslak başlığı ve beş alanın korunması doğrulandı; Arapça RTL. İngilizce kopyalama başarı durumu gözlendi. Adres contact.html olarak kaldı, form alanları query string’e dönüşmedi. Gerçek kişi verisi kullanılmadı.
 - Regresyonun güncel kapsamı **69 geçti / 0 başarısız**; önceki 62 bu kapsama dahildir. Yedi yeni kontrol; yayın süzgeci, alan sınırı, veri şekli, sorgu, HTML metni, eski dil yanıtı ve GET/JS sınırını kapsar.
 - Gerçek mesaj teslimi ve anonim kamu projeksiyonu sunucu bağımlılığı olarak açık kalır. Detaylar: public-content-and-contact-contract.md.
+
+## 6 Aralık — mevcut içerik altyapısı kontrolü
+
+Supabase proje listesi ana ve staging projelerini INACTIVE bildirdi. Projeler başlatılmadı; SQL, içerik verisi veya güvenlik ayarı okunmadı/değiştirilmedi. Ana API kökü ile Admin V3 content_items yazarı kaynakta eşleştirildi; public_content_items canlı varlığı ve gerçek anonim sağlayıcı doğrulanamadı. Ayrı VM ilk zorunluluk görünmüyor; mevcut yönetilen API etkin ve yetkili hale gelmeden canlı bağlantı kabulü yapılamaz. Detay ve ayrı sunucu işleri: [content-connection-assessment-2026-12-06.md](content-connection-assessment-2026-12-06.md). Hazırlanan metadata SQL çalıştırılmadı.

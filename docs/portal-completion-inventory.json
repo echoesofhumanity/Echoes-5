@@ -2008,5 +2008,30 @@
     ],
     "availability_fix": "Unapproved digital items stay blocked and show availability text instead of a false quantity-limit message",
     "content_contact": "7 projection/query/XSS/race/no-GET checks; Cloud Chrome synthetic publication/withdraw/error/AR filtering and 9-language local draft/copy acceptance; no live DB or message delivery"
+  },
+  "content_connection_assessment": {
+    "date": "2026-12-06",
+    "source_revision": "30f5d471d3a4ef8c7f0952499d20d2cd48d2cf2a",
+    "method": "Supabase list_projects management metadata only; no SQL or application rows",
+    "projects": [
+      {
+        "ref": "nlawhidxubnmoxtcxbiq",
+        "name": "Echoes of Humanity",
+        "reported_status": "INACTIVE"
+      },
+      {
+        "ref": "ymxpbkviadypsvahrqwt",
+        "name": "echoes-response-staging",
+        "reported_status": "INACTIVE"
+      }
+    ],
+    "writer_model_from_source": "content_items",
+    "reader_projection_contract": "public_content_items",
+    "reader_projection_exists_live": "unknown",
+    "public_provider_configured": false,
+    "server_changes_performed": false,
+    "activation_performed": false,
+    "billing_verified": false,
+    "assessment": "docs/content-connection-assessment-2026-12-06.md"
   }
 }
