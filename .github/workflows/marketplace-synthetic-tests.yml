@@ -1,10 +1,21 @@
 name: Marketplace Synthetic Tests
 
 on:
+  pull_request:
+    paths:
+      - 'commerce-v4124/**'
+      - 'tests/**'
+      - 'marketplace.html'
+      - 'merchandise.html'
+      - 'ec-wallet-preview.html'
+      - '.github/workflows/marketplace-synthetic-tests.yml'
   push:
     branches: [main]
     paths:
       - 'merchandise.html'
+      - 'commerce-v4124/**'
+      - 'ec-wallet-preview.html'
+      - 'tests/commerce-entry-routes.test.cjs'
       - 'marketplace.html'
       - 'storefront.html'
       - 'sections/merchandise/products.html'
@@ -42,11 +53,11 @@ jobs:
         run: node --version
       - name: Verify Merchandise uses canonical modules
         run: |
-          grep -Fq 'assets/js/marketplace-catalog.js' merchandise.html
-          grep -Fq 'assets/js/marketplace-cart.js' merchandise.html
-          grep -Fq 'assets/js/marketplace-selection.js' merchandise.html
+          grep -Fq 'assets/js/marketplace-catalog.js' commerce-v4124/legacy/merchandise.html
+          grep -Fq 'assets/js/marketplace-cart.js' commerce-v4124/legacy/merchandise.html
+          grep -Fq 'assets/js/marketplace-selection.js' commerce-v4124/legacy/merchandise.html
           grep -Fq 'assets/data/marketplace-catalog.json' assets/js/marketplace-catalog.js
-          if grep -Eq 'marketplace-demo-(catalog|cart|selection|order)\.js|marketplace-demo\.html' merchandise.html; then exit 1; fi
+          if grep -Eq 'marketplace-demo-(catalog|cart|selection|order)\.js|marketplace-demo\.html' commerce-v4124/legacy/merchandise.html; then exit 1; fi
       - name: Check JavaScript syntax before executing tests
         run: |
           node --check assets/js/marketplace-catalog.js
@@ -79,3 +90,7 @@ jobs:
         run: node tests/marketplace-language-switch-contract.test.js
       - name: Guard canonical single-demo integration and old links
         run: node tests/marketplace-single-demo-boundary.test.js
+      - name: Verify active commerce routes and engines
+        run: node --test tests/commerce-entry-routes.test.cjs commerce-v4124/tests/*.test.cjs
+      - name: Verify producer authorization policies
+        run: node -e "require('./commerce-v4124/assets/js/producer-publication-policy-v1-synthetic.js'); const r=globalThis.EchoesProducerPublicationPolicyV1.selfTest(); if(r.passed!==13) process.exit(1); console.log(r)"

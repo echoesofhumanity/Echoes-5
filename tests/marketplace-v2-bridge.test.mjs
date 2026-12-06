@@ -17,8 +17,8 @@ test('V2 bridge fails closed and never initiates a network request',async()=>{
  await assert.rejects(b.cancel({}),/disabled/);
  assert.equal(calls,0);
 });
-test('Original Merchandise remains read-only and uses canonical Marketplace modules',()=>{
- const html=readFileSync(new URL('../merchandise.html',import.meta.url),'utf8');
+test('Archived Merchandise remains read-only and uses canonical Marketplace modules',()=>{
+ const html=readFileSync(new URL('../commerce-v4124/legacy/merchandise.html',import.meta.url),'utf8');
  assert.match(html,/assets\/js\/marketplace-catalog\.js/);
  assert.match(html,/assets\/js\/marketplace-cart\.js/);
  assert.match(html,/assets\/js\/marketplace-selection\.js/);

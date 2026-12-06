@@ -1,3 +1,4 @@
+// Preserved legacy UI regression. Active commerce UI is covered by Cloud Browser acceptance.
 const { chromium } = require('playwright');
 const assert = require('node:assert/strict');
 (async () => {
@@ -10,7 +11,7 @@ const assert = require('node:assert/strict');
    const page=await context.newPage();
    const errors=[];
    page.on('pageerror',e=>errors.push(e.message));
-   await page.goto('http://127.0.0.1:8765/merchandise.html',{waitUntil:'domcontentloaded'});
+   await page.goto('http://127.0.0.1:8765/commerce-v4124/legacy/merchandise.html',{waitUntil:'domcontentloaded'});
    await page.locator('body[data-merchandise-catalog-status="matched"]').waitFor({timeout:30000});
    const opener=page.locator('.echoes-tee-open').first();
    await opener.click();
