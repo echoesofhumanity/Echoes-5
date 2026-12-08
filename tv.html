@@ -38,4 +38,28 @@ const descriptions={en:["Series, seasons and films","Music and performances","Ar
 const select=document.getElementById("language");
 function render(lang){if(!Object.hasOwn(translations,lang))lang="en";const t=translations[lang];document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";select.value=lang;["headline","waiting","status","now","next","guide","discover","languageLabel"].forEach((id,i)=>document.getElementById(id).textContent=t[i===7?8:i]);document.querySelectorAll(".unavailable").forEach(el=>el.textContent=t[7]);const root=document.getElementById("categories");root.replaceChildren();categories.forEach((name,i)=>{const card=document.createElement("article");card.className="tile";const h=document.createElement("h3");h.textContent=name;const p=document.createElement("p");p.textContent=descriptions[lang][i];card.append(h,p);root.append(card)});}
 let lang="en";try{lang=localStorage.getItem("echoes.language")||"en"}catch{}render(lang);select.addEventListener("change",()=>{render(select.value);try{localStorage.setItem("echoes.language",select.value)}catch{}});
+</script><script type="application/json" id="tv-broadcast-config">{"hls":null}</script><script>
+"use strict";
+(()=>{
+const video=document.getElementById("player"),slate=document.getElementById("slate"),status=document.getElementById("status");
+let engine=null,timer=null,attempt=0,source=null,generation=0;
+const messages={en:["Connecting…","On air","Connection interrupted","Playback unavailable"],tr:["Bağlanıyor…","Yayında","Bağlantı kesildi","Oynatma kullanılamıyor"],de:["Verbindung…","Auf Sendung","Verbindung unterbrochen","Wiedergabe nicht verfügbar"],fr:["Connexion…","En direct","Connexion interrompue","Lecture indisponible"],es:["Conectando…","En directo","Conexión interrumpida","Reproducción no disponible"],pt:["A ligar…","Em direto","Ligação interrompida","Reprodução indisponível"],ru:["Подключение…","В эфире","Связь прервана","Воспроизведение недоступно"],zh:["连接中…","正在直播","连接中断","无法播放"],ar:["جارٍ الاتصال…","على الهواء","انقطع الاتصال","التشغيل غير متاح"]};
+let state=-1;
+function show(n){state=n;status.textContent=(messages[document.documentElement.lang]||messages.en)[n];}
+document.getElementById("language").addEventListener("change",()=>{if(state>=0)show(state)});
+function cleanup(){generation++;clearTimeout(timer);timer=null;if(engine){engine.destroy();engine=null}video.pause();video.removeAttribute("src");video.load();}
+function retry(){if(timer||!source)return;show(2);if(attempt>=5){show(3);return}timer=setTimeout(()=>{timer=null;connect()},Math.min(30000,1000*2**attempt++));}
+function connect(){cleanup();const current=generation;show(0);slate.hidden=true;video.hidden=false;
+if(video.canPlayType("application/vnd.apple.mpegurl")){video.src=source;return}
+if(window.Hls&&window.Hls.isSupported()){engine=new Hls();engine.on(Hls.Events.ERROR,(_,data)=>{if(current===generation&&data.fatal)retry()});engine.loadSource(source);engine.attachMedia(video);return}
+show(3);}
+video.addEventListener("playing",()=>{if(source){attempt=0;clearTimeout(timer);timer=null;show(1)}});
+video.addEventListener("error",()=>{if(source&&video.getAttribute("src"))retry()});
+video.addEventListener("waiting",()=>{if(source)show(0)});
+video.addEventListener("pause",()=>{if(source&&state===1)show(0)});
+const config=document.getElementById("tv-broadcast-config");
+const url=JSON.parse(config.textContent).hls;
+if(url){try{const parsed=new URL(url);if(parsed.protocol!=="https:")throw Error("HTTPS required");source=parsed.href;if(video.canPlayType("application/vnd.apple.mpegurl"))connect();else{const lib=document.createElement("script");lib.src="https://cdn.jsdelivr.net/npm/hls.js@1.6.13/dist/hls.min.js";lib.onload=connect;lib.onerror=()=>show(3);document.head.append(lib)}}catch{show(3)}}
+window.addEventListener("pagehide",cleanup);
+})();
 </script></body></html>
