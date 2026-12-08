@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Echoes TV — The Human Channel</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#081522;color:#eaf5f4;font:16px/1.6 system-ui,sans-serif}main,header{max-width:1100px;margin:auto;padding:20px}header{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:center}a{color:#8ce1dc}h1{font:clamp(2rem,6vw,4rem) Georgia,serif;margin:.2em 0}h2{font-size:1.3rem}.eyebrow{letter-spacing:.18em;color:#8ce1dc}.screen{position:relative;aspect-ratio:16/9;background:radial-gradient(ellipse at 50% 70%,#244f59,#091522 70%);border:1px solid #38636c;border-radius:18px;overflow:hidden;display:grid;place-items:center}.slate{text-align:center;padding:16px}.slate strong{font:clamp(1.5rem,5vw,3rem) Georgia,serif;letter-spacing:.12em}.slate p{color:#c0d3d7}.screen video{width:100%;height:100%;object-fit:contain;background:#000}.screen [hidden]{display:none}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}.tile{padding:18px;border:1px solid #31505d;border-radius:14px;background:linear-gradient(145deg,#152d3a,#0b1c2a)}.tile:nth-child(3n){background:linear-gradient(145deg,#40332d,#10212e)}.tile h3{margin:0;color:#f4e1c5}.tile p{margin:.4em 0;color:#c0d3d7}button,select{font:inherit;background:#173b48;color:#fff;border:1px solid #64949c;border-radius:8px;padding:8px 12px}a:focus-visible,button:focus-visible,select:focus-visible{outline:3px solid #8ce1dc;outline-offset:3px}.status{color:#c0d3d7}footer{padding:24px;text-align:center;color:#b0c6cc}
+</style>
+</head>
+<body>
+<header><a href="media.html">← Echoes Global Media Network</a><label><span id="languageLabel">Language</span> <select id="language"><option value="en">English</option><option value="tr">Türkçe</option><option value="de">Deutsch</option><option value="fr">Français</option><option value="es">Español</option><option value="pt">Português</option><option value="ru">Русский</option><option value="zh">简体中文</option><option value="ar">العربية</option></select></label></header>
+<main>
+<p class="eyebrow">ECHOES TV · THE HUMAN CHANNEL</p>
+<h1 id="headline"></h1>
+<div class="screen"><div class="slate" id="slate"><strong>ECHOES TV</strong><p id="waiting"></p></div><video id="player" controls playsinline preload="none" hidden></video></div>
+<p class="status" id="status" role="status" aria-live="polite"></p>
+<div class="grid"><section class="tile"><h2 id="now"></h2><p class="unavailable"></p></section><section class="tile"><h2 id="next"></h2><p class="unavailable"></p></section></div>
+<h2 id="guide"></h2><p class="unavailable"></p>
+<h2 id="discover"></h2><div class="grid" id="categories"></div>
+<h2>The Living Archive</h2><p class="unavailable"></p>
+</main><footer>Echoes of Humanity</footer>
+<script>
+"use strict";
+const translations={
+en:["The beautiful side of being human.","Broadcast connection pending.","No verified broadcast source is configured.","Now","Next","Programme guide","Discover our world","No published data available.","Language"],
+tr:["İnsan olmanın güzel yanı.","Yayın bağlantısı bekleniyor.","Doğrulanmış yayın kaynağı henüz tanımlanmadı.","Şimdi","Sırada","Yayın rehberi","Dünyamızı keşfet","Yayımlanmış veri henüz yok.","Dil"],
+de:["Die schöne Seite des Menschseins.","Warten auf die Sendeverbindung.","Keine bestätigte Sendequelle eingerichtet.","Jetzt","Als Nächstes","Programmführer","Unsere Welt entdecken","Noch keine veröffentlichten Daten.","Sprache"],
+fr:["Le beau côté de notre humanité.","Connexion de diffusion en attente.","Aucune source de diffusion vérifiée.","Maintenant","Ensuite","Guide des programmes","Découvrez notre monde","Aucune donnée publiée.","Langue"],
+es:["El lado hermoso de ser humano.","Conexión de emisión pendiente.","No hay una fuente de emisión verificada.","Ahora","Después","Guía de programación","Descubre nuestro mundo","No hay datos publicados.","Idioma"],
+pt:["O lado bonito de ser humano.","Ligação de transmissão pendente.","Nenhuma fonte de transmissão verificada.","Agora","A seguir","Guia de programação","Descubra o nosso mundo","Sem dados publicados.","Idioma"],
+ru:["Прекрасная сторона человечности.","Ожидание подключения к вещанию.","Проверенный источник вещания не настроен.","Сейчас","Далее","Телепрограмма","Откройте наш мир","Нет опубликованных данных.","Язык"],
+zh:["人性美好的一面。","等待广播连接。","尚未配置经过验证的广播源。","正在播出","接下来","节目指南","探索我们的世界","暂无已发布数据。","语言"],
+ar:["الجانب الجميل من إنسانيتنا.","بانتظار اتصال البث.","لم يتم إعداد مصدر بث موثوق.","الآن","التالي","دليل البرامج","اكتشف عالمنا","لا توجد بيانات منشورة بعد.","اللغة"]
+};
+const categories=["Echoes Originals","Echoes Music Studio","The Art Corner","The Lighter Side","Coffee Without Borders","The Human Table","Between the Lines","Humanity in Motion","The Quiet Hours"];
+const descriptions={en:["Series, seasons and films","Music and performances","Art and creative expression","Humour and everyday joy","Warm conversations","Food and cultures","Poetry and literature","Solidarity and human stories","Nature and calm"],tr:["Diziler, sezonlar ve filmler","Müzik ve performanslar","Sanat ve yaratıcılık","Mizah ve gündelik neşe","Sıcak sohbetler","Yemek ve kültürler","Şiir ve edebiyat","Dayanışma ve insan hikâyeleri","Doğa ve huzur"],de:["Serien, Staffeln und Filme","Musik und Auftritte","Kunst und Kreativität","Humor und Lebensfreude","Herzliche Gespräche","Essen und Kulturen","Poesie und Literatur","Solidarität und Geschichten","Natur und Ruhe"],fr:["Séries, saisons et films","Musique et spectacles","Art et créativité","Humour et joie","Conversations chaleureuses","Cuisine et cultures","Poésie et littérature","Solidarité et récits humains","Nature et calme"],es:["Series, temporadas y películas","Música y actuaciones","Arte y creatividad","Humor y alegría","Conversaciones cálidas","Comida y culturas","Poesía y literatura","Solidaridad e historias humanas","Naturaleza y calma"],pt:["Séries, temporadas e filmes","Música e atuações","Arte e criatividade","Humor e alegria","Conversas acolhedoras","Comida e culturas","Poesia e literatura","Solidariedade e histórias humanas","Natureza e calma"],ru:["Сериалы, сезоны и фильмы","Музыка и выступления","Искусство и творчество","Юмор и радость","Тёплые беседы","Кухня и культуры","Поэзия и литература","Солидарность и истории людей","Природа и покой"],zh:["剧集、季度与电影","音乐与演出","艺术与创意","幽默与日常欢乐","温暖的对话","美食与文化","诗歌与文学","团结与人文故事","自然与宁静"],ar:["مسلسلات ومواسم وأفلام","موسيقى وعروض","فن وإبداع","فكاهة وفرح","حوارات دافئة","طعام وثقافات","شعر وأدب","تضامن وقصص إنسانية","طبيعة وهدوء"]};
+const select=document.getElementById("language");
+function render(lang){if(!Object.hasOwn(translations,lang))lang="en";const t=translations[lang];document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";select.value=lang;["headline","waiting","status","now","next","guide","discover","languageLabel"].forEach((id,i)=>document.getElementById(id).textContent=t[i===7?8:i]);document.querySelectorAll(".unavailable").forEach(el=>el.textContent=t[7]);const root=document.getElementById("categories");root.replaceChildren();categories.forEach((name,i)=>{const card=document.createElement("article");card.className="tile";const h=document.createElement("h3");h.textContent=name;const p=document.createElement("p");p.textContent=descriptions[lang][i];card.append(h,p);root.append(card)});}
+let lang="en";try{lang=localStorage.getItem("echoes.language")||"en"}catch{}render(lang);select.addEventListener("change",()=>{render(select.value);try{localStorage.setItem("echoes.language",select.value)}catch{}});
+</script></body></html>
