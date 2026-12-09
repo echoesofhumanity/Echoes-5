@@ -1,0 +1,55 @@
+# Echoes TV isolated pilot; validate against the installed MediaMTX version.
+# Localhost is the trust boundary ONLY on a dedicated TV host.
+# Do not expose these listeners or deploy on the Radio host.
+logLevel: info
+rtsp: true
+rtspAddress: 127.0.0.1:18554
+rtspTransports: [tcp]
+rtspEncryption: "no"
+rtmp: false
+srt: false
+webrtc: false
+moq: false
+hls: true
+hlsAddress: 127.0.0.1:18888
+hlsEncryption: false
+hlsAllowOrigins: ["https://echoesofhumanity.github.io"]
+hlsVariant: fmp4
+hlsAlwaysRemux: false
+hlsSegmentCount: 7
+hlsSegmentDuration: 2s
+hlsSegmentMaxSize: 8M
+api: true
+apiAddress: 127.0.0.1:19997
+metrics: true
+metricsAddress: 127.0.0.1:19998
+pprof: false
+playback: false
+authMethod: internal
+authInternalUsers:
+  - user: any
+    ips: ["127.0.0.1/32"]
+    permissions:
+      - action: publish
+        path: echoes-tv-auto
+      - action: publish
+        path: echoes-tv
+      - action: read
+        path: echoes-tv-auto
+      - action: read
+        path: echoes-tv-live
+      - action: read
+        path: echoes-tv
+      - action: api
+      - action: metrics
+pathDefaults:
+  source: publisher
+  overridePublisher: false
+  record: false
+paths:
+  echoes-tv-auto: {}
+  # Live ingress is denied until an authenticated, revocable grant is configured.
+  echoes-tv-live: {}
+  # Public output is reserved for the future source-switching worker.
+  # HTTPS proxy must expose only this path, not preview or management endpoints.
+  echoes-tv: {}
