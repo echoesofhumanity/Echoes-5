@@ -4,6 +4,8 @@ Identity provider and TV role grants are server configuration, never browser inp
 import json
 import re
 import time
+import sqlite3
+from control import ROUTES, dispatch
 from urllib.request import Request, build_opener, HTTPRedirectHandler
 from urllib.parse import urlsplit
 from urllib.error import HTTPError
@@ -38,7 +40,7 @@ class Identity:
             return None
         uid = user.get('id')
         role = self.grants().get(uid) if isinstance(uid, str) else None
-        if role not in ('producer', 'editor', 'admin'):
+        if role not in ('producer', 'editor', 'publisher', 'admin'):
             return None
         return {'id': uid, 'role': role}
 
@@ -57,7 +59,7 @@ class ExactBody:
         return data
 
 
-def make_app(store, verify, allowed_origin, broadcast_info=None):
+def make_app(store, verify, allowed_origin, broadcast_info=None, editorial=None, scheduler=None, live=None):
     def app(env, start):
         def reply(status, body):
             data = json.dumps(body).encode('utf-8')
@@ -79,12 +81,13 @@ def make_app(store, verify, allowed_origin, broadcast_info=None):
                 return reply('200 OK', broadcast_info.public_snapshot(time.time_ns() // 1000000))
             except Exception:
                 return reply('503 Service Unavailable', {'error': 'broadcast_info_unavailable'})
-        if env.get('PATH_INFO') != '/api/tv/assets':
+        path = env.get('PATH_INFO')
+        if path != '/api/tv/assets' and path not in ROUTES:
             return reply('404 Not Found', {'error': 'not_found'})
         method = env.get('REQUEST_METHOD')
         if method == 'OPTIONS':
             return reply('200 OK', {})
-        if method not in ('GET', 'POST'):
+        if method not in ROUTES.get(path, ('GET', 'POST')):
             return reply('405 Method Not Allowed', {'error': 'method_denied'})
         auth = env.get('HTTP_AUTHORIZATION', '')
         if len(auth) > 8192 or not re.fullmatch(r'Bearer [A-Za-z0-9_.-]+', auth):
@@ -96,6 +99,19 @@ def make_app(store, verify, allowed_origin, broadcast_info=None):
         if not actor:
             return reply('403 Forbidden', {'error': 'access_denied'})
         try:
+            if path in ROUTES:
+                body = {}
+                if method == 'POST':
+                    if env.get('CONTENT_TYPE', '').split(';')[0].strip() != 'application/json':
+                        return reply('415 Unsupported Media Type', {'error': 'json_required'})
+                    length = int(env.get('CONTENT_LENGTH') or '0')
+                    if not 0 < length <= 32768:
+                        return reply('413 Payload Too Large', {'error': 'body_limit'})
+                    stream = ExactBody(env['wsgi.input'], length)
+                    body = json.loads(b''.join(iter(lambda: stream.read(65536), b'')))
+                    if not isinstance(body, dict):
+                        raise ValueError('invalid_body')
+                return reply('200 OK', dispatch(store, editorial, scheduler, live, actor, path, method, body))
             if method == 'GET':
                 return reply('200 OK', {'assets': store.list_assets(actor)})
             if env.get('CONTENT_TYPE') != 'application/octet-stream':
@@ -107,8 +123,10 @@ def make_app(store, verify, allowed_origin, broadcast_info=None):
             return reply('201 Created', asset)
         except PermissionError:
             return reply('403 Forbidden', {'error': 'access_denied'})
-        except ValueError:
-            return reply('400 Bad Request', {'error': 'invalid_upload_or_quota'})
+        except sqlite3.IntegrityError:
+            return reply('409 Conflict', {'error': 'record_conflict'})
+        except (ValueError, TypeError):
+            return reply('400 Bad Request', {'error': 'invalid_request_or_state'})
         except Exception:
             return reply('503 Service Unavailable', {'error': 'storage_unavailable'})
     return app
