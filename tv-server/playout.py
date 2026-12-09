@@ -56,7 +56,7 @@ class Playout:
 
     def run_once(self):
         now = self.now()
-        decision = self.scheduler.resolve(now, self.fallback_id)
+        decision = getattr(self.scheduler, 'begin', self.scheduler.resolve)(now, self.fallback_id)
         if decision['source'] == 'offline':
             time.sleep(1)
             return 'offline'
