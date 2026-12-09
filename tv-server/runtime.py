@@ -9,7 +9,11 @@ from api import make_app
 from archive_public import PublicArchive
 from broadcast_info import BroadcastInfo
 from editorial import EditorialStore
-from live_switch import LiveSwitch, MediaRouter
+from live_switch import LiveSwitch, MediaRouter, AUTO, OUTPUT
+from viewers import Viewers
+from campaign_playout import CampaignPlayout
+from catalog import initialize
+from contextlib import closing
 from playout import Playout
 from scheduler import Scheduler
 from store import MediaStore
@@ -17,7 +21,7 @@ from store import MediaStore
 
 class Runtime:
     def __init__(self, root, verify, allowed_origin, public_url, *,
-                 max_file_bytes, quota_bytes, fallback_id=None):
+                 max_file_bytes, quota_bytes, fallback_id=None, campaign_language=None):
         if not callable(verify):
             raise ValueError('verified_identity_required')
         origin = urlsplit(allowed_origin)
@@ -34,9 +38,17 @@ class Runtime:
             raise ValueError('private_derivatives_required')
         self.editorial = EditorialStore(self.store)
         self.scheduler = Scheduler(self.store, derivative)
-        self.info = BroadcastInfo(self.store, self.scheduler)
+        with closing(self.store.connect()) as db, db:
+            initialize(db)
         self.live = LiveSwitch(MediaRouter())
-        self.playout = Playout(self.scheduler, 18554, fallback_id)
+        self.viewers = Viewers(self.store, lambda: self.live.router.ready(OUTPUT), allowed_origin)
+        self.info = BroadcastInfo(self.store, self.scheduler, self.viewers)
+        automatic = self.scheduler
+        if campaign_language is not None:
+            automatic = CampaignPlayout(self.scheduler,
+                lambda: not self.live.requested and self.live.selected in (AUTO, None),
+                campaign_language)
+        self.playout = Playout(automatic, 18554, fallback_id)
         self.archive = PublicArchive(self.store, self.scheduler, public_url, allowed_origin)
         self.management = make_app(self.store, verify, allowed_origin,
                                    broadcast_info=self.info, editorial=self.editorial,
@@ -44,6 +56,8 @@ class Runtime:
 
     def app(self, env, start):
         path = env.get('PATH_INFO', '')
+        if path == '/api/tv/viewer-heartbeat':
+            return self.viewers.app(env, start)
         if path == '/api/tv/public-archive' or path.startswith('/api/tv/vod/'):
             return self.archive(env, start)
         return self.management(env, start)
