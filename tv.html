@@ -107,4 +107,32 @@ async function refresh(){if(!endpoint||busy||document.hidden)return;busy=true;co
 try{const value=JSON.parse(el("tv-info-config").textContent).endpoint;if(value){const u=new URL(value);if(u.protocol==="https:"&&!u.username&&!u.password&&!u.search&&!u.hash&&u.pathname==="/api/tv/info")endpoint=u.href}}catch{}
 el("language").addEventListener("change",render);render();if(endpoint){refresh();setInterval(()=>{render();refresh()},10000);document.addEventListener("visibilitychange",refresh)}
 })();
+</script><script>
+(()=>{"use strict";
+// In-memory anonymous ID, no persistent tracking. Reports progressing TV playback only.
+const player=document.getElementById("player");
+let endpoint=null;
+try{const configured=JSON.parse(document.getElementById("tv-info-config").textContent).endpoint;if(configured){const u=new URL(configured);if(u.protocol==="https:"&&!u.username&&!u.password&&!u.search&&!u.hash&&u.pathname==="/api/tv/info")endpoint=new URL("/api/tv/viewer-heartbeat",u).href}}catch{}
+if(!endpoint||!window.crypto?.getRandomValues)return;
+let session=null,lastTime=null,lastProgress=0,lastSent=0,busy=false;
+const createId=()=>Array.from(crypto.getRandomValues(new Uint8Array(16)),x=>x.toString(16).padStart(2,"0")).join("");
+async function heartbeat(){
+ const now=Date.now(),position=player.currentTime;
+ if(player.paused||player.ended||player.seeking||player.readyState<2||player.hidden||document.hidden){lastTime=null;return}
+ const progressed=lastTime!==null&&position-lastTime>=1;
+ lastTime=position;
+ if(!progressed)return;
+ if(!session||now-lastProgress>90000)session=createId();
+ lastProgress=now;
+ if(busy||now-lastSent<15000)return;
+ busy=true;lastSent=now;
+ const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),5000);
+ try{await fetch(endpoint,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({session}),credentials:"omit",cache:"no-store",redirect:"error",signal:controller.signal})}catch{}finally{clearTimeout(timer);busy=false}
+}
+player.addEventListener("playing",()=>{lastTime=player.currentTime});
+player.addEventListener("pause",()=>{lastTime=null});
+document.addEventListener("visibilitychange",()=>{lastTime=null});
+window.addEventListener("pagehide",()=>{session=null;lastTime=null;lastProgress=0;lastSent=0});
+setInterval(heartbeat,10000);
+})();
 </script></body></html>
