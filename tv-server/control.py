@@ -24,7 +24,7 @@ def dispatch(store, editorial, scheduler, live, actor, path, method, body):
                     query += ' WHERE owner=?'
                     args = (uid,)
                 rows = db.execute(query + ' ORDER BY asset_id LIMIT 500', args)
-                return {'items': [{**dict(r), 'metadata': json.loads(r['metadata'])} for r in rows]}
+                return {'actor': {'id': uid, 'role': role}, 'items': [{**dict(r), 'metadata': json.loads(r['metadata'])} for r in rows]}
         asset = body.get('asset_id')
         if not isinstance(asset, str) or not re.fullmatch(r'[a-f0-9]{32}', asset):
             raise ValueError('invalid_asset')
