@@ -2,8 +2,12 @@
 import json
 import re
 from contextlib import closing
+from catalog import manage, initialize
 
 ROUTES = {'/api/tv/content': ('GET', 'POST'), '/api/tv/schedule': ('GET', 'POST'), '/api/tv/live': ('POST',)}
+
+
+ROUTES.update({ '/api/tv/'+resource: ('GET',) if resource=='archive' else ('GET','POST') for resource in ('categories','policy','campaigns','archive') })
 
 
 def dispatch(store, editorial, scheduler, live, actor, path, method, body):
@@ -13,6 +17,8 @@ def dispatch(store, editorial, scheduler, live, actor, path, method, body):
         raise PermissionError('forbidden')
     if method not in ROUTES.get(path, ()):
         raise ValueError('invalid_route')
+    if path in ('/api/tv/categories', '/api/tv/policy', '/api/tv/campaigns', '/api/tv/archive'):
+        return manage(store, scheduler, actor, path.rsplit('/',1)[1], method, body)
     if path == '/api/tv/content':
         if editorial is None:
             raise RuntimeError('unavailable')
@@ -29,6 +35,14 @@ def dispatch(store, editorial, scheduler, live, actor, path, method, body):
         if not isinstance(asset, str) or not re.fullmatch(r'[a-f0-9]{32}', asset):
             raise ValueError('invalid_asset')
         action = body.get('action')
+        if action in ('create','edit'):
+            meta = body.get('metadata')
+            if not isinstance(meta,dict):
+                raise ValueError('invalid_metadata')
+            with closing(store.connect()) as db, db:
+                initialize(db)
+                if not db.execute('SELECT 1 FROM tv_categories WHERE id=?',(meta.get('categoryId'),)).fetchone():
+                    raise ValueError('unknown_category')
         if action == 'create':
             rev = editorial.draft(actor, asset, body.get('metadata'))
             return {'asset_id': asset, 'state': 'draft', 'revision': rev}
