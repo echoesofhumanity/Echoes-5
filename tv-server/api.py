@@ -3,6 +3,7 @@ Identity provider and TV role grants are server configuration, never browser inp
 """
 import json
 import re
+import time
 from urllib.request import Request, build_opener, HTTPRedirectHandler
 from urllib.parse import urlsplit
 from urllib.error import HTTPError
@@ -56,7 +57,7 @@ class ExactBody:
         return data
 
 
-def make_app(store, verify, allowed_origin):
+def make_app(store, verify, allowed_origin, broadcast_info=None):
     def app(env, start):
         def reply(status, body):
             data = json.dumps(body).encode('utf-8')
@@ -67,6 +68,17 @@ def make_app(store, verify, allowed_origin):
             return [data]
         if env.get('HTTP_ORIGIN') not in (None, allowed_origin):
             return reply('403 Forbidden', {'error': 'origin_denied'})
+        if env.get('PATH_INFO') == '/api/tv/info':
+            if env.get('REQUEST_METHOD') == 'OPTIONS':
+                return reply('200 OK', {})
+            if env.get('REQUEST_METHOD') != 'GET':
+                return reply('405 Method Not Allowed', {'error': 'method_denied'})
+            if broadcast_info is None:
+                return reply('503 Service Unavailable', {'error': 'broadcast_info_unavailable'})
+            try:
+                return reply('200 OK', broadcast_info.public_snapshot(time.time_ns() // 1000000))
+            except Exception:
+                return reply('503 Service Unavailable', {'error': 'broadcast_info_unavailable'})
         if env.get('PATH_INFO') != '/api/tv/assets':
             return reply('404 Not Found', {'error': 'not_found'})
         method = env.get('REQUEST_METHOD')
