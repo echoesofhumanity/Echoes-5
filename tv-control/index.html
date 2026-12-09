@@ -38,6 +38,22 @@ window.tvPrivateAPI=Object.freeze({configured:()=>!!endpoint&&!!client()?.auth,c
 upload.onclick=async()=>{if(upload.disabled)return;const f=el("media").files[0];if(!f||!f.size||!(/^(video|audio)\//.test(f.type))){msg("uploadState","Geçerli bir medya dosyası seçin. Bu kontrol sunucu doğrulaması değildir.");return}busy=true;buttons();msg("uploadState","Aktarım sürüyor…");try{const a=await call("POST",f);if(!a||a.state!=="quarantined"||!(/^[a-f0-9]{32}$/.test(a.id))||a.size!==f.size||!(/^[a-f0-9]{64}$/.test(a.sha256)))throw Error("unconfirmed");msg("uploadState","Dosya karantinaya alındı. Kimlik: {0}. İçerik bilgileri henüz kaydedilmedi.",a.id);window.dispatchEvent(new CustomEvent("tvAssetUploaded",{detail:{id:a.id}}));uncertain=true}catch(e){if(!["session","denied"].includes(e.message))uncertain=true;error("uploadState",e)}finally{busy=false;buttons()}};
 refresh.onclick=async()=>{if(refresh.disabled)return;busy=true;buttons();el("privateRecords").replaceChildren();try{const data=await call("GET");if(!Array.isArray(data?.assets))throw Error("unconfirmed");for(const a of data.assets){if(!a||!(/^[a-f0-9]{32}$/.test(a.id))||!Number.isSafeInteger(a.size))continue;const li=document.createElement("li");li.dir="ltr";li.textContent=a.id+" · "+a.size+" B";el("privateRecords").append(li)}msg("libraryState","Kayıt sayısı: {0}",data.assets.length);uncertain=false}catch(e){error("libraryState",e)}finally{busy=false;buttons()}};
 if(!endpoint){msg("uploadState","Depolama bağlantısı henüz yapılandırılmadı.");msg("libraryState","Depolama bağlantısı henüz yapılandırılmadı.")}else if(!client()?.auth){msg("uploadState","Mevcut yönetici oturumu gerekli.");msg("libraryState","Mevcut yönetici oturumu gerekli.")}buttons();
+window.addEventListener("tvIdentityReady",buttons);
+async function bootstrapIdentity(){
+ if(!endpoint)return;
+ try{
+  const load=src=>new Promise((resolve,reject)=>{const s=document.createElement("script");s.src=src;s.onload=resolve;s.onerror=reject;document.head.append(s)});
+  if(!client()?.auth){
+   await load("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0");
+   if(typeof window.supabase?.createClient!=="function")throw Error("identity");
+   await load("../assets/js/supabase-config.js");
+  }
+  if(!client()?.auth)throw Error("identity");
+  client().auth.onAuthStateChange(event=>{if(event==="SIGNED_OUT")location.reload()});
+  window.dispatchEvent(new Event("tvIdentityReady"));
+ }catch{msg("uploadState","Mevcut yönetici oturumu gerekli.");msg("libraryState","Mevcut yönetici oturumu gerekli.");buttons()}
+}
+window.addEventListener("load",bootstrapIdentity,{once:true});
 })();
 </script><script>
 (()=>{"use strict";
@@ -85,8 +101,8 @@ el("editDraft").onclick=()=>run("draftServerStatus",()=>{const x=items.find(x=>x
 function transition(action,x){const body={action,asset_id:x.asset_id,revision:x.revision,rights:el("reviewRights").checked,safety:el("reviewSafety").checked,archive:el("reviewArchive").checked,reason:el("reviewReason").value};if(action==="approve"&&(!body.rights||!body.safety)){msg("editorialStatus","Zorunlu alanları doldurun.");return}if(["reject","withdraw"].includes(action)&&!body.reason.trim()){msg("editorialStatus","Zorunlu alanları doldurun.");return}clearReview();run("editorialStatus",()=>api.call("POST","content",body))}
 el("scheduleSave").onclick=()=>run("serverScheduleStatus",()=>{const start=+new Date(el("scheduledStart").value);if(!Number.isSafeInteger(start))throw Error("invalid");return api.call("POST","schedule",{slot_id:crypto.randomUUID(),asset_id:el("scheduledAsset").value,start_ms:start})});
 for(const [id,action] of [["takeLive","start"],["returnAuto","stop"]])el(id).onclick=()=>run("liveServerStatus",()=>api.call("POST","live",{action}),false,"Canlı kaynak geçiş talebi kaydedildi; yayın doğrulanmadı.");
-el("draftAsset").onchange=render;el("scheduledAsset").onchange=render;el("editorialAsset").onchange=()=>{clearReview();render()};el("uiLanguage").addEventListener("change",render);
-window.addEventListener("tvAssetUploaded",e=>{if(idOk(e.detail?.id))run("draftServerStatus",async()=>{},true).then(()=>{el("draftAsset").value=e.detail.id;render()})});
+el("draftAsset").onchange=()=>{const x=items.find(x=>x.asset_id===el("draftAsset").value);if(x?.metadata&&x.owner===actor?.id&&x.state==="draft"){const m=x.metadata;for(const [id,value] of [["name",m.title],["rights",m.rights],["description",m.description],["category",m.categoryId],["kind",m.kind],["lang",m.language],["seriesName",m.seriesId],["season",m.season],["episode",m.episode]])el(id).value=value??"";el("kind").dispatchEvent(new Event("change"))}render()};el("scheduledAsset").onchange=render;el("editorialAsset").onchange=()=>{clearReview();render()};el("uiLanguage").addEventListener("change",render);
+window.addEventListener("tvIdentityReady",render);window.addEventListener("tvAssetUploaded",e=>{if(idOk(e.detail?.id))run("draftServerStatus",async()=>{},true).then(()=>{el("draftAsset").value=e.detail.id;render()})});
 render();
 })();
-</script><script src="catalog-panel.js"></script></body></html>
+</script><script src="catalog-panel.js"></script><script>window.addEventListener("tvIdentityReady",()=>document.getElementById("uiLanguage").dispatchEvent(new Event("change")))</script></body></html>
