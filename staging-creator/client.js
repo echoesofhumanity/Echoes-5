@@ -5,13 +5,14 @@
   if(!/^sb_publishable_[\w-]{10,}$/.test(publishableKey||''))throw Error('Staging publishable anahtarı yapılandırılmadı.');
   let token=null,user=null,expires=0;
   async function request(path,options={},authenticated=true){
-   if(!path.startsWith('/auth/v1/')&&!path.startsWith('/rest/v1/'))throw Error('İzin dışı endpoint');
+   if(!path.startsWith('/auth/v1/')&&!path.startsWith('/rest/v1/')&&!path.startsWith('/storage/v1/object/eoh-stage-creator-synthetic/'))throw Error('İzin dışı endpoint');
    if(authenticated&&(!token||Date.now()>=expires)){token=null;user=null;throw Error('Staging oturumu gerekli veya süresi doldu.');}
    const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),12000);
-   try{const response=await transport(origin+path,{...options,headers:{apikey:publishableKey,Accept:'application/json',...(options.body?{'Content-Type':'application/json'}:{}),...(authenticated?{Authorization:'Bearer '+token}:{})},credentials:'omit',redirect:'error',cache:'no-store',referrerPolicy:'no-referrer',signal:controller.signal});
-    if(response.status===204&&response.ok)return null;
-    let data;try{data=await response.json();}catch{throw Error('Geçersiz sunucu yanıtı');}
-    if(!response.ok){if(response.status===401){token=null;user=null;}const error=Error('Staging isteği reddedildi ('+response.status+'). İşlem sonucu listeden doğrulanmalı.');error.confirmedRejected=response.status>=400&&response.status<500;throw error;}return data;
+   try{const {responseType,...fetchOptions}=options;const response=await transport(origin+path,{...fetchOptions,headers:{apikey:publishableKey,Accept:'application/json',...(options.body?{'Content-Type':'application/json'}:{}),...(authenticated?{Authorization:'Bearer '+token}:{}),...(options.headers||{})},credentials:'omit',redirect:'error',cache:'no-store',referrerPolicy:'no-referrer',signal:controller.signal});
+    if(!response.ok){let detail;try{detail=await response.json();}catch{}if(response.status===401){token=null;user=null;}const error=Error('Staging isteği reddedildi ('+response.status+'). İşlem sonucu listeden doğrulanmalı.');error.status=response.status;error.confirmedRejected=response.status>=400&&response.status<500;error.objectMissing=response.status===404||String(detail?.statusCode)==='404';throw error;}
+    if(response.status===204)return null;
+    if(responseType==='blob')return response.blob();
+    try{return await response.json();}catch{throw Error('Geçersiz sunucu yanıtı');}
    }finally{clearTimeout(timer);}
   }
   async function login(email,password){token=null;user=null;const data=await request('/auth/v1/token?grant_type=password',{method:'POST',body:JSON.stringify({email,password})},false);
@@ -26,7 +27,25 @@
    if(!actions[kind]?.includes(action)||!uuid.test(id)||!uuid.test(requestId)||(action!=='submit'&&(!Number.isInteger(version)||version<1)))throw Error('Geçersiz işlem');
    return request('/rest/v1/rpc/eoh_stage_creator_'+kind,{method:'POST',body:JSON.stringify({p_action:action,p_id:id,p_expected:version,p_request:requestId,p_data:data})});
   }
-  return Object.freeze({login,logout,list,membership,mutate});
+  const mimeExtensions={'text/plain':'txt','application/pdf':'pdf','image/png':'png','image/jpeg':'jpg','image/webp':'webp','audio/mpeg':'mp3','audio/wav':'wav','video/mp4':'mp4','video/webm':'webm'};
+  function validateFile(file){if(!file||typeof file.arrayBuffer!=='function'||!Number.isInteger(file.size)||file.size<1||file.size>10485760||!Object.hasOwn(mimeExtensions,file.type))throw Error('Desteklenen türde, boş olmayan ve en çok 10 MiB dosya gerekli.');}
+  function validateIntent(intent){if(!intent||!uuid.test(intent.id)||!uuid.test(intent.submission_id)||!uuid.test(intent.creator_id)||intent.path!==intent.creator_id+'/'+intent.submission_id+'/'+intent.id||!['reserved','uploaded'].includes(intent.state)||!Object.hasOwn(mimeExtensions,intent.mime_type)||!Number.isInteger(intent.size_bytes)||intent.size_bytes<1||intent.size_bytes>10485760)throw Error('Geçersiz staging dosya kaydı');return intent;}
+  async function files(id){if(!uuid.test(id))throw Error('Geçersiz başvuru');const rows=await request('/rest/v1/eoh_stage_creator_files?select=id,submission_id,creator_id,path,mime_type,size_bytes,state&submission_id=eq.'+id+'&limit=2');if(!Array.isArray(rows)||rows.length>1)throw Error('Geçersiz dosya listesi');return rows.map(validateIntent);}
+  async function reserveFile(row,file,requestId){validateFile(file);const existing=await files(row.id);if(existing.length){const intent=existing[0];if(intent.creator_id!==user?.id||intent.size_bytes!==file.size||intent.mime_type!==file.type)throw Error('Mevcut dosya kaydıyla seçilen dosya uyuşmuyor.');return intent;}
+   await mutate('save','reserve_file',row.id,row.version,requestId,{mime_type:file.type,size_bytes:file.size});const created=await files(row.id);if(created.length!==1)throw Error('Dosya rezervasyonu henüz doğrulanamadı. Aynı başvuruyu yenileyin.');return created[0];}
+  async function downloadFile(intent){validateIntent(intent);const blob=await request('/storage/v1/object/eoh-stage-creator-synthetic/'+intent.path,{method:'GET',responseType:'blob'});if(blob.size!==intent.size_bytes)throw Error('İndirilen dosyanın boyutu kayıtla uyuşmuyor.');return blob;}
+  async function digest(file){return Array.from(new Uint8Array(await root.crypto.subtle.digest('SHA-256',await file.arrayBuffer())),b=>b.toString(16).padStart(2,'0')).join('');}
+  async function uploadAndConfirm(row,intent,file,requestId){validateFile(file);validateIntent(intent);if(!user||intent.creator_id!==user.id||intent.submission_id!==row.id||file.size!==intent.size_bytes||file.type!==intent.mime_type)throw Error('Dosya sahibi veya dosya bilgisi uyuşmuyor.');
+   const expected=await digest(file);let remote;
+   try{remote=await downloadFile(intent);}catch(e){if(!e.objectMissing)throw e;}
+   if(!remote){try{await request('/storage/v1/object/eoh-stage-creator-synthetic/'+intent.path,{method:'POST',body:file,headers:{'Content-Type':file.type,'x-upsert':'false','Cache-Control':'no-store'}});}catch(e){if(e.confirmedRejected&&e.status!==409)throw e;}
+    remote=await downloadFile(intent);
+   }
+   if(await digest(remote)!==expected)throw Error('Sunucudaki dosya farklı. Üzerine yazılmadı; inceleme gerekiyor.');
+   if(intent.state==='uploaded')return {status:'uploaded',verified:true};
+   await mutate('save','confirm_file',row.id,row.version,requestId,{});const confirmed=await files(row.id);if(confirmed[0]?.state!=='uploaded')throw Error('Dosya aktarımı var; kayıt bağlantısı henüz doğrulanamadı.');return {status:'uploaded',verified:true};
+  }
+  return Object.freeze({login,logout,list,membership,mutate,files,reserveFile,downloadFile,uploadAndConfirm,validateFile});
  }
  root.EchoesStagingCreator=Object.freeze({create,project:'ymxpbkviadypsvahrqwt'});
 })(typeof window==='undefined'?globalThis:window);
