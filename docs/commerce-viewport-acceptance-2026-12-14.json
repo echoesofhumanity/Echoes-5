@@ -1,0 +1,392 @@
+{
+  "date": "2026-12-14",
+  "branch": "integration/commerce-v4124",
+  "browser": "Cloud Chrome",
+  "scope": "commerce-v4124 storefront layout only; synthetic demo engine, not the server-backed staging-commerce workflow",
+  "method": "real browser language selection and read-only DOM measurements in CSS-width iframe; no device or Safari emulation",
+  "cases": [
+    {
+      "view": "marketplace",
+      "language": "en",
+      "iframe_width": 390,
+      "content_width": 375,
+      "scroll_width": 375,
+      "direction": "ltr",
+      "product_cards": 5,
+      "result": "passed"
+    },
+    {
+      "view": "marketplace",
+      "language": "tr",
+      "iframe_width": 390,
+      "content_width": 375,
+      "scroll_width": 375,
+      "direction": "ltr",
+      "product_cards": 5,
+      "result": "passed"
+    },
+    {
+      "view": "marketplace",
+      "language": "ru",
+      "iframe_width": 390,
+      "content_width": 375,
+      "scroll_width": 375,
+      "direction": "ltr",
+      "product_cards": 5,
+      "result": "passed"
+    },
+    {
+      "view": "marketplace",
+      "language": "de",
+      "iframe_width": 390,
+      "content_width": 375,
+      "scroll_width": 375,
+      "direction": "ltr",
+      "product_cards": 5,
+      "result": "passed"
+    },
+    {
+      "view": "marketplace",
+      "language": "es",
+      "iframe_width": 390,
+      "content_width": 375,
+      "scroll_width": 375,
+      "direction": "ltr",
+      "product_cards": 5,
+      "result": "passed"
+    },
+    {
+      "view": "marketplace",
+      "language": "fr",
+      "iframe_width": 390,
+      "content_width": 375,
+      "scroll_width": 375,
+      "direction": "ltr",
+      "product_cards": 5,
+      "result": "passed"
+    },
+    {
+      "view": "marketplace",
+      "language": "pt",
+      "iframe_width": 390,
+      "content_width": 375,
+      "scroll_width": 375,
+      "direction": "ltr",
+      "product_cards": 5,
+      "result": "passed"
+    },
+    {
+      "view": "marketplace",
+      "language": "zh",
+      "iframe_width": 390,
+      "content_width": 375,
+      "scroll_width": 375,
+      "direction": "ltr",
+      "product_cards": 5,
+      "result": "passed"
+    },
+    {
+      "view": "marketplace",
+      "language": "ar",
+      "iframe_width": 390,
+      "content_width": 375,
+      "scroll_width": 375,
+      "direction": "rtl",
+      "product_cards": 5,
+      "result": "passed"
+    },
+    {
+      "view": "marketplace",
+      "language": "en",
+      "iframe_width": 1440,
+      "content_width": 1425,
+      "scroll_width": 1425,
+      "direction": "ltr",
+      "product_cards": 5,
+      "result": "passed"
+    },
+    {
+      "view": "marketplace",
+      "language": "tr",
+      "iframe_width": 1440,
+      "content_width": 1425,
+      "scroll_width": 1425,
+      "direction": "ltr",
+      "product_cards": 5,
+      "result": "passed"
+    },
+    {
+      "view": "marketplace",
+      "language": "ru",
+      "iframe_width": 1440,
+      "content_width": 1425,
+      "scroll_width": 1425,
+      "direction": "ltr",
+      "product_cards": 5,
+      "result": "passed"
+    },
+    {
+      "view": "marketplace",
+      "language": "de",
+      "iframe_width": 1440,
+      "content_width": 1425,
+      "scroll_width": 1425,
+      "direction": "ltr",
+      "product_cards": 5,
+      "result": "passed"
+    },
+    {
+      "view": "marketplace",
+      "language": "es",
+      "iframe_width": 1440,
+      "content_width": 1425,
+      "scroll_width": 1425,
+      "direction": "ltr",
+      "product_cards": 5,
+      "result": "passed"
+    },
+    {
+      "view": "marketplace",
+      "language": "fr",
+      "iframe_width": 1440,
+      "content_width": 1425,
+      "scroll_width": 1425,
+      "direction": "ltr",
+      "product_cards": 5,
+      "result": "passed"
+    },
+    {
+      "view": "marketplace",
+      "language": "pt",
+      "iframe_width": 1440,
+      "content_width": 1425,
+      "scroll_width": 1425,
+      "direction": "ltr",
+      "product_cards": 5,
+      "result": "passed"
+    },
+    {
+      "view": "marketplace",
+      "language": "zh",
+      "iframe_width": 1440,
+      "content_width": 1425,
+      "scroll_width": 1425,
+      "direction": "ltr",
+      "product_cards": 5,
+      "result": "passed"
+    },
+    {
+      "view": "marketplace",
+      "language": "ar",
+      "iframe_width": 1440,
+      "content_width": 1425,
+      "scroll_width": 1425,
+      "direction": "rtl",
+      "product_cards": 5,
+      "result": "passed"
+    },
+    {
+      "view": "merchandise",
+      "language": "en",
+      "iframe_width": 390,
+      "content_width": 375,
+      "scroll_width": 375,
+      "direction": "ltr",
+      "product_cards": 4,
+      "result": "passed"
+    },
+    {
+      "view": "merchandise",
+      "language": "tr",
+      "iframe_width": 390,
+      "content_width": 375,
+      "scroll_width": 375,
+      "direction": "ltr",
+      "product_cards": 4,
+      "result": "passed"
+    },
+    {
+      "view": "merchandise",
+      "language": "ru",
+      "iframe_width": 390,
+      "content_width": 375,
+      "scroll_width": 375,
+      "direction": "ltr",
+      "product_cards": 4,
+      "result": "passed"
+    },
+    {
+      "view": "merchandise",
+      "language": "de",
+      "iframe_width": 390,
+      "content_width": 375,
+      "scroll_width": 375,
+      "direction": "ltr",
+      "product_cards": 4,
+      "result": "passed"
+    },
+    {
+      "view": "merchandise",
+      "language": "es",
+      "iframe_width": 390,
+      "content_width": 375,
+      "scroll_width": 375,
+      "direction": "ltr",
+      "product_cards": 4,
+      "result": "passed"
+    },
+    {
+      "view": "merchandise",
+      "language": "fr",
+      "iframe_width": 390,
+      "content_width": 375,
+      "scroll_width": 375,
+      "direction": "ltr",
+      "product_cards": 4,
+      "result": "passed"
+    },
+    {
+      "view": "merchandise",
+      "language": "pt",
+      "iframe_width": 390,
+      "content_width": 375,
+      "scroll_width": 375,
+      "direction": "ltr",
+      "product_cards": 4,
+      "result": "passed"
+    },
+    {
+      "view": "merchandise",
+      "language": "zh",
+      "iframe_width": 390,
+      "content_width": 375,
+      "scroll_width": 375,
+      "direction": "ltr",
+      "product_cards": 4,
+      "result": "passed"
+    },
+    {
+      "view": "merchandise",
+      "language": "ar",
+      "iframe_width": 390,
+      "content_width": 375,
+      "scroll_width": 375,
+      "direction": "rtl",
+      "product_cards": 4,
+      "result": "passed"
+    },
+    {
+      "view": "merchandise",
+      "language": "en",
+      "iframe_width": 1440,
+      "content_width": 1425,
+      "scroll_width": 1425,
+      "direction": "ltr",
+      "product_cards": 4,
+      "result": "passed"
+    },
+    {
+      "view": "merchandise",
+      "language": "tr",
+      "iframe_width": 1440,
+      "content_width": 1425,
+      "scroll_width": 1425,
+      "direction": "ltr",
+      "product_cards": 4,
+      "result": "passed"
+    },
+    {
+      "view": "merchandise",
+      "language": "ru",
+      "iframe_width": 1440,
+      "content_width": 1425,
+      "scroll_width": 1425,
+      "direction": "ltr",
+      "product_cards": 4,
+      "result": "passed"
+    },
+    {
+      "view": "merchandise",
+      "language": "de",
+      "iframe_width": 1440,
+      "content_width": 1425,
+      "scroll_width": 1425,
+      "direction": "ltr",
+      "product_cards": 4,
+      "result": "passed"
+    },
+    {
+      "view": "merchandise",
+      "language": "es",
+      "iframe_width": 1440,
+      "content_width": 1425,
+      "scroll_width": 1425,
+      "direction": "ltr",
+      "product_cards": 4,
+      "result": "passed"
+    },
+    {
+      "view": "merchandise",
+      "language": "fr",
+      "iframe_width": 1440,
+      "content_width": 1425,
+      "scroll_width": 1425,
+      "direction": "ltr",
+      "product_cards": 4,
+      "result": "passed"
+    },
+    {
+      "view": "merchandise",
+      "language": "pt",
+      "iframe_width": 1440,
+      "content_width": 1425,
+      "scroll_width": 1425,
+      "direction": "ltr",
+      "product_cards": 4,
+      "result": "passed"
+    },
+    {
+      "view": "merchandise",
+      "language": "zh",
+      "iframe_width": 1440,
+      "content_width": 1425,
+      "scroll_width": 1425,
+      "direction": "ltr",
+      "product_cards": 4,
+      "result": "passed"
+    },
+    {
+      "view": "merchandise",
+      "language": "ar",
+      "iframe_width": 1440,
+      "content_width": 1425,
+      "scroll_width": 1425,
+      "direction": "rtl",
+      "product_cards": 4,
+      "result": "passed"
+    }
+  ],
+  "arabic_mobile_dialog": {
+    "width": 320,
+    "scroll_width": 320,
+    "height": 715,
+    "scroll_height": 968,
+    "close_button": "passed"
+  },
+  "bug_fixed": "Unpublished digital detail button now matches card availability; server-side staging commerce unchanged",
+  "fix_browser_checks": {
+    "unavailable_living_blueprint": "disabled with Arabic unavailable message",
+    "permitted_demo_digital_pdf": "button stays enabled"
+  },
+  "local_regression": {
+    "passed": 129,
+    "failed": 0
+  },
+  "not_verified": [
+    "physical Android/iPhone",
+    "Safari/WebKit",
+    "editorial quality of every translated string",
+    "nine-language server-backed commerce forms; current synthetic staging UI is Turkish",
+    "production publication or Main integration"
+  ]
+}

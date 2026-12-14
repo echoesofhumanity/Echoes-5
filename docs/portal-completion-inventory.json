@@ -2244,5 +2244,36 @@
     "stock_competition_order": "77fc5ea1-370e-474f-b18f-ab7400f3eb31",
     "stock_competition_status": "cancelled_v2",
     "sql_proxy_lockdown_regression": "passed_rollback"
+  },
+  "commerce_viewport_checkpoint_2026_12_14": {
+    "date": "2026-12-14",
+    "branch": "integration/commerce-v4124",
+    "browser": "Cloud Chrome",
+    "scope": "commerce-v4124 storefront layout only; synthetic demo engine, not the server-backed staging-commerce workflow",
+    "method": "real browser language selection and read-only DOM measurements in CSS-width iframe; no device or Safari emulation",
+    "arabic_mobile_dialog": {
+      "width": 320,
+      "scroll_width": 320,
+      "height": 715,
+      "scroll_height": 968,
+      "close_button": "passed"
+    },
+    "bug_fixed": "Unpublished digital detail button now matches card availability; server-side staging commerce unchanged",
+    "fix_browser_checks": {
+      "unavailable_living_blueprint": "disabled with Arabic unavailable message",
+      "permitted_demo_digital_pdf": "button stays enabled"
+    },
+    "local_regression": {
+      "passed": 129,
+      "failed": 0
+    },
+    "not_verified": [
+      "physical Android/iPhone",
+      "Safari/WebKit",
+      "editorial quality of every translated string",
+      "nine-language server-backed commerce forms; current synthetic staging UI is Turkish",
+      "production publication or Main integration"
+    ],
+    "layout_cases_passed": 36
   }
 }
