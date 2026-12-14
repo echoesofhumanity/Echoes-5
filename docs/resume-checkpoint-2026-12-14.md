@@ -1,5 +1,19 @@
 # Şifreden bağımsız devam kaydı — 14 Aralık 2026
 
+## Güncel devam noktası — gerçek dosya kabulünden sonra
+
+Bu bölüm aşağıdaki önceki kontrol noktasının yerini alır; eski maddeler tarihsel kanıt olarak korunmuştur.
+
+- Gerçek üretici hesabıyla iki sentetik TXT yükleme, özel indirme, yükleme yanıtı kaybından toparlanma ve dosya onayının tekrar denenmesi tamamlandı. Ayrıntılar: `creator-real-file-acceptance-2026-12-14.md`.
+- İki başvuru silinmeden archived v2 durumunda; iki özel nesne ve olay geçmişi korundu. Aşağıdaki “0 dosya / 0 nesne” bilgisi bu testlerden önceki duruma aittir.
+- Bağımsız editörün gerçek oturumuyla dosya indirmesi ve giriş yapmış yetkisiz rolün gerçek HTTP reddi hâlâ doğrulanmadı. SQL rol kontrolleri bunların yerine sayılmaz.
+- Son erişim incelemesi: `sites-preview status` sonucu stopped. Önceki yeniden başlatma kalıcı erişim sağlamadı; mevcut tarayıcı URL politikası da kontrolü engelledi. Aynı önizleme tekrar tekrar başlatılarak kullanıcıdan yeniden şifre istenmeyecek. Somut altyapı düzelmesi olmadan tarayıcı kabulü yeniden denenmeyecek.
+- Kalıcı özel Sites yayını metadata kontrolünde active; mevcut özel erişim politikası değişmedi. Bu, Google/ChatGPT giriş kapısının aşıldığı veya sayfanın gerçek tarayıcıda doğrulandığı anlamına gelmez.
+- Uygulama kodu bu devam turunda değişmedi; 92 yerel kontrol önceki koşunun sonucudur, yeniden çalıştırılmış gösterilmez. Fiziksel cihaz/Safari kabulü ve portalın bütünü açık kalır.
+- Main, üretim verileri, Oracle, Admin V3, yedekler ve güvenlik ayarları değiştirilmedi. Main entegrasyonu için ayrıca açık onay beklenir.
+
+## Önceki kontrol noktası (dosya testlerinden önce)
+
 Yalnız integration/commerce-v4124 ve izole staging kapsamında çalışıldı. Main, ana Supabase projesi, Oracle, Admin V3, mevcut yedekler, gerçek kullanıcı kayıtları ve güvenlik ayarları değiştirilmedi. Yeni giriş/şifre talebi veya özel test bağlantısını herkese açma işlemi yapılmadı.
 
 ## Güncel kanıt
