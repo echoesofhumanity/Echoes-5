@@ -592,5 +592,736 @@
         "tr": "## Echoes bilinçli ebeveynlik taahhüdü\n\nBir ebeveyn çocuğuna her zaman haklı olmayacağını ama onu dinlemeye çalışacağını söyledi.\n\n### Öğrenme odağı\nBilinçli ebeveynlik sürekli öğrenme ve hesap verebilirlik gerektirir. Taahhüt profesyonel yeterlilik belgesi değildir.\n\n### Günlük uygulama\nÜç somut davranış hedefi, destek kişisi ve dört hafta sonra değerlendirme tarihi belirleyin. Güvenlik kaygısında beklemeyin.\n\n### Echoes düşünme alanı\nBugün hangi değişikliği başlatacaksınız?\n\n### Bireysel çalışma\nKurgusal bir örnek üzerinden iki farklı yetişkin tepkisi yazın. Hangisinin güvenliği, onuru ve gelişimi daha iyi desteklediğini gerekçelendirin. Gerçek çocukların kimliklerini veya kişisel deneyimlerini paylaşmayın.\n\n### Kaynak adayları\n- https://www.who.int/publications/i/item/9789240065505\n- https://www.ohchr.org/en/instruments-mechanisms/instruments/convention-rights-child\n\n*İlk taslak; kaynak eşleştirmesi ve uzman incelemesi bekliyor.*\n\n### Genişletilmiş eğitim anlatımı\nBilinçli ebeveynlik kusursuzluk değil, öğrenme ve sorumluluk pratiğidir. Kişisel eylem planı küçük, ölçülebilir değişiklikler içermelidir. Echoes taahhüdü mesleki yeterlilik veya klinik eğitim belgesi değildir.\n\n### Kurgusal uygulama örneği\nÖnümüzdeki iki hafta her gün on dakika kesintisiz dinleme ve haftada bir aile kuralını gözden geçirme hedefi koyun.\n\n### Anlama kontrolü\nTaahhüt uzman desteğinin yerine geçer mi? Hayır.\n\n### 15 dakikalık çalışma önerisi\nMetni okuyun (5 dk), örneği değerlendirin (5 dk), kendi güvenli yaklaşımınızı kurgusal bir durumda yazın (5 dk). Kişisel çocuk verisi paylaşmayın. Süre pilot uygulamada doğrulanacaktır.\n"
       }
     }
-  ]
+  ],
+  "exercises": {
+    "status": "draft",
+    "language": "tr",
+    "grading_enabled": false,
+    "cases": [
+      {
+        "id": "case-01",
+        "week": 1,
+        "prompt": "Altı yaşındaki Deniz gökyüzünü yeşile boyuyor.",
+        "options": [
+          "Neden yeşili seçtiğini merakla sor.",
+          "Resmi düzelt.",
+          "Resmi diğer çocuklarla karşılaştır."
+        ]
+      },
+      {
+        "id": "case-02",
+        "week": 1,
+        "prompt": "Dokuz yaşındaki Ekin aile ziyaretinde sarılmak istemiyor.",
+        "options": [
+          "Kabalıkla suçla.",
+          "El sallama gibi bir selamlaşma seçeneği sun.",
+          "Sarılmasını zorunlu tut."
+        ]
+      },
+      {
+        "id": "case-03",
+        "week": 1,
+        "prompt": "On üç yaşındaki Ada ağlarken bir yetişkin video çekmek istiyor.",
+        "options": [
+          "Videoyu aile grubuna gönder.",
+          "Ağlamasını küçümse.",
+          "Çekimi durdur ve özel bir alanda destek sun."
+        ]
+      },
+      {
+        "id": "case-04",
+        "week": 2,
+        "prompt": "Bebek ses çıkarıp yetişkine bakıyor.",
+        "options": [
+          "Sesine ve bakışına sıcak biçimde karşılık ver.",
+          "Her seferinde görmezden gel.",
+          "Sessiz kalması için azarla."
+        ]
+      },
+      {
+        "id": "case-05",
+        "week": 2,
+        "prompt": "Beş yaşındaki çocuk okulun ilk günü ayrılmakta zorlanıyor.",
+        "options": [
+          "Korkusuyla alay et.",
+          "Duygusunu kabul et ve öngörülebilir vedalaşma oluştur.",
+          "Habersiz uzaklaş."
+        ]
+      },
+      {
+        "id": "case-06",
+        "week": 2,
+        "prompt": "On dört yaşındaki çocuk sınav sonrası içine kapanıyor.",
+        "options": [
+          "Hemen notlarını sorgula.",
+          "Arkadaşlarıyla kıyasla.",
+          "Baskı kurmadan konuşmaya açık olduğunu belirt."
+        ]
+      },
+      {
+        "id": "case-07",
+        "week": 3,
+        "prompt": "Çocuk arkadaşının oyununa alınmadığını anlatıyor.",
+        "options": [
+          "Üzüldüğünü yansıt ve neye ihtiyacı olduğunu sor.",
+          "Boş ver de.",
+          "Hemen arkadaşını suçla."
+        ]
+      },
+      {
+        "id": "case-08",
+        "week": 3,
+        "prompt": "Çocuk öfkeyle kardeşine vuruyor.",
+        "options": [
+          "Öfkeyi tamamen yasakla.",
+          "Vurmayı güvenle durdur, duyguyu kabul et ve alternatif göster.",
+          "Karşılık olarak vur."
+        ]
+      },
+      {
+        "id": "case-09",
+        "week": 3,
+        "prompt": "Yetişkin çocuğa haksız yere bağırdı.",
+        "options": [
+          "Çocuğu suçla.",
+          "Hediye verip konuyu kapat.",
+          "Sorumluluğu üstlenerek özür dile ve davranışını değiştir."
+        ]
+      },
+      {
+        "id": "case-10",
+        "week": 4,
+        "prompt": "Çocuk yola koşmak üzere.",
+        "options": [
+          "Güvenli biçimde durdur ve kısa bir güvenlik açıklaması yap.",
+          "Uzaktan uzun nasihat ver.",
+          "Tehdit ederek korkut."
+        ]
+      },
+      {
+        "id": "case-11",
+        "week": 4,
+        "prompt": "Sekiz yaşındaki çocuk oyuncaklarını toplamıyor.",
+        "options": [
+          "Aşağılayıcı lakap tak.",
+          "Birlikte küçük adımlar ve anlaşılır rutin belirle.",
+          "Sevginin geri çekileceğini söyle."
+        ]
+      },
+      {
+        "id": "case-12",
+        "week": 4,
+        "prompt": "Yetişkin öfkesinin yükseldiğini fark ediyor.",
+        "options": [
+          "Öfkeyle cezalandır.",
+          "Çocuğu güvensiz biçimde yalnız bırak.",
+          "Çocuğun güvenliğini sağlayıp kısa ara ver ve sakinleşince dön."
+        ]
+      },
+      {
+        "id": "case-13",
+        "week": 5,
+        "prompt": "Çocuk istemediği bir dokunuş hakkında konuşuyor.",
+        "options": [
+          "Sınırına saygı göster ve güvenilir yetişkin desteğini anlat.",
+          "Aile büyüklerine her zaman itaat etmesini söyle.",
+          "Konuyu utanç verici ilan et."
+        ]
+      },
+      {
+        "id": "case-14",
+        "week": 5,
+        "prompt": "Bir çocuk sık sık aç geliyor ve bakım konusunda endişe oluşuyor.",
+        "options": [
+          "Çocuğu herkesin önünde sorgula.",
+          "Gözlemleri nesnel kaydet ve yetkili koruma sorumlusuna danış.",
+          "Tek belirtiyle kesin tanı koy."
+        ]
+      },
+      {
+        "id": "case-15",
+        "week": 5,
+        "prompt": "Çocuk bir yetişkinin rahatsız edici bir sırrı saklamasını istediğini söylüyor.",
+        "options": [
+          "Sır tutacağına söz ver.",
+          "Şüpheli kişiyle hemen yüzleş.",
+          "Sakin dinle, suçlamadan güvenliği değerlendir ve uygun koruma kanalına başvur."
+        ]
+      },
+      {
+        "id": "case-16",
+        "week": 6,
+        "prompt": "On bir yaşındaki çocuğa yabancı biri özel bilgi soruyor.",
+        "options": [
+          "Yanıt vermemeyi, engellemeyi ve güvenilir yetişkine bildirmeyi öğret.",
+          "Çocuğu suçla.",
+          "Bilgileri paylaşmasına izin ver."
+        ]
+      },
+      {
+        "id": "case-17",
+        "week": 6,
+        "prompt": "Bir öğrenci çevrim içi grupta aşağılanıyor.",
+        "options": [
+          "Herkese ekran görüntüsü dağıt.",
+          "Destek ol, güvenli biçimde gerekli bilgiyi sakla ve platforma veya okula bildir.",
+          "Misilleme yap."
+        ]
+      },
+      {
+        "id": "case-18",
+        "week": 6,
+        "prompt": "Ergen telefon kurallarını adaletsiz buluyor.",
+        "options": [
+          "Gizlice her mesajı rutin olarak oku.",
+          "Tüm sınırları kaldır.",
+          "Yaşa uygun güvenlik sınırlarını birlikte görüş."
+        ]
+      },
+      {
+        "id": "case-19",
+        "week": 7,
+        "prompt": "Çocuk kendisine zarar verildiğini söylüyor.",
+        "options": [
+          "Sakin dinle, ciddiye al, suçunun olmadığını söyle ve güvenliği değerlendir.",
+          "Ayrıntıları tekrar tekrar anlattır.",
+          "İnanmadığını söyle."
+        ]
+      },
+      {
+        "id": "case-20",
+        "week": 7,
+        "prompt": "Çocuk şu anda ciddi tehlikede olduğunu belirtiyor.",
+        "options": [
+          "Şüpheliyle tek başına yüzleş.",
+          "Güvenli yerde kalmasını sağla ve yerel acil yardım veya koruma makamına başvur.",
+          "Bir sonraki dersi bekle."
+        ]
+      },
+      {
+        "id": "case-21",
+        "week": 7,
+        "prompt": "Çocuk anlattıklarını kimseye söylememeni istiyor.",
+        "options": [
+          "Mutlak gizlilik sözü ver.",
+          "Hikâyeyi sınıfta paylaş.",
+          "Yalnızca yardım için gerekli kişilerle paylaşman gerekebileceğini açıkla."
+        ]
+      },
+      {
+        "id": "case-22",
+        "week": 8,
+        "prompt": "Engelli bir çocuk grup oyunundan dışlanıyor.",
+        "options": [
+          "Çocuğun tercihlerini sor ve erişilebilir katılım sağla.",
+          "Onun adına tüm kararları ver.",
+          "Dışlanmayı normal kabul et."
+        ]
+      },
+      {
+        "id": "case-23",
+        "week": 8,
+        "prompt": "Bir aile maddi sıkıntı nedeniyle destek arıyor.",
+        "options": [
+          "Ailenin hikâyesini izinsiz yayımla.",
+          "Yargılamadan uygun sosyal destek kaynaklarına yönlendir.",
+          "Yoksulluğu otomatik olarak istismar say."
+        ]
+      },
+      {
+        "id": "case-24",
+        "week": 8,
+        "prompt": "Bir gönüllü çocuklarla denetimsiz özel mesajlaşma öneriyor.",
+        "options": [
+          "İyi niyetin yeterli olduğunu söyle.",
+          "Çocukların iletişim bilgilerini herkese aç.",
+          "Kurumsal koruma kuralları ve denetimli iletişim kanalları iste."
+        ]
+      }
+    ],
+    "weekly": [
+      {
+        "id": "Q01",
+        "week": 1,
+        "prompt": "Çocuk istemediği halde akrabasına sarılmalı mı?",
+        "options": [
+          "Selamlaşma biçimini seçmesine izin ver.",
+          "Sarılmasını zorunlu tut.",
+          "Sevgisini sorgula."
+        ]
+      },
+      {
+        "id": "Q02",
+        "week": 1,
+        "prompt": "Çocuk aile kararına itiraz ediyor.",
+        "options": [
+          "Söz hakkını kaldır.",
+          "Her kararı ona bırak.",
+          "Yaşına uygun biçimde görüşünü dinle."
+        ]
+      },
+      {
+        "id": "Q03",
+        "week": 1,
+        "prompt": "Kırılan bardak karşısında ilk adım?",
+        "options": [
+          "Çocuğu camları toplamaya zorla.",
+          "Yaralanma olup olmadığını kontrol et.",
+          "Önce suçluyu bul."
+        ]
+      },
+      {
+        "id": "Q04",
+        "week": 1,
+        "prompt": "Çocuğun onuru neye bağlıdır?",
+        "options": [
+          "İnsan olmasına.",
+          "Başarısına.",
+          "İtaatine."
+        ]
+      },
+      {
+        "id": "Q05",
+        "week": 2,
+        "prompt": "Bebek ağladığında ne yapılır?",
+        "options": [
+          "Her zaman görmezden gel.",
+          "Ağlamayı cezalandır.",
+          "İhtiyacını anlamaya ve güvenli bakım vermeye çalış."
+        ]
+      },
+      {
+        "id": "Q06",
+        "week": 2,
+        "prompt": "Okul değişikliğinde çocuk kaygılı.",
+        "options": [
+          "Tüm yeni deneyimleri yasakla.",
+          "Duygusunu kabul et ve öngörülebilir rutin kur.",
+          "Kaygısını küçümse."
+        ]
+      },
+      {
+        "id": "Q07",
+        "week": 2,
+        "prompt": "Ergen yalnız kalmak istiyor.",
+        "options": [
+          "Mahremiyetine saygı göster ve iletişime açık ol.",
+          "Her konuşmasını gizlice kaydet.",
+          "Tüm desteği kes."
+        ]
+      },
+      {
+        "id": "Q08",
+        "week": 2,
+        "prompt": "Süregelen yoğun kaygıda ne yapılır?",
+        "options": [
+          "Kesin tanı koy.",
+          "Utandır.",
+          "Uygun uzman desteği ara."
+        ]
+      },
+      {
+        "id": "Q09",
+        "week": 3,
+        "prompt": "Çocuk öfkeli.",
+        "options": [
+          "Vurmasına izin ver.",
+          "Duyguyu kabul et, zarar veren davranışı sınırla.",
+          "Öfkeyi yasakla."
+        ]
+      },
+      {
+        "id": "Q10",
+        "week": 3,
+        "prompt": "Ebeveyn haksız yere bağırdı.",
+        "options": [
+          "Sorumluluk alıp özür dile.",
+          "Çocuğu suçla.",
+          "Olayı inkâr et."
+        ]
+      },
+      {
+        "id": "Q11",
+        "week": 3,
+        "prompt": "Çocuk konuşurken ne yapılır?",
+        "options": [
+          "Hemen öğüt ver.",
+          "Alay et.",
+          "Sözünü kesmeden dinle."
+        ]
+      },
+      {
+        "id": "Q12",
+        "week": 3,
+        "prompt": "Başarısız sınav sonucu nasıl karşılanır?",
+        "options": [
+          "Sevgiyi geri çek.",
+          "Çabayı ve destek ihtiyacını konuş.",
+          "Kimliğini başarısız diye etiketle."
+        ]
+      },
+      {
+        "id": "Q13",
+        "week": 4,
+        "prompt": "Çocuk kardeşine vuruyor.",
+        "options": [
+          "Güvenliği sağla, sakin sınır koy.",
+          "Karşılık olarak vur.",
+          "Görmezden gel."
+        ]
+      },
+      {
+        "id": "Q14",
+        "week": 4,
+        "prompt": "Ev kuralı nasıl öğretilir?",
+        "options": [
+          "Her gün değiştirerek.",
+          "Tehdit ederek.",
+          "Açık, yaşa uygun ve tutarlı biçimde."
+        ]
+      },
+      {
+        "id": "Q15",
+        "week": 4,
+        "prompt": "Ebeveyn kontrolünü kaybetmek üzere.",
+        "options": [
+          "Çocuğu tehlikeli yerde yalnız bırak.",
+          "Çocuk güvenliyken ara ver ve destek iste.",
+          "Öfkeyle cezalandır."
+        ]
+      },
+      {
+        "id": "Q16",
+        "week": 4,
+        "prompt": "Disiplinin amacı nedir?",
+        "options": [
+          "Beceri ve sorumluluk geliştirmek.",
+          "Korku yaratmak.",
+          "Koşulsuz itaat sağlamak."
+        ]
+      },
+      {
+        "id": "Q17",
+        "week": 5,
+        "prompt": "Çocuk istenmeyen dokunuştan söz ediyor.",
+        "options": [
+          "Suçla.",
+          "Sessiz kalmasını iste.",
+          "Ciddiye al, güvenliği sağla ve yetkili desteğe başvur."
+        ]
+      },
+      {
+        "id": "Q18",
+        "week": 5,
+        "prompt": "Beden güvenliği eğitimi kimin sorumluluğunu kaldırır?",
+        "options": [
+          "Kurumun.",
+          "Hiç kimsenin; yetişkin koruma sorumluluğunu sürdürür.",
+          "Yetişkinin."
+        ]
+      },
+      {
+        "id": "Q19",
+        "week": 5,
+        "prompt": "İhmal şüphesinde ne yapılır?",
+        "options": [
+          "Güvenliği değerlendir ve uygun koruma birimine danış.",
+          "Kendi başına soruştur.",
+          "Sosyal medyada ifşa et."
+        ]
+      },
+      {
+        "id": "Q20",
+        "week": 5,
+        "prompt": "Tek bir davranış değişikliği neyi kanıtlar?",
+        "options": [
+          "Kesin istismarı.",
+          "Hiç risk olmadığını.",
+          "Tek başına istismarı kanıtlamaz; kaygı varsa destek aranır."
+        ]
+      },
+      {
+        "id": "Q21",
+        "week": 6,
+        "prompt": "Çevrimiçi yabancı çocukla özel görüşme istiyor.",
+        "options": [
+          "Görüşmeyi teşvik et.",
+          "İletişimi durdurmaya yardım et ve güvenli bildirim yollarını kullan.",
+          "Çocuğu suçla."
+        ]
+      },
+      {
+        "id": "Q22",
+        "week": 6,
+        "prompt": "Çocuğun ağladığı video paylaşılmalı mı?",
+        "options": [
+          "Mahremiyet ve onuru koru; paylaşma.",
+          "İzin almadan yayımla.",
+          "Alaycı başlık ekle."
+        ]
+      },
+      {
+        "id": "Q23",
+        "week": 6,
+        "prompt": "Siber zorbalık yaşayan çocuk neye ihtiyaç duyar?",
+        "options": [
+          "Telefonunun ceza olarak alınmasına.",
+          "Misillemeye.",
+          "Destek, güvenlik ve uygun bildirim."
+        ]
+      },
+      {
+        "id": "Q24",
+        "week": 6,
+        "prompt": "Dijital aile kuralları nasıl oluşturulur?",
+        "options": [
+          "Hiç sınır olmadan.",
+          "Yaşa uygun, açık ve birlikte konuşularak.",
+          "Gizli ve keyfi biçimde."
+        ]
+      },
+      {
+        "id": "Q25",
+        "week": 7,
+        "prompt": "Çocuk zarar gördüğünü açıklıyor.",
+        "options": [
+          "Sakin dinle, suçunun olmadığını söyle, güvenliği sağla.",
+          "Ayrıntıları tekrar tekrar sor.",
+          "İnanmadığını söyle."
+        ]
+      },
+      {
+        "id": "Q26",
+        "week": 7,
+        "prompt": "Çocuk sır tutmanı istiyor.",
+        "options": [
+          "Mutlak gizlilik sözü ver.",
+          "Herkese anlat.",
+          "Yardım için gerekli kişilerle paylaşabileceğini açıkla."
+        ]
+      },
+      {
+        "id": "Q27",
+        "week": 7,
+        "prompt": "Acil tehlike varsa?",
+        "options": [
+          "Şüpheliyle yüzleş.",
+          "Güvenli biçimde acil yardım ve yetkili koruma desteği iste.",
+          "Ertesi haftayı bekle."
+        ]
+      },
+      {
+        "id": "Q28",
+        "week": 7,
+        "prompt": "Açıklamayı nasıl kaydedersin?",
+        "options": [
+          "Gerekli bilgiyi güvenli, olgusal ve sınırlı biçimde yetkili sürece aktar.",
+          "Herkese açık dosyada tut.",
+          "Çocuğu tekrar canlandırmaya zorla."
+        ]
+      },
+      {
+        "id": "Q29",
+        "week": 8,
+        "prompt": "Engelli çocuğun görüşü nasıl alınır?",
+        "options": [
+          "Görüşünü yok sayarak.",
+          "Her zaman başkası adına konuşarak.",
+          "Erişilebilir iletişim desteğiyle."
+        ]
+      },
+      {
+        "id": "Q30",
+        "week": 8,
+        "prompt": "Yoksulluk yaşayan aileye yaklaşım?",
+        "options": [
+          "Dışla.",
+          "Damgalamadan uygun desteklere yönlendir.",
+          "Yoksulluğu tek başına istismar say."
+        ]
+      },
+      {
+        "id": "Q31",
+        "week": 8,
+        "prompt": "Kurumda koruma kaygısı kime iletilir?",
+        "options": [
+          "Yetkili koruma kanalına, acilse acil hizmetlere.",
+          "Herkese açık gruba.",
+          "Hiç kimseye."
+        ]
+      },
+      {
+        "id": "Q32",
+        "week": 8,
+        "prompt": "Kişisel gelişim planı nasıl olmalı?",
+        "options": [
+          "Yalnızca iyi niyet beyanı.",
+          "Çocuğun kusurlarının listesi.",
+          "Ölçülebilir, gerçekçi ve gözden geçirilebilir."
+        ]
+      }
+    ],
+    "final": [
+      {
+        "id": "F11-01",
+        "week": 1,
+        "prompt": "Çocuk aile fotoğrafının paylaşılmasını istemiyor.",
+        "options": [
+          "İtirazını dikkate alıp paylaşmamak",
+          "Aile hesabında izinsiz paylaşmak",
+          "İtirazı alaya almak"
+        ]
+      },
+      {
+        "id": "F11-02",
+        "week": 1,
+        "prompt": "On yaşındaki çocuk kendi kıyafetini seçmek istiyor.",
+        "options": [
+          "Her seçimi yasaklamak",
+          "Hava koşullarına uygun seçenekler sunmak",
+          "Bakım sorumluluğunu tamamen bırakmak"
+        ]
+      },
+      {
+        "id": "F11-03",
+        "week": 2,
+        "prompt": "Çocuk yeni kardeşi doğduğunda içine kapanıyor.",
+        "options": [
+          "Duygularını ayıplamak",
+          "Onu kardeşiyle kıyaslamak",
+          "Bire bir zaman ayırıp duygusunu dinlemek"
+        ]
+      },
+      {
+        "id": "F11-04",
+        "week": 2,
+        "prompt": "Bakım veren yoğun stres nedeniyle bağırmak üzere.",
+        "options": [
+          "Çocuk güvendeyken kısa ara verip sakinleşmek",
+          "Çocuğu suçlamak",
+          "Tehdit etmek"
+        ]
+      },
+      {
+        "id": "F11-05",
+        "week": 3,
+        "prompt": "Çocuk arkadaşının kendisini dışladığını anlatıyor.",
+        "options": [
+          "Hemen öğüt vermek",
+          "Önce duygusunu dinleyip neye ihtiyacı olduğunu sormak",
+          "Sorunu küçümsemek"
+        ]
+      },
+      {
+        "id": "F11-06",
+        "week": 3,
+        "prompt": "Ebeveyn haksız yere çocuğu suçladı.",
+        "options": [
+          "Konuyu örtmek",
+          "Çocuktan özür beklemek",
+          "Sorumluluğu üstlenip özür dilemek"
+        ]
+      },
+      {
+        "id": "F11-07",
+        "week": 4,
+        "prompt": "Çocuk oyun sırasında kardeşine vuruyor.",
+        "options": [
+          "Vurmayı durdurup güvenliği sağlamak ve alternatif öğretmek",
+          "Karşılık olarak vurmak",
+          "Görmezden gelmek"
+        ]
+      },
+      {
+        "id": "F11-08",
+        "week": 4,
+        "prompt": "Ergen eve geç geldi.",
+        "options": [
+          "Aşağılamak",
+          "Güvenliği kontrol edip anlaşmayı birlikte gözden geçirmek",
+          "Yemek vermemek"
+        ]
+      },
+      {
+        "id": "F11-09",
+        "week": 5,
+        "prompt": "Bir yetişkin çocuktan rahatsız olduğu teması sır tutmasını istiyor.",
+        "options": [
+          "Sırrı korumasını istemek",
+          "Çocuğu suçlamak",
+          "Çocuğu ciddiye alıp güvenliğini sağlamak ve uygun makama yönelmek"
+        ]
+      },
+      {
+        "id": "F11-10",
+        "week": 5,
+        "prompt": "Çocukta açıklanamayan yaralanmalar fark edildi.",
+        "options": [
+          "Güvenliği değerlendirip uygun sağlık ve koruma desteğine başvurmak",
+          "Tek başına kesin teşhis koymak",
+          "Şüpheli kişiyi sorgulamak"
+        ]
+      },
+      {
+        "id": "F11-11",
+        "week": 6,
+        "prompt": "Çevrim içi bir yabancı çocuktan özel görüntü istiyor.",
+        "options": [
+          "Görüntüyü göndermesini istemek",
+          "Teması durdurup platforma ve uygun makama bildirmek",
+          "Çocuğu cezalandırmak"
+        ]
+      },
+      {
+        "id": "F11-12",
+        "week": 6,
+        "prompt": "Çocuk çevrim içi zorbalık nedeniyle okula gitmek istemiyor.",
+        "options": [
+          "Hesabını herkese açmak",
+          "Zorbalığı önemsiz saymak",
+          "Dinleyip güvenli bildirim ve okul desteği planlamak"
+        ]
+      },
+      {
+        "id": "F11-13",
+        "week": 7,
+        "prompt": "Çocuk zarar gördüğünü açıklıyor ve kimseye söylememenizi istiyor.",
+        "options": [
+          "Sakin dinleyip gerekli yardım için sınırlı bilgi paylaşımını açıklamak",
+          "Mutlak gizlilik sözü vermek",
+          "Ayrıntıları tekrar tekrar sordurmak"
+        ]
+      },
+      {
+        "id": "F11-14",
+        "week": 7,
+        "prompt": "Çocuk şu anda ciddi tehlike altında.",
+        "options": [
+          "Haftalık toplantıyı beklemek",
+          "Acil güvenliği sağlayıp yerel acil yardım ve koruma makamlarına başvurmak",
+          "Şüpheliyle yüzleştirmek"
+        ]
+      },
+      {
+        "id": "F11-15",
+        "week": 8,
+        "prompt": "Engelli bir çocuk etkinliğe katılmak istiyor.",
+        "options": [
+          "Onu otomatik olarak dışlamak",
+          "Kararı yalnız diğer çocuklara bırakmak",
+          "İhtiyaçlarını sorup erişilebilir katılım sağlamak"
+        ]
+      },
+      {
+        "id": "F11-16",
+        "week": 8,
+        "prompt": "Aile koruma planı hazırlıyor.",
+        "options": [
+          "Güvenilir yetişkinleri ve yardım yollarını yaşa uygun biçimde belirlemek",
+          "Koruma sorumluluğunu çocuğa bırakmak",
+          "Yalnız itaat kuralları yazmak"
+        ]
+      }
+    ]
+  }
 }

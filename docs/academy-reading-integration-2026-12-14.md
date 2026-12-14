@@ -22,3 +22,13 @@ Paketin SHA256.json listesindeki 89 dosyanın özeti doğrulandı. Paket kod ola
 Beş yeni kontrollü yerel test: 32 dersin mevcut modüllere eşlenmesi; dokuz ilk metin ve eksik çeviri davranışı; yanlışlıkla yayın/kayıt/sertifika açılmasının ve fazladan öğrenci alanlarının reddi; Arapça okuma paneli; diğer programların korunması. Tam yerel regresyon 109 geçti / 0 başarısız; ayrı mevcut sınıf paketi 30 geçti / 0 başarısız. Bunlar gerçek tarayıcı kabulü değildir.
 
 24 vaka, 32 haftalık ve 16 final sorusunun gerçek değerlendirme bağlantısı bu pakette tamamlanmadı. Öğrenciye cevap anahtarı vermeden sunucuda değerlendirme ayrıca gerekir. Eksik çeviriler, uzman/kaynak incelemesi, gerçek ders videoları, öğrenci/eğitmen yetkileri, kalıcı ilerleme ve Chrome/Safari/fiziksel cihaz kabulü açık. Bu çalışma müfredatın uzman onayı veya kamuya yayın kabulü değildir.
+
+## Aynı gün — vaka ve soru metinlerinin mevcut alana bağlanması
+
+Aynı doğrulanmış kaynak ZIP içinden yalnız soru kimliği, hafta, soru metni ve seçenekler alınarak 24 vaka, 32 haftalık ve 16 final sorusunun öğrenci görünümü eklendi. correct/feedback/critical ve diğer cevap anahtarı alanları projeksiyona alınmadı. Kaynak dosyalar repoya kopyalanmadı. Bu değişiklik yukarıdaki “bağlantı tamamlanmadı” kaydının yalnız **taslak soru içeriği gösterimi** kısmını ilerletir; gerçek değerlendirme hâlâ açık.
+
+Mevcut Learning Lab alıştırma panelinde yalnız ilgili programın materials=draft yolunda, bu dersle ilgisiz eski örnek alıştırmanın kontrolleri gizlenir. Seçilen dersin haftasına göre üç vaka, dört haftalık ve iki final sorusu gösterilir; okuma seçimi değişince bunlar da değişir. Diğer sınıfların örnek motoru değiştirilmez. Sorular yalnız Türkçe kaynakta var; diğer sekiz dilde eksik metin durumu açık gösterilir ve Türkçe geri dönüş yapılmaz. Dokuz dilde panel başlıkları ve sınır açıklaması vardır.
+
+Bu görünüm salt okunur. Yanıt toplamaz, not vermez, ilerleme kaydetmez, sertifika üretmez. Öğrenciye gönderim/değerlendirme tamamlandı mesajı vermez. Sunucuda kimlik, ders kaydı ve deneme yetkisi doğrulanmadan; cevap anahtarları korunan alanda tutulmadan; idempotent yanıt teslimi ve eğitmen değerlendirmesi bağlanmadan gerçek sınav açılmaz. Yeni tablo/politika/hesap veya sunucu işlemi yapılmadı.
+
+Üç yeni yerel kontrol: sekiz haftanın soru dağılımı; anahtar ve yanlış değerlendirme aktivasyonu reddi; mevcut alıştırma alanının seçilen ders haftasına bağlanması. Tam yerel regresyon 112 geçti / 0 başarısız; ayrı sınıf paketi 30 geçti / 0 başarısız. Gerçek tarayıcı kabulü değildir.

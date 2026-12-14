@@ -193,3 +193,7 @@ Dört kontrollü yerel test: kalıcı bölüm hatasında shell/footer devamı; g
 ## 14 Aralık — Academy mevcut sınıfa 32 taslak okuma bağlantısı
 
 Önceki teslim ZIP’i ve 89 kaynak özeti doğrulandı. Bilinçli Ebeveynlik/Çocuk Koruma programının mevcut program sayfasından Learning Lab okuma paneline 32 Türkçe ders ve ilk dersin sekiz ek dilde metni bağlandı. Dokuz dil başlığı vardır; kalan 31 dersin eksik metin çevirisi Türkçe geri dönüş olmadan açık gösterilir. Ana katalog, eski lesson-01 ve diğer programlar korunur; yayın/kayıt/video/not/sertifika etkinleşmez. Sınav cevap anahtarları ve öğretmen dosyaları öğrenci kaynağına alınmadı. Beş yeni yerel testle tam regresyon 109 geçti, ayrı sınıf paketi 30 geçti. Gerçek tarayıcı kabulü, güvenli değerlendirme, çeviriler ve uzman/video incelemesi açık. Ayrıntılar: academy-reading-integration-2026-12-14.md.
+
+## 14 Aralık — Academy vaka ve soru metni bağlantısı
+
+24 vaka, 32 haftalık ve 16 final soru metni/seçeneği mevcut Learning Lab alıştırma alanında ders haftasına göre taslak gösterime bağlandı. Her hafta 3/4/2 dağılımı doğrulandı; cevap anahtarı, doğru seçenek ve değerlendirme geri bildirimi öğrenci kaynağına alınmadı. Yanıt gönderimi ve notlandırma etkin değil. Sorular Türkçe; diğer dillerde eksik durum açık. Yeni sunucu/izin değişikliği yok. Tam yerel regresyon 112 geçti, ayrı sınıf paketi 30 geçti. Gerçek değerlendirme ve tarayıcı kabulü açık. Ayrıntılar academy-reading-integration-2026-12-14.md dosyasında.

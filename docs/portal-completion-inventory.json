@@ -2094,6 +2094,19 @@
     "student_assessment_keys_exposed": false,
     "browser_acceptance": "pending",
     "main_changed": false,
-    "report": "docs/academy-reading-integration-2026-12-14.md"
+    "report": "docs/academy-reading-integration-2026-12-14.md",
+    "draft_case_prompts": 24,
+    "draft_weekly_prompts": 32,
+    "draft_final_prompts": 16,
+    "exercise_languages": [
+      "tr"
+    ],
+    "grading_enabled": false,
+    "answer_submission_enabled": false,
+    "local_regression": {
+      "main_suite_pass": 112,
+      "classroom_suite_pass": 30,
+      "fail": 0
+    }
   }
 }
