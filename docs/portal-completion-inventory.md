@@ -244,3 +244,18 @@ Düzeltme: yeni staging-only eoh-stage-commerce-download Edge Function v1 kuruld
 İstemci yeni Edge POST indirmesine geçirildi. Dört yeni sunucu kontrolüyle tam yerel regresyon 129 başarılı / 0 hata; anonim gerçek Edge HTTP 401. Bunlar gerçek müşteri JWT Edge indirmesi ve iade sonrası eski Edge düğmesinin reddi değildir; bu iki tarayıcı kontrolü açık.
 
 İkinci karma sipariş 6f822205-43eb-4389-a80b-dca49cf092b3 paid v2 / 3000 test EC; müşteri 97000 EC. Yeni indirme ve ardından ayrı toplu tam iade kabulü için hazır tutuldu; silinmedi. Main entegrasyonu yapılmadı.
+
+
+## 14 Aralık — gerçek Edge indirmesi, tam iade ve iki hesap son stok kontrolü
+
+Mevcut sentetik müşteri yeniden giriş yaptı. Yeni sürümün korumalı dosya düğmesi gerçek oturumla başarılı indirme/boyut/SHA-256 mesajı verdi; uygulama artık Edge POST kullanıyor, doğrudan Storage GET kullanmıyor. Bu tur indirilen dosyanın executor kopyası ayrıca alınmadı; önceki bayt/hash bağımsız kanıtıyla karıştırılmaz.
+
+İkinci karma sipariş 6f822205-43eb-4389-a80b-dca49cf092b3: müşteri tam iade isteği v3; ayrı sentetik editör fiziksel/Academy/Media satırlarını v4/v5/v6 onayladı; toplu settle_full düğmesi refunded v7 sonucunu verdi. Gerçek kullanıcı JWT/UI adımlarıdır. Sunucu çapraz kontrolü tek -3000 debit, +1990/+701/+309 refund, üç bağımsız reviewer, iki inactive entitlement buldu. Müşteri 100000 EC, Collection stok 1, Academy/Media stok 99; aktif kütüphane sıfır.
+
+Müşteri sekmesi v3 ve eski aktif kütüphane düğmeleriyle özellikle yenilenmeden tutuldu. Tam iade v7 ardından Academy eski indirme düğmesi 403 gösterdi; ardından Media eski düğmesi de 403 durumuyla sonuçlandı. Yenileme ancak bu denemelerden sonra yapıldı. Bu, yeni Edge yönteminin iade sonrası eski düğme kabulüdür. Emekli doğrudan Storage uç noktasının önceden önbelleğe alınmış URL/JWT isteğinin artık reddedildiği ayrıca ölçülmedi; o tarihsel risk kapanmış gösterilmez.
+
+İki farklı canlı hesap, stok 1 görüntüsüyle fiziksel miktarı 1 seçti; rezervasyon tıklamaları aynı Promise.all çağrısında başlatıldı. Editörün 77fc5ea1-370e-474f-b18f-ab7400f3eb31 siparişi reserved v1 aldı; müşteri 400 ile reddedildi. Kazanan rezervasyon kendi editör düğmesiyle cancelled v2 yapıldı. İki bakiye 100000 kaldı; fiziksel stok tekrar 1, negatif stok yok. Bu gerçek iki sekmede tek kazanan sonucudur; HTTP istek zaman aralıklarının sunucuda örtüştüğü ayrıca ölçülmediğinden doğrulanmış yük/gerçek cihaz eşzamanlılığı testi olarak sunulmaz.
+
+Proxy-only gerçek Storage SQL rol regresyonu tekrar geçti: satın alma öncesi/sonrası, başka alıcı, iade sonrası ve anon için doğrudan görünür nesne 0. Tam işlem rollback ile bırakıldı. Yerel kaynak kodu değişmedi; önceki 129 otomatik test bu tur yeniden çalıştırılmış sayılmaz.
+
+Kalan final kapıları: dokuz dil mobil/masaüstü, Arapça RTL, gerçek Safari/Chrome cihaz kapsamı, ağ kesintisinde idempotent tekrar, eski doğrudan önbellek erişiminin sona erme kontrolü ve Main öncesi toplu kabul. Main, Oracle, Admin V3, gerçek veriler ve ücretli kaynaklar değiştirilmedi.

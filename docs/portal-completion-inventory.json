@@ -2209,7 +2209,7 @@
     "report": "docs/commerce-real-browser-acceptance-2026-12-14.md"
   },
   "commerce_download_checkpoint_2026_12_14": {
-    "status": "blocked_pending_real_edge_jwt_acceptance",
+    "status": "real_edge_download_and_stale_button_denial_passed",
     "first_order": "b26179f0-a7c2-48d4-b5ef-8c9c6f1e1990",
     "first_order_status": "refunded_v15",
     "first_order_final_balance_ec": 100000,
@@ -2219,17 +2219,30 @@
     "local_tests_passed": 129,
     "anonymous_edge_http": 401,
     "second_order": "6f822205-43eb-4389-a80b-dca49cf092b3",
-    "second_order_status": "paid_v2",
-    "current_buyer_balance_ec": 97000,
+    "second_order_status": "refunded_v7",
+    "current_buyer_balance_ec": 100000,
     "open": [
-      "real authenticated Edge download",
-      "refund then stale Edge download denial",
-      "old cached Storage URL expiry confirmation; purge unavailable on Free",
-      "separate full return browser acceptance",
-      "true simultaneous last-stock race",
-      "nine languages mobile/desktop",
-      "physical Safari/Chrome devices"
+      "old cached direct Storage URL expiry confirmation; purge unavailable on Free",
+      "HTTP overlap timing/load proof",
+      "network interruption and request retry browser acceptance",
+      "nine languages mobile/desktop and Arabic RTL",
+      "physical Safari/Chrome devices",
+      "final integrated acceptance before Main approval"
     ],
-    "main_changed": false
+    "main_changed": false,
+    "real_ui_checks": [
+      "authenticated protected download success message with byte/hash check",
+      "separate full return approved by independent editor; refunded v7",
+      "stale Academy and Media download buttons denied 403 before refresh",
+      "two live accounts competed for stock 1: one reservation, other 400, winner cancelled"
+    ],
+    "stock_after_cleanup": {
+      "collection": 1,
+      "academy": 99,
+      "media": 99
+    },
+    "stock_competition_order": "77fc5ea1-370e-474f-b18f-ab7400f3eb31",
+    "stock_competition_status": "cancelled_v2",
+    "sql_proxy_lockdown_regression": "passed_rollback"
   }
 }
