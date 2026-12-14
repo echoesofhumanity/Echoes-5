@@ -2083,5 +2083,17 @@
       "docs/creator-real-file-acceptance-2026-12-14.md"
     ],
     "actual_browser_environment": "Managed isolated local preview; not the private Sites login gate"
+  },
+  "academy_reading_checkpoint_2026_12_14": {
+    "status": "draft_readings_connected_in_integration_branch",
+    "program_id": "conscious-parenting-child-safeguarding",
+    "turkish_readings": 32,
+    "first_reading_languages": 9,
+    "remaining_reading_translations": "missing_in_source_package",
+    "source_hashes_verified": 89,
+    "student_assessment_keys_exposed": false,
+    "browser_acceptance": "pending",
+    "main_changed": false,
+    "report": "docs/academy-reading-integration-2026-12-14.md"
   }
 }

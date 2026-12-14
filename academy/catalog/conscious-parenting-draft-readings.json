@@ -1,0 +1,596 @@
+{
+  "schema_version": 1,
+  "program_id": "conscious-parenting-child-safeguarding",
+  "status": "draft",
+  "publication_enabled": false,
+  "enrollment_enabled": false,
+  "credential_enabled": false,
+  "review": "pending",
+  "source_sha256": "a94a10b96a485e9a7ef1a537c5e7e66b1815036a4d5ffadcb730423f8477f6b1",
+  "lessons": [
+    {
+      "id": "conscious-parenting-child-safeguarding-draft-w01-l01",
+      "module_id": "conscious-parenting-child-safeguarding-module-1",
+      "title_i18n": {
+        "en": "Owning a child or accompanying a person?",
+        "de": "Ein Kind besitzen oder einen Menschen begleiten?",
+        "fr": "Posséder un enfant ou accompagner une personne ?",
+        "es": "¿Poseer a un niño o acompañar a una persona?",
+        "pt": "Possuir uma criança ou acompanhar uma pessoa?",
+        "ru": "Владеть ребёнком или сопровождать человека?",
+        "zh": "拥有孩子，还是陪伴一个人？",
+        "ar": "هل نمتلك طفلاً أم نرافق إنساناً؟",
+        "tr": "Bir çocuğa sahip olmak mı, bir insana eşlik etmek mi?"
+      },
+      "texts": {
+        "tr": "## Bir çocuğa sahip olmak mı, bir insana eşlik etmek mi?\n\nBir çocuk gökyüzünü yeşile boyadı. Babası düzeltmek yerine nedenini sordu.\n\n### Öğrenme odağı\nÇocuğun görüşü yaşına ve olgunluğuna uygun biçimde dikkate alınmalıdır. Katılım, yetişkinin güvenlik sorumluluğunu kaldırmaz.\n\n### Günlük uygulama\nİki güvenli seçenek sunun; çocuğun gerekçesini dinleyin.\n\n### Echoes düşünme alanı\nÇocuğunuzun hangi kararına gereksiz yere müdahale ediyorsunuz?\n\n### Bireysel çalışma\nKurgusal bir örnek üzerinden iki farklı yetişkin tepkisi yazın. Hangisinin güvenliği, onuru ve gelişimi daha iyi desteklediğini gerekçelendirin. Gerçek çocukların kimliklerini veya kişisel deneyimlerini paylaşmayın.\n\n### Kaynak adayları\n- https://www.ohchr.org/en/instruments-mechanisms/instruments/convention-rights-child\n\n*İlk taslak; kaynak eşleştirmesi ve uzman incelemesi bekliyor.*\n\n### Genişletilmiş eğitim anlatımı\nÇocuğun görüşünü dinlemek ile kararın bütün sorumluluğunu ona bırakmak farklıdır. Yetişkin, tehlikeli bir seçeneği engellerken gerekçesini açıklayabilir. Küçük çocuk kıyafetini iki uygun seçenek arasından seçebilir; ergen ise çalışma düzenini belirlerken aileyle ortak bir plan kurabilir.\n\n### Kurgusal uygulama örneği\nÇocuk aile ziyaretinde sarılmak istemiyor. Selam vermek, el sallamak veya sözlü karşılamak seçeneklerini sunun.\n\n### Anlama kontrolü\nÇocuğun fikrini sormak her isteğini kabul etmek anlamına gelir mi? Hayır; güvenlik sorumluluğu yetişkindedir.\n\n### 15 dakikalık çalışma önerisi\nMetni okuyun (5 dk), örneği değerlendirin (5 dk), kendi güvenli yaklaşımınızı kurgusal bir durumda yazın (5 dk). Kişisel çocuk verisi paylaşmayın. Süre pilot uygulamada doğrulanacaktır.\n",
+        "en": "## Owning a child, or accompanying a human being?\nA child painted the sky green. Instead of correcting the child, the father asked why.\n### Learning focus\nChildren's views should be considered according to their age and maturity. Participation does not remove adults' responsibility for safety.\n### Everyday practice\nOffer two safe choices and listen to the child's reasoning.\n### Echoes reflection\nWhich of your child's decisions do you interfere with unnecessarily?\n### Individual exercise\nWrite two different adult responses to a fictional situation. Explain which better supports safety, dignity and development. Do not share real children's identities or personal experiences.\n### Further explanation\nListening to a child is different from leaving the entire responsibility for a decision to them. Adults can rule out a dangerous option while explaining why. A young child can choose between two suitable outfits; a teenager can work with the family to establish a study routine.\n### Fictional example\nA child does not want a hug during a family visit. Offer a greeting, a wave or a verbal welcome instead.\n### Understanding check\nDoes asking a child's opinion mean granting every wish? No: adults remain responsible for safety.\n### Suggested 15-minute activity\nRead (5 min), consider the example (5 min), and write your own safe response to a fictional situation (5 min). Do not share personal child data. Timing awaits pilot validation.\n\nhttps://www.ohchr.org/en/instruments-mechanisms/instruments/convention-rights-child\n",
+        "de": "## Ein Kind besitzen oder einen Menschen begleiten?\nEin Kind malte den Himmel grün. Statt es zu korrigieren, fragte der Vater nach dem Grund.\n### Lernziel\nDie Meinung des Kindes ist seinem Alter und seiner Reife entsprechend zu berücksichtigen. Beteiligung entbindet Erwachsene nicht von ihrer Verantwortung für Sicherheit.\n### Alltagspraxis\nBieten Sie zwei sichere Möglichkeiten an und hören Sie sich die Begründung des Kindes an.\n### Echoes-Reflexion\nIn welche Entscheidungen Ihres Kindes greifen Sie unnötig ein?\n### Einzelarbeit\nFormulieren Sie zwei Reaktionen Erwachsener auf eine erfundene Situation. Begründen Sie, welche Sicherheit, Würde und Entwicklung besser fördert. Teilen Sie keine Identitäten oder persönlichen Erfahrungen realer Kinder.\n### Vertiefung\nEinem Kind zuzuhören bedeutet nicht, ihm die gesamte Entscheidungsverantwortung zu übertragen. Erwachsene können eine gefährliche Möglichkeit ausschließen und erklären, warum. Ein kleines Kind kann zwischen zwei geeigneten Kleidungsstücken wählen; Jugendliche können gemeinsam mit der Familie einen Lernplan entwickeln.\n### Fiktives Beispiel\nEin Kind möchte beim Familienbesuch nicht umarmt werden. Bieten Sie einen Gruß, Winken oder eine mündliche Begrüßung an.\n### Verständnisfrage\nMuss jeder Wunsch erfüllt werden, wenn man ein Kind nach seiner Meinung fragt? Nein, Erwachsene bleiben für die Sicherheit verantwortlich.\n### 15 Minuten Übung\nLesen (5 Min.), Beispiel betrachten (5 Min.), eine eigene sichere Reaktion auf eine fiktive Situation formulieren (5 Min.). Keine personenbezogenen Kinderdaten teilen. Die Dauer wird im Pilotkurs überprüft.\n\nhttps://www.ohchr.org/en/instruments-mechanisms/instruments/convention-rights-child\n",
+        "fr": "## Posséder un enfant ou accompagner un être humain ?\nUn enfant a peint le ciel en vert. Au lieu de le corriger, son père lui a demandé pourquoi.\n### Objectif pédagogique\nL'avis de l'enfant doit être pris en compte selon son âge et sa maturité. Sa participation ne dispense pas les adultes de leur responsabilité en matière de sécurité.\n### Pratique quotidienne\nProposez deux choix sûrs et écoutez les raisons de l'enfant.\n### Réflexion Echoes\nDans quelles décisions de votre enfant intervenez-vous inutilement ?\n### Travail individuel\nRédigez deux réactions adultes à une situation fictive. Expliquez laquelle favorise davantage la sécurité, la dignité et le développement. Ne partagez ni l'identité ni les expériences personnelles d'enfants réels.\n### Approfondissement\nÉcouter un enfant ne signifie pas lui confier toute la responsabilité d'une décision. L'adulte peut écarter une option dangereuse en expliquant pourquoi. Un jeune enfant peut choisir entre deux tenues adaptées ; un adolescent peut établir un programme de travail avec sa famille.\n### Exemple fictif\nUn enfant refuse une accolade lors d'une visite familiale. Proposez de saluer, de faire un signe de la main ou de dire bonjour.\n### Vérification\nDemander son avis implique-t-il d'accepter tous ses souhaits ? Non, la sécurité reste la responsabilité de l'adulte.\n### Activité de 15 minutes\nLire (5 min), examiner l'exemple (5 min), rédiger une réponse sûre à une situation fictive (5 min). Ne partagez aucune donnée personnelle d'enfant. La durée reste à valider lors du pilote.\n\nhttps://www.ohchr.org/en/instruments-mechanisms/instruments/convention-rights-child\n",
+        "es": "## ¿Poseer a un niño o acompañar a un ser humano?\nUn niño pintó el cielo de verde. En lugar de corregirlo, su padre le preguntó por qué.\n### Objetivo de aprendizaje\nLa opinión del niño debe considerarse según su edad y madurez. La participación no elimina la responsabilidad adulta por su seguridad.\n### Práctica cotidiana\nOfrezca dos opciones seguras y escuche las razones del niño.\n### Reflexión Echoes\n¿En qué decisiones de su hijo interviene innecesariamente?\n### Trabajo individual\nEscriba dos respuestas adultas ante una situación ficticia. Explique cuál favorece mejor la seguridad, la dignidad y el desarrollo. No comparta identidades ni experiencias personales de niños reales.\n### Ampliación\nEscuchar al niño no significa dejarle toda la responsabilidad de decidir. El adulto puede descartar una opción peligrosa explicando por qué. Un niño pequeño puede elegir entre dos prendas adecuadas; un adolescente puede acordar un plan de estudio con su familia.\n### Ejemplo ficticio\nUn niño no quiere abrazar a nadie durante una visita familiar. Ofrézcale saludar, mover la mano o dar la bienvenida verbalmente.\n### Comprensión\n¿Preguntar su opinión significa aceptar todos sus deseos? No, la seguridad sigue siendo responsabilidad adulta.\n### Actividad de 15 minutos\nLeer (5 min), analizar el ejemplo (5 min), redactar una respuesta segura a una situación ficticia (5 min). No comparta datos personales infantiles. La duración se validará en el piloto.\n\nhttps://www.ohchr.org/en/instruments-mechanisms/instruments/convention-rights-child\n",
+        "pt": "## Possuir uma criança ou acompanhar um ser humano?\nUma criança pintou o céu de verde. Em vez de a corrigir, o pai perguntou porquê.\n### Objetivo de aprendizagem\nA opinião da criança deve ser considerada de acordo com a sua idade e maturidade. A participação não retira aos adultos a responsabilidade pela segurança.\n### Prática quotidiana\nOfereça duas opções seguras e escute as razões da criança.\n### Reflexão Echoes\nEm que decisões da sua criança interfere desnecessariamente?\n### Trabalho individual\nEscreva duas respostas de adultos a uma situação fictícia. Explique qual promove melhor a segurança, a dignidade e o desenvolvimento. Não partilhe identidades nem experiências pessoais de crianças reais.\n### Aprofundamento\nEscutar uma criança não significa atribuir-lhe toda a responsabilidade pela decisão. O adulto pode excluir uma opção perigosa, explicando porquê. Uma criança pequena pode escolher entre duas roupas adequadas; um adolescente pode estabelecer um plano de estudo com a família.\n### Exemplo fictício\nUma criança não quer abraçar alguém numa visita familiar. Ofereça a possibilidade de cumprimentar, acenar ou dizer olá.\n### Verificação\nPedir a opinião da criança significa aceitar todos os seus desejos? Não, a segurança continua a ser responsabilidade dos adultos.\n### Atividade de 15 minutos\nLer (5 min), analisar o exemplo (5 min), escrever uma resposta segura a uma situação fictícia (5 min). Não partilhe dados pessoais de crianças. A duração será validada no piloto.\n\nhttps://www.ohchr.org/en/instruments-mechanisms/instruments/convention-rights-child\n",
+        "ru": "## Владеть ребёнком или сопровождать человека?\nРебёнок раскрасил небо зелёным. Отец не стал его поправлять, а спросил почему.\n### Цель обучения\nМнение ребёнка следует учитывать в соответствии с его возрастом и зрелостью. Участие ребёнка не снимает со взрослых ответственности за безопасность.\n### Повседневная практика\nПредложите два безопасных варианта и выслушайте доводы ребёнка.\n### Размышление Echoes\nВ какие решения своего ребёнка вы вмешиваетесь без необходимости?\n### Индивидуальная работа\nОпишите две реакции взрослого на вымышленную ситуацию. Объясните, какая лучше поддерживает безопасность, достоинство и развитие. Не раскрывайте личности и личный опыт реальных детей.\n### Подробнее\nВыслушивать ребёнка не значит возлагать на него всю ответственность за решение. Взрослый может исключить опасный вариант и объяснить причину. Маленький ребёнок может выбрать один из двух подходящих нарядов, а подросток — составить план учёбы вместе с семьёй.\n### Вымышленный пример\nРебёнок не хочет обниматься во время семейного визита. Предложите поздороваться, помахать рукой или поприветствовать словами.\n### Проверка понимания\nОзначает ли вопрос о мнении ребёнка согласие со всеми его желаниями? Нет, за безопасность отвечают взрослые.\n### Задание на 15 минут\nПрочитайте текст (5 мин), обдумайте пример (5 мин), напишите безопасную реакцию на вымышленную ситуацию (5 мин). Не раскрывайте персональные данные детей. Продолжительность проверяется в пилотном курсе.\n\nhttps://www.ohchr.org/en/instruments-mechanisms/instruments/convention-rights-child\n",
+        "zh": "## 是拥有一个孩子，还是陪伴一个人？\n一个孩子把天空画成了绿色。父亲没有纠正他，而是询问原因。\n### 学习重点\n应根据儿童的年龄和成熟程度认真考虑其意见。儿童参与并不免除成年人保障安全的责任。\n### 日常实践\n提供两个安全的选项，并倾听孩子选择的理由。\n### Echoes 思考\n您是否不必要地干涉了孩子的某些决定？\n### 个人练习\n针对虚构情境写出成年人两种不同的回应。说明哪种回应更有利于安全、尊严和发展。不要分享真实儿童的身份或个人经历。\n### 深入学习\n倾听孩子并不意味着把决定的全部责任交给孩子。成年人可以排除危险选项并解释原因。幼儿可以从两套合适的衣服中选择；青少年可以与家人共同制定学习计划。\n### 虚构案例\n孩子在探亲时不愿拥抱他人。可以让孩子选择打招呼、挥手或口头问候。\n### 理解检查\n询问孩子的意见是否意味着满足所有愿望？不是，成年人仍然承担安全责任。\n### 15分钟练习建议\n阅读（5分钟）、思考案例（5分钟）、针对虚构情境写出安全回应（5分钟）。不要分享儿童个人数据。时长有待试点验证。\n\nhttps://www.ohchr.org/en/instruments-mechanisms/instruments/convention-rights-child\n",
+        "ar": "## هل نمتلك طفلاً أم نرافق إنساناً؟\nلوّن طفل السماء بالأخضر. وبدلاً من تصحيح رسمه، سأله والده عن السبب.\n### هدف التعلم\nينبغي مراعاة رأي الطفل وفق عمره ونضجه. ولا تعفي مشاركته البالغين من مسؤولية سلامته.\n### تطبيق يومي\nقدّم خيارين آمنين واستمع إلى أسباب اختيار الطفل.\n### تأمل Echoes\nفي أي قرارات طفلك تتدخل دون ضرورة؟\n### تمرين فردي\nاكتب استجابتين مختلفتين من بالغ لموقف خيالي. وضّح أيهما يدعم السلامة والكرامة والنمو بصورة أفضل. لا تشارك هويات أطفال حقيقيين أو تجاربهم الشخصية.\n### شرح موسع\nالاستماع إلى الطفل لا يعني تحميله كامل مسؤولية القرار. يمكن للبالغ استبعاد خيار خطر مع توضيح السبب. يستطيع الطفل الصغير الاختيار بين ملابس مناسبة، ويمكن للمراهق وضع خطة للدراسة بالتعاون مع أسرته.\n### مثال خيالي\nلا يرغب طفل في العناق خلال زيارة عائلية. اقترح التحية أو التلويح باليد أو الترحيب بالكلام.\n### التحقق من الفهم\nهل يعني طلب رأي الطفل قبول جميع رغباته؟ لا، تظل السلامة مسؤولية البالغين.\n### نشاط مقترح لمدة 15 دقيقة\nاقرأ النص (5 دقائق)، وتأمل المثال (5 دقائق)، واكتب استجابة آمنة لموقف خيالي (5 دقائق). لا تشارك بيانات الأطفال الشخصية. ستُراجع المدة في التجربة الأولية.\n\nhttps://www.ohchr.org/en/instruments-mechanisms/instruments/convention-rights-child\n"
+      }
+    },
+    {
+      "id": "conscious-parenting-child-safeguarding-draft-w01-l02",
+      "module_id": "conscious-parenting-child-safeguarding-module-1",
+      "title_i18n": {
+        "en": "Children’s rights and human dignity",
+        "de": "Kinderrechte und Menschenwürde",
+        "fr": "Droits de l’enfant et dignité humaine",
+        "es": "Derechos de la infancia y dignidad humana",
+        "pt": "Direitos da criança e dignidade humana",
+        "ru": "Права ребёнка и человеческое достоинство",
+        "zh": "儿童权利与人格尊严",
+        "ar": "حقوق الطفل والكرامة الإنسانية",
+        "tr": "Çocuk hakları ve insan onuru"
+      },
+      "texts": {
+        "tr": "## Çocuk hakları ve insan onuru\n\nBir çocuk misafirlerin önünde küçük düşürüldüğünde, odadaki sessizlik onun onurunu geri getirmez.\n\n### Öğrenme odağı\nAyrımcılık yapmama, üstün yarar, yaşam ve gelişim, katılım çocuk haklarının temel ilkeleridir. Haklar itaate bağlı değildir.\n\n### Günlük uygulama\nÇocuğun özel görüntülerini paylaşmadan önce yararını ve mahremiyetini değerlendirin.\n\n### Echoes düşünme alanı\nBir yetişkine söylemeyeceğiniz hangi sözü çocuğa söylüyorsunuz?\n\n### Bireysel çalışma\nKurgusal bir örnek üzerinden iki farklı yetişkin tepkisi yazın. Hangisinin güvenliği, onuru ve gelişimi daha iyi desteklediğini gerekçelendirin. Gerçek çocukların kimliklerini veya kişisel deneyimlerini paylaşmayın.\n\n### Kaynak adayları\n- https://www.ohchr.org/en/instruments-mechanisms/instruments/convention-rights-child\n\n*İlk taslak; kaynak eşleştirmesi ve uzman incelemesi bekliyor.*\n\n### Genişletilmiş eğitim anlatımı\nOnur, başarıyla kazanılan bir ödül değildir. Çocuk Hakları Sözleşmesi'nin 2, 3, 6 ve 12. maddeleri ayrımcılık yapmama, üstün yarar, yaşam ve gelişim ile görüşlerin dikkate alınmasını destekler. Mahremiyet de 16. maddede korunur.\n\n### Kurgusal uygulama örneği\nBir çocuk sınavdan düşük not alır. Aile toplantısında notunu ilan etmek yerine onunla özel olarak konuşun.\n\n### Anlama kontrolü\nHaklar iyi davranışın karşılığı mıdır? Hayır; her çocuk hak sahibidir.\n\n### 15 dakikalık çalışma önerisi\nMetni okuyun (5 dk), örneği değerlendirin (5 dk), kendi güvenli yaklaşımınızı kurgusal bir durumda yazın (5 dk). Kişisel çocuk verisi paylaşmayın. Süre pilot uygulamada doğrulanacaktır.\n"
+      }
+    },
+    {
+      "id": "conscious-parenting-child-safeguarding-draft-w01-l03",
+      "module_id": "conscious-parenting-child-safeguarding-module-1",
+      "title_i18n": {
+        "en": "How our childhood shapes our parenting",
+        "de": "Wie unsere Kindheit unsere Elternschaft prägt",
+        "fr": "Comment notre enfance façonne notre parentalité",
+        "es": "Cómo nuestra infancia influye en la crianza",
+        "pt": "Como a nossa infância influencia a parentalidade",
+        "ru": "Как наше детство влияет на воспитание",
+        "zh": "童年经历如何影响我们的养育方式",
+        "ar": "أثر طفولتنا في أسلوب تربيتنا",
+        "tr": "Kendi çocukluğumuzun ebeveynliğimize etkisi"
+      },
+      "texts": {
+        "tr": "## Kendi çocukluğumuzun ebeveynliğimize etkisi\n\nBir anne öfkelendiğinde kendi annesinin yıllar önceki sesini duydu.\n\n### Öğrenme odağı\nGeçmiş deneyimler tepkilerimizi etkileyebilir ama geleceği belirlemez. Öz düzenleme öğrenilebilir.\n\n### Günlük uygulama\nGüvenliği sağlayın, durun, duygunuzu adlandırın, sakinleşince yeniden konuşun. Tekrarlanan şiddette uzman desteği alın.\n\n### Echoes düşünme alanı\nHangi otomatik tepkinizi değiştirmek istersiniz?\n\n### Bireysel çalışma\nKurgusal bir örnek üzerinden iki farklı yetişkin tepkisi yazın. Hangisinin güvenliği, onuru ve gelişimi daha iyi desteklediğini gerekçelendirin. Gerçek çocukların kimliklerini veya kişisel deneyimlerini paylaşmayın.\n\n### Kaynak adayları\n- https://www.who.int/publications/i/item/9789240065505\n\n*İlk taslak; kaynak eşleştirmesi ve uzman incelemesi bekliyor.*\n\n### Genişletilmiş eğitim anlatımı\nYorgunluk, geçmiş deneyimler ve beklentiler otomatik tepkileri etkileyebilir. Bunları fark etmek sorumluluğu ortadan kaldırmaz. Dur, fark et, düzenle, yeniden bağ kur: bu Echoes eğitim alıştırmasıdır, klinik tedavi değildir.\n\n### Kurgusal uygulama örneği\nBir bardak kırıldığında önce camlardan uzaklaşılmasını sağlayın. Sonra sesinizi yükseltmeden temizliği düzenleyin. Daha önce bağırdıysanız özür dileyin.\n\n### Anlama kontrolü\nGeçmişte sert yetiştirilmek bugün şiddeti haklı çıkarır mı? Hayır; tekrar eden zarar için profesyonel destek gerekir.\n\n### 15 dakikalık çalışma önerisi\nMetni okuyun (5 dk), örneği değerlendirin (5 dk), kendi güvenli yaklaşımınızı kurgusal bir durumda yazın (5 dk). Kişisel çocuk verisi paylaşmayın. Süre pilot uygulamada doğrulanacaktır.\n"
+      }
+    },
+    {
+      "id": "conscious-parenting-child-safeguarding-draft-w01-l04",
+      "module_id": "conscious-parenting-child-safeguarding-module-1",
+      "title_i18n": {
+        "en": "Love, freedom and responsibility",
+        "de": "Liebe, Freiheit und Verantwortung",
+        "fr": "Amour, liberté et responsabilité",
+        "es": "Amor, libertad y responsabilidad",
+        "pt": "Amor, liberdade e responsabilidade",
+        "ru": "Любовь, свобода и ответственность",
+        "zh": "爱、自由与责任",
+        "ar": "الحب والحرية والمسؤولية",
+        "tr": "Sevgi, özgürlük ve sorumluluk"
+      },
+      "texts": {
+        "tr": "## Sevgi, özgürlük ve sorumluluk\n\nBir baba bisikletin arkasını bıraktığında çocuğu kendi dengesini buldu.\n\n### Öğrenme odağı\nKoşulsuz değer sınırsız davranış değildir. Yaşa uygun bağımsızlık güvenli sınırlarla birlikte gelişir.\n\n### Günlük uygulama\nKişiliği değil davranışı ele alın: Seni seviyorum; vurmanı kabul edemem.\n\n### Echoes düşünme alanı\nÇocuğunuz kendi yolunu seçtiğinde ne hissedersiniz?\n\n### Bireysel çalışma\nKurgusal bir örnek üzerinden iki farklı yetişkin tepkisi yazın. Hangisinin güvenliği, onuru ve gelişimi daha iyi desteklediğini gerekçelendirin. Gerçek çocukların kimliklerini veya kişisel deneyimlerini paylaşmayın.\n\n### Kaynak adayları\n- https://www.ohchr.org/en/instruments-mechanisms/instruments/convention-rights-child\n- https://www.who.int/publications/i/item/9789240065505\n\n*İlk taslak; kaynak eşleştirmesi ve uzman incelemesi bekliyor.*\n\n### Genişletilmiş eğitim anlatımı\nSevgi ile sınır birbirinin karşıtı değildir. Çocuk, davranışının kabul edilmediğini öğrenirken kendisinin değerli olduğunu bilmelidir. Bebeklikte duyarlı bakım, okul çağında sorumluluk, ergenlikte giderek artan özerklik önemlidir.\n\n### Kurgusal uygulama örneği\nKardeşine vuran çocuğu güvenle durdurun: Seni seviyorum; vurmanı kabul edemem. Sakinleşince başka çözüm arayın.\n\n### Anlama kontrolü\nÖzgürlük sınırsızlık mıdır? Hayır; güvenli ve gelişime uygun sınırlar gerektirir.\n\n### 15 dakikalık çalışma önerisi\nMetni okuyun (5 dk), örneği değerlendirin (5 dk), kendi güvenli yaklaşımınızı kurgusal bir durumda yazın (5 dk). Kişisel çocuk verisi paylaşmayın. Süre pilot uygulamada doğrulanacaktır.\n"
+      }
+    },
+    {
+      "id": "conscious-parenting-child-safeguarding-draft-w02-l01",
+      "module_id": "conscious-parenting-child-safeguarding-module-1",
+      "title_i18n": {
+        "en": "A developing mind",
+        "de": "Ein sich entwickelnder Geist",
+        "fr": "Un esprit en développement",
+        "es": "Una mente en desarrollo",
+        "pt": "Uma mente em desenvolvimento",
+        "ru": "Развивающийся разум",
+        "zh": "发展中的心智",
+        "ar": "عقل في طور النمو",
+        "tr": "Gelişmekte olan bir zihin"
+      },
+      "texts": {
+        "tr": "## Gelişmekte olan bir zihin\n\nBir bebek ses çıkardı; karşısındaki yetişkin gülümseyerek yanıt verdi.\n\n### Öğrenme odağı\nDuyarlı karşılıklı etkileşimler gelişimi destekler. Beyin gelişimi biyoloji ve çevrenin etkileşimidir; tek bir deneyim kader değildir.\n\n### Günlük uygulama\nÇocuğun işaretini fark edin, yanıt verin ve karşılık vermesi için bekleyin. Oyun sırasında telefonu bırakın.\n\n### Echoes düşünme alanı\nBugün hangi küçük iletişim fırsatını fark ettiniz?\n\n### Bireysel çalışma\nKurgusal bir örnek üzerinden iki farklı yetişkin tepkisi yazın. Hangisinin güvenliği, onuru ve gelişimi daha iyi desteklediğini gerekçelendirin. Gerçek çocukların kimliklerini veya kişisel deneyimlerini paylaşmayın.\n\n### Kaynak adayları\n- https://developingchild.harvard.edu/\n\n*İlk taslak; kaynak eşleştirmesi ve uzman incelemesi bekliyor.*\n\n### Genişletilmiş eğitim anlatımı\nBeyin gelişimi ilişkiler, deneyimler ve biyolojik etkenlerin etkileşimiyle ilerler. Çocuğun sesine, bakışına veya sorusuna karşılık vermek karşılıklı iletişim fırsatı yaratır. Gelişim farklılıkları tek başına ihmal veya hastalık kanıtı değildir.\n\n### Kurgusal uygulama örneği\nBebek bir nesneye bakıyor. Nesneyi adlandırın, tepkisini bekleyin ve iletişimi sürdürün. Daha büyük çocukla aynı yaklaşımı sohbet içinde uygulayın.\n\n### Anlama kontrolü\nHer çocuk aynı hızda mı gelişir? Hayır; kaygı varsa uygun sağlık uzmanına danışılır.\n\n### 15 dakikalık çalışma önerisi\nMetni okuyun (5 dk), örneği değerlendirin (5 dk), kendi güvenli yaklaşımınızı kurgusal bir durumda yazın (5 dk). Kişisel çocuk verisi paylaşmayın. Süre pilot uygulamada doğrulanacaktır.\n"
+      }
+    },
+    {
+      "id": "conscious-parenting-child-safeguarding-draft-w02-l02",
+      "module_id": "conscious-parenting-child-safeguarding-module-1",
+      "title_i18n": {
+        "en": "Secure attachment and emotional safety",
+        "de": "Sichere Bindung und emotionale Sicherheit",
+        "fr": "Attachement sécurisant et sécurité émotionnelle",
+        "es": "Apego seguro y seguridad emocional",
+        "pt": "Vínculo seguro e segurança emocional",
+        "ru": "Надёжная привязанность и эмоциональная безопасность",
+        "zh": "安全型依恋与情绪安全",
+        "ar": "التعلق الآمن والأمان العاطفي",
+        "tr": "Güvenli bağlanma ve duygusal güvenlik"
+      },
+      "texts": {
+        "tr": "## Güvenli bağlanma ve duygusal güvenlik\n\nBir çocuk düştüğünde önce yetişkinin yüzüne baktı.\n\n### Öğrenme odağı\nGüvenli ilişkiler, çocuğun ihtiyaç duyduğunda destek bulabilmesini sağlar. Bağlanma bir etiket ya da tek gözlemle konulan tanı değildir.\n\n### Günlük uygulama\nAyrılırken geri dönüşü anlaşılır biçimde açıklayın; döndüğünüzde sıcak karşılayın. Ağlamayı utandırmayın.\n\n### Echoes düşünme alanı\nÇocuğunuz yardım istediğinde nasıl karşılık veriyorsunuz?\n\n### Bireysel çalışma\nKurgusal bir örnek üzerinden iki farklı yetişkin tepkisi yazın. Hangisinin güvenliği, onuru ve gelişimi daha iyi desteklediğini gerekçelendirin. Gerçek çocukların kimliklerini veya kişisel deneyimlerini paylaşmayın.\n\n### Kaynak adayları\n- https://developingchild.harvard.edu/\n- https://www.who.int/publications/i/item/9789240065505\n\n*İlk taslak; kaynak eşleştirmesi ve uzman incelemesi bekliyor.*\n\n### Genişletilmiş eğitim anlatımı\nDuygusal güvenlik, yetişkinin öngörülebilir ve duyarlı davranmasıyla desteklenir. Her ağlamayı anında bitirmek gerekmez; önemli olan ihtiyacı anlamaya çalışmak ve çocuğu yalnızlaştırmamaktır. Bağlanma hakkında tek olaydan tanı konulamaz.\n\n### Kurgusal uygulama örneği\nOkula ilk kez giden çocuğa kısa ve tutarlı bir vedalaşma düzeni kurun. Geri döneceğiniz zamanı anlayabileceği biçimde açıklayın.\n\n### Anlama kontrolü\nGüvenli ilişki hiç ayrılık yaşanmaması mıdır? Hayır; güvenilir bakım ve yeniden buluşma önemlidir.\n\n### 15 dakikalık çalışma önerisi\nMetni okuyun (5 dk), örneği değerlendirin (5 dk), kendi güvenli yaklaşımınızı kurgusal bir durumda yazın (5 dk). Kişisel çocuk verisi paylaşmayın. Süre pilot uygulamada doğrulanacaktır.\n"
+      }
+    },
+    {
+      "id": "conscious-parenting-child-safeguarding-draft-w02-l03",
+      "module_id": "conscious-parenting-child-safeguarding-module-1",
+      "title_i18n": {
+        "en": "Childhood stress and resilience",
+        "de": "Stress und Resilienz in der Kindheit",
+        "fr": "Stress et résilience dans l’enfance",
+        "es": "Estrés y resiliencia en la infancia",
+        "pt": "Estresse e resiliência na infância",
+        "ru": "Стресс и устойчивость в детстве",
+        "zh": "童年压力与心理韧性",
+        "ar": "الضغط النفسي والمرونة في الطفولة",
+        "tr": "Çocuklukta stres ve dayanıklılık"
+      },
+      "texts": {
+        "tr": "## Çocuklukta stres ve dayanıklılık\n\nBir çocuk yeni okula başlarken karnının ağrıdığını söyledi.\n\n### Öğrenme odağı\nKısa süreli stres yaşamın parçasıdır; yoğun ve uzun süreli olumsuzluklar destek yokluğunda gelişimi etkileyebilir. Güvenilir ilişkiler koruyucu olabilir.\n\n### Günlük uygulama\nRutinleri öngörülebilir tutun, duyguyu kabul edin. Süregelen ağrı veya sıkıntıda sağlık uzmanına başvurun.\n\n### Echoes düşünme alanı\nEvde hangi belirsizliği azaltabilirsiniz?\n\n### Bireysel çalışma\nKurgusal bir örnek üzerinden iki farklı yetişkin tepkisi yazın. Hangisinin güvenliği, onuru ve gelişimi daha iyi desteklediğini gerekçelendirin. Gerçek çocukların kimliklerini veya kişisel deneyimlerini paylaşmayın.\n\n### Kaynak adayları\n- https://developingchild.harvard.edu/\n\n*İlk taslak; kaynak eşleştirmesi ve uzman incelemesi bekliyor.*\n\n### Genişletilmiş eğitim anlatımı\nStresin etkisi süresine, yoğunluğuna ve destek koşullarına göre değişir. Güvenilir yetişkinler ve düzenli yaşam çocuğun baş etmesini destekleyebilir. Dayanıklılık, zarar veren koşullara katlanma zorunluluğu değildir.\n\n### Kurgusal uygulama örneği\nTaşınma sonrası huzursuz olan çocukla günlük düzeni yeniden kurun ve duygularını konuşmasına fırsat verin.\n\n### Anlama kontrolü\nDayanıklılık eğitimi için çocuğu bilerek zorlamak gerekir mi? Hayır.\n\n### 15 dakikalık çalışma önerisi\nMetni okuyun (5 dk), örneği değerlendirin (5 dk), kendi güvenli yaklaşımınızı kurgusal bir durumda yazın (5 dk). Kişisel çocuk verisi paylaşmayın. Süre pilot uygulamada doğrulanacaktır.\n"
+      }
+    },
+    {
+      "id": "conscious-parenting-child-safeguarding-draft-w02-l04",
+      "module_id": "conscious-parenting-child-safeguarding-module-1",
+      "title_i18n": {
+        "en": "Changing needs from infancy to adolescence",
+        "de": "Bedürfnisse vom Säuglingsalter bis zur Jugend",
+        "fr": "Des besoins qui évoluent de la petite enfance à l’adolescence",
+        "es": "Necesidades cambiantes desde la primera infancia hasta la adolescencia",
+        "pt": "Necessidades da primeira infância à adolescência",
+        "ru": "Потребности от младенчества до подросткового возраста",
+        "zh": "从婴儿期到青春期的需求变化",
+        "ar": "تغير الاحتياجات من الرضاعة إلى المراهقة",
+        "tr": "Bebeklikten ergenliğe değişen ihtiyaçlar"
+      },
+      "texts": {
+        "tr": "## Bebeklikten ergenliğe değişen ihtiyaçlar\n\nBir ergen kapısını kapattı; küçük kardeşi ise annesinin yanında kalmak istedi.\n\n### Öğrenme odağı\nİhtiyaçlar yaşla değişir; gelişim bireyseldir. Bebek duyarlı bakıma, okul çağındaki çocuk beceri fırsatlarına, ergen artan katılım ve mahremiyete ihtiyaç duyar.\n\n### Günlük uygulama\nYaşa ve engellilik dahil bireysel ihtiyaçlara göre destek verin; ergenle mahremiyet ve güvenlik sınırlarını konuşun.\n\n### Echoes düşünme alanı\nHangi kural artık çocuğun gelişimine uymuyor?\n\n### Bireysel çalışma\nKurgusal bir örnek üzerinden iki farklı yetişkin tepkisi yazın. Hangisinin güvenliği, onuru ve gelişimi daha iyi desteklediğini gerekçelendirin. Gerçek çocukların kimliklerini veya kişisel deneyimlerini paylaşmayın.\n\n### Kaynak adayları\n- https://www.ohchr.org/en/instruments-mechanisms/instruments/convention-rights-child\n- https://www.who.int/publications/i/item/9789240065505\n\n*İlk taslak; kaynak eşleştirmesi ve uzman incelemesi bekliyor.*\n\n### Genişletilmiş eğitim anlatımı\nYaş aralıkları kesin gelişim sınırları değildir. Bebekler bakım ve karşılıklı iletişime; küçük çocuklar oyun ve basit seçeneklere; okul çağındakiler beceri ve aidiyete; ergenler mahremiyet ve artan özerkliğe ihtiyaç duyar.\n\n### Kurgusal uygulama örneği\nAynı ev kuralını dört yaşındaki çocuğa kısa cümleyle, ergenle gerekçeleri tartışarak anlatın.\n\n### Anlama kontrolü\nYaş tek başına hazır oluşu belirler mi? Hayır; bireysel gelişim de önemlidir.\n\n### 15 dakikalık çalışma önerisi\nMetni okuyun (5 dk), örneği değerlendirin (5 dk), kendi güvenli yaklaşımınızı kurgusal bir durumda yazın (5 dk). Kişisel çocuk verisi paylaşmayın. Süre pilot uygulamada doğrulanacaktır.\n"
+      }
+    },
+    {
+      "id": "conscious-parenting-child-safeguarding-draft-w03-l01",
+      "module_id": "conscious-parenting-child-safeguarding-module-2",
+      "title_i18n": {
+        "en": "Hearing and truly listening",
+        "de": "Hören und wirklich zuhören",
+        "fr": "Entendre et écouter vraiment",
+        "es": "Oír y escuchar de verdad",
+        "pt": "Ouvir e escutar de verdade",
+        "ru": "Слышать и по-настоящему слушать",
+        "zh": "听见与真正倾听",
+        "ar": "السماع والإصغاء الحقيقي",
+        "tr": "Duymak ve gerçekten dinlemek"
+      },
+      "texts": {
+        "tr": "## Duymak ve gerçekten dinlemek\n\nBir çocuk okuldan geldi ve konuşmak istemedi. Babası yanında sessizce oturdu.\n\n### Öğrenme odağı\nDinleme, cevap hazırlamak değil anlamaya çalışmaktır. Çocuğun konuşmama hakkına da saygı gösterilir.\n\n### Günlük uygulama\nAçık davet kullanın: İstersen anlatabilirsin. Duyduğunuzu kısa biçimde yansıtın, çözüm dayatmayın.\n\n### Echoes düşünme alanı\nDinlerken ne sıklıkla söz kesiyorsunuz?\n\n### Bireysel çalışma\nKurgusal bir örnek üzerinden iki farklı yetişkin tepkisi yazın. Hangisinin güvenliği, onuru ve gelişimi daha iyi desteklediğini gerekçelendirin. Gerçek çocukların kimliklerini veya kişisel deneyimlerini paylaşmayın.\n\n### Kaynak adayları\n- https://www.who.int/publications/i/item/9789240065505\n\n*İlk taslak; kaynak eşleştirmesi ve uzman incelemesi bekliyor.*\n\n### Genişletilmiş eğitim anlatımı\nDinlemek, hemen çözüm önermekten farklıdır. Açık uçlu gündelik sorular ve çocuğun sözünü kesmeden beklemek iletişimi güçlendirir. Koruma amaçlı bir açıklamada ayrıntılı sorgulama yapılmamalıdır.\n\n### Kurgusal uygulama örneği\nArkadaşına kırılan çocuğa önce Bugün seni ne üzdü? deyin; çözüm isteyip istemediğini sorun.\n\n### Anlama kontrolü\nHer sessizlik yeni soru gerektirir mi? Hayır; düşünmeye zaman tanıyın.\n\n### 15 dakikalık çalışma önerisi\nMetni okuyun (5 dk), örneği değerlendirin (5 dk), kendi güvenli yaklaşımınızı kurgusal bir durumda yazın (5 dk). Kişisel çocuk verisi paylaşmayın. Süre pilot uygulamada doğrulanacaktır.\n"
+      }
+    },
+    {
+      "id": "conscious-parenting-child-safeguarding-draft-w03-l02",
+      "module_id": "conscious-parenting-child-safeguarding-module-2",
+      "title_i18n": {
+        "en": "The impact of words on children",
+        "de": "Die Wirkung von Worten auf Kinder",
+        "fr": "L’impact des mots sur les enfants",
+        "es": "El impacto de las palabras en la infancia",
+        "pt": "O impacto das palavras nas crianças",
+        "ru": "Влияние слов на ребёнка",
+        "zh": "语言对儿童的影响",
+        "ar": "أثر الكلمات في الأطفال",
+        "tr": "Kelimelerin çocuk üzerindeki etkisi"
+      },
+      "texts": {
+        "tr": "## Kelimelerin çocuk üzerindeki etkisi\n\nBir çocuk yanlış cevap verdiğinde sınıfta gülenler oldu.\n\n### Öğrenme odağı\nTekrarlanan aşağılayıcı dil güveni zedeleyebilir. Davranışı somut biçimde tarif etmek kişiliğe saldırmaktan farklıdır.\n\n### Günlük uygulama\nTembelsin yerine ödevin henüz bitmedi, neye ihtiyacın var deyin. Çabayı ve stratejiyi fark edin.\n\n### Echoes düşünme alanı\nHangi etiket yerine somut gözlem kullanabilirsiniz?\n\n### Bireysel çalışma\nKurgusal bir örnek üzerinden iki farklı yetişkin tepkisi yazın. Hangisinin güvenliği, onuru ve gelişimi daha iyi desteklediğini gerekçelendirin. Gerçek çocukların kimliklerini veya kişisel deneyimlerini paylaşmayın.\n\n### Kaynak adayları\n- https://www.who.int/publications/i/item/9789240065505\n\n*İlk taslak; kaynak eşleştirmesi ve uzman incelemesi bekliyor.*\n\n### Genişletilmiş eğitim anlatımı\nEtiketler davranış ile kimliği birbirine karıştırır. Somut davranışı tarif etmek çocuğa neyi değiştirebileceğini gösterir. Övgü de yalnızca başarıya bağlanmamalıdır.\n\n### Kurgusal uygulama örneği\nTembelsin yerine Ödev henüz başlamadı, ilk adımı birlikte planlayalım deyin.\n\n### Anlama kontrolü\nEleştiri kişiliğe mi yönelmeli? Hayır; davranışa ve çözüme.\n\n### 15 dakikalık çalışma önerisi\nMetni okuyun (5 dk), örneği değerlendirin (5 dk), kendi güvenli yaklaşımınızı kurgusal bir durumda yazın (5 dk). Kişisel çocuk verisi paylaşmayın. Süre pilot uygulamada doğrulanacaktır.\n"
+      }
+    },
+    {
+      "id": "conscious-parenting-child-safeguarding-draft-w03-l03",
+      "module_id": "conscious-parenting-child-safeguarding-module-2",
+      "title_i18n": {
+        "en": "Feelings behind anger",
+        "de": "Gefühle hinter der Wut",
+        "fr": "Les émotions derrière la colère",
+        "es": "Las emociones detrás del enfado",
+        "pt": "Emoções por trás da raiva",
+        "ru": "Чувства, скрытые за гневом",
+        "zh": "愤怒背后的情绪",
+        "ar": "المشاعر الكامنة وراء الغضب",
+        "tr": "Öfkenin ardındaki duygular"
+      },
+      "texts": {
+        "tr": "## Öfkenin ardındaki duygular\n\nBir çocuk oyuncağını fırlattı; yetişkin önce güvenliği sağladı.\n\n### Öğrenme odağı\nÖfke hayal kırıklığı, korku veya yorgunlukla ilişkili olabilir; nedenini varsaymayın. Duygu kabul edilebilir, zarar verici davranış sınırlandırılır.\n\n### Günlük uygulama\nVurmayı durdurun, sakinleşmeye yardım edin, sonra ne olduğunu sorun. Açlık ve yorgunluğu da değerlendirin.\n\n### Echoes düşünme alanı\nÖfke karşısında hangi güvenli sınırı koyabilirsiniz?\n\n### Bireysel çalışma\nKurgusal bir örnek üzerinden iki farklı yetişkin tepkisi yazın. Hangisinin güvenliği, onuru ve gelişimi daha iyi desteklediğini gerekçelendirin. Gerçek çocukların kimliklerini veya kişisel deneyimlerini paylaşmayın.\n\n### Kaynak adayları\n- https://www.who.int/publications/i/item/9789240065505\n\n*İlk taslak; kaynak eşleştirmesi ve uzman incelemesi bekliyor.*\n\n### Genişletilmiş eğitim anlatımı\nÖfke bazen hayal kırıklığı, korku, yorgunluk veya engellenme ile birlikte görülür. Nedeni varsaymak yerine gözlemleyin. Duyguyu kabul etmek zarar verici davranışı kabul etmek değildir.\n\n### Kurgusal uygulama örneği\nOyunu kaybeden çocuk eşyayı fırlatıyor. Önce güvenliği sağlayın, sonra hayal kırıklığını adlandırmasına yardım edin.\n\n### Anlama kontrolü\nÖfke hissetmek yasaklanmalı mı? Hayır; zarar veren davranış sınırlandırılır.\n\n### 15 dakikalık çalışma önerisi\nMetni okuyun (5 dk), örneği değerlendirin (5 dk), kendi güvenli yaklaşımınızı kurgusal bir durumda yazın (5 dk). Kişisel çocuk verisi paylaşmayın. Süre pilot uygulamada doğrulanacaktır.\n"
+      }
+    },
+    {
+      "id": "conscious-parenting-child-safeguarding-draft-w03-l04",
+      "module_id": "conscious-parenting-child-safeguarding-module-2",
+      "title_i18n": {
+        "en": "Apologizing and repairing relationships",
+        "de": "Sich entschuldigen und Beziehungen wiederherstellen",
+        "fr": "Présenter ses excuses et réparer la relation",
+        "es": "Pedir perdón y reparar la relación",
+        "pt": "Pedir desculpas e reparar a relação",
+        "ru": "Извинение и восстановление отношений",
+        "zh": "道歉与修复关系",
+        "ar": "الاعتذار وإصلاح العلاقة",
+        "tr": "Özür dilemek ve ilişkiyi onarmak"
+      },
+      "texts": {
+        "tr": "## Özür dilemek ve ilişkiyi onarmak\n\nBir yetişkin verdiği sözü unutunca çocuğunun karşısına oturdu.\n\n### Öğrenme odağı\nOnarım sorumluluğu kabul etmeyi ve davranışı değiştirmeyi içerir. Özür çocuğu affetmeye zorlamamalıdır.\n\n### Günlük uygulama\nNe yaptığınızı söyleyin, etkisini kabul edin, mazeret üretmeden değişiklik planlayın. Şiddette güvenlik ve uzman desteği önceliklidir.\n\n### Echoes düşünme alanı\nBir özrün ardından hangi davranışı değiştireceksiniz?\n\n### Bireysel çalışma\nKurgusal bir örnek üzerinden iki farklı yetişkin tepkisi yazın. Hangisinin güvenliği, onuru ve gelişimi daha iyi desteklediğini gerekçelendirin. Gerçek çocukların kimliklerini veya kişisel deneyimlerini paylaşmayın.\n\n### Kaynak adayları\n- https://www.who.int/publications/i/item/9789240065505\n\n*İlk taslak; kaynak eşleştirmesi ve uzman incelemesi bekliyor.*\n\n### Genişletilmiş eğitim anlatımı\nOnarım, yetişkinin sorumluluğunu kabul etmesiyle başlar. Özür, çocuğun hemen affetmesini istemek veya davranışı onun üzerine yüklemek değildir. Değişen davranış özrün güvenilirliğini artırır.\n\n### Kurgusal uygulama örneği\nBağıran yetişkin Sesimi yükselttim, bu doğru değildi. Bir dahaki sefere ara vereceğim der.\n\n### Anlama kontrolü\nÖzür tek başına tekrar eden şiddeti çözer mi? Hayır; güvenlik ve uzman desteği gerekir.\n\n### 15 dakikalık çalışma önerisi\nMetni okuyun (5 dk), örneği değerlendirin (5 dk), kendi güvenli yaklaşımınızı kurgusal bir durumda yazın (5 dk). Kişisel çocuk verisi paylaşmayın. Süre pilot uygulamada doğrulanacaktır.\n"
+      }
+    },
+    {
+      "id": "conscious-parenting-child-safeguarding-draft-w04-l01",
+      "module_id": "conscious-parenting-child-safeguarding-module-3",
+      "title_i18n": {
+        "en": "Discipline versus punishment",
+        "de": "Disziplin und Strafe unterscheiden",
+        "fr": "Distinguer discipline et punition",
+        "es": "Diferencia entre disciplina y castigo",
+        "pt": "Diferença entre disciplina e punição",
+        "ru": "Разница между дисциплиной и наказанием",
+        "zh": "管教与惩罚的区别",
+        "ar": "الفرق بين التأديب والعقاب",
+        "tr": "Disiplin ve ceza arasındaki fark"
+      },
+      "texts": {
+        "tr": "## Disiplin ve ceza arasındaki fark\n\nBir çocuk sütü döktü. Yetişkin cezalandırmak yerine temizliğe yardım etti.\n\n### Öğrenme odağı\nDisiplin beceri öğretir; fiziksel ve aşağılayıcı cezalar zarar riski taşır. Sonuçlar güvenli, orantılı ve davranışla ilişkili olmalıdır.\n\n### Günlük uygulama\nCam varsa çocuğu uzaklaştırın; güvenli olduğunda birlikte temizleyin. Temel ihtiyaçları ceza olarak kısıtlamayın.\n\n### Echoes düşünme alanı\nBir cezayı nasıl öğretici bir uygulamaya dönüştürebilirsiniz?\n\n### Bireysel çalışma\nKurgusal bir örnek üzerinden iki farklı yetişkin tepkisi yazın. Hangisinin güvenliği, onuru ve gelişimi daha iyi desteklediğini gerekçelendirin. Gerçek çocukların kimliklerini veya kişisel deneyimlerini paylaşmayın.\n\n### Kaynak adayları\n- https://www.who.int/publications/i/item/9789240065505\n- https://www.who.int/publications/i/item/9789241565356\n\n*İlk taslak; kaynak eşleştirmesi ve uzman incelemesi bekliyor.*\n\n### Genişletilmiş eğitim anlatımı\nDisiplin beceri öğretmeyi hedefler; aşağılama ve fiziksel ceza zarar verir. Sonuçlar davranışla ilişkili, ölçülü ve güvenli olmalıdır. Yemek, bakım ve sevgi temel ihtiyaçlardır, ceza aracı değildir.\n\n### Kurgusal uygulama örneği\nOyuncaklar dağılmışsa birlikte toplama planı yapın; çocuğu aç bırakmayın veya utandırmayın.\n\n### Anlama kontrolü\nDisiplinin amacı korku mu? Hayır; güvenli davranışı öğrenmek.\n\n### 15 dakikalık çalışma önerisi\nMetni okuyun (5 dk), örneği değerlendirin (5 dk), kendi güvenli yaklaşımınızı kurgusal bir durumda yazın (5 dk). Kişisel çocuk verisi paylaşmayın. Süre pilot uygulamada doğrulanacaktır.\n"
+      }
+    },
+    {
+      "id": "conscious-parenting-child-safeguarding-draft-w04-l02",
+      "module_id": "conscious-parenting-child-safeguarding-module-3",
+      "title_i18n": {
+        "en": "Do boundaries diminish love?",
+        "de": "Mindern Grenzen die Liebe?",
+        "fr": "Les limites diminuent-elles l’amour ?",
+        "es": "¿Los límites reducen el amor?",
+        "pt": "Os limites diminuem o amor?",
+        "ru": "Уменьшают ли границы любовь?",
+        "zh": "界限会减少爱吗？",
+        "ar": "هل تقلل الحدود من الحب؟",
+        "tr": "Sınırlar sevgiyi azaltır mı?"
+      },
+      "texts": {
+        "tr": "## Sınırlar sevgiyi azaltır mı?\n\nBir çocuk yola koşmak istediğinde babası elini tuttu.\n\n### Öğrenme odağı\nSınırlar güvenliği ve başkalarının haklarını korur. Açık, tutarlı ve yaşa uygun olmalıdır.\n\n### Günlük uygulama\nKısa gerekçe verin: Yol tehlikeli, el ele geçeceğiz. Güvenli alternatif sunun.\n\n### Echoes düşünme alanı\nEvinizde hangi sınırın gerekçesi belirsiz?\n\n### Bireysel çalışma\nKurgusal bir örnek üzerinden iki farklı yetişkin tepkisi yazın. Hangisinin güvenliği, onuru ve gelişimi daha iyi desteklediğini gerekçelendirin. Gerçek çocukların kimliklerini veya kişisel deneyimlerini paylaşmayın.\n\n### Kaynak adayları\n- https://www.who.int/publications/i/item/9789240065505\n\n*İlk taslak; kaynak eşleştirmesi ve uzman incelemesi bekliyor.*\n\n### Genişletilmiş eğitim anlatımı\nSınırların anlaşılır, tutarlı ve gelişime uygun olması gerekir. Aile koşulları değiştiğinde kural yeniden konuşulabilir. Çocuğun itiraz edebilmesi sınırın geçersiz olduğu anlamına gelmez.\n\n### Kurgusal uygulama örneği\nUyku saatinden önce iki kitap arasından seçim sunun. Ergenle uyku ve ekran düzenini birlikte planlayın.\n\n### Anlama kontrolü\nSınır koymak sevgiyi azaltır mı? Hayır; saygılı sınır güvenliği destekler.\n\n### 15 dakikalık çalışma önerisi\nMetni okuyun (5 dk), örneği değerlendirin (5 dk), kendi güvenli yaklaşımınızı kurgusal bir durumda yazın (5 dk). Kişisel çocuk verisi paylaşmayın. Süre pilot uygulamada doğrulanacaktır.\n"
+      }
+    },
+    {
+      "id": "conscious-parenting-child-safeguarding-draft-w04-l03",
+      "module_id": "conscious-parenting-child-safeguarding-module-3",
+      "title_i18n": {
+        "en": "Guiding without shouting or threats",
+        "de": "Begleiten ohne Schreien und Drohen",
+        "fr": "Guider sans cris ni menaces",
+        "es": "Orientar sin gritos ni amenazas",
+        "pt": "Orientar sem gritos nem ameaças",
+        "ru": "Воспитание без крика и угроз",
+        "zh": "不吼叫、不威胁的引导",
+        "ar": "التوجيه دون صراخ أو تهديد",
+        "tr": "Bağırmadan, tehdit etmeden rehberlik"
+      },
+      "texts": {
+        "tr": "## Bağırmadan, tehdit etmeden rehberlik\n\nBir çocuk ekranı kapatmak istemedi.\n\n### Öğrenme odağı\nÖngörülebilir geçişler ve olumlu yönergeler çatışmayı azaltmaya yardımcı olabilir; her durumda aynı sonuç garanti değildir.\n\n### Günlük uygulama\nÖnceden haber verin, iki uygun seçenek sunun, sınırı sakin biçimde uygulayın. Tehdit ve aşağılama kullanmayın.\n\n### Echoes düşünme alanı\nBir günlük geçişi nasıl kolaylaştırabilirsiniz?\n\n### Bireysel çalışma\nKurgusal bir örnek üzerinden iki farklı yetişkin tepkisi yazın. Hangisinin güvenliği, onuru ve gelişimi daha iyi desteklediğini gerekçelendirin. Gerçek çocukların kimliklerini veya kişisel deneyimlerini paylaşmayın.\n\n### Kaynak adayları\n- https://www.who.int/publications/i/item/9789240065505\n\n*İlk taslak; kaynak eşleştirmesi ve uzman incelemesi bekliyor.*\n\n### Genişletilmiş eğitim anlatımı\nKısa ve somut yönergeler, yetişkinin örnek olması ve davranışın provasını yapmak yararlıdır. Çocuğun kapasitesini aşan talebi tekrar etmek yerine ortamı düzenleyin.\n\n### Kurgusal uygulama örneği\nMarkette koşan çocuğa Elimi tut veya yanımda yürü deyin. Tehlike varsa güvenle durdurun.\n\n### Anlama kontrolü\nTehdit olmadan sınır konabilir mi? Evet; açık yönerge ve tutarlı takip ile.\n\n### 15 dakikalık çalışma önerisi\nMetni okuyun (5 dk), örneği değerlendirin (5 dk), kendi güvenli yaklaşımınızı kurgusal bir durumda yazın (5 dk). Kişisel çocuk verisi paylaşmayın. Süre pilot uygulamada doğrulanacaktır.\n"
+      }
+    },
+    {
+      "id": "conscious-parenting-child-safeguarding-draft-w04-l04",
+      "module_id": "conscious-parenting-child-safeguarding-module-3",
+      "title_i18n": {
+        "en": "Managing our own emotions as parents",
+        "de": "Die eigenen Gefühle als Eltern regulieren",
+        "fr": "Réguler ses propres émotions de parent",
+        "es": "Regular nuestras emociones como padres",
+        "pt": "Regular as próprias emoções parentais",
+        "ru": "Управление собственными эмоциями родителей",
+        "zh": "父母如何调节自己的情绪",
+        "ar": "تنظيم الوالدين لمشاعرهما",
+        "tr": "Ebeveynin kendi duygularını yönetmesi"
+      },
+      "texts": {
+        "tr": "## Ebeveynin kendi duygularını yönetmesi\n\nBir yetişkin yorgunlukla sesini yükseltmek üzere olduğunu fark etti.\n\n### Öğrenme odağı\nEbeveynin stresini yönetmesi güvenli bakımın parçasıdır. Destek istemek sorumlulukla uyumludur.\n\n### Günlük uygulama\nÇocuğu güvenli gözetimde bırakıp kısa ara verin. Zarar verme riski varsa güvenilir yetişkin ve acil profesyonel yardım isteyin.\n\n### Echoes düşünme alanı\nZor bir günde kimden destek isteyebilirsiniz?\n\n### Bireysel çalışma\nKurgusal bir örnek üzerinden iki farklı yetişkin tepkisi yazın. Hangisinin güvenliği, onuru ve gelişimi daha iyi desteklediğini gerekçelendirin. Gerçek çocukların kimliklerini veya kişisel deneyimlerini paylaşmayın.\n\n### Kaynak adayları\n- https://www.who.int/publications/i/item/9789240065505\n\n*İlk taslak; kaynak eşleştirmesi ve uzman incelemesi bekliyor.*\n\n### Genişletilmiş eğitim anlatımı\nYetişkinin öz düzenlemesi, çocuğun duygularını bastırması demek değildir. Güvenliği sağladıktan sonra kısa ara, destek isteme ve daha sakin iletişim kullanılabilir. Bebek veya küçük çocuk gözetimsiz bırakılmaz.\n\n### Kurgusal uygulama örneği\nÇok bunaldığınızda güvenilir bir yetişkinden bakım desteği isteyin. Çocuğa zarar verme riski varsa acil yardım alın.\n\n### Anlama kontrolü\nYardım istemek başarısızlık mıdır? Hayır; koruyucu sorumluluktur.\n\n### 15 dakikalık çalışma önerisi\nMetni okuyun (5 dk), örneği değerlendirin (5 dk), kendi güvenli yaklaşımınızı kurgusal bir durumda yazın (5 dk). Kişisel çocuk verisi paylaşmayın. Süre pilot uygulamada doğrulanacaktır.\n"
+      }
+    },
+    {
+      "id": "conscious-parenting-child-safeguarding-draft-w05-l01",
+      "module_id": "conscious-parenting-child-safeguarding-module-1",
+      "title_i18n": {
+        "en": "Recognizing abuse and neglect",
+        "de": "Missbrauch und Vernachlässigung erkennen",
+        "fr": "Reconnaître les maltraitances et la négligence",
+        "es": "Reconocer el maltrato y la negligencia",
+        "pt": "Reconhecer maus-tratos e negligência",
+        "ru": "Распознавание насилия и пренебрежения нуждами ребёнка",
+        "zh": "识别虐待与忽视",
+        "ar": "التعرف على الإساءة والإهمال",
+        "tr": "İstismar ve ihmal biçimlerini tanımak"
+      },
+      "texts": {
+        "tr": "## İstismar ve ihmal biçimlerini tanımak\n\nBir öğretmen bir çocuğun sık sık aç geldiğini fark etti.\n\n### Öğrenme odağı\nFiziksel, duygusal, cinsel istismar ve ihmal farklı biçimlerde görülebilir. Yoksulluk tek başına ihmal kanıtı değildir; tek belirti tanı koydurmaz.\n\n### Günlük uygulama\nGüvenliği değerlendirin, uygun çocuk koruma uzmanına danışın; kendi soruşturmanızı yürütmeyin.\n\n### Echoes düşünme alanı\nBir kaygıyı kesin hüküm vermeden nasıl ifade edersiniz?\n\n### Bireysel çalışma\nKurgusal bir örnek üzerinden iki farklı yetişkin tepkisi yazın. Hangisinin güvenliği, onuru ve gelişimi daha iyi desteklediğini gerekçelendirin. Gerçek çocukların kimliklerini veya kişisel deneyimlerini paylaşmayın.\n\n### Kaynak adayları\n- https://www.who.int/publications/i/item/9789241565356\n- https://www.ohchr.org/en/instruments-mechanisms/instruments/convention-rights-child\n\n*İlk taslak; kaynak eşleştirmesi ve uzman incelemesi bekliyor.*\n\n### Genişletilmiş eğitim anlatımı\nFiziksel, duygusal ve cinsel istismar ile ihmal farklı biçimlerde ortaya çıkabilir. Yoksulluk tek başına ihmal kanıtı değildir. Bir belirti tanı koydurmaz; çocuğun güvenliği ve uygun profesyonel değerlendirme önceliklidir.\n\n### Kurgusal uygulama örneği\nSürekli aç gelen bir çocuk için suçlayıcı varsayım yerine okulun yetkili koruma sorumlusuna başvurun.\n\n### Anlama kontrolü\nTek bir belirti istismarı kanıtlar mı? Hayır.\n\n### 15 dakikalık çalışma önerisi\nMetni okuyun (5 dk), örneği değerlendirin (5 dk), kendi güvenli yaklaşımınızı kurgusal bir durumda yazın (5 dk). Kişisel çocuk verisi paylaşmayın. Süre pilot uygulamada doğrulanacaktır.\n"
+      }
+    },
+    {
+      "id": "conscious-parenting-child-safeguarding-draft-w05-l02",
+      "module_id": "conscious-parenting-child-safeguarding-module-1",
+      "title_i18n": {
+        "en": "My body belongs to me",
+        "de": "Mein Körper gehört mir",
+        "fr": "Mon corps m’appartient",
+        "es": "Mi cuerpo me pertenece",
+        "pt": "O meu corpo pertence-me",
+        "ru": "Моё тело принадлежит мне",
+        "zh": "我的身体属于我",
+        "ar": "جسدي ملك لي",
+        "tr": "Bedenim bana aittir"
+      },
+      "texts": {
+        "tr": "## Bedenim bana aittir\n\nBir çocuk sarılmak istemediğinde teyzesine el salladı.\n\n### Öğrenme odağı\nBedensel özerklik yaşa uygun biçimde öğretilir. Bakım ve sağlık işlemlerinde açıklama, mahremiyet ve mümkün olan katılım önemlidir. Koruma yetişkinin sorumluluğudur.\n\n### Günlük uygulama\nÇocuğa beden sınırlarını, güvenilir yetişkinleri ve yardım istemeyi öğretin. Hayır diyememiş olmak çocuğun suçu değildir.\n\n### Echoes düşünme alanı\nZorunlu olmayan fiziksel temasa nasıl alternatif sunarsınız?\n\n### Bireysel çalışma\nKurgusal bir örnek üzerinden iki farklı yetişkin tepkisi yazın. Hangisinin güvenliği, onuru ve gelişimi daha iyi desteklediğini gerekçelendirin. Gerçek çocukların kimliklerini veya kişisel deneyimlerini paylaşmayın.\n\n### Kaynak adayları\n- https://www.coe.int/en/web/children/kiko-and-the-hand\n- https://www.ohchr.org/en/instruments-mechanisms/instruments/convention-rights-child\n\n*İlk taslak; kaynak eşleştirmesi ve uzman incelemesi bekliyor.*\n\n### Genişletilmiş eğitim anlatımı\nBeden özerkliği eğitimi yaşa uygun, sakin ve utandırmayan bir dille verilir. Çocuk istemediği teması reddedebilir; gerekli sağlık ve bakım işlemleri açıklanmalı, mahremiyet korunmalıdır. Koruma sorumluluğu çocuğa yüklenemez.\n\n### Kurgusal uygulama örneği\nÇocuk sarılmak istemiyor. Alternatif selamlaşma sunun ve kararına saygı gösterin.\n\n### Anlama kontrolü\nÇocuk hayır diyememişse sorumlu mudur? Hayır; zarar veren yetişkin sorumludur.\n\n### 15 dakikalık çalışma önerisi\nMetni okuyun (5 dk), örneği değerlendirin (5 dk), kendi güvenli yaklaşımınızı kurgusal bir durumda yazın (5 dk). Kişisel çocuk verisi paylaşmayın. Süre pilot uygulamada doğrulanacaktır.\n"
+      }
+    },
+    {
+      "id": "conscious-parenting-child-safeguarding-draft-w05-l03",
+      "module_id": "conscious-parenting-child-safeguarding-module-1",
+      "title_i18n": {
+        "en": "Safe relationships and personal boundaries",
+        "de": "Sichere Beziehungen und persönliche Grenzen",
+        "fr": "Relations sûres et limites personnelles",
+        "es": "Relaciones seguras y límites personales",
+        "pt": "Relações seguras e limites pessoais",
+        "ru": "Безопасные отношения и личные границы",
+        "zh": "安全关系与个人界限",
+        "ar": "العلاقات الآمنة والحدود الشخصية",
+        "tr": "Güvenli ilişkiler ve kişisel sınırlar"
+      },
+      "texts": {
+        "tr": "## Güvenli ilişkiler ve kişisel sınırlar\n\nBir çocuk bir yetişkinin kendisinden rahatsız edici bir sırrı saklamasını istediğini söyledi.\n\n### Öğrenme odağı\nGüvenli ilişkiler baskı, korkutma ve gizlilik dayatmasına dayanmaz. Tanıdık kişiler de risk oluşturabilir.\n\n### Günlük uygulama\nÇocuğun birden fazla güvenilir yetişkin belirlemesine yardımcı olun. Rahatsız edici sırları anlatabileceğini söyleyin.\n\n### Echoes düşünme alanı\nÇocuğunuzun yardım ağı kimlerden oluşabilir?\n\n### Bireysel çalışma\nKurgusal bir örnek üzerinden iki farklı yetişkin tepkisi yazın. Hangisinin güvenliği, onuru ve gelişimi daha iyi desteklediğini gerekçelendirin. Gerçek çocukların kimliklerini veya kişisel deneyimlerini paylaşmayın.\n\n### Kaynak adayları\n- https://www.coe.int/en/web/children/kiko-and-the-hand\n- https://www.who.int/publications/i/item/9789241565356\n\n*İlk taslak; kaynak eşleştirmesi ve uzman incelemesi bekliyor.*\n\n### Genişletilmiş eğitim anlatımı\nGüvenli ilişki, sınırların ve yardım istemenin saygıyla karşılandığı ilişkidir. Tanıdık kişiler de risk oluşturabilir; yalnızca yabancılardan sakınma eğitimi yeterli değildir.\n\n### Kurgusal uygulama örneği\nÇocukla birden fazla güvenilir yetişkin belirleyin. Bir kişi yardım etmezse başka birine söyleyebileceğini anlatın.\n\n### Anlama kontrolü\nBir yetişkin tanıdık olduğu için otomatik olarak güvenli midir? Hayır.\n\n### 15 dakikalık çalışma önerisi\nMetni okuyun (5 dk), örneği değerlendirin (5 dk), kendi güvenli yaklaşımınızı kurgusal bir durumda yazın (5 dk). Kişisel çocuk verisi paylaşmayın. Süre pilot uygulamada doğrulanacaktır.\n"
+      }
+    },
+    {
+      "id": "conscious-parenting-child-safeguarding-draft-w05-l04",
+      "module_id": "conscious-parenting-child-safeguarding-module-1",
+      "title_i18n": {
+        "en": "Warning signs and adults’ duty to protect",
+        "de": "Warnzeichen und Schutzverantwortung Erwachsener",
+        "fr": "Signes d’alerte et responsabilité protectrice des adultes",
+        "es": "Señales de alerta y deber de protección de los adultos",
+        "pt": "Sinais de alerta e dever de proteção dos adultos",
+        "ru": "Тревожные признаки и ответственность взрослых за защиту",
+        "zh": "风险信号与成年人的保护责任",
+        "ar": "مؤشرات الخطر ومسؤولية البالغين عن الحماية",
+        "tr": "Risk belirtileri ve yetişkinlerin koruma sorumluluğu"
+      },
+      "texts": {
+        "tr": "## Risk belirtileri ve yetişkinlerin koruma sorumluluğu\n\nBir çocuk birden içine kapandı. Yetişkin bunun nedenini hemen bildiğini sanmadı.\n\n### Öğrenme odağı\nDavranış değişiklikleri farklı nedenlere bağlı olabilir. Risk belirtileri bağlam içinde değerlendirilir; istismarı doğrulamak uzmanların işidir.\n\n### Günlük uygulama\nGözlemi tarafsız ifade edin, güvenliği önceliklendirin, uygun hizmete danışın. Acil tehlikede yerel acil yardıma başvurun.\n\n### Echoes düşünme alanı\nGözlem ile yorum arasındaki fark nedir?\n\n### Bireysel çalışma\nKurgusal bir örnek üzerinden iki farklı yetişkin tepkisi yazın. Hangisinin güvenliği, onuru ve gelişimi daha iyi desteklediğini gerekçelendirin. Gerçek çocukların kimliklerini veya kişisel deneyimlerini paylaşmayın.\n\n### Kaynak adayları\n- https://www.who.int/publications/i/item/9789241565356\n- https://www.who.int/publications/i/item/9789241550147\n\n*İlk taslak; kaynak eşleştirmesi ve uzman incelemesi bekliyor.*\n\n### Genişletilmiş eğitim anlatımı\nDavranış değişikliği, korku veya fiziksel belirtiler farklı nedenlerden kaynaklanabilir. Gözlemleri yorumdan ayırın; kendi soruşturmanızı yürütmeyin. Acil tehlikede yerel acil yardım ve güvenli koruyucu adımlar önceliklidir.\n\n### Kurgusal uygulama örneği\nBir çocuk belirli bir ortamdan korkuyor. Baskı kurmadan dinleyin ve uygun koruma uzmanına danışın.\n\n### Anlama kontrolü\nŞüpheli kişiyle yüzleşmek ilk adım mıdır? Hayır; güvenliği ve yetkili yönlendirmeyi önceleyin.\n\n### 15 dakikalık çalışma önerisi\nMetni okuyun (5 dk), örneği değerlendirin (5 dk), kendi güvenli yaklaşımınızı kurgusal bir durumda yazın (5 dk). Kişisel çocuk verisi paylaşmayın. Süre pilot uygulamada doğrulanacaktır.\n"
+      }
+    },
+    {
+      "id": "conscious-parenting-child-safeguarding-draft-w06-l01",
+      "module_id": "conscious-parenting-child-safeguarding-module-3",
+      "title_i18n": {
+        "en": "Digital opportunities and risks",
+        "de": "Digitale Chancen und Risiken",
+        "fr": "Possibilités et risques du numérique",
+        "es": "Oportunidades y riesgos digitales",
+        "pt": "Oportunidades e riscos digitais",
+        "ru": "Возможности и риски цифрового мира",
+        "zh": "数字世界的机遇与风险",
+        "ar": "فرص العالم الرقمي ومخاطره",
+        "tr": "Dijital dünyanın fırsatları ve riskleri"
+      },
+      "texts": {
+        "tr": "## Dijital dünyanın fırsatları ve riskleri\n\nBir çocuk uzak ülkedeki arkadaşına çizdiği resmi gönderdi.\n\n### Öğrenme odağı\nDijital ortam öğrenme ve ilişki fırsatları sunarken zararlı içerik, temas ve veri riskleri de taşır.\n\n### Günlük uygulama\nYaşa uygun uygulama seçin, gizlilik ayarlarını birlikte gözden geçirin, yardım istemeyi kolaylaştırın.\n\n### Echoes düşünme alanı\nDijital kullanımın hangi olumlu yönünü destekliyorsunuz?\n\n### Bireysel çalışma\nKurgusal bir örnek üzerinden iki farklı yetişkin tepkisi yazın. Hangisinin güvenliği, onuru ve gelişimi daha iyi desteklediğini gerekçelendirin. Gerçek çocukların kimliklerini veya kişisel deneyimlerini paylaşmayın.\n\n### Kaynak adayları\n- https://www.unicef.org/parenting\n\n*İlk taslak; kaynak eşleştirmesi ve uzman incelemesi bekliyor.*\n\n### Genişletilmiş eğitim anlatımı\nDijital ortam öğrenme, yaratıcılık ve ilişki fırsatları sunar; aynı zamanda uygunsuz temas, mahremiyet kaybı ve zararlı içerik riski taşır. Yaşa uygun ayarlar ve açık iletişim birlikte kullanılmalıdır.\n\n### Kurgusal uygulama örneği\nYeni uygulamayı çocukla birlikte inceleyin; kimlerin mesaj gönderebildiğini ve konum paylaşımını kontrol edin.\n\n### Anlama kontrolü\nTeknik filtreler tek başına yeterli mi? Hayır; güvenli iletişim de gerekir.\n\n### 15 dakikalık çalışma önerisi\nMetni okuyun (5 dk), örneği değerlendirin (5 dk), kendi güvenli yaklaşımınızı kurgusal bir durumda yazın (5 dk). Kişisel çocuk verisi paylaşmayın. Süre pilot uygulamada doğrulanacaktır.\n"
+      }
+    },
+    {
+      "id": "conscious-parenting-child-safeguarding-draft-w06-l02",
+      "module_id": "conscious-parenting-child-safeguarding-module-3",
+      "title_i18n": {
+        "en": "Cyberbullying and online manipulation",
+        "de": "Cybermobbing und Online-Manipulation",
+        "fr": "Cyberharcèlement et manipulation en ligne",
+        "es": "Ciberacoso y manipulación en línea",
+        "pt": "Cyberbullying e manipulação online",
+        "ru": "Кибербуллинг и онлайн-манипуляции",
+        "zh": "网络欺凌与在线操控",
+        "ar": "التنمر الإلكتروني والتلاعب عبر الإنترنت",
+        "tr": "Siber zorbalık ve çevrim içi manipülasyon"
+      },
+      "texts": {
+        "tr": "## Siber zorbalık ve çevrim içi manipülasyon\n\nBir genç grup sohbetindeki aşağılayıcı mesajlardan dolayı okula gitmek istemedi.\n\n### Öğrenme odağı\nSiber zorbalık ve manipülasyon çocuğun suçu değildir. Tehdit, baskı ve uygunsuz temas ciddiye alınmalıdır.\n\n### Günlük uygulama\nSakin destek verin, güvenli biçimde engelleme ve platform bildirimi yapın; istismar görüntülerini indirmeyin veya paylaşmayın. Gerektiğinde yetkili yardım alın.\n\n### Echoes düşünme alanı\nÇocuk cihazının elinden alınacağından korkmadan yardım isteyebilir mi?\n\n### Bireysel çalışma\nKurgusal bir örnek üzerinden iki farklı yetişkin tepkisi yazın. Hangisinin güvenliği, onuru ve gelişimi daha iyi desteklediğini gerekçelendirin. Gerçek çocukların kimliklerini veya kişisel deneyimlerini paylaşmayın.\n\n### Kaynak adayları\n- https://www.unicef.org/parenting\n\n*İlk taslak; kaynak eşleştirmesi ve uzman incelemesi bekliyor.*\n\n### Genişletilmiş eğitim anlatımı\nSiber zorbalık ve manipülasyon karşısında çocuğu suçlamayın. Güvenli biçimde platforma bildirim, engelleme ve uygun profesyonel destek seçeneklerini değerlendirin. Çocuklara ait cinsel içerikleri indirmeyin veya başkalarına göndermeyin.\n\n### Kurgusal uygulama örneği\nÇocuk tehdit mesajı aldığını söylüyor. Güvenliğini değerlendirin, iletişimi durdurmasına destek olun ve yetkili yardım alın.\n\n### Anlama kontrolü\nTelefonu ceza olarak almak ilk tepki olmalı mı? Hayır; güvenlik ve güven ilişkisi önceliklidir.\n\n### 15 dakikalık çalışma önerisi\nMetni okuyun (5 dk), örneği değerlendirin (5 dk), kendi güvenli yaklaşımınızı kurgusal bir durumda yazın (5 dk). Kişisel çocuk verisi paylaşmayın. Süre pilot uygulamada doğrulanacaktır.\n"
+      }
+    },
+    {
+      "id": "conscious-parenting-child-safeguarding-draft-w06-l03",
+      "module_id": "conscious-parenting-child-safeguarding-module-3",
+      "title_i18n": {
+        "en": "Children’s digital identity and privacy",
+        "de": "Digitale Identität und Privatsphäre von Kindern",
+        "fr": "Identité numérique et vie privée de l’enfant",
+        "es": "Identidad digital y privacidad infantil",
+        "pt": "Identidade digital e privacidade da criança",
+        "ru": "Цифровая идентичность и приватность ребёнка",
+        "zh": "儿童数字身份与隐私",
+        "ar": "الهوية الرقمية للطفل وخصوصيته",
+        "tr": "Çocuğun dijital kimliği ve mahremiyeti"
+      },
+      "texts": {
+        "tr": "## Çocuğun dijital kimliği ve mahremiyeti\n\nBir ebeveyn çocuğunun ilk okul gününü herkese açık paylaştı.\n\n### Öğrenme odağı\nÇocuğun dijital izi ve kişisel verileri korunmalıdır. Konum, okul ve tanımlayıcı bilgiler risk yaratabilir.\n\n### Günlük uygulama\nPaylaşım kitlesini sınırlayın, gereksiz bilgileri kaldırın, yaşa uygun görüş alın. Mahremiyeti ihlal eden içeriği paylaşmayın.\n\n### Echoes düşünme alanı\nHangi eski paylaşımı yeniden değerlendirmelisiniz?\n\n### Bireysel çalışma\nKurgusal bir örnek üzerinden iki farklı yetişkin tepkisi yazın. Hangisinin güvenliği, onuru ve gelişimi daha iyi desteklediğini gerekçelendirin. Gerçek çocukların kimliklerini veya kişisel deneyimlerini paylaşmayın.\n\n### Kaynak adayları\n- https://www.ohchr.org/en/instruments-mechanisms/instruments/convention-rights-child\n- https://www.unicef.org/parenting\n\n*İlk taslak; kaynak eşleştirmesi ve uzman incelemesi bekliyor.*\n\n### Genişletilmiş eğitim anlatımı\nÇocuğun fotoğrafı ve kişisel bilgileri onun mahremiyetinin parçasıdır. Paylaşımın amacı, erişim alanı ve gelecekteki etkisi değerlendirilmelidir. Çocuğun görüşü önemlidir ancak güvenlik sorumluluğu yetişkindedir.\n\n### Kurgusal uygulama örneği\nOkul üniforması, konum ve isim içeren fotoğrafı paylaşmadan önce riskleri değerlendirin; gereksiz paylaşımı yapmayın.\n\n### Anlama kontrolü\nEbeveyn olmak sınırsız paylaşım hakkı verir mi? Hayır.\n\n### 15 dakikalık çalışma önerisi\nMetni okuyun (5 dk), örneği değerlendirin (5 dk), kendi güvenli yaklaşımınızı kurgusal bir durumda yazın (5 dk). Kişisel çocuk verisi paylaşmayın. Süre pilot uygulamada doğrulanacaktır.\n"
+      }
+    },
+    {
+      "id": "conscious-parenting-child-safeguarding-draft-w06-l04",
+      "module_id": "conscious-parenting-child-safeguarding-module-3",
+      "title_i18n": {
+        "en": "Safe guidance instead of surveillance",
+        "de": "Sichere Begleitung statt Überwachung",
+        "fr": "Accompagner en sécurité plutôt que surveiller",
+        "es": "Orientación segura en lugar de vigilancia",
+        "pt": "Orientação segura em vez de vigilância",
+        "ru": "Безопасное сопровождение вместо слежки",
+        "zh": "以安全引导代替监视",
+        "ar": "التوجيه الآمن بدلاً من المراقبة",
+        "tr": "Gözetlemek yerine güvenli rehberlik"
+      },
+      "texts": {
+        "tr": "## Gözetlemek yerine güvenli rehberlik\n\nBir ergen ebeveyniyle çevrim içi güvenlik kurallarını birlikte yazdı.\n\n### Öğrenme odağı\nRehberlik, yaşa uygun şeffaf sınırlar ve güven ilişkisi gerektirir. İzleme varsa amacı ve kapsamı açıklanmalı, orantılı olmalıdır.\n\n### Günlük uygulama\nAile anlaşması hazırlayın: uyku, paylaşım, yabancı temas, yardım ve düzenli gözden geçirme. Acil riskte güvenliği önceleyin.\n\n### Echoes düşünme alanı\nHangi dijital kuralı birlikte belirleyebilirsiniz?\n\n### Bireysel çalışma\nKurgusal bir örnek üzerinden iki farklı yetişkin tepkisi yazın. Hangisinin güvenliği, onuru ve gelişimi daha iyi desteklediğini gerekçelendirin. Gerçek çocukların kimliklerini veya kişisel deneyimlerini paylaşmayın.\n\n### Kaynak adayları\n- https://www.unicef.org/parenting\n\n*İlk taslak; kaynak eşleştirmesi ve uzman incelemesi bekliyor.*\n\n### Genişletilmiş eğitim anlatımı\nRehberlik, çocuğun güvenlik becerilerini geliştirmeyi amaçlar. Yaşa uygun ebeveyn denetimleri açıkça konuşulmalı ve orantılı olmalıdır. Acil güvenlik riski varsa koruyucu müdahale gerekebilir.\n\n### Kurgusal uygulama örneği\nAile dijital kullanım anlaşmasında gece düzeni, yardım isteme ve kişisel bilgi paylaşmama kurallarını birlikte belirleyin.\n\n### Anlama kontrolü\nGizli ve sürekli gözetim varsayılan yöntem mi olmalı? Hayır; orantılı, şeffaf rehberlik tercih edilir.\n\n### 15 dakikalık çalışma önerisi\nMetni okuyun (5 dk), örneği değerlendirin (5 dk), kendi güvenli yaklaşımınızı kurgusal bir durumda yazın (5 dk). Kişisel çocuk verisi paylaşmayın. Süre pilot uygulamada doğrulanacaktır.\n"
+      }
+    },
+    {
+      "id": "conscious-parenting-child-safeguarding-draft-w07-l01",
+      "module_id": "conscious-parenting-child-safeguarding-module-2",
+      "title_i18n": {
+        "en": "Taking a child’s account seriously",
+        "de": "Die Aussagen eines Kindes ernst nehmen",
+        "fr": "Prendre au sérieux la parole de l’enfant",
+        "es": "Tomar en serio el relato del niño",
+        "pt": "Levar a sério o relato da criança",
+        "ru": "Серьёзно относиться к рассказу ребёнка",
+        "zh": "认真对待孩子的讲述",
+        "ar": "أخذ رواية الطفل على محمل الجد",
+        "tr": "Bir çocuğun anlattıklarını ciddiye almak"
+      },
+      "texts": {
+        "tr": "## Bir çocuğun anlattıklarını ciddiye almak\n\nBir çocuk zor bir şey anlatmaya başladığında yetişkin yaptığı işi bıraktı.\n\n### Öğrenme odağı\nAçıklamayı ciddiye almak, soruşturma yapmak veya kesin hüküm vermek değildir. Çocuk suçlanmamalıdır.\n\n### Günlük uygulama\nAnlattığın için teşekkür ederim, bu senin suçun değil deyin. Güvenliğini sağlayın ve uygun uzman yardımı alın.\n\n### Echoes düşünme alanı\nİlk cümleniz ne olurdu?\n\n### Bireysel çalışma\nKurgusal bir örnek üzerinden iki farklı yetişkin tepkisi yazın. Hangisinin güvenliği, onuru ve gelişimi daha iyi desteklediğini gerekçelendirin. Gerçek çocukların kimliklerini veya kişisel deneyimlerini paylaşmayın.\n\n### Kaynak adayları\n- https://www.who.int/publications/i/item/9789241550147\n\n*İlk taslak; kaynak eşleştirmesi ve uzman incelemesi bekliyor.*\n\n### Genişletilmiş eğitim anlatımı\nBir çocuğun kaygı verici açıklaması ciddiye alınmalıdır. Sakin kalmak, teşekkür etmek ve suçun çocuğa ait olmadığını söylemek destekleyicidir. Yetişkin doğruluğu kendi başına araştırmamalıdır.\n\n### Kurgusal uygulama örneği\nÇocuk Birisi beni korkuttu diyor. Seni dinliyorum, bana söylediğin için teşekkür ederim deyin ve güvenliği değerlendirin.\n\n### Anlama kontrolü\nÇocuğun kanıt sunması beklenmeli mi? Hayır; uygun uzmanlara yönlendirilmelidir.\n\n### 15 dakikalık çalışma önerisi\nMetni okuyun (5 dk), örneği değerlendirin (5 dk), kendi güvenli yaklaşımınızı kurgusal bir durumda yazın (5 dk). Kişisel çocuk verisi paylaşmayın. Süre pilot uygulamada doğrulanacaktır.\n"
+      }
+    },
+    {
+      "id": "conscious-parenting-child-safeguarding-draft-w07-l02",
+      "module_id": "conscious-parenting-child-safeguarding-module-2",
+      "title_i18n": {
+        "en": "Listening without interrogation or blame",
+        "de": "Zuhören ohne Verhör und Schuldzuweisung",
+        "fr": "Écouter sans interroger ni culpabiliser",
+        "es": "Escuchar sin interrogar ni culpar",
+        "pt": "Escutar sem interrogar nem culpar",
+        "ru": "Слушать без допроса и обвинений",
+        "zh": "不盘问、不责备地倾听",
+        "ar": "الإصغاء دون استجواب أو لوم",
+        "tr": "Sorgulamadan ve suçlamadan dinlemek"
+      },
+      "texts": {
+        "tr": "## Sorgulamadan ve suçlamadan dinlemek\n\nBir çocuk birkaç kelime söyledi ve sustu.\n\n### Öğrenme odağı\nYönlendirici sorular, tekrar tekrar anlattırma ve gizlilik vaatleri uygun değildir. Çocuğun temposuna saygı duyulur.\n\n### Günlük uygulama\nSakin dinleyin; yalnızca acil güvenlik için gereken asgari açıklamayı isteyin. Ayrıntılı görüşmeyi eğitimli uzmanlara bırakın.\n\n### Echoes düşünme alanı\nHangi sorular çocuğu yönlendirebilir?\n\n### Bireysel çalışma\nKurgusal bir örnek üzerinden iki farklı yetişkin tepkisi yazın. Hangisinin güvenliği, onuru ve gelişimi daha iyi desteklediğini gerekçelendirin. Gerçek çocukların kimliklerini veya kişisel deneyimlerini paylaşmayın.\n\n### Kaynak adayları\n- https://www.who.int/publications/i/item/9789241550147\n\n*İlk taslak; kaynak eşleştirmesi ve uzman incelemesi bekliyor.*\n\n### Genişletilmiş eğitim anlatımı\nYönlendirici sorular çocuğun anlatımını etkileyebilir ve tekrar anlatmaya zorlamak zarar verebilir. Sadece güvenlik için gerekli asgari açıklamayı isteyin; uzman görüşmesi yerine geçmeyin. Mutlak gizlilik sözü vermeyin.\n\n### Kurgusal uygulama örneği\nBunu kimseye söyleme diyen çocuğa Seni güvende tutmak için yardım alabileceğim kişiler var, bunu sana açıklayacağım deyin.\n\n### Anlama kontrolü\nAyrıntılı sorgulama yapmalı mıyız? Hayır.\n\n### 15 dakikalık çalışma önerisi\nMetni okuyun (5 dk), örneği değerlendirin (5 dk), kendi güvenli yaklaşımınızı kurgusal bir durumda yazın (5 dk). Kişisel çocuk verisi paylaşmayın. Süre pilot uygulamada doğrulanacaktır.\n"
+      }
+    },
+    {
+      "id": "conscious-parenting-child-safeguarding-draft-w07-l03",
+      "module_id": "conscious-parenting-child-safeguarding-module-2",
+      "title_i18n": {
+        "en": "Safety, reporting and professional support",
+        "de": "Sicherheit, Meldung und professionelle Hilfe",
+        "fr": "Sécurité, signalement et soutien professionnel",
+        "es": "Seguridad, notificación y apoyo profesional",
+        "pt": "Segurança, comunicação às autoridades e apoio profissional",
+        "ru": "Безопасность, сообщение в компетентные органы и профессиональная помощь",
+        "zh": "安全、报告与专业支持",
+        "ar": "الأمان والإبلاغ والدعم المهني",
+        "tr": "Güvenlik, bildirim ve profesyonel destek"
+      },
+      "texts": {
+        "tr": "## Güvenlik, bildirim ve profesyonel destek\n\nBir yetişkin çocuğun o anda güvende olup olmadığını düşündü.\n\n### Öğrenme odağı\nAcil tehlike acil yardım gerektirir. Bildirim yükümlülükleri ülkeye ve role göre değişir; yerel kurallar doğrulanmalıdır.\n\n### Günlük uygulama\nAcil yardım ve uygun çocuk koruma hizmetine başvurun. Şüpheli kişiyle yüzleşmeyin; kendi araştırmanızı yapmayın.\n\n### Echoes düşünme alanı\nYerel yetkili hizmetleri önceden nasıl belirleyebilirsiniz?\n\n### Bireysel çalışma\nKurgusal bir örnek üzerinden iki farklı yetişkin tepkisi yazın. Hangisinin güvenliği, onuru ve gelişimi daha iyi desteklediğini gerekçelendirin. Gerçek çocukların kimliklerini veya kişisel deneyimlerini paylaşmayın.\n\n### Kaynak adayları\n- https://www.who.int/publications/i/item/9789241550147\n- https://www.who.int/publications/i/item/9789241565356\n\n*İlk taslak; kaynak eşleştirmesi ve uzman incelemesi bekliyor.*\n\n### Genişletilmiş eğitim anlatımı\nAcil tehlikede yerel acil yardım aranır ve güvenli koruyucu adımlar atılır. Diğer durumlarda yerel çocuk koruma ve bildirim yolları izlenir. Yasal yükümlülükler ülkeye göre değişir; kurumun itibarından önce çocuk gelir.\n\n### Kurgusal uygulama örneği\nBir eğitmen kaygı verici açıklama alır. Çocuğu güvende tutar, kurumun yetkili koruma sorumlusuna ve gerekli resmi mercilere başvurur.\n\n### Anlama kontrolü\nBildirim için kesin kanıt beklenmeli mi? Hayır; yerel yükümlülük ve uzman yönlendirmesi esas alınır.\n\n### 15 dakikalık çalışma önerisi\nMetni okuyun (5 dk), örneği değerlendirin (5 dk), kendi güvenli yaklaşımınızı kurgusal bir durumda yazın (5 dk). Kişisel çocuk verisi paylaşmayın. Süre pilot uygulamada doğrulanacaktır.\n"
+      }
+    },
+    {
+      "id": "conscious-parenting-child-safeguarding-draft-w07-l04",
+      "module_id": "conscious-parenting-child-safeguarding-module-2",
+      "title_i18n": {
+        "en": "Respecting privacy and recovery",
+        "de": "Privatsphäre und Genesung respektieren",
+        "fr": "Respecter la vie privée et le rétablissement",
+        "es": "Respetar la privacidad y la recuperación",
+        "pt": "Respeitar a privacidade e a recuperação",
+        "ru": "Уважение приватности и восстановления",
+        "zh": "尊重隐私与康复过程",
+        "ar": "احترام الخصوصية والتعافي",
+        "tr": "Mahremiyet ve iyileşme sürecine saygı"
+      },
+      "texts": {
+        "tr": "## Mahremiyet ve iyileşme sürecine saygı\n\nBir çocuk yaşadıklarının herkes tarafından bilinmesini istemedi.\n\n### Öğrenme odağı\nMahremiyet, güvenlik ve iyileşme birlikte korunmalıdır. Mutlak gizlilik sözü verilmez; bilgi yalnızca yetkili kişilere gerekli ölçüde aktarılır.\n\n### Günlük uygulama\nÇocuğa sonraki adımları yaşına uygun açıklayın. Rutin, güvenli destek ve nitelikli sağlık/psikososyal yardım sağlayın.\n\n### Echoes düşünme alanı\nYardım ederken mahremiyeti nasıl korursunuz?\n\n### Bireysel çalışma\nKurgusal bir örnek üzerinden iki farklı yetişkin tepkisi yazın. Hangisinin güvenliği, onuru ve gelişimi daha iyi desteklediğini gerekçelendirin. Gerçek çocukların kimliklerini veya kişisel deneyimlerini paylaşmayın.\n\n### Kaynak adayları\n- https://www.who.int/publications/i/item/9789241550147\n- https://www.ohchr.org/en/instruments-mechanisms/instruments/convention-rights-child\n\n*İlk taslak; kaynak eşleştirmesi ve uzman incelemesi bekliyor.*\n\n### Genişletilmiş eğitim anlatımı\nİyileşme kişiye özgüdür; çocuğa konuşması, affetmesi veya olayı unutması için baskı yapılmaz. Bilgi yalnızca yetkili kişilerle gerektiği ölçüde paylaşılır. Profesyonel destek ve güvenli günlük yaşam önemlidir.\n\n### Kurgusal uygulama örneği\nBir çocuğun yaşadıklarını yardım kampanyasında paylaşmak isteyen yetişkin, mahremiyeti koruyarak bunu yapmamalıdır.\n\n### Anlama kontrolü\nİyileşme için hikâyenin kamuya açıklanması gerekir mi? Hayır.\n\n### 15 dakikalık çalışma önerisi\nMetni okuyun (5 dk), örneği değerlendirin (5 dk), kendi güvenli yaklaşımınızı kurgusal bir durumda yazın (5 dk). Kişisel çocuk verisi paylaşmayın. Süre pilot uygulamada doğrulanacaktır.\n"
+      }
+    },
+    {
+      "id": "conscious-parenting-child-safeguarding-draft-w08-l01",
+      "module_id": "conscious-parenting-child-safeguarding-module-3",
+      "title_i18n": {
+        "en": "Every child has equal worth",
+        "de": "Jedes Kind ist gleich viel wert",
+        "fr": "Chaque enfant a la même valeur",
+        "es": "Todos los niños tienen el mismo valor",
+        "pt": "Todas as crianças têm igual valor",
+        "ru": "Равная ценность каждого ребёнка",
+        "zh": "每个孩子具有同等价值",
+        "ar": "لكل طفل قيمة متساوية",
+        "tr": "Her çocuğun eşit değeri"
+      },
+      "texts": {
+        "tr": "## Her çocuğun eşit değeri\n\nBir sınıfta farklı diller konuşan çocuklar aynı oyunu oynadı.\n\n### Öğrenme odağı\nHer çocuk eşit değere sahiptir; ayrımcılık ve erişim engelleri gelişim fırsatlarını azaltabilir.\n\n### Günlük uygulama\nEtkinlikleri dil, engellilik ve ekonomik koşullara uygun erişilebilir hale getirin; çocuğun görüşünü alın.\n\n### Echoes düşünme alanı\nKimin katılımını farkında olmadan zorlaştırıyoruz?\n\n### Bireysel çalışma\nKurgusal bir örnek üzerinden iki farklı yetişkin tepkisi yazın. Hangisinin güvenliği, onuru ve gelişimi daha iyi desteklediğini gerekçelendirin. Gerçek çocukların kimliklerini veya kişisel deneyimlerini paylaşmayın.\n\n### Kaynak adayları\n- https://www.ohchr.org/en/instruments-mechanisms/instruments/convention-rights-child\n\n*İlk taslak; kaynak eşleştirmesi ve uzman incelemesi bekliyor.*\n\n### Genişletilmiş eğitim anlatımı\nÇocukların değeri milliyet, dil, engellilik, ekonomik durum veya aile yapısına göre değişmez. Eşitlik bazen farklı ihtiyaçlara farklı destek verilmesini gerektirir.\n\n### Kurgusal uygulama örneği\nBir etkinlikte işitme güçlüğü yaşayan çocuk için erişilebilir iletişim düzenleyin.\n\n### Anlama kontrolü\nHerkese aynı desteği vermek her zaman eşitlik midir? Hayır; erişim ihtiyaçları farklı olabilir.\n\n### 15 dakikalık çalışma önerisi\nMetni okuyun (5 dk), örneği değerlendirin (5 dk), kendi güvenli yaklaşımınızı kurgusal bir durumda yazın (5 dk). Kişisel çocuk verisi paylaşmayın. Süre pilot uygulamada doğrulanacaktır.\n"
+      }
+    },
+    {
+      "id": "conscious-parenting-child-safeguarding-draft-w08-l02",
+      "module_id": "conscious-parenting-child-safeguarding-module-3",
+      "title_i18n": {
+        "en": "Children growing up in vulnerable circumstances",
+        "de": "Kinder in vulnerablen Lebenslagen",
+        "fr": "Grandir dans des situations de vulnérabilité",
+        "es": "Crecer en circunstancias de vulnerabilidad",
+        "pt": "Crescer em situações de vulnerabilidade",
+        "ru": "Дети в уязвимых жизненных обстоятельствах",
+        "zh": "在脆弱处境中成长的儿童",
+        "ar": "الأطفال الذين ينشؤون في ظروف هشّة",
+        "tr": "Kırılgan koşullarda büyüyen çocuklar"
+      },
+      "texts": {
+        "tr": "## Kırılgan koşullarda büyüyen çocuklar\n\nBir aile yeni bir ülkeye taşındığında çocuk okul arkadaşlarını özledi.\n\n### Öğrenme odağı\nYerinden edilme, yoksulluk ve engellilik gibi koşullar destek ihtiyacını artırabilir; hiçbir grup tek tip değildir.\n\n### Günlük uygulama\nTemel ihtiyaçlar, güvenli eğitim ve uygun yerel hizmetlere erişimi destekleyin. Çocuğun hikâyesini izinsiz yayımlamayın.\n\n### Echoes düşünme alanı\nYardımı damgalamadan nasıl sunabilirsiniz?\n\n### Bireysel çalışma\nKurgusal bir örnek üzerinden iki farklı yetişkin tepkisi yazın. Hangisinin güvenliği, onuru ve gelişimi daha iyi desteklediğini gerekçelendirin. Gerçek çocukların kimliklerini veya kişisel deneyimlerini paylaşmayın.\n\n### Kaynak adayları\n- https://www.ohchr.org/en/instruments-mechanisms/instruments/convention-rights-child\n- https://www.who.int/publications/i/item/9789241565356\n\n*İlk taslak; kaynak eşleştirmesi ve uzman incelemesi bekliyor.*\n\n### Genişletilmiş eğitim anlatımı\nGöç, yoksulluk, afet veya ayrımcılık güvenlik ve eğitim erişimini etkileyebilir. Çocuğu yalnızca mağduriyet üzerinden tanımlamayın. Destek, aile ve toplum kaynaklarıyla güvenli bağlantı kurmayı içermelidir.\n\n### Kurgusal uygulama örneği\nYeni gelen bir aileye çocuğun özel geçmişini sorgulamadan okul ve sağlık hizmetlerine erişim bilgisi sunun.\n\n### Anlama kontrolü\nYoksulluk tek başına ebeveyn ihmali midir? Hayır.\n\n### 15 dakikalık çalışma önerisi\nMetni okuyun (5 dk), örneği değerlendirin (5 dk), kendi güvenli yaklaşımınızı kurgusal bir durumda yazın (5 dk). Kişisel çocuk verisi paylaşmayın. Süre pilot uygulamada doğrulanacaktır.\n"
+      }
+    },
+    {
+      "id": "conscious-parenting-child-safeguarding-draft-w08-l03",
+      "module_id": "conscious-parenting-child-safeguarding-module-3",
+      "title_i18n": {
+        "en": "A culture of protection from family to society",
+        "de": "Schutzkultur von der Familie bis zur Gesellschaft",
+        "fr": "Une culture de protection de la famille à la société",
+        "es": "Cultura de protección desde la familia hasta la sociedad",
+        "pt": "Cultura de proteção da família à sociedade",
+        "ru": "Культура защиты от семьи до общества",
+        "zh": "从家庭到社会的保护文化",
+        "ar": "ثقافة الحماية من الأسرة إلى المجتمع",
+        "tr": "Aileden topluma koruma kültürü"
+      },
+      "texts": {
+        "tr": "## Aileden topluma koruma kültürü\n\nBir mahallede yetişkinler çocukların güvenle oynayabileceği alanları birlikte değerlendirdi.\n\n### Öğrenme odağı\nÇocuk koruma aile, kurum ve toplumun ortak sorumluluğudur. Güvenli kurumlar açık davranış kuralları ve bildirim yolları oluşturur.\n\n### Günlük uygulama\nYetkili koruma sorumlusu, güvenli şikâyet kanalı ve mahremiyet kuralları belirleyin; gerçek vakaları eğitim grubunda tartışmayın.\n\n### Echoes düşünme alanı\nTopluluğunuzda hangi koruma boşluğu var?\n\n### Bireysel çalışma\nKurgusal bir örnek üzerinden iki farklı yetişkin tepkisi yazın. Hangisinin güvenliği, onuru ve gelişimi daha iyi desteklediğini gerekçelendirin. Gerçek çocukların kimliklerini veya kişisel deneyimlerini paylaşmayın.\n\n### Kaynak adayları\n- https://www.who.int/publications/i/item/9789241565356\n\n*İlk taslak; kaynak eşleştirmesi ve uzman incelemesi bekliyor.*\n\n### Genişletilmiş eğitim anlatımı\nKoruma kültürü aile, okul ve topluluk arasında açık sorumluluklar gerektirir. Gönüllüler uzmanların yerine geçmez; güvenli bildirim kanalları ve mahremiyet kuralları bulunmalıdır.\n\n### Kurgusal uygulama örneği\nBir etkinlik düzenleyicisi çocuklarla iletişim, fotoğraf ve kaygı bildirim kurallarını önceden belirler.\n\n### Anlama kontrolü\nİyi niyet tek başına yeterli mi? Hayır; güvenli süreçler de gereklidir.\n\n### 15 dakikalık çalışma önerisi\nMetni okuyun (5 dk), örneği değerlendirin (5 dk), kendi güvenli yaklaşımınızı kurgusal bir durumda yazın (5 dk). Kişisel çocuk verisi paylaşmayın. Süre pilot uygulamada doğrulanacaktır.\n"
+      }
+    },
+    {
+      "id": "conscious-parenting-child-safeguarding-draft-w08-l04",
+      "module_id": "conscious-parenting-child-safeguarding-module-3",
+      "title_i18n": {
+        "en": "The Echoes conscious parenting pledge",
+        "de": "Das Echoes-Versprechen bewusster Elternschaft",
+        "fr": "L’engagement Echoes pour une parentalité consciente",
+        "es": "Compromiso Echoes de crianza consciente",
+        "pt": "Compromisso Echoes de parentalidade consciente",
+        "ru": "Обязательство Echoes по осознанному родительству",
+        "zh": "Echoes 有意识养育承诺",
+        "ar": "تعهد Echoes بالتربية الواعية",
+        "tr": "Echoes bilinçli ebeveynlik taahhüdü"
+      },
+      "texts": {
+        "tr": "## Echoes bilinçli ebeveynlik taahhüdü\n\nBir ebeveyn çocuğuna her zaman haklı olmayacağını ama onu dinlemeye çalışacağını söyledi.\n\n### Öğrenme odağı\nBilinçli ebeveynlik sürekli öğrenme ve hesap verebilirlik gerektirir. Taahhüt profesyonel yeterlilik belgesi değildir.\n\n### Günlük uygulama\nÜç somut davranış hedefi, destek kişisi ve dört hafta sonra değerlendirme tarihi belirleyin. Güvenlik kaygısında beklemeyin.\n\n### Echoes düşünme alanı\nBugün hangi değişikliği başlatacaksınız?\n\n### Bireysel çalışma\nKurgusal bir örnek üzerinden iki farklı yetişkin tepkisi yazın. Hangisinin güvenliği, onuru ve gelişimi daha iyi desteklediğini gerekçelendirin. Gerçek çocukların kimliklerini veya kişisel deneyimlerini paylaşmayın.\n\n### Kaynak adayları\n- https://www.who.int/publications/i/item/9789240065505\n- https://www.ohchr.org/en/instruments-mechanisms/instruments/convention-rights-child\n\n*İlk taslak; kaynak eşleştirmesi ve uzman incelemesi bekliyor.*\n\n### Genişletilmiş eğitim anlatımı\nBilinçli ebeveynlik kusursuzluk değil, öğrenme ve sorumluluk pratiğidir. Kişisel eylem planı küçük, ölçülebilir değişiklikler içermelidir. Echoes taahhüdü mesleki yeterlilik veya klinik eğitim belgesi değildir.\n\n### Kurgusal uygulama örneği\nÖnümüzdeki iki hafta her gün on dakika kesintisiz dinleme ve haftada bir aile kuralını gözden geçirme hedefi koyun.\n\n### Anlama kontrolü\nTaahhüt uzman desteğinin yerine geçer mi? Hayır.\n\n### 15 dakikalık çalışma önerisi\nMetni okuyun (5 dk), örneği değerlendirin (5 dk), kendi güvenli yaklaşımınızı kurgusal bir durumda yazın (5 dk). Kişisel çocuk verisi paylaşmayın. Süre pilot uygulamada doğrulanacaktır.\n"
+      }
+    }
+  ]
+}
