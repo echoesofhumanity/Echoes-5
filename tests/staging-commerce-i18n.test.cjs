@@ -1,0 +1,11 @@
+const test=require('node:test'),assert=require('node:assert/strict'),vm=require('node:vm'),fs=require('node:fs');
+const source=fs.readFileSync(require.resolve('../staging-commerce/i18n.js'),'utf8');
+function load(saved){const values=new Map([['echoes.language',saved]]),context={localStorage:{getItem:k=>values.get(k),setItem:(k,v)=>values.set(k,v)}};vm.createContext(context);vm.runInContext(source,context);return {ui:context.EchoesCommerceI18n,values};}
+test('all nine commerce dictionaries contain all UI keys, state names and exact interpolation slots',()=>{
+ const {ui}=load('tr');const keys=Array.from(fs.readFileSync(require.resolve('../staging-commerce/app.js'),'utf8').matchAll(/\bt\('([a-zA-Z]+)'/g),m=>m[1]);
+ const states='reserved paid partially_refunded refunded cancelled expired archived physical digital preparing packed shipped delivered access_ready revoked requested approved received seed debit refund none'.split(' ');
+ assert.equal(ui.languages.length,9);
+ for(const lang of ui.languages){ui.setLanguage(lang);for(const key of [...keys,'setupError','retryHint','refreshHint',...states.map(s=>'state.'+s)])assert.ok(ui.t(key).length,lang+': '+key);assert.ok(ui.t('balance',{n:97701}).includes('97701'));assert.ok(ui.t('confirmed',{state:'REFUND',version:7}).includes('REFUND'));assert.ok(ui.t('confirmed',{state:'REFUND',version:7}).includes('v7'));assert.ok(ui.t('quantity',{title:'Fixture'}).includes('Fixture'));assert.ok(!ui.t('next',{state:'PACKED'}).includes('{'));assert.ok(ui.error({status:403}).includes('HTTP 403'));}
+});
+test('language preference stores only locale; invalid locale/key fail without Turkish fallback',()=>{const {ui,values}=load('invalid');assert.equal(ui.language,'en');ui.setLanguage('ar');assert.equal(values.get('echoes.language'),'ar');assert.equal(values.size,1);assert.throws(()=>ui.setLanguage('xx'));assert.equal(ui.language,'ar');assert.throws(()=>ui.t('missing'));});
+test('blocked browser storage still allows language selection and interpolation',()=>{const context={localStorage:{getItem(){throw Error('blocked');},setItem(){throw Error('blocked');}}};vm.createContext(context);vm.runInContext(source,context);context.EchoesCommerceI18n.setLanguage('zh');assert.equal(context.EchoesCommerceI18n.language,'zh');assert.match(context.EchoesCommerceI18n.t('balance',{n:100000}),/100000/);});

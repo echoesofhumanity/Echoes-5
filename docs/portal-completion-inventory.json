@@ -2275,5 +2275,32 @@
       "production publication or Main integration"
     ],
     "layout_cases_passed": 36
+  },
+  "commerce_server_ui_locale_checkpoint_2026_12_14": {
+    "implemented_languages": [
+      "en",
+      "tr",
+      "ru",
+      "de",
+      "es",
+      "fr",
+      "pt",
+      "zh",
+      "ar"
+    ],
+    "rtl": "ar",
+    "local_regression_passed": 134,
+    "login_browser_layout_cases_passed": 18,
+    "browser_widths": [
+      390,
+      1440
+    ],
+    "authenticated_language_acceptance": "pending_real_account_sign_in",
+    "state_safety_tests": [
+      "quantity/country preserved; no extra RPC during locale switch",
+      "same uncertain mutation request ID and payload on retry"
+    ],
+    "server_adapter_and_database_changed": false,
+    "main_changed": false
   }
 }
