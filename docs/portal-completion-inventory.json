@@ -156,10 +156,10 @@
     {
       "id": "V16",
       "section": "Creator Portal / Editör / EIN asistanı",
-      "status": "Sentetik başvuru ve inceleme",
-      "current": "Giriş, veri tabanı ve dosya inceleme kodu var. Sayfa gerçek eser yüklememe uyarısı veriyor; yayın ve EIN değerlendirmesi kapalı. Bu turda giriş veya dosya işlemi yapılmadı.",
+      "status": "İzole metin zinciri gerçek hesaplarla geçti; dosya kabulü açık",
+      "current": "13 Aralık Cloud Chrome: iki sentetik Auth hesabıyla başvuru, bağımsız inceleme, düzeltme, onay, yayın ve yayından çekme geçti. Kayıt archived v8 ve geçmişi korunuyor. Dosya akışı kodu hazır; gerçek Storage kabulü giriş engelinde.",
       "source": "creator-portal.html",
-      "remaining": "Gerçek onaylı içerik zinciri; nihai yayın kararı insanda; asistan çıktısı başarı/karar değildir",
+      "remaining": "Gerçek özel dosya yükleme/indirme/yeniden deneme; dokuz dilli üretim editörü; EIN ve insan karar sınırı; Main aktarımı ayrıca onaylıdır.",
       "server_dependency": "Evet",
       "acceptance": "Eksik akış uçtan uca test edilir; hata/ret/tekrar/yenileme ve yetkisiz işlem sınırı doğrulanır. Ekran etiketi değiştirmek kabul değildir."
     },
@@ -196,20 +196,20 @@
     {
       "id": "V20",
       "section": "Admin V3 / kod yazmadan yayın",
-      "status": "Kamu okuma adaptörü hazır; gerçek kaynak kabulü bekliyor",
-      "current": "Admin V3 değiştirilmeden, yalnız yayımlanmış içeriklerin seçili alanlarını okuyan ve HTML çalıştırmayan kamu adaptörü Stories girişine bağlandı. Özel kamu sağlayıcısı yoksa alan gizli kalır. Canlı yönetim → kamu yayını henüz doğrulanmadı.",
+      "status": "İzole Stories kamu okuması doğrulandı; Admin V3 bağlantısı açılmadı",
+      "current": "Yeni staging public_content_items projeksiyonu ve ayrı Creator/Editör yayın köprüsü SQL, HTTP ve gerçek tarayıcı metin akışıyla doğrulandı. Admin V3 ve ana yapılandırma korunuyor.",
       "source": "assets/js/portal-feed.js",
-      "remaining": "Ayrı onaylı public_content_items projeksiyonu ve anonim okuma sağlayıcısı; alan/rol kısıtları, yayın ve geri alma kabulü",
+      "remaining": "Dosya kabulü ve üretim yetkileri; Admin V3 entegrasyonu ayrı kapsam, Main yayını yapılmadı.",
       "server_dependency": "Mevcut hizmetin doğrulanması gerekir",
       "acceptance": "Eksik akış uçtan uca test edilir; hata/ret/tekrar/yenileme ve yetkisiz işlem sınırı doğrulanır. Ekran etiketi değiştirmek kabul değildir."
     },
     {
       "id": "V21",
       "section": "Echoes, Stories, ay/yıl seçkileri, Nexus",
-      "status": "İçerik / tanıtım sayfaları",
-      "current": "Sayfalar ve dil anahtarları var; canlı içerik üretme, aday gösterme, inceleme ve kişisel ağ iş akışlarının tamamı doğrulanmadı.",
+      "status": "Stories sentetik yayın döngüsü geçti; diğer akışlar açık",
+      "current": "Stories ziyaretçi okuyucusunda onay sonrası yayın, düzeltilmiş metni açma ve yayından çekilince kartın kalkması doğrulandı. Bu, Echoes aday gösterme, ay/yıl seçkisi veya Nexus kabulü değildir.",
       "source": "echoes.html",
-      "remaining": "Gerçek onaylı hikâye/arşiv, aday gösterme ve Nexus katılım zinciri",
+      "remaining": "Diğer adaylık/arşiv/Nexus zincirleri; gerçek onaylı içerik, dil ve editoryal kabul.",
       "server_dependency": "Kalıcı iş akışı için evet",
       "acceptance": "Eksik akış uçtan uca test edilir; hata/ret/tekrar/yenileme ve yetkisiz işlem sınırı doğrulanır. Ekran etiketi değiştirmek kabul değildir."
     },
@@ -226,10 +226,10 @@
     {
       "id": "V23",
       "section": "Dokuz dil / mobil / erişilebilirlik",
-      "status": "Büyük ölçüde yapı var; açıklar var",
-      "current": "Önceki kaynak taramasındaki 100 dil–anahtar boşluğu bu dalda tamamlandı; otomatik anahtar kontrolü geçiyor. Gerçek cihaz, ekran okuyucu ve Safari kabulü bekliyor.",
+      "status": "Stories Cloud Chrome kabulü kısmi; fiziksel cihaz/Safari açık",
+      "current": "Stories boş durumunda 9 dil × 320/390/1280 CSS piksel ve Arapça RTL doğrulandı; masaüstü menü metinlerini gizleyen CSS düzeltildi. Bu sonuç portalın bütün bölümlerine veya fiziksel cihaz/Safari’ye genellenmez.",
       "source": "assets/js/i18n.js",
-      "remaining": "9 dil × mobil/masaüstü, Arapça RTL, Chrome/Safari, klavye/odak ve görsel kabul",
+      "remaining": "Diğer bölümlerde 9 dil kabulü, fiziksel cihaz/Safari, ekran okuyucu ve klavye/odak kabulü.",
       "server_dependency": "Hayır",
       "acceptance": "Eksik akış uçtan uca test edilir; hata/ret/tekrar/yenileme ve yetkisiz işlem sınırı doğrulanır. Ekran etiketi değiştirmek kabul değildir."
     },
@@ -2066,5 +2066,20 @@
     "http_factory_loaded_but_not_activated": true,
     "schema_grants_review_needed": true,
     "sql_execution_verified": false
+  },
+  "last_updated": "2026-12-14",
+  "creator_acceptance_checkpoint": {
+    "project": "ymxpbkviadypsvahrqwt",
+    "text_browser_acceptance": "passed_on_2026-12-13",
+    "file_implementation": "ready",
+    "real_storage_acceptance": "pending_authentication",
+    "private_host": "https://echoes-creator-staging-acceptance.lively-scarf-5252.chatgpt.site",
+    "private_host_access": "owner_only; Cloud Browser sign-in remains incomplete",
+    "main_modified": false,
+    "evidence": [
+      "docs/creator-editor-real-browser-acceptance-2026-12-13.md",
+      "docs/creator-file-transfer-implementation-2026-12-13.md",
+      "docs/durable-private-acceptance-hosting-2026-12-13.md"
+    ]
   }
 }
