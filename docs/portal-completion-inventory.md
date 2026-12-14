@@ -181,3 +181,11 @@ Gerçek sentetik üretici oturumuyla özel TXT yükleme/indirme ve iki kontroll�
 Ortak ana menü artık Escape ile kapanır ve odağı menü düğmesine döndürür; menü dışına tıklama veya klavyeyle odak taşıma da menüyü kapatır. Dil menüsü açıldığında seçili dile odaklanır; yukarı/aşağı, Home/End ile dokuz dil arasında gezinilir. Seçim veya Escape odağı dil düğmesine döndürür; Tab ile dışarı çıkma odağı geri çekmez. Ana menü düğmesinin aria-controls bağlantısı eklendi. Mevcut bağlantı hedefleri ve sinematik geçişler korundu.
 
 Dört yerel DOM/olay testi geçti; tam yerel regresyon 100 geçti, 0 başarısız (önceki 96 bu toplama dahildir). Bu klavye senaryoları gerçek Chrome/Safari veya ekran okuyucuda yeniden kabul edilmiş değildir. V23 bütünü tamamlandı sayılmaz. Yalnız entegrasyon dalı kaynakları değişti; Main, Admin V3, sunucular ve veriler korunur.
+
+## 14 Aralık — bağımsız bölüm yüklemesi ve görünür hata durumu
+
+Ortak components/sections HTML kaynaklarının göreli href/src hedef taramasında eksik yerel dosya bulunmadı. Bu tarama dış servisleri veya bağlantıların tüm kullanıcı akışlarını doğrulamaz.
+
+layout.js içindeki ardışık yükleme, tek bölüm hatasında sonraki bölümleri ve footer’ı durduruyordu. Parçalar artık bağımsız yüklenir; her GET için 12 saniye sınır ve tek tekrar vardır. Kalıcı hata yalnız ilgili alanda dokuz dilde durum metni gösterir; dil değiştiğinde bu metin de değişir. Diğer bölümler korunur; layout-ready yalnız bir kez yayınlanır. Eski yazımı yanlış languagechange dinleyicisi kaldırıldı; mevcut i18n modülünün language-change işleyicisi korunur.
+
+Dört kontrollü yerel test: kalıcı bölüm hatasında shell/footer devamı; geçici GET hatasından toparlanma; dokuz hata dili; takılan isteğin zaman aşımı. Tam yerel regresyon 104 geçti, 0 başarısız (önceki 100 dahil). Gerçek tarayıcı, Safari ve fiziksel cihaz kabulü yapılmış sayılmaz. i18n ana script yüklenememesi ayrı açık hata yoludur; bu paket bölüm HTML yüklemesini kapsar. Main, Admin V3, sunucu ve gerçek veri değişmedi.
