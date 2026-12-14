@@ -1,13 +1,13 @@
 /* Isolated staging commerce HTTP adapter. No demo fallback or browser storage. */
 (function(root){'use strict';
- const origin='https://ymxpbkviadypsvahrqwt.supabase.co',bucket='/storage/v1/object/eoh-stage-commerce-synthetic/',uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+ const origin='https://ymxpbkviadypsvahrqwt.supabase.co',uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
  function create({publishableKey,fetch:transport=root.fetch}={}){
   if(!/^sb_publishable_[\w-]{10,}$/.test(publishableKey||''))throw Error('İzole staging anahtarı yapılandırılmadı.');
   let token=null,user=null,expires=0,generation=0;
   function clear(){token=null;user=null;expires=0;generation++;}
   function current(version){if(version!==generation)throw Error('Oturum değişti; eski yanıt kullanılmadı.');}
   async function request(path,options={},authenticated=true){
-   if(!/^\/auth\/v1\/(token\?grant_type=password|user|logout)$/.test(path)&&!/^\/rest\/v1\/rpc\/eoh_stage_commerce_(snapshot|library|checkout|fulfil|refund)$/.test(path)&&!/^\/storage\/v1\/object\/eoh-stage-commerce-synthetic\/fixtures\/(academy|media)\.txt$/.test(path))throw Error('İzin dışı staging yolu');
+   if(!/^\/auth\/v1\/(token\?grant_type=password|user|logout)$/.test(path)&&!/^\/rest\/v1\/rpc\/eoh_stage_commerce_(snapshot|library|checkout|fulfil|refund)$/.test(path)&&path!=='/functions/v1/eoh-stage-commerce-download')throw Error('İzin dışı staging yolu');
    if(authenticated&&(!token||!user&&path!=='/auth/v1/user'||Date.now()>=expires)){clear();throw Error('Staging oturumu gerekli.');}
    const version=generation,controller=new AbortController(),timer=setTimeout(()=>controller.abort(),12000);
    try{
@@ -35,7 +35,7 @@
   }
   async function download(item){
    if(!item||!uuid.test(item.line_id)||!['fixtures/academy.txt','fixtures/media.txt'].includes(item.object_path)||item.download_enabled!==true||!/^[a-f0-9]{64}$/.test(item.sha256)||!Number.isSafeInteger(item.size_bytes)||item.size_bytes<1||item.size_bytes>10485760)throw Error('Geçersiz özel dosya hakkı');
-   const version=generation,data=await request(bucket+item.object_path,{method:'GET',blob:true});if(data.size!==item.size_bytes)throw Error('Dosya boyutu uyuşmuyor');const digest=Array.from(new Uint8Array(await root.crypto.subtle.digest('SHA-256',await data.arrayBuffer())),x=>x.toString(16).padStart(2,'0')).join('');current(version);if(digest!==item.sha256)throw Error('Dosya özeti uyuşmuyor');return data;
+   const version=generation,data=await request('/functions/v1/eoh-stage-commerce-download',{method:'POST',body:JSON.stringify({line_id:item.line_id}),blob:true});if(data.size!==item.size_bytes)throw Error('Dosya boyutu uyuşmuyor');const digest=Array.from(new Uint8Array(await root.crypto.subtle.digest('SHA-256',await data.arrayBuffer())),x=>x.toString(16).padStart(2,'0')).join('');current(version);if(digest!==item.sha256)throw Error('Dosya özeti uyuşmuyor');return data;
   }
   return Object.freeze({login,logout,snapshot,library,mutate,download});
  }

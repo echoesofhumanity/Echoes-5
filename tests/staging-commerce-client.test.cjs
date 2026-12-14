@@ -16,7 +16,7 @@ test('private commerce download verifies exact bytes and cannot fetch unrelated 
  const blob=new Blob(['synthetic-only'],{type:'text/plain'}),sha=Buffer.from(await crypto.subtle.digest('SHA-256',await blob.arrayBuffer())).toString('hex');
  const {client,calls}=setup(()=>({ok:true,status:200,blob:async()=>blob}));await client.login('synthetic@example.invalid','synthetic-only');const item={line_id:oid,object_path:'fixtures/academy.txt',download_enabled:true,sha256:sha,size_bytes:blob.size};assert.equal((await client.download(item)).size,blob.size);
  await assert.rejects(client.download({...item,sha256:'0'.repeat(64)}),/özeti/);await assert.rejects(client.download({...item,object_path:'../private/real.txt'}),/Geçersiz/);
- assert.ok(calls.filter(c=>c.url.includes('/storage/')).every(c=>c.url.endsWith('/eoh-stage-commerce-synthetic/fixtures/academy.txt')));
+ const downloads=calls.filter(c=>c.url.includes('/functions/'));assert.equal(downloads.length,2);assert.ok(downloads.every(c=>c.opts.method==='POST'&&JSON.parse(c.opts.body).line_id===oid));assert.equal(calls.filter(c=>c.url.includes('/storage/')).length,0);
 });
 test('logout prevents a delayed login response from restoring the staging commerce session',async()=>{
  let release;const gate=new Promise(r=>release=r);let calls=0;const client=EchoesStagingCommerce.create({publishableKey:key,fetch:async()=>{calls++;return gate;}});

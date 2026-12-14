@@ -231,3 +231,16 @@ Yalnız staging’de yeni private şema/11 RLS tablo/5 invoker RPC, iki mevcut s
 ## 14 Aralık — gerçek müşteri hesabıyla karma ödeme ve özel indirme
 
 Cloud Chrome ayrı staging-commerce sayfasında mevcut sentetik müşteri hesabı ile giriş, 3000 EC fiziksel+Academy+Media rezervasyonu/ödemesi geçti; bakiye 100000 → 97000. İki dosya gerçek müşteri hakkıyla indirildi, bayt/SHA-256 eşleşti. Academy bağımsız iade isteği submitted değil requested olarak paid v3 siparişe kaydedildi; bağımsız inceleme ve kredi/hak iptali henüz yapılmadı. Sunucu çapraz kontrolünde tek borç ve doğru üç olay bulundu. Sipariş b26179f0-a7c2-48d4-b5ef-8c9c6f1e1990 test kaydı korunur. Editör onayı, iade sonrası eski indirme reddi, kalan iadeler/tam iade ve diğer final kapıları açık. Ayrıntı: commerce-real-browser-acceptance-2026-12-14.md.
+
+
+## 14 Aralık — bağımsız iadeler ve kritik özel indirme bulgusu
+
+Gerçek iki Cloud Chrome oturumuyla Academy onay/kredi (v4/v5), Media istek/onay/kredi (v6/v7/v8), fiziksel packed/shipped/delivered (v9/v10/v11), fiziksel iade istek/onay/teslim alım/kredi (v12–v15) tamamlandı. İlk karma sipariş refunded v15, üç ayrı refund ledger kaydı (+701/+309/+1990), müşteri 100000 EC, fiziksel stok tekrar 1. İade kayıtları silinmedi.
+
+KRİTİK BAŞARISIZ KONTROL: Academy iadesi v5 sonrasında yenilenmemiş müşteri sayfasındaki eski indirme düğmesi dosyayı hâlâ indirdi. Veritabanında hak iptal edilmişti. SQL rol testinin geçmesi gerçek Storage HTTP/CDN kabulünün yerine geçmez. Supabase belgeleri authenticated Storage yanıtlarının JWT süresince önbelleklenebildiğini bildiriyor; bu isteğin cache HIT başlığı ayrıca yakalanmadı. Dashboard’da yalnız sentetik dosya için CDN purge denendi; Pro gerektirdiği görüldü, iptal edildi. Ücretli işlem yapılmadı.
+
+Düzeltme: yeni staging-only eoh-stage-commerce-download Edge Function v1 kuruldu; platform verify_jwt=true korunur. Auth /user doğrulaması ve kullanıcı JWT’siyle library RPC, dosya alınmadan önce ve sonra güncel hakkı kontrol eder. Yalnız iki sabit sentetik TXT yoluna izin verir, sunucu ortamındaki mevcut service role yalnız dosya alımı için kullanılır; istemciye sır veya Storage URL verilmez. Bayt/hash doğrulaması ve no-store POST yanıtı vardır. Yeni commerce SELECT politikamız false olarak sıkılaştırıldı; başka bucket/policy/Auth ayarına dokunulmadı. Eski önbelleğe alınmış URL’nin anında temizlendiği iddia edilmez; eski JWT süresi dolmadan kapanmış sayılmaz.
+
+İstemci yeni Edge POST indirmesine geçirildi. Dört yeni sunucu kontrolüyle tam yerel regresyon 129 başarılı / 0 hata; anonim gerçek Edge HTTP 401. Bunlar gerçek müşteri JWT Edge indirmesi ve iade sonrası eski Edge düğmesinin reddi değildir; bu iki tarayıcı kontrolü açık.
+
+İkinci karma sipariş 6f822205-43eb-4389-a80b-dca49cf092b3 paid v2 / 3000 test EC; müşteri 97000 EC. Yeni indirme ve ardından ayrı toplu tam iade kabulü için hazır tutuldu; silinmedi. Main entegrasyonu yapılmadı.

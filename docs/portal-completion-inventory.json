@@ -2207,5 +2207,29 @@
     "academy_return": "requested_review_pending",
     "browser_refund_settlement": "pending",
     "report": "docs/commerce-real-browser-acceptance-2026-12-14.md"
+  },
+  "commerce_download_checkpoint_2026_12_14": {
+    "status": "blocked_pending_real_edge_jwt_acceptance",
+    "first_order": "b26179f0-a7c2-48d4-b5ef-8c9c6f1e1990",
+    "first_order_status": "refunded_v15",
+    "first_order_final_balance_ec": 100000,
+    "physical_stock_after_return": 1,
+    "critical_failure": "stale authenticated Storage download succeeded after refund; direct commerce policy retired",
+    "fix": "new staging-only Edge POST with platform JWT verification, Auth user and live library checks before/after bytes; direct commerce SELECT false",
+    "local_tests_passed": 129,
+    "anonymous_edge_http": 401,
+    "second_order": "6f822205-43eb-4389-a80b-dca49cf092b3",
+    "second_order_status": "paid_v2",
+    "current_buyer_balance_ec": 97000,
+    "open": [
+      "real authenticated Edge download",
+      "refund then stale Edge download denial",
+      "old cached Storage URL expiry confirmation; purge unavailable on Free",
+      "separate full return browser acceptance",
+      "true simultaneous last-stock race",
+      "nine languages mobile/desktop",
+      "physical Safari/Chrome devices"
+    ],
+    "main_changed": false
   }
 }
