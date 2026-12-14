@@ -175,3 +175,9 @@ Staging aktif, özel test Sites bağlantısı aktif ve yalnız sahibine açık. 
 ## 14 Aralık — gerçek üretici dosya kabulü
 
 Gerçek sentetik üretici oturumuyla özel TXT yükleme/indirme ve iki kontrollü yanıt/kayıt kesintisi toparlanması geçti. İki test başvurusu silinmeden arşivlendi, her biri tek 71 bayt nesneye bağlı. İndirilen iki dosya beklenen içerikle birebir eşleşti. Anonim private/public URL istekleri HTTP 400 ile içeriği vermedi. Editör ve dış kimlik SQL SELECT sınırları geçti; bu, editörün gerçek Storage HTTP/tarayıcı kabulü değildir. Ayrıntı: [gerçek dosya kabulü](creator-real-file-acceptance-2026-12-14.md). Önceki giriş engeli tarihli kaydı korunur; bu kabul aktif yerel önizlemede yapıldı.
+
+## 14 Aralık — ortak menü klavye ve odak düzeltmesi
+
+Ortak ana menü artık Escape ile kapanır ve odağı menü düğmesine döndürür; menü dışına tıklama veya klavyeyle odak taşıma da menüyü kapatır. Dil menüsü açıldığında seçili dile odaklanır; yukarı/aşağı, Home/End ile dokuz dil arasında gezinilir. Seçim veya Escape odağı dil düğmesine döndürür; Tab ile dışarı çıkma odağı geri çekmez. Ana menü düğmesinin aria-controls bağlantısı eklendi. Mevcut bağlantı hedefleri ve sinematik geçişler korundu.
+
+Dört yerel DOM/olay testi geçti; tam yerel regresyon 100 geçti, 0 başarısız (önceki 96 bu toplama dahildir). Bu klavye senaryoları gerçek Chrome/Safari veya ekran okuyucuda yeniden kabul edilmiş değildir. V23 bütünü tamamlandı sayılmaz. Yalnız entegrasyon dalı kaynakları değişti; Main, Admin V3, sunucular ve veriler korunur.
