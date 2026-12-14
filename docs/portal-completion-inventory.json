@@ -2134,5 +2134,30 @@
     "browser_acceptance": "pending",
     "trademark_domain_verification": "not_performed",
     "main_changed": false
+  },
+  "commerce_mixed_checkpoint_2026_12_14": {
+    "status": "offline_synthetic_modules_passed",
+    "mixed_order": [
+      "physical",
+      "academy_digital_fixture",
+      "media_digital_fixture"
+    ],
+    "wallet_sequence_ec": [
+      100000,
+      97000,
+      97701,
+      98010,
+      100000
+    ],
+    "independent_partial_refunds": "passed",
+    "full_refund": "passed",
+    "duplicate_refund_credit": "prevented",
+    "allocation_net_after_all_returns": 0,
+    "local_regression_pass": 120,
+    "real_browser": "pending",
+    "persistent_server": "pending",
+    "real_private_download": "disabled",
+    "main_changed": false,
+    "report": "docs/commerce-mixed-acceptance-2026-12-14.md"
   }
 }

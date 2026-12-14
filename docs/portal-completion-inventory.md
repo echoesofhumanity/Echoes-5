@@ -215,3 +215,7 @@ marketplace.html, merchandise.html, view=marketplace/view=merchandise, dosya adl
 Kontrol: değişen HTML dosyalarının tüm href/src hedefleri, DOM id/filter/value değerleri ve literal storage anahtarları önceki commit ile aynı; değişen HTML içindeki 8 inline script sözdizimi kontrolünden geçti. Metadata ön kontrolü 24 açıklama/45 noindex ile temiz. Tam mevcut regresyon yeniden 116 geçti / 0 başarısız; branding için bu toplama yeni test eklenmedi. Bu kapsam sentetik commerce/EC/stok/iade birim kontrollerini içerir, gerçek tarayıcı veya kalıcı sunucu kabulü değildir. Sepet/cüzdan/sipariş/veri motoru değiştirilmedi. Main/Oracle/Admin V3/gerçek veriler korunur.
 
 Kaldığımız iş: karma sepet → EC → stok/sipariş → tam ve bağımsız kısmi iade → kütüphane gerçek kabulü. Tarayıcı erişim engeli, kalıcı commerce adaptörü ve iki oturumla son stok testi açık kalır.
+
+## 14 Aralık — karma commerce yaşam döngüsü kabulü
+
+Vitrinin gerçek .js modülleriyle çevrimdışı tek siparişte fiziksel + Academy + Media ürünleri sınandı. EC 100000 → 97000 → 97701 → 98010 → 100000; bağımsız iadede yalnız ilgili dijital giriş kalktı; fiziksel iade sonrası stok 1’e döndü. İade tekrarı ikinci kredi üretmedi; üç tahsis kalemi sonunda sıfıra kapandı. Ayrı tam iade, yetkisiz dijital iade reddi ve süresi geçmiş rezervasyon da geçti. Yeni 4 senaryoyla tam yerel regresyon 120 geçti / 0 başarısız. Uygulama motoru değiştirilmedi. Gerçek tarayıcı/sunucu/iki cihaz/korunan indirme açık kalır; ayrıntı commerce-mixed-acceptance-2026-12-14.md dosyasında.
