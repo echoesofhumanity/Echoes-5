@@ -2188,10 +2188,24 @@
     "admin_file_download_hash": "passed",
     "anonymous_rpc_http": 401,
     "anonymous_file_http": 400,
-    "customer_jwt_browser_acceptance": "pending",
+    "customer_jwt_browser_acceptance": "purchase_and_download_passed_refunds_pending",
     "parallel_last_stock_acceptance": "pending_requests_did_not_overlap",
     "local_regression_pass": 125,
     "main_changed": false,
     "report": "docs/commerce-staging-installation-2026-12-14.md"
+  },
+  "commerce_customer_browser_checkpoint_2026_12_14": {
+    "status": "mixed_purchase_private_downloads_and_return_request_passed",
+    "order_id": "b26179f0-a7c2-48d4-b5ef-8c9c6f1e1990",
+    "order_status": "paid",
+    "order_version": 3,
+    "wallet_before_ec": 100000,
+    "wallet_after_ec": 97000,
+    "debit_count": 1,
+    "customer_private_files_downloaded": 2,
+    "customer_download_hashes": "matched",
+    "academy_return": "requested_review_pending",
+    "browser_refund_settlement": "pending",
+    "report": "docs/commerce-real-browser-acceptance-2026-12-14.md"
   }
 }
