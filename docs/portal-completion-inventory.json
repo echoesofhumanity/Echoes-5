@@ -156,10 +156,10 @@
     {
       "id": "V16",
       "section": "Creator Portal / Editör / EIN asistanı",
-      "status": "İzole metin zinciri gerçek hesaplarla geçti; dosya kabulü açık",
-      "current": "13 Aralık Cloud Chrome: iki sentetik Auth hesabıyla başvuru, bağımsız inceleme, düzeltme, onay, yayın ve yayından çekme geçti. Kayıt archived v8 ve geçmişi korunuyor. Dosya akışı kodu hazır; gerçek Storage kabulü giriş engelinde.",
+      "status": "Gerçek metin zinciri ve üretici dosya kabulü geçti; kalan rol/tarayıcı kapıları açık",
+      "current": "13 Aralık gerçek sentetik üretici/editör metin zinciri geçti. 14 Aralık gerçek üretici Storage yükleme/indirme, yükleme yanıt kaybı ve bağlama kesintisi sonrası toparlanma geçti. İki dosya kaydı silinmeden arşivlendi; anonim HTTP indirme reddedildi. Editör/üçüncü kişi SQL okuma politikaları ayrıca geçti.",
       "source": "creator-portal.html",
-      "remaining": "Gerçek özel dosya yükleme/indirme/yeniden deneme; dokuz dilli üretim editörü; EIN ve insan karar sınırı; Main aktarımı ayrıca onaylıdır.",
+      "remaining": "Bağımsız editörün gerçek Storage HTTP/tarayıcı erişimi ve dış rol HTTP ret testi; dokuz dilli üretim editörü; EIN/insan kararı; Safari/fiziksel cihaz; Main ayrı onaylıdır.",
       "server_dependency": "Evet",
       "acceptance": "Eksik akış uçtan uca test edilir; hata/ret/tekrar/yenileme ve yetkisiz işlem sınırı doğrulanır. Ekran etiketi değiştirmek kabul değildir."
     },
@@ -2072,14 +2072,16 @@
     "project": "ymxpbkviadypsvahrqwt",
     "text_browser_acceptance": "passed_on_2026-12-13",
     "file_implementation": "ready",
-    "real_storage_acceptance": "pending_authentication",
+    "real_storage_acceptance": "producer upload/download/reconciliation passed 2026-12-14; editor and outsider HTTP/browser acceptance pending",
     "private_host": "https://echoes-creator-staging-acceptance.lively-scarf-5252.chatgpt.site",
     "private_host_access": "owner_only; Cloud Browser sign-in remains incomplete",
     "main_modified": false,
     "evidence": [
       "docs/creator-editor-real-browser-acceptance-2026-12-13.md",
       "docs/creator-file-transfer-implementation-2026-12-13.md",
-      "docs/durable-private-acceptance-hosting-2026-12-13.md"
-    ]
+      "docs/durable-private-acceptance-hosting-2026-12-13.md",
+      "docs/creator-real-file-acceptance-2026-12-14.md"
+    ],
+    "actual_browser_environment": "Managed isolated local preview; not the private Sites login gate"
   }
 }
