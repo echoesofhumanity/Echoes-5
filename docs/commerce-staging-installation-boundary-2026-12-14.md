@@ -1,6 +1,6 @@
 # Echoes Market / Echoes Collection — izole kalıcı commerce paketi
 
-Durum: salt okunur inceleme ve kurulum kapsamı; henüz uygulanmadı. Bu belge SQL kabulü veya tamamlanmış servis değildir.
+İlk durum: salt okunur inceleme ve kurulum kapsamı. Kullanıcı bu paketi sonradan açıkça onayladı; ayrı staging kurulumu ve doğrulama durumu commerce-staging-installation-2026-12-14.md dosyasında. Aşağıdaki ilk kapsam tarihsel tasarım kaydıdır.
 Hedef yalnız ymxpbkviadypsvahrqwt (echoes-response-staging). 14 Aralık metadata: ACTIVE_HEALTHY.
 
 ## Mevcut kaynakta doğrulananlar

@@ -2173,6 +2173,25 @@
     "application_rows_read": false,
     "remote_changes": false,
     "proposed_installation": "docs/commerce-staging-installation-boundary-2026-12-14.md",
-    "authorization": "new_bounded_package_pending"
+    "authorization": "approved_by_user_and_installed_separately"
+  },
+  "commerce_persistent_installation_2026_12_14": {
+    "status": "installed_in_isolated_staging",
+    "project_id": "ymxpbkviadypsvahrqwt",
+    "private_schema": "eoh_stage_commerce_private",
+    "new_rls_tables": 11,
+    "new_public_invoker_rpcs": 5,
+    "new_private_bucket": "eoh-stage-commerce-synthetic",
+    "verified_fixture_files": 2,
+    "sql_lifecycle_acceptance": "passed_rollback_only",
+    "storage_policy_acceptance": "passed_sql_role_simulation",
+    "admin_file_download_hash": "passed",
+    "anonymous_rpc_http": 401,
+    "anonymous_file_http": 400,
+    "customer_jwt_browser_acceptance": "pending",
+    "parallel_last_stock_acceptance": "pending_requests_did_not_overlap",
+    "local_regression_pass": 125,
+    "main_changed": false,
+    "report": "docs/commerce-staging-installation-2026-12-14.md"
   }
 }
