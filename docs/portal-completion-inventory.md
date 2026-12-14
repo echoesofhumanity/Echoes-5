@@ -219,3 +219,7 @@ Kaldığımız iş: karma sepet → EC → stok/sipariş → tam ve bağımsız 
 ## 14 Aralık — karma commerce yaşam döngüsü kabulü
 
 Vitrinin gerçek .js modülleriyle çevrimdışı tek siparişte fiziksel + Academy + Media ürünleri sınandı. EC 100000 → 97000 → 97701 → 98010 → 100000; bağımsız iadede yalnız ilgili dijital giriş kalktı; fiziksel iade sonrası stok 1’e döndü. İade tekrarı ikinci kredi üretmedi; üç tahsis kalemi sonunda sıfıra kapandı. Ayrı tam iade, yetkisiz dijital iade reddi ve süresi geçmiş rezervasyon da geçti. Yeni 4 senaryoyla tam yerel regresyon 120 geçti / 0 başarısız. Uygulama motoru değiştirilmedi. Gerçek tarayıcı/sunucu/iki cihaz/korunan indirme açık kalır; ayrıntı commerce-mixed-acceptance-2026-12-14.md dosyasında.
+
+## 14 Aralık — kalıcı commerce altyapısının salt okunur kontrolü
+
+Staging aktif. ec_wallet tek ürün checkout/iptal ve echoes_v2_synthetic çok satırlı checkout/cancel altyapıları sistem kataloglarında bulundu. İkinci şemanın tarayıcı anon/authenticated erişimleri kapalı; dijital hak ve satır iade modeli yok. Eski nesneler, izinler ve uygulama satırları değiştirilmedi; ürün/cüzdan/sipariş verileri okunmadı. Mevcut vitrini eksik altyapıya bağlama yapılmadı. Yeni, ayrı commerce şeması + 11 tablo + 5 RPC + mevcut sentetik iki hesabın yeni üyelikleri + bir private test bucket için tek paket kapsamı hazırlandı; sunucu kurulumu henüz yetkili/uygulanmış değil. Ayrıntı: commerce-staging-installation-boundary-2026-12-14.md. Önceki 120 test bu tur yeniden çalıştırılmış sayılmaz.

@@ -2159,5 +2159,20 @@
     "real_private_download": "disabled",
     "main_changed": false,
     "report": "docs/commerce-mixed-acceptance-2026-12-14.md"
+  },
+  "commerce_server_metadata_checkpoint_2026_12_14": {
+    "project_id": "ymxpbkviadypsvahrqwt",
+    "status": "read_only_metadata_inspected",
+    "existing_schemas": [
+      "ec_wallet",
+      "echoes_v2_synthetic"
+    ],
+    "existing_multi_line_browser_access": false,
+    "existing_multi_line_partial_refund_model": false,
+    "existing_multi_line_digital_entitlement_model": false,
+    "application_rows_read": false,
+    "remote_changes": false,
+    "proposed_installation": "docs/commerce-staging-installation-boundary-2026-12-14.md",
+    "authorization": "new_bounded_package_pending"
   }
 }
