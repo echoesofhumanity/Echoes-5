@@ -2108,5 +2108,20 @@
       "classroom_suite_pass": 30,
       "fail": 0
     }
+  },
+  "media_entry_checkpoint_2026_12_14": {
+    "status": "source_fix_and_local_acceptance",
+    "source_scope": [
+      "media.html",
+      "sections/media",
+      "academy.html"
+    ],
+    "tv_playback_endpoint_in_inspected_source": null,
+    "collection_card_revealed_after": "echoes:layout-ready",
+    "commerce_language_storage_writes": false,
+    "local_regression_pass": 116,
+    "browser_acceptance": "pending",
+    "server_changed": false,
+    "main_changed": false
   }
 }

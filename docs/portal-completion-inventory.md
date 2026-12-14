@@ -197,3 +197,11 @@ Dört kontrollü yerel test: kalıcı bölüm hatasında shell/footer devamı; g
 ## 14 Aralık — Academy vaka ve soru metni bağlantısı
 
 24 vaka, 32 haftalık ve 16 final soru metni/seçeneği mevcut Learning Lab alıştırma alanında ders haftasına göre taslak gösterime bağlandı. Her hafta 3/4/2 dağılımı doğrulandı; cevap anahtarı, doğru seçenek ve değerlendirme geri bildirimi öğrenci kaynağına alınmadı. Yanıt gönderimi ve notlandırma etkin değil. Sorular Türkçe; diğer dillerde eksik durum açık. Yeni sunucu/izin değişikliği yok. Tam yerel regresyon 112 geçti, ayrı sınıf paketi 30 geçti. Gerçek değerlendirme ve tarayıcı kabulü açık. Ayrıntılar academy-reading-integration-2026-12-14.md dosyasında.
+
+## 14 Aralık — Media/Academy ilk açılış ve dil tercihi
+
+Media bölüm kaynaklarında TV şu an #echoes-tv tanıtım kartlarıdır; bu dalın media.html/sections/media kaynaklarında çalışır TV oynatıcısı veya yayın adresi bulunmadı. Bu kaynak incelemesi haricî TV sisteminin çalışmadığı sonucu değildir. Oracle/sunucu tarafı incelenmedi ve değiştirilmedi. Gerçek TV/VOD, izleyici sayısı, yayın akışı ve admin yükleme bağlantısı açık kalır.
+
+İlk açılışta üst bölümler henüz yüklenmemişken dijital koleksiyon kartının tek başına görünmesi kaynakta tespit edildi. Media ve Academy ortak kartı layout-ready sonrasına alındı; mevcut mağaza/kütüphane/cüzdan hedefleri korundu. Kartın önceki başlangıç kodu i18n yüklenmeden document.lang=en alıp localStorage echoes.language değerini İngilizce yazabiliyordu. Yeni ortak shared-commerce-navigation.js bu tercihe, sepete veya cüzdana yazmaz; kaydedilmiş dili ve sonra güncel i18n seçimini okur. Arapça RTL ve dokuz etiket grubu korunur.
+
+Dört kontrollü yerel test: i18n öncesi Türkçe seçimin korunması; dokuz dil/RTL değişimi; depolama engelinde davranış; iki girişin başlangıç görünürlüğü ve hedefleri. Tam yerel regresyon 116 geçti, 0 başarısız. Gerçek açılışın Chrome/Safari/fiziksel cihaz kabulü açık; görsel hatanın gerçek tarayıcıda giderildiği henüz ilan edilmez. Değişiklikler yalnız entegrasyon dalı kaynaklarıdır.
