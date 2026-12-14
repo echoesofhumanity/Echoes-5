@@ -2123,5 +2123,16 @@
     "browser_acceptance": "pending",
     "server_changed": false,
     "main_changed": false
+  },
+  "commerce_brand_checkpoint_2026_12_14": {
+    "market_brand": "Echoes Market",
+    "collection_brand": "Echoes Collection",
+    "signature": "by Echoes of Humanity",
+    "applied_in": "integration/commerce-v4124",
+    "routes_storage_and_engine_preserved": true,
+    "local_regression_pass": 116,
+    "browser_acceptance": "pending",
+    "trademark_domain_verification": "not_performed",
+    "main_changed": false
   }
 }

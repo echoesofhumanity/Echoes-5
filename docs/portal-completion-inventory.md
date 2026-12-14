@@ -205,3 +205,13 @@ Media bölüm kaynaklarında TV şu an #echoes-tv tanıtım kartlarıdır; bu da
 İlk açılışta üst bölümler henüz yüklenmemişken dijital koleksiyon kartının tek başına görünmesi kaynakta tespit edildi. Media ve Academy ortak kartı layout-ready sonrasına alındı; mevcut mağaza/kütüphane/cüzdan hedefleri korundu. Kartın önceki başlangıç kodu i18n yüklenmeden document.lang=en alıp localStorage echoes.language değerini İngilizce yazabiliyordu. Yeni ortak shared-commerce-navigation.js bu tercihe, sepete veya cüzdana yazmaz; kaydedilmiş dili ve sonra güncel i18n seçimini okur. Arapça RTL ve dokuz etiket grubu korunur.
 
 Dört kontrollü yerel test: i18n öncesi Türkçe seçimin korunması; dokuz dil/RTL değişimi; depolama engelinde davranış; iki girişin başlangıç görünürlüğü ve hedefleri. Tam yerel regresyon 116 geçti, 0 başarısız. Gerçek açılışın Chrome/Safari/fiziksel cihaz kabulü açık; görsel hatanın gerçek tarayıcıda giderildiği henüz ilan edilmez. Değişiklikler yalnız entegrasyon dalı kaynaklarıdır.
+
+## 14 Aralık — Echoes Market & Echoes Collection marka uygulaması
+
+Kullanıcının onayıyla ziyaretçi markaları Echoes Market ve Echoes Collection; ortak imza by Echoes of Humanity olarak uygulandı. Ana commerce vitrininin başlık/hero/üst marka, görünüm sekmeleri, kategori/ürün hedef etiketleri ve erişilen üretici/önizleme ekranlarının İngilizce marka etiketleri güncellendi. Dokuz dilde ortak header/footer ve ilgili sayfaların ana marka/CTA başlıkları yeni adları korur; marka adları çevrilmez. Genel pazaryeri/ticaret açıklamaları işlevsel betimleme olarak kalabilir.
+
+marketplace.html, merchandise.html, view=marketplace/view=merchandise, dosya adları, enum değerleri ve veri/işlem anahtarları korundu. Ad değişikliği bir alan adı kaydı, marka tescili veya arama motoru görünürlüğü doğrulaması değildir. Tarihsel raporlar/legacy arşivler yeniden adlandırılmadı.
+
+Kontrol: değişen HTML dosyalarının tüm href/src hedefleri, DOM id/filter/value değerleri ve literal storage anahtarları önceki commit ile aynı; değişen HTML içindeki 8 inline script sözdizimi kontrolünden geçti. Metadata ön kontrolü 24 açıklama/45 noindex ile temiz. Tam mevcut regresyon yeniden 116 geçti / 0 başarısız; branding için bu toplama yeni test eklenmedi. Bu kapsam sentetik commerce/EC/stok/iade birim kontrollerini içerir, gerçek tarayıcı veya kalıcı sunucu kabulü değildir. Sepet/cüzdan/sipariş/veri motoru değiştirilmedi. Main/Oracle/Admin V3/gerçek veriler korunur.
+
+Kaldığımız iş: karma sepet → EC → stok/sipariş → tam ve bağımsız kısmi iade → kütüphane gerçek kabulü. Tarayıcı erişim engeli, kalıcı commerce adaptörü ve iki oturumla son stok testi açık kalır.
