@@ -2295,12 +2295,27 @@
       390,
       1440
     ],
-    "authenticated_language_acceptance": "pending_real_account_sign_in",
+    "authenticated_language_acceptance": "customer_populated_history_and_empty_library_passed_18_css_viewport_cases",
     "state_safety_tests": [
       "quantity/country preserved; no extra RPC during locale switch",
       "same uncertain mutation request ID and payload on retry"
     ],
     "server_adapter_and_database_changed": false,
-    "main_changed": false
+    "main_changed": false,
+    "authenticated_browser_widths": [
+      375,
+      1425
+    ],
+    "preserved_quantity": 2,
+    "preserved_country": "GB",
+    "verified_balance_ec": 100000,
+    "verified_orders": 2,
+    "verified_ledger_rows": 9,
+    "review_panel": "hidden_for_customer_in_all_languages",
+    "remaining": [
+      "localized reviewer browser acceptance",
+      "active library and mutation screens in all languages",
+      "physical Safari/iPhone"
+    ]
   }
 }
