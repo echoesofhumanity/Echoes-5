@@ -24,3 +24,11 @@ Bu UI değişikliği henüz kalıcı özel Sites yayınına aktarılmadı. Son d
 ## Ayrı tutulacak işler
 
 Üretim hesabı/RBAC açılımı, gerçek ürün/içerik ve dosya operasyonları, gerçek ödeme/iade sağlayıcısı, kargo/depo bağlantısı ve alan adı yayını bu sentetik kabulün kanıtı değildir. Bunlar sunucu/üretim kurulumu olarak ayrıca değerlendirilir. Oracle, Admin V3, mevcut yedekler ve gerçek kullanıcı verileri kapsam dışıdır.
+
+## Son ilerleme — giriş denenmeden
+
+Mevcut owner-only Site sürüm 2 ve sıfır dış ziyaretçi kapsamı yeniden okundu. Kaynak açma yardımcısı git.chatgpt-team.site üzerinde TLS doğrulamasını `self-signed certificate in certificate chain` hatasıyla durdurdu. Sertifika doğrulaması kapatılmadı, CA/güvenlik ayarı değiştirilmedi, tarayıcı girişi denenmedi. Kaynak açılamadığı için yeni paket veya yayın başlatılmadı; son çalışan özel yayın değişmedi. Bu bağlantı engeli kullanıcı şifresiyle çözülecek bir adım değildir.
+
+İki yeni yerel UI testiyle toplam **139 kontrol başarılı / 0 hata**: dokuz dilde beş editör işleminin (approve/receive/settle restock=true/settle restock=false/settle_full) sabit sipariş, sürüm, satır ve stok kararını koruması; iki girişli dolu kütüphanede aktif/pasif indirme durumunun dil değişimi ve yenilemeler boyunca korunması. Testlerde yalnız açıkça sentetik bellekiçi adapter kullanılır; gerçek Auth, yetki, dosya indirme veya yeni tarayıcı kabulü değildir. Bu aşamada uygulama kodu ve sunucu kayıtları değiştirilmedi.
+
+Kalanlar değişmedi: doğrulanmış kaynak bağlantısı sağlanınca özel yayını güncelleme; kullanıcı hazırken normal giriş; editör/dolu kütüphane son gerçek tarayıcı kabulü; ağ kesintisi/önbellek/cihaz kapsamı; nihai rapor ve ayrıca Main onayı. Google güvenlik uyarıları nedeniyle otomatik giriş denemeleri kapalı tutulur.
