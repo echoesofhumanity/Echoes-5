@@ -37,3 +37,7 @@ Reviewable SQL: [new-object proposal](sql/staging-home-cards-proposal.sql) and [
 **Latest local verification:** 31 tests passed (card contract, new opt-in card client, existing public feed and creator/file regression). SQL acceptance is prepared but NOT executed. Deployment and Main publication remain absent.
 
 Reference documentation reviewed: https://supabase.com/changelog.md, https://supabase.com/docs/guides/database/postgres/row-level-security and https://supabase.com/docs/guides/database/functions .
+
+## Installation update (supersedes the pending-installation statements above)
+
+The user subsequently granted the bounded new-object permission. The package was installed and its rollback-only PostgreSQL acceptance executed successfully; see [installation evidence and remaining limits](home-card-staging-installation-2026-12-15.md). No repeat authorization for that same installation is needed. P01 remains open for media, reader and browser acceptance.

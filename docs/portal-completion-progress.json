@@ -1,13 +1,26 @@
 {
   "inventory": "portal-no-code-content-inventory-2026-12-15.json",
-  "scope": "integration/commerce-v4124 only; no Main/Admin V3/server/security changes",
+  "scope": "integration/commerce-v4124 and explicitly authorized new staging home-card objects only; no Main/Admin V3/Oracle/existing security changes",
   "closure_rule": "No section closes until authorized upload/save/review/publish/reader/withdrawal and denial/retry tests pass",
   "sections": [
     {
       "id": "P01",
       "section": "Ana sayfa ve ortak kartlar",
       "state": "in_progress",
-      "closed": false
+      "closed": false,
+      "verified": [
+        "20261215024459 isolated_home_card_review_publication installed in ymxpbkviadypsvahrqwt",
+        "PostgreSQL rollback-only draft/review/approval/publication/withdrawal acceptance passed",
+        "Replay, stale version, direct write and anonymous private-column denial passed",
+        "Temporary cards/events/memberships all zero after rollback",
+        "Existing catalog fingerprint unchanged: ec4452bdbcc086e6864530143b9a01a0"
+      ],
+      "remaining": [
+        "Shared cover/media picker and public-safe derivative",
+        "Actual authenticated browser acceptance without restarting Google login",
+        "Public home reader attachment after acceptance",
+        "Nine-language editor messages and physical mobile/Safari"
+      ]
     },
     {
       "id": "P02",
