@@ -41,3 +41,7 @@ Reference documentation reviewed: https://supabase.com/changelog.md, https://sup
 ## Installation update (supersedes the pending-installation statements above)
 
 The user subsequently granted the bounded new-object permission. The package was installed and its rollback-only PostgreSQL acceptance executed successfully; see [installation evidence and remaining limits](home-card-staging-installation-2026-12-15.md). No repeat authorization for that same installation is needed. P01 remains open for media, reader and browser acceptance.
+
+## Persistent cover/private deployment update
+
+[Cover installation and actual Chrome observations](home-card-cover-installation-and-browser-2026-12-15.md) supersede the local-preview-only cover status. Bounded 128 KiB PNG derivatives can now be saved on own staging drafts and published/withdrawn with the reviewed card. The existing owner-only test Site was updated successfully. P01 remains open for authenticated browser, full editor-language, device and destination acceptance.

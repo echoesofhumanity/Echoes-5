@@ -16,13 +16,18 @@
         "Existing catalog fingerprint unchanged: ec4452bdbcc086e6864530143b9a01a0",
         "Public home-card reader wired into integration index, dormant without an explicit anonymous staging provider",
         "Local cover selection/re-encoding preview prepared; not a server upload",
-        "38 local checks passed, including late-language reader response and explicit failure/retry"
+        "38 local checks passed, including late-language reader response and explicit failure/retry",
+        "20261215035131 isolated_home_card_png_cover installed; own-draft PNG cover attach/remove path",
+        "Rollback SQL cover save/replay/invalid-input/publication/withdrawal acceptance passed with CRC-verified synthetic PNG",
+        "41 local checks passed",
+        "Cloud Chrome: Arabic preview RTL, stale preview invalidation, unauthenticated save disabled, anonymous reader language direction verified",
+        "Owner-only private staging deployment succeeded: 0c7519b95c272042e3a4c165aae931e27105cacf"
       ],
       "remaining": [
-        "Persist sanitized covers through an approved private-to-public media pipeline",
-        "Configure and accept the anonymous staging provider in isolated deployment",
-        "Actual authenticated browser save/review/withdrawal acceptance without restarting Google login",
-        "Nine-language editor messages and physical mobile/Safari"
+        "Actual two-account authenticated browser cover save/review/withdrawal acceptance; no Google login attempt resumed",
+        "Nine-language editor messages and physical mobile/Safari acceptance",
+        "Full portal destination navigation acceptance in isolated build; current private deployment contains selected test surfaces only",
+        "Reusable large-file media library remains separate; inline PNG support is only for bounded home-card covers"
       ]
     },
     {
