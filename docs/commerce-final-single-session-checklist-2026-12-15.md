@@ -32,3 +32,18 @@ Mevcut owner-only Site sürüm 2 ve sıfır dış ziyaretçi kapsamı yeniden ok
 İki yeni yerel UI testiyle toplam **139 kontrol başarılı / 0 hata**: dokuz dilde beş editör işleminin (approve/receive/settle restock=true/settle restock=false/settle_full) sabit sipariş, sürüm, satır ve stok kararını koruması; iki girişli dolu kütüphanede aktif/pasif indirme durumunun dil değişimi ve yenilemeler boyunca korunması. Testlerde yalnız açıkça sentetik bellekiçi adapter kullanılır; gerçek Auth, yetki, dosya indirme veya yeni tarayıcı kabulü değildir. Bu aşamada uygulama kodu ve sunucu kayıtları değiştirilmedi.
 
 Kalanlar değişmedi: doğrulanmış kaynak bağlantısı sağlanınca özel yayını güncelleme; kullanıcı hazırken normal giriş; editör/dolu kütüphane son gerçek tarayıcı kabulü; ağ kesintisi/önbellek/cihaz kapsamı; nihai rapor ve ayrıca Main onayı. Google güvenlik uyarıları nedeniyle otomatik giriş denemeleri kapalı tutulur.
+
+
+## 15 Aralık — aktarım engeli kapandı, özel yayın güncellendi
+
+Kök neden: Git sistem sertifika deposunu kullanırken ortamın zaten sağladığı proxy CA paketi kullanılmıyordu. CODEX_PROXY_CERT, SSL_CERT_FILE ve NODE_EXTRA_CA_CERTS aynı mevcut paketi gösteriyordu. Yalnız ilgili Git/Sites komutuna GIT_SSL_CAINFO ile bu mevcut paket verildi; doğrulanmış TLS bağlantısı başarılı oldu. Sertifika doğrulaması kapatılmadı, yeni sertifika eklenmedi, git/system/global güvenlik ayarı değiştirilmedi. Google/ChatGPT giriş denemesi yapılmadı. Önceki TLS engeli kaydı bu doğrulanmış komut bazlı çözümle kapanmıştır.
+
+Mevcut owner-only Site yeniden okundu; aynı proje ve kapalı erişim korundu. Güncel integration/commerce-v4124 kaynakları ile app.js/client.js/i18n.js/index.html baytları karşılaştırıldı ve eşleşti. Son UI düzeltmesi önceki özel kaynağa aktarıldı.
+
+- Site source commit: 569c846ababdf8624e25dd05928348ab0a8795af
+- deployment_id: appgdep_6b2097f70ce0819187aecc0cee3f5c6c
+- version_id: appgprj_6b1ed5c7d9f48191b6d7b6f7047e2175~appgver_966baae45ca4819197a3d734c420ec82
+- Native sonuç: succeeded
+- Adres: https://echoes-creator-staging-acceptance.lively-scarf-5252.chatgpt.site
+
+Yayın güncellemesi doğrulandı; erişim kapısının arkasındaki son sürüm bu aşamada tarayıcıyla açılmadı. Önceki 139 başarılı otomatik kontrol, yeni gerçek tarayıcı kabulü olarak sunulmaz. Kalan listede özel yayını güncelleme adımı kapandı; kullanıcının son aşamada normal girişe hazır olması, editör/aktif kütüphane tarayıcı kabulü, ağ/önbellek/gerçek cihaz sınırları ve nihai Main kararı açık. Main/Oracle/Admin V3/gerçek veriler değiştirilmedi.
