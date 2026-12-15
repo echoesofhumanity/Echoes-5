@@ -23,3 +23,17 @@ Changes to installed database permissions/security configuration remain outside 
 ## Verification
 
 26 Node checks passed: five new contract/isolation checks plus existing public-feed and staging creator/file regression. These are local checks; no live publication or physical-device result is claimed.
+
+## Prepared continuation — server boundary (not installed)
+
+The client now has opt-in card listing and versioned/idempotent mutations, using the same memory-only staging session transport. `server-workspace.js` prepares create/edit → submit → return/approve → publish → withdraw controls and server acknowledgements. UI visibility is not authorization. Only the proposed server checks are authoritative. The deployment config remains `enabled:false` and blank key: no new login/network attempt occurs on page load. Existing staging Creator pages never opt into this feature.
+
+Reviewable SQL: [new-object proposal](sql/staging-home-cards-proposal.sql) and [rollback-only acceptance](sql/staging-home-cards-acceptance-proposal.sql). These are proposals, not generated/applied migrations. They add two staging-only tables, a private implementation schema, one public mutation wrapper, a read-only public projection and new-object-scoped permissions. They reuse existing synthetic memberships without changing them; all direct card writes are denied; independent approval/publishing, version checks, replay fingerprint and previous-record history are included. Withdrawal archives, never deletes. Anonymous reads exclude owner/reviewer/history fields. The anonymous invoker view uses only granted columns; the base RLS policy enforces the synthetic flag. Project binding must be independently checked at installation: a custom SQL acknowledgement is not proof of project identity.
+
+**Authorization boundary:** user instructions forbid security configuration changes. The proposed *new objects* need scoped RLS/GRANT definitions, so installation is held pending explicit permission for only these new objects. No existing RLS, Auth, Storage policy, membership, global setting or API schema will be changed. Main/Oracle/Admin V3/backups remain excluded. No request for account passwords or Google verification codes is needed for this package.
+
+**Still not delivered:** actual PostgreSQL execution of this proposal; real authenticated browser save/review/publication; shared cover picker/public media derivative; public home reader attachment; full nine-language editor UI and real mobile/Safari acceptance. The proposal currently publishes text cards only. It cannot close P01 or justify opening the following section yet. Source-level transport tests do not prove installed server authorization.
+
+**Latest local verification:** 31 tests passed (card contract, new opt-in card client, existing public feed and creator/file regression). SQL acceptance is prepared but NOT executed. Deployment and Main publication remain absent.
+
+Reference documentation reviewed: https://supabase.com/changelog.md, https://supabase.com/docs/guides/database/postgres/row-level-security and https://supabase.com/docs/guides/database/functions .

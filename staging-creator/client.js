@@ -1,7 +1,7 @@
 /* Isolated synthetic creator client. Never loads the portal's shared config. */
 (function(root){'use strict';
  const origin='https://ymxpbkviadypsvahrqwt.supabase.co',uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
- function create({publishableKey,fetch:transport=root.fetch}={}){
+ function create({publishableKey,fetch:transport=root.fetch,homeCardsEnabled=false}={}){
   if(!/^sb_publishable_[\w-]{10,}$/.test(publishableKey||''))throw Error('Staging publishable anahtarı yapılandırılmadı.');
   let token=null,user=null,expires=0,sessionVersion=0;
   function clearSession(){token=null;user=null;expires=0;sessionVersion++;}
@@ -49,7 +49,14 @@
    if(intent.state==='uploaded')return {status:'uploaded',verified:true};
    await mutate('save','confirm_file',row.id,row.version,requestId,{});const confirmed=await files(row.id);if(confirmed[0]?.state!=='uploaded')throw Error('Dosya aktarımı var; kayıt bağlantısı henüz doğrulanamadı.');return {status:'uploaded',verified:true};
   }
-  return Object.freeze({login,logout,list,membership,mutate,files,reserveFile,downloadFile,uploadAndConfirm,validateFile});
+  function requireHomeCards(){if(homeCardsEnabled!==true)throw Error('Kart sunucu bağlantısı etkin değil.');}
+  async function homeCards(){requireHomeCards();const rows=await request('/rest/v1/eoh_stage_home_cards?select=id,title,summary,language,target,position,status,version,owner_id&order=position.asc,id.asc&limit=50');
+   if(!Array.isArray(rows)||rows.length>50||rows.some(r=>!r||!uuid.test(r.id)||!uuid.test(r.owner_id)||!Number.isInteger(r.version)||r.version<1||!['draft','review','approved','published','archived'].includes(r.status)))throw Error('Geçersiz kart listesi');return rows.map(r=>({...r,order:r.position}));}
+  async function changeHomeCard(action,id,version,requestId,data={}){requireHomeCards();if(!['create','edit','submit','return','approve','publish','withdraw'].includes(action)||!uuid.test(id)||!uuid.test(requestId)||(action==='create'?version!==null:!Number.isInteger(version)||version<1))throw Error('Geçersiz kart işlemi');
+   const result=await request('/rest/v1/rpc/eoh_stage_home_card_change',{method:'POST',body:JSON.stringify({p_action:action,p_id:id,p_expected:version,p_request:requestId,p_data:data})});
+   if(!result||result.id!==id||!Number.isInteger(result.version)||result.version<1||!['draft','review','approved','published','archived'].includes(result.status))throw Error('Kart kaydı sunucudan doğrulanamadı');return result;}
+  function identity(){return user?Object.freeze({...user}):null;}
+  return Object.freeze({login,logout,list,membership,mutate,files,reserveFile,downloadFile,uploadAndConfirm,validateFile,homeCards,changeHomeCard,identity});
  }
  root.EchoesStagingCreator=Object.freeze({create,project:'ymxpbkviadypsvahrqwt'});
 })(typeof window==='undefined'?globalThis:window);
