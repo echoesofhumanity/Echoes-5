@@ -45,3 +45,7 @@ The user subsequently granted the bounded new-object permission. The package was
 ## Persistent cover/private deployment update
 
 [Cover installation and actual Chrome observations](home-card-cover-installation-and-browser-2026-12-15.md) supersede the local-preview-only cover status. Bounded 128 KiB PNG derivatives can now be saved on own staging drafts and published/withdrawn with the reviewed card. The existing owner-only test Site was updated successfully. P01 remains open for authenticated browser, full editor-language, device and destination acceptance.
+
+## Nine-language UI update
+
+The editor/reader UI and dynamic status messages now have an independent nine-language layer. All nine desktop UI selections and 18 narrow Chrome iframe layouts were observed; see [evidence and limits](home-card-nine-language-ui-2026-12-15.md). The two-account authenticated flow, physical devices and full portal destinations remain open.

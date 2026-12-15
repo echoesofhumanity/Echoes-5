@@ -21,11 +21,16 @@
         "Rollback SQL cover save/replay/invalid-input/publication/withdrawal acceptance passed with CRC-verified synthetic PNG",
         "41 local checks passed",
         "Cloud Chrome: Arabic preview RTL, stale preview invalidation, unauthenticated save disabled, anonymous reader language direction verified",
-        "Owner-only private staging deployment succeeded: 0c7519b95c272042e3a4c165aae931e27105cacf"
+        "Owner-only private staging deployment succeeded: 0c7519b95c272042e3a4c165aae931e27105cacf",
+        "Independent nine-language workspace/reader UI dictionaries; content language and user text preserved across UI switches",
+        "44 local checks passed, including translation-key coverage and placeholder substitution",
+        "Actual Cloud Chrome nine-language editor headings, direction and unauthenticated save gate passed",
+        "Actual Cloud Chrome 18 iframe viewport checks: 320px -> client/scroll 305px, 390px -> 375px, all nine languages without horizontal overflow",
+        "Private i18n staging deployment succeeded: 95106e4418ff1fc15a7feb38839a8819ad1e5027"
       ],
       "remaining": [
-        "Actual two-account authenticated browser cover save/review/withdrawal acceptance; no Google login attempt resumed",
-        "Nine-language editor messages and physical mobile/Safari acceptance",
+        "Two-account authenticated browser save/review/cover/withdrawal acceptance; no Google/credential flow resumed",
+        "Physical Android and Safari acceptance; iframe layouts are not real-device tests",
         "Full portal destination navigation acceptance in isolated build; current private deployment contains selected test surfaces only",
         "Reusable large-file media library remains separate; inline PNG support is only for bounded home-card covers"
       ]
