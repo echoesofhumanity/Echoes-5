@@ -1,0 +1,235 @@
+{
+  "inventory": "portal-no-code-content-inventory-2026-12-15.json",
+  "scope": "integration/commerce-v4124 only; no Main/Admin V3/server/security changes",
+  "closure_rule": "No section closes until authorized upload/save/review/publish/reader/withdrawal and denial/retry tests pass",
+  "sections": [
+    {
+      "id": "P01",
+      "section": "Ana sayfa ve ortak kartlar",
+      "state": "in_progress",
+      "closed": false
+    },
+    {
+      "id": "P02",
+      "section": "Hakkımızda",
+      "state": "queued",
+      "closed": false
+    },
+    {
+      "id": "P03",
+      "section": "Vizyon, Misyon, Manifesto",
+      "state": "queued",
+      "closed": false
+    },
+    {
+      "id": "P04",
+      "section": "Projeler",
+      "state": "queued",
+      "closed": false
+    },
+    {
+      "id": "P05",
+      "section": "Gönüllüler ve salkımlar",
+      "state": "queued",
+      "closed": false
+    },
+    {
+      "id": "P06",
+      "section": "Dijital vatandaşlık / Join",
+      "state": "queued",
+      "closed": false
+    },
+    {
+      "id": "P07",
+      "section": "Humanitarian Action / Response",
+      "state": "queued",
+      "closed": false
+    },
+    {
+      "id": "P08",
+      "section": "Echoes Alert",
+      "state": "queued",
+      "closed": false
+    },
+    {
+      "id": "P09",
+      "section": "Echoes Missing",
+      "state": "queued",
+      "closed": false
+    },
+    {
+      "id": "P10",
+      "section": "Academy program kataloğu / kampüs",
+      "state": "queued",
+      "closed": false
+    },
+    {
+      "id": "P11",
+      "section": "Academy yazılı ders ve kitapçık",
+      "state": "queued",
+      "closed": false
+    },
+    {
+      "id": "P12",
+      "section": "Academy video, ses ve altyazı",
+      "state": "queued",
+      "closed": false
+    },
+    {
+      "id": "P13",
+      "section": "Learning Lab, ödev, sınav, ilerleme",
+      "state": "queued",
+      "closed": false
+    },
+    {
+      "id": "P14",
+      "section": "Academy canlı ders ve kayıtlar",
+      "state": "queued",
+      "closed": false
+    },
+    {
+      "id": "P15",
+      "section": "Academy sertifika ve sonuç belgeleri",
+      "state": "queued",
+      "closed": false
+    },
+    {
+      "id": "P16",
+      "section": "Media / Global Media Network / haber ve basın",
+      "state": "queued",
+      "closed": false
+    },
+    {
+      "id": "P17",
+      "section": "Echoes TV içerik yükleme",
+      "state": "queued",
+      "closed": false
+    },
+    {
+      "id": "P18",
+      "section": "TV yayın akışı, canlı geçiş, VOD ve tanıtımlar",
+      "state": "queued",
+      "closed": false
+    },
+    {
+      "id": "P19",
+      "section": "Echoes Radio müzik, şiir, program dosyaları",
+      "state": "queued",
+      "closed": false
+    },
+    {
+      "id": "P20",
+      "section": "Radio program akışı / Poetry Hour / canlı",
+      "state": "queued",
+      "closed": false
+    },
+    {
+      "id": "P21",
+      "section": "Sosyal Medya içerik alımı",
+      "state": "queued",
+      "closed": false
+    },
+    {
+      "id": "P22",
+      "section": "Sosyal Medya platforma yayın / takvim",
+      "state": "queued",
+      "closed": false
+    },
+    {
+      "id": "P23",
+      "section": "Stories / topluluk hikâyeleri",
+      "state": "queued",
+      "closed": false
+    },
+    {
+      "id": "P24",
+      "section": "Echoes / kitap, şiir, edebiyat",
+      "state": "queued",
+      "closed": false
+    },
+    {
+      "id": "P25",
+      "section": "Ayın / Yılın Echo'su",
+      "state": "queued",
+      "closed": false
+    },
+    {
+      "id": "P26",
+      "section": "Echoes Market ürünler / dijital eserler",
+      "state": "queued",
+      "closed": false
+    },
+    {
+      "id": "P27",
+      "section": "Echoes Collection fiziksel ürün / tasarım",
+      "state": "queued",
+      "closed": false
+    },
+    {
+      "id": "P28",
+      "section": "Üretici vitrini / profil / hikâye",
+      "state": "queued",
+      "closed": false
+    },
+    {
+      "id": "P29",
+      "section": "EC bakiye / sipariş / iade belgeleri",
+      "state": "queued",
+      "closed": false
+    },
+    {
+      "id": "P30",
+      "section": "Dijital Kütüphanem",
+      "state": "queued",
+      "closed": false
+    },
+    {
+      "id": "P31",
+      "section": "Partners / sponsorlar",
+      "state": "queued",
+      "closed": false
+    },
+    {
+      "id": "P32",
+      "section": "Yönetim / kurul / salkım belgeleri",
+      "state": "queued",
+      "closed": false
+    },
+    {
+      "id": "P33",
+      "section": "Toplantı odası / tercüme / kayıt",
+      "state": "queued",
+      "closed": false
+    },
+    {
+      "id": "P34",
+      "section": "İletişim",
+      "state": "queued",
+      "closed": false
+    },
+    {
+      "id": "P35",
+      "section": "Nexus / Echoes Hub",
+      "state": "queued",
+      "closed": false
+    },
+    {
+      "id": "P36",
+      "section": "Ortak Admin V3 medya kütüphanesi",
+      "state": "queued",
+      "closed": false
+    },
+    {
+      "id": "P37",
+      "section": "Admin içerik, kategori, dil ve sayfa yönetimi",
+      "state": "queued",
+      "closed": false
+    },
+    {
+      "id": "P38",
+      "section": "Hesap / profil görselleri ve ortak dosya politikası",
+      "state": "queued",
+      "closed": false
+    }
+  ]
+}
