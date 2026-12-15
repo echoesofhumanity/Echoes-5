@@ -1,7 +1,7 @@
 /* Isolated synthetic creator client. Never loads the portal's shared config. */
 (function(root){'use strict';
  const origin='https://ymxpbkviadypsvahrqwt.supabase.co',uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
- function create({publishableKey,fetch:transport=root.fetch,homeCardsEnabled=false}={}){
+ function create({publishableKey,fetch:transport=root.fetch,homeCardsEnabled=false,aboutEnabled=false}={}){
   if(!/^sb_publishable_[\w-]{10,}$/.test(publishableKey||''))throw Error('Staging publishable anahtarı yapılandırılmadı.');
   let token=null,user=null,expires=0,sessionVersion=0;
   function clearSession(){token=null;user=null;expires=0;sessionVersion++;}
@@ -57,8 +57,11 @@
    if(!result||result.id!==id||!Number.isInteger(result.version)||result.version<1||!['draft','review','approved','published','archived'].includes(result.status))throw Error('Kart kaydı sunucudan doğrulanamadı');return result;}
   async function setHomeCardCover(id,version,requestId,png){requireHomeCards();if(!uuid.test(id)||!uuid.test(requestId)||!Number.isInteger(version)||version<1||(png!==null&&(typeof png!=='string'||png.length>174764||!/^iVBORw0KGgo[A-Za-z0-9+/=]+$/.test(png))))throw Error('Geçersiz kart kapağı');
    const result=await request('/rest/v1/rpc/eoh_stage_home_card_cover',{method:'POST',body:JSON.stringify({p_id:id,p_expected:version,p_request:requestId,p_png:png})});if(!result||result.id!==id||result.status!=='draft'||result.version!==version+1)throw Error('Kapak kaydı sunucudan doğrulanamadı');return result;}
+  function requireAbout(){if(aboutEnabled!==true)throw Error('About staging connection is disabled');}
+  async function aboutSnapshots(){requireAbout();const rows=await request('/rest/v1/eoh_stage_about_snapshots?select=id,owner_id,fields,language,status,version&order=updated_at.desc&limit=50');if(!Array.isArray(rows)||rows.length>50||rows.some(r=>!r||!uuid.test(r.id)||!uuid.test(r.owner_id)||!Number.isInteger(r.version)||r.version<1||!['draft','review','approved','published','archived'].includes(r.status)))throw Error('Invalid About records');return rows;}
+  async function changeAbout(action,id,version,requestId,data={}){requireAbout();if(!['create','edit','submit','return','approve','publish','withdraw'].includes(action)||!uuid.test(id)||!uuid.test(requestId)||(action==='create'?version!==null:!Number.isInteger(version)||version<1))throw Error('Invalid About operation');const result=await request('/rest/v1/rpc/eoh_stage_about_change',{method:'POST',body:JSON.stringify({p_action:action,p_id:id,p_expected:version,p_request:requestId,p_data:data})});if(!result||result.id!==id||result.version!==(action==='create'?1:version+1)||!['draft','review','approved','published','archived'].includes(result.status))throw Error('About operation is not confirmed');return result;}
   function identity(){return user?Object.freeze({...user}):null;}
-  return Object.freeze({login,logout,list,membership,mutate,files,reserveFile,downloadFile,uploadAndConfirm,validateFile,homeCards,changeHomeCard,setHomeCardCover,identity});
+  return Object.freeze({login,logout,list,membership,mutate,files,reserveFile,downloadFile,uploadAndConfirm,validateFile,homeCards,changeHomeCard,setHomeCardCover,aboutSnapshots,changeAbout,identity});
  }
  root.EchoesStagingCreator=Object.freeze({create,project:'ymxpbkviadypsvahrqwt'});
 })(typeof window==='undefined'?globalThis:window);

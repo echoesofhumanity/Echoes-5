@@ -124,6 +124,7 @@
       const value = getTranslationValue(selectedSource, key) || getTranslationValue(fallbackSource, key);
       if (typeof value === "string") element.setAttribute("placeholder", value);
     });
+    document.dispatchEvent(new CustomEvent("echoes:page-translated", {detail:{page,language:code}}));
   };
 
   const init = () => applyDocumentLanguage(getLanguage());

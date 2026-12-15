@@ -6,7 +6,7 @@
     {
       "id": "P01",
       "section": "Ana sayfa ve ortak kartlar",
-      "state": "in_progress",
+      "state": "acceptance_pending",
       "closed": false,
       "verified": [
         "20261215024459 isolated_home_card_review_publication installed in ymxpbkviadypsvahrqwt",
@@ -38,8 +38,22 @@
     {
       "id": "P02",
       "section": "Hakkımızda",
-      "state": "queued",
-      "closed": false
+      "state": "in_progress",
+      "closed": false,
+      "verified": [
+        "42 fields across all nine existing About dictionaries copied without rewriting original source (378 baseline values)",
+        "About editor preserves separate in-memory drafts by content language; exports validated full snapshots only",
+        "Dormant visitor adapter checks published status, exact field allowlist, complete DOM bindings and stale-language suppression",
+        "Existing i18n now emits a completion event; no change to dictionary fetching or existing translation values",
+        "53 local tests passed including 9 new About contract/client/shared-i18n checks"
+      ],
+      "remaining": [
+        "Explicit approval and installation of only the new About snapshot/event objects and their scoped permissions",
+        "Real PostgreSQL acceptance and anonymous HTTP boundary after installation",
+        "Configure and accept authenticated writer/reviewer publication and withdrawal in isolated staging",
+        "Shared image/cover handling for About beyond text snapshots",
+        "Translate new About-specific editor copy and perform browser/device acceptance"
+      ]
     },
     {
       "id": "P03",
