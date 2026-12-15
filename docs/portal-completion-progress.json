@@ -13,12 +13,15 @@
         "PostgreSQL rollback-only draft/review/approval/publication/withdrawal acceptance passed",
         "Replay, stale version, direct write and anonymous private-column denial passed",
         "Temporary cards/events/memberships all zero after rollback",
-        "Existing catalog fingerprint unchanged: ec4452bdbcc086e6864530143b9a01a0"
+        "Existing catalog fingerprint unchanged: ec4452bdbcc086e6864530143b9a01a0",
+        "Public home-card reader wired into integration index, dormant without an explicit anonymous staging provider",
+        "Local cover selection/re-encoding preview prepared; not a server upload",
+        "38 local checks passed, including late-language reader response and explicit failure/retry"
       ],
       "remaining": [
-        "Shared cover/media picker and public-safe derivative",
-        "Actual authenticated browser acceptance without restarting Google login",
-        "Public home reader attachment after acceptance",
+        "Persist sanitized covers through an approved private-to-public media pipeline",
+        "Configure and accept the anonymous staging provider in isolated deployment",
+        "Actual authenticated browser save/review/withdrawal acceptance without restarting Google login",
         "Nine-language editor messages and physical mobile/Safari"
       ]
     },
