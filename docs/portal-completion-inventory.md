@@ -1,3 +1,5 @@
+> Güncel kapsamlı envanter (15 Aralık 2026): [tüm portal ve kodsuz içerik yönetimi](portal-no-code-content-inventory-2026-12-15.md). Main ve entegrasyon dalının güncel ayrımı, 38 işlevsel alan ve içerik yükleme/yayın eksikleri bu yeni belgede değerlendirilir. Bu dosyadaki eski durumlar tarihsel kayıttır.
+
 # Echoes-5 — bölüm bazlı bitirme kaydı
 
 İlk kayıt: 6 Aralık 2026. Son güncelleme: 14 Aralık 2026. Dal: integration/commerce-v4124. Main tabanı: 1f093431. Bu kayıt kabul sertifikası değildir. Gerçek para açılmaz; Oracle, Admin V3, canlı sunucu, mevcut yedek ve gerçek kullanıcı verisi değişmez.
