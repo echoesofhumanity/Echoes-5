@@ -7,7 +7,7 @@ permissions: {}
 jobs:
   transfer:
     if: github.repository == 'echoesofhumanity/Echoes-5'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 18
     permissions:
       contents: write
@@ -18,17 +18,28 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          mapfile -t ids <<< "$DRIVE_IDS"
-          test "${#ids[@]}" -eq 2
+          echo "Transfer configuration length: ${#DRIVE_IDS}"
+          read -r -a ids <<< "$(printf '%s' "$DRIVE_IDS" | tr '\r\n,\t' '    ')"
+          echo "Source count: ${#ids[@]}"
+          if [ "${#ids[@]}" -eq 1 ] && [ "${#ids[0]}" -eq 66 ]; then
+            pair="${ids[0]}"
+            ids=("${pair:0:33}" "${pair:33:33}")
+          fi
+          test "${#ids[@]}" -eq 2 || { echo "Source configuration not readable"; exit 21; }
           for id in "${ids[@]}"; do
             [[ "$id" =~ ^[a-zA-Z0-9_-]{20,100}$ ]]
             echo "::add-mask::$id"
           done
-          command -v ffmpeg
-          command -v ffprobe
-          python -m pip install --disable-pip-version-check --quiet gdown==5.2.0
-          gdown --quiet "${ids[0]}" -O part01.mp4
-          gdown --quiet "${ids[1]}" -O part02.mp4
+          echo "SOURCE_CONFIG_OK"
+          if ! command -v ffmpeg || ! command -v ffprobe; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq ffmpeg
+          fi
+          python3 -m venv "$RUNNER_TEMP/echoes-tv-deps"
+          "$RUNNER_TEMP/echoes-tv-deps/bin/python" -m pip install --disable-pip-version-check --quiet gdown==5.2.0
+          "$RUNNER_TEMP/echoes-tv-deps/bin/gdown" --quiet "${ids[0]}" -O part01.mp4
+          "$RUNNER_TEMP/echoes-tv-deps/bin/gdown" --quiet "${ids[1]}" -O part02.mp4
+          stat -c '%n %s bytes' part01.mp4 part02.mp4
           test "$(stat -c%s part01.mp4)" -eq 392926440
           test "$(stat -c%s part02.mp4)" -eq 331887300
           ffprobe -v error -show_entries format=duration,size -of json part01.mp4
