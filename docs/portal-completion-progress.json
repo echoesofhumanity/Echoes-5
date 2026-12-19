@@ -1,6 +1,6 @@
 {
   "inventory": "portal-no-code-content-inventory-2026-12-15.json",
-  "scope": "integration/commerce-v4124 source and explicitly authorized isolated staging home-card and About objects only; owner-private synthetic acceptance Site; P03 source/local preview only; no Main/Admin V3/Oracle/existing security changes",
+  "scope": "integration/commerce-v4124 source and explicitly authorized isolated staging home-card, About and institutional P03 objects only; owner-private synthetic acceptance Site; no Main/Admin V3/Oracle/existing security changes",
   "closure_rule": "No section closes until authorized upload/save/review/publish/reader/withdrawal and denial/retry tests pass",
   "sections": [
     {
@@ -66,7 +66,7 @@
     {
       "id": "P03",
       "section": "Vizyon, Misyon, Manifesto",
-      "state": "in_progress",
+      "state": "acceptance_pending",
       "closed": false,
       "verified": [
         "Existing 27 page dictionaries and 15 page fragments inspected: Vision 57, Mission 66, Manifesto 68 fields; 191 unique bindings by page, 1719 original text values, no source dictionary or fragment changed.",
@@ -75,13 +75,21 @@
         "9/9 targeted Node tests passed: 1719 exact baseline values, DOM binding and rich allowlist, invalid field/range/role-projection rejection, safe literal DOM previews, stale scope and source checks.",
         "Actual Chrome preview: 27 page+content-language combinations, exact field counts, nonempty values, RTL and no desktop horizontal overflow; nine localized UI headings and independent content language.",
         "Actual Chrome preview: synthetic literal markup remained text, bold rendered as strong; no img element; switching page and language preserved text and emphasis.",
-        "Owner-only private test Site version 7 deployed successfully at source ae3b741b38c15c6ec6251d15a7e0128aac9e9ef7. After deployment access custom, one allowed user, no groups or external visitors."
+        "Owner-only private test Site version 7 deployed successfully at source ae3b741b38c15c6ec6251d15a7e0128aac9e9ef7. After deployment access custom, one allowed user, no groups or external visitors.",
+        "20261219165332 isolated_institutional_snapshot_review_publication installed only in echoes-response-staging ymxpbkviadypsvahrqwt; two new RLS tables, private validation/mutation schema, invoker API and invoker/barrier anonymous view. No existing table/role/policy/bucket changes.",
+        "Actual PostgreSQL validator accepted 27 of 27 original page-language dictionaries (1719 values), no invalid scopes. SQL validator checks exact keys, plain or bounded selected-range bold/italic, UTF-16 count and surrogate splits.",
+        "Actual rollback-only PostgreSQL workflow P03_INSTITUTIONAL_ROLLBACK_ACCEPTANCE_OK: five synthetic snapshots and 24 audit events; create/edit/submit/return/independent approve/publish, exact same request replay, changed replay denied, stale version denied, other-author and nonmember denial, direct writes denied, anonymous private columns/history/RPC denial, approved-but-unpublished invisibility, positive published visibility, atomic same-page/language replacement, isolated unrelated publications, explicit withdrawal, owner version history, no archive republish.",
+        "Rollback verified snapshots 0, events 0, synthetic fixture memberships 0, existing memberships 2, About rows/events 0 and home-card rows 0. Security advisor findings unchanged (four existing categories, no P03 findings). Two new indexes flagged informational unused on empty test data; retained.",
+        "Staging-only P03 writer and anonymous provider wired with independent opt-in flags. Source default off. Writer supports scoped record/history pagination, in-tab editor connection, confirmed receipts, same request ID retry, separate synthetic account controls, localized messages, explicit publish/withdraw confirmation.",
+        "Targeted P03 Node regressions 16/16 (9 prior + 7 new client/provider/UI tests); P02 shared client regression 3/3. No actual authenticated browser session attempted.",
+        "Actual Chrome anonymous HTTP: 200 empty public projection for Vision/Mission/Manifesto, 401 owner column and event access denial, 400 owner_id absent from projection, 200 empty draft filter, provider returned null safely: 8/8 controls (7 direct GET + 1 provider GET).",
+        "Actual Chrome after writer wiring: 9 localized server headings/login labels, all unauthenticated write controls disabled, 27 page/content-language combinations with expected field counts and Arabic RTL. Dar ekran: 18 combinations (320/390 CSS px, 9 languages), one German heading overflow fixed, final all clientWidth=scrollWidth 305/375; physical devices not claimed.",
+        "Owner-only private Site version 8 deployed successfully from source a8a1d00d9a3c83f3b989be0d9b1e9b6c8dd4e648; access reconfirmed custom, one allowed user, zero groups/external visitors. P03 writer and reader enabled only in private Site deployment config."
       ],
       "remaining": [
-        "Separate isolated database/RLS/versioned snapshot and event workflow authorization, independent human review, approved publication and withdrawal; no P03 server write or provider configured.",
-        "Create positive, replay, stale, denial and withdrawal tests on new isolated objects; authenticated and anonymous HTTP/browser acceptance.",
-        "Real portal cinematic-reader rendering with approved staging snapshot, SEO and original-link preservation through actual browser; draft preview isn't full page rendering.",
-        "Mobile/physical Safari acceptance; safe rich paragraphs are limited to nonoverlapping bold/italic, not arbitrary HTML or links; editorial translation review."
+        "Two-account authenticated HTTP/browser acceptance with actual synthetic author and independent reviewer; positive publish/replace/withdraw and history UI with real sessions; no password, Google or login attempt made yet.",
+        "Whole portal cinematic reader browser acceptance with approved staging publication, exact page/language, SEO and original link preservation; empty public projection and fallback adapter passed, positive projection verified in rollback SQL only.",
+        "Physical Android/Safari and editorial localization acceptance; iframe/dark staging desktop QA is not a real device. Concurrent browser publication stress test remains separate; scope locks and unique partial index installed, serial replacement tested. Rich formatting limited to nonoverlapping bold/italic on 88 paragraph bindings, no arbitrary HTML/links."
       ]
     },
     {
@@ -296,4 +304,3 @@
     }
   ]
 }
-
