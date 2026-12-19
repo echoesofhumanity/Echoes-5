@@ -49,13 +49,15 @@
         "20261216082821 isolated_about_snapshot_review_publication installed in echoes-response-staging (migration history reconfirmed 2026-12-19)",
         "2026-12-19 metadata: both About tables RLS enabled; public About view security_invoker=true and security_barrier=true; invoker mutation RPC exists",
         "2026-12-19 original rollback-only About SQL acceptance passed: create/replay/direct-write denial/self-approval denial/submit/anonymous pre-publication denial/private-column denial/stale version denial/approve/publish/anonymous visibility/withdrawal",
-        "After rollback: snapshots 0, events 0, fixture memberships 0; no persistent fixture data or schema changes"
+        "After rollback: snapshots 0, events 0, fixture memberships 0; no persistent fixture data or schema changes",
+        "2026-12-19 About editor separate 9-language UI (44 message keys per language), RTL, translated state/role/validation/retry labels, accessible sign-in labels. Existing 378 text values preserved; staged writer remains opt-in/off in template.",
+        "2026-12-19 targeted P02 Node regression: 13/13 passed (9 existing + 4 new); DOM fixture and static/source checks, not real browser/device acceptance."
       ],
       "remaining": [
         "Anonymous real HTTP boundary acceptance (SQL role acceptance passed; HTTP not yet tested)",
         "Configure and accept authenticated writer/reviewer publication and withdrawal in isolated staging",
         "Shared image/cover handling for About beyond text snapshots",
-        "Translate new About-specific editor copy and perform browser/device acceptance"
+        "Actual browser/mobile/Safari acceptance of the new nine-language editor; local Chromium executable unavailable (no browser success claimed)"
       ]
     },
     {
