@@ -95,8 +95,25 @@
     {
       "id": "P04",
       "section": "Projeler",
-      "state": "queued",
-      "closed": false
+      "state": "acceptance_pending",
+      "closed": false,
+      "verified": [
+        "Existing static Projects page and all five fragments and nine locale dictionaries preserved; no operational project record/publishing route found.",
+        "P04 local synthetic editor with stable project IDs, project revisions, seven phases, localized title/summary/team roles/outcome, nine UI languages and independent content translations; archive publication distinct from withdrawal.",
+        "Local role simulation: owner, unrelated owner, reviewer, visitor; draft/review/return/approve/publish/revision/withdraw, stale/replay/private history, attachments linked to project and author. No true Auth or network persistence.",
+        "Local file inputs and signature checks: PNG/JPEG/WebP cover, PDF, MP4; 10 MiB each, 30 MiB per revision, 60 MiB tab memory; browser object URLs only. Not malware scan or server upload.",
+        "Dormant additive public reader in projects.html; exact approved public projection, literal rendering, current language/request check, owner/private columns excluded; no server provider configured.",
+        "11/11 targeted Node checks passed.",
+        "Actual Chrome desktop manual flow: two-language draft, role distinction and other-owner denial, private review, publish visitor projection/literal text, replacement with archive, withdrawal, nine UI languages and Arabic RTL, no horizontal overflow.",
+        "Actual Chrome browser acceptance harness passed 20/20 twice: 18 viewport tests (320px 305/305 client/scroll, 390px 375/375) and 2 local synthetic PNG/PDF/MP4 preview, invalid signature, review/publish/withdrawal tests.",
+        "Owner-only private Site v9 published successfully: source 95f19f68b2af1b5e23a11776bad8afce6cdd0327; custom audience reconfirmed, one owner, no external visitors or groups."
+      ],
+      "remaining": [
+        "Explicit new-P04-only staging DB and private bucket authorization. No persistent P04 DB or storage created yet.",
+        "P04-specific roles, project identity and persistent revision/audit/atomic publication server; actual RLS and owned storage reservation/confirmation, safe file delivery and content validation.",
+        "Admin/owner real authenticated upload, review/approval, positive anonymous reader, withdrawal and denial/retry; real two-account and physical mobile/Safari tests deferred to joint final.",
+        "Public provider and full cinematic Projects integration with actual published records; no provider configured by default. General media library and large video path remain unverified."
+      ]
     },
     {
       "id": "P05",
