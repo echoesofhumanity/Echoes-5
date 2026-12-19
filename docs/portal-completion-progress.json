@@ -106,10 +106,13 @@
         "11/11 targeted Node checks passed.",
         "Actual Chrome desktop manual flow: two-language draft, role distinction and other-owner denial, private review, publish visitor projection/literal text, replacement with archive, withdrawal, nine UI languages and Arabic RTL, no horizontal overflow.",
         "Actual Chrome browser acceptance harness passed 20/20 twice: 18 viewport tests (320px 305/305 client/scroll, 390px 375/375) and 2 local synthetic PNG/PDF/MP4 preview, invalid signature, review/publish/withdrawal tests.",
-        "Owner-only private Site v9 published successfully: source 95f19f68b2af1b5e23a11776bad8afce6cdd0327; custom audience reconfirmed, one owner, no external visitors or groups."
+        "Owner-only private Site v9 published successfully: source 95f19f68b2af1b5e23a11776bad8afce6cdd0327; custom audience reconfirmed, one owner, no external visitors or groups.",
+        "2026-12-19 explicit user authorization for P04-only new staging tables, role table, private bucket and policies granted; retrieved staging Free plan, ACTIVE_HEALTHY, 2 existing private buckets and 2 existing creator members. Existing object metadata total 242 bytes across 4 objects.",
+        "P04 reviewed migration source durably saved in integration branch commit 3e8bbc936fb166e4434ef7602b679e55d60a3762. Actual DDL application unverified/not installed: execution runtime disconnected on three calls; subsequent read-only queries showed 0 P04 schema, 0 P04 public objects, 0 P04 bucket, prior migration history unchanged.",
+        "Rollback-only acceptance SQL prepared but NOT run because migration is absent. No Auth account, permanent member, file upload, billing, live system or existing policy change."
       ],
       "remaining": [
-        "Explicit new-P04-only staging DB and private bucket authorization. No persistent P04 DB or storage created yet.",
+        "Apply the exact saved migration to ymxpbkviadypsvahrqwt after environment recovers; authorization already granted for this scope. Verify migration history, RLS, bucket, run rollback acceptance then compare pre/post advisors. Never blindly retry uncertain application.",
         "P04-specific roles, project identity and persistent revision/audit/atomic publication server; actual RLS and owned storage reservation/confirmation, safe file delivery and content validation.",
         "Admin/owner real authenticated upload, review/approval, positive anonymous reader, withdrawal and denial/retry; real two-account and physical mobile/Safari tests deferred to joint final.",
         "Public provider and full cinematic Projects integration with actual published records; no provider configured by default. General media library and large video path remain unverified."

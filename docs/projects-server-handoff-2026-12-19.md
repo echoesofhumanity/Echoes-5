@@ -1,0 +1,13 @@
+# P04 server handoff — 2026-12-19
+
+User explicitly approved new P04-only objects (no Main/Admin V3/Oracle/Radio/TV, paid service, existing security changes, actual Auth accounts or real content).
+
+**Source retained, server installation blocked.** The migration is `docs/sql/staging-projects-migration.sql`, committed at 3e8bbc936fb166e4434ef7602b679e55d60a3762. The rollback suite is `docs/sql/staging-projects-acceptance.sql` (prepared, unexecuted). Existing prior P04 local panel/private Site v9 remains unchanged. No actual P04 server installation or browser login acceptance claimed.
+
+Observed staging ID ymxpbkviadypsvahrqwt, ACTIVE_HEALTHY Postgres 17; organization Free. Existing two private buckets, four storage object metadata rows (242 bytes reported), two existing synthetic creator membership rows. Security advisor pre-existing categories: 24 RLS/no-policy INFO, one mutable search_path WARN, five executable SECURITY DEFINER WARN, one leaked-password WARN. Performance: 10 existing unindexed FK INFO, 14 unused-index INFO. No modification of these unrelated findings.
+
+Three migration calls lost executor/runtime connectivity before a confirmed result. Subsequent independent remote checks: zero P04 schema, zero P04 public objects, zero P04 bucket; migration history still ended at 20261219165332 P03. Both existing private buckets and two memberships still present. Do not re-run repeatedly; next session reconfirm exact migration history and collision guard first.
+
+The source proposes separate P04 members (empty by default), immutable stable project identity, one working/one published revision, independent owner/reviewer, row-level read guards, transactional idempotency and audit, exact nine-language content validator, restricted public text projection, private bucket with insert-only owned expiring intent, no SQL writes to storage.objects. 10 MiB/file, 30 MiB/attached revision, 60 MiB declared total plus at most 10 nonreleased reservations (max 100 MiB physical upper bound). No anonymous binary exposure: file metadata checks are not malware scanning. Public file release remains gated pending real safe review/delivery; previously issued copies cannot be revoked. Limits are conservative provisional staging safeguards, not production media sizing.
+
+Next: install saved SQL only after connector recovery, verify actual DB acceptance with rollback suite and no fixtures remaining, compare advisors, then bind authenticated no-code panel and anonymous text reader. True two-account device/storage HTTP positive flow, actual file verification and public file delivery still open. No further approval needed for exactly authorized new P04 objects; no real Auth or broader change without final approval.
