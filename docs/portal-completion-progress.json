@@ -1,6 +1,6 @@
 {
   "inventory": "portal-no-code-content-inventory-2026-12-15.json",
-  "scope": "integration/commerce-v4124 and explicitly authorized new staging home-card objects only; no Main/Admin V3/Oracle/existing security changes",
+  "scope": "integration/commerce-v4124 and explicitly authorized new staging home-card and About objects only; no Main/Admin V3/Oracle/existing security changes",
   "closure_rule": "No section closes until authorized upload/save/review/publish/reader/withdrawal and denial/retry tests pass",
   "sections": [
     {
@@ -38,18 +38,21 @@
     {
       "id": "P02",
       "section": "Hakkımızda",
-      "state": "in_progress",
+      "state": "acceptance_pending",
       "closed": false,
       "verified": [
         "42 fields across all nine existing About dictionaries copied without rewriting original source (378 baseline values)",
         "About editor preserves separate in-memory drafts by content language; exports validated full snapshots only",
         "Dormant visitor adapter checks published status, exact field allowlist, complete DOM bindings and stale-language suppression",
         "Existing i18n now emits a completion event; no change to dictionary fetching or existing translation values",
-        "53 local tests passed including 9 new About contract/client/shared-i18n checks"
+        "53 local tests passed including 9 new About contract/client/shared-i18n checks",
+        "20261216082821 isolated_about_snapshot_review_publication installed in echoes-response-staging (migration history reconfirmed 2026-12-19)",
+        "2026-12-19 metadata: both About tables RLS enabled; public About view security_invoker=true and security_barrier=true; invoker mutation RPC exists",
+        "2026-12-19 original rollback-only About SQL acceptance passed: create/replay/direct-write denial/self-approval denial/submit/anonymous pre-publication denial/private-column denial/stale version denial/approve/publish/anonymous visibility/withdrawal",
+        "After rollback: snapshots 0, events 0, fixture memberships 0; no persistent fixture data or schema changes"
       ],
       "remaining": [
-        "Explicit approval and installation of only the new About snapshot/event objects and their scoped permissions",
-        "Real PostgreSQL acceptance and anonymous HTTP boundary after installation",
+        "Anonymous real HTTP boundary acceptance (SQL role acceptance passed; HTTP not yet tested)",
         "Configure and accept authenticated writer/reviewer publication and withdrawal in isolated staging",
         "Shared image/cover handling for About beyond text snapshots",
         "Translate new About-specific editor copy and perform browser/device acceptance"
