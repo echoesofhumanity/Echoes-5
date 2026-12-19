@@ -1,86 +1,35 @@
-name: Echoes TV v44 - transfer verified broadcast to draft release
+name: Echoes TV v44 - verify public media delivery
 on:
   push:
     branches: [staging/tv-v44-media-transfer]
     paths: ['.github/workflows/echoes-tv-v44-transfer.yml']
-permissions: {}
+permissions:
+  contents: read
 jobs:
-  transfer:
+  verify:
     if: github.repository == 'echoesofhumanity/Echoes-5'
     runs-on: ubuntu-24.04
-    timeout-minutes: 18
-    permissions:
-      contents: write
+    timeout-minutes: 5
     steps:
-      - name: Download the two approved source files
-        env:
-          DRIVE_IDS: ${{ secrets.ECHOES_TV_V44_DRIVE_TRANSFER }}
+      - name: Check anonymous media byte range and codec
         shell: bash
         run: |
           set -euo pipefail
-          echo "Transfer configuration length: ${#DRIVE_IDS}"
-          read -r -a ids <<< "$(printf '%s' "$DRIVE_IDS" | tr '\r\n,\t' '    ')"
-          echo "Source count: ${#ids[@]}"
-          if [ "${#ids[@]}" -eq 1 ] && [ "${#ids[0]}" -eq 66 ]; then
-            pair="${ids[0]}"
-            ids=("${pair:0:33}" "${pair:33:33}")
-          fi
-          test "${#ids[@]}" -eq 2 || { echo "Source configuration not readable"; exit 21; }
-          for id in "${ids[@]}"; do
-            [[ "$id" =~ ^[a-zA-Z0-9_-]{20,100}$ ]]
-            echo "::add-mask::$id"
+          url='https://github.com/echoesofhumanity/Echoes-5/releases/download/tv-volume-01-v44/Echoes_TV_Volume_01_Test_Broadcast.mp4'
+          for range in 0-4095 724808231-724812326; do
+            status=$(curl -fLsS --max-time 45 --max-filesize 4194304 -H "Range: bytes=$range" -D headers -o sample -w '%{http_code}' "$url")
+            test "$status" = 206
+            grep -i "content-range: bytes $range/724812327" headers
+            test "$(wc -c < sample)" = 4096
           done
-          echo "SOURCE_CONFIG_OK"
-          if ! command -v ffmpeg || ! command -v ffprobe; then
-            sudo apt-get update -qq
-            sudo apt-get install -y -qq ffmpeg
-          fi
-          python3 -m venv "$RUNNER_TEMP/echoes-tv-deps"
-          "$RUNNER_TEMP/echoes-tv-deps/bin/python" -m pip install --disable-pip-version-check --quiet gdown==5.2.0
-          "$RUNNER_TEMP/echoes-tv-deps/bin/gdown" --quiet "${ids[0]}" -O part01.mp4
-          "$RUNNER_TEMP/echoes-tv-deps/bin/gdown" --quiet "${ids[1]}" -O part02.mp4
-          stat -c '%n %s bytes' part01.mp4 part02.mp4
-          test "$(stat -c%s part01.mp4)" -eq 392926440
-          test "$(stat -c%s part02.mp4)" -eq 331887300
-          ffprobe -v error -show_entries format=duration,size -of json part01.mp4
-          ffprobe -v error -show_entries format=duration,size -of json part02.mp4
-          echo "BOTH_SOURCE_FILES_SIZE_OK"
-      - name: Assemble one continuous stream and verify
-        shell: bash
-        run: |
-          set -euo pipefail
-          printf "file 'part01.mp4'\nfile 'part02.mp4'\n" > inputs.txt
-          ffmpeg -hide_banner -loglevel warning -nostdin -f concat -safe 0 -i inputs.txt -map 0:v:0 -map 0:a:0 -c copy -movflags +faststart Echoes_TV_Volume_01_Test_Broadcast.mp4
-          ffprobe -v error -show_streams -show_format -of json Echoes_TV_Volume_01_Test_Broadcast.mp4 > probe.json
+          echo PUBLIC_RANGE_OK
+          command -v ffprobe >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y ffmpeg; }
+          ffprobe -v error -rw_timeout 20000000 -show_entries format=duration:stream=codec_name,width,height -of json "$url" > metadata.json
           python - <<'PY'
           import json
-          i=json.load(open('probe.json'))
-          duration=float(i['format']['duration'])
-          v=next(s for s in i['streams'] if s['codec_type']=='video')
-          a=next(s for s in i['streams'] if s['codec_type']=='audio')
-          assert 3992 <= duration <= 3994, duration
-          assert (v['codec_name'],v['width'],v['height'])==('h264',1280,720),v
-          assert a['codec_name']=='aac',a
-          print('BROADCAST_METADATA_OK',duration,v['width'],v['height'],a['codec_name'])
+          m=json.load(open('metadata.json'))
+          assert abs(float(m['format']['duration'])-3993)<2,m
+          assert any(s.get('codec_name')=='h264' and s.get('height')==720 for s in m['streams']),m
+          assert any(s.get('codec_name')=='aac' for s in m['streams']),m
+          print('REMOTE_MEDIA_OK',m)
           PY
-          ffmpeg -hide_banner -loglevel error -xerror -nostdin -i Echoes_TV_Volume_01_Test_Broadcast.mp4 -map 0:v:0 -map 0:a:0 -f null -
-          sha256sum Echoes_TV_Volume_01_Test_Broadcast.mp4
-          echo "FULL_DECODE_OK"
-      - name: Upload to the existing unpublished draft
-        env:
-          GH_TOKEN: ${{ github.token }}
-        shell: bash
-        run: |
-          set -euo pipefail
-          release="$(gh api "repos/$GITHUB_REPOSITORY/releases/488792515")"
-          jq -e '.draft == true and .tag_name == "tv-volume-01-v44" and (.assets|length == 0)' <<< "$release" > /dev/null
-          file=Echoes_TV_Volume_01_Test_Broadcast.mp4
-          curl --fail-with-body --silent --show-error --max-time 420 -X POST \
-            -H "Authorization: Bearer $GH_TOKEN" \
-            -H "Accept: application/vnd.github+json" \
-            -H "Content-Type: video/mp4" \
-            --data-binary "@$file" \
-            "https://uploads.github.com/repos/$GITHUB_REPOSITORY/releases/488792515/assets?name=$file" > uploaded.json
-          jq -e --arg name "$file" --argjson size "$(stat -c%s "$file")" '.name == $name and .size == $size and .state == "uploaded"' uploaded.json > /dev/null
-          jq '{id, name, size, state, content_type, digest}' uploaded.json
-          echo "DRAFT_ASSET_UPLOAD_OK"
