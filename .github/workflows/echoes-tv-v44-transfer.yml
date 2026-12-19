@@ -1,0 +1,75 @@
+name: Echoes TV v44 - transfer verified broadcast to draft release
+on:
+  push:
+    branches: [staging/tv-v44-media-transfer]
+    paths: ['.github/workflows/echoes-tv-v44-transfer.yml']
+permissions: {}
+jobs:
+  transfer:
+    if: github.repository == 'echoesofhumanity/Echoes-5'
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    permissions:
+      contents: write
+    steps:
+      - name: Download the two approved source files
+        env:
+          DRIVE_IDS: ${{ secrets.ECHOES_TV_V44_DRIVE_TRANSFER }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          mapfile -t ids <<< "$DRIVE_IDS"
+          test "${#ids[@]}" -eq 2
+          for id in "${ids[@]}"; do
+            [[ "$id" =~ ^[a-zA-Z0-9_-]{20,100}$ ]]
+            echo "::add-mask::$id"
+          done
+          command -v ffmpeg
+          command -v ffprobe
+          python -m pip install --disable-pip-version-check --quiet gdown==5.2.0
+          gdown --quiet "${ids[0]}" -O part01.mp4
+          gdown --quiet "${ids[1]}" -O part02.mp4
+          test "$(stat -c%s part01.mp4)" -eq 392926440
+          test "$(stat -c%s part02.mp4)" -eq 331887300
+          ffprobe -v error -show_entries format=duration,size -of json part01.mp4
+          ffprobe -v error -show_entries format=duration,size -of json part02.mp4
+          echo "BOTH_SOURCE_FILES_SIZE_OK"
+      - name: Assemble one continuous stream and verify
+        shell: bash
+        run: |
+          set -euo pipefail
+          printf "file 'part01.mp4'\nfile 'part02.mp4'\n" > inputs.txt
+          ffmpeg -hide_banner -loglevel warning -nostdin -f concat -safe 0 -i inputs.txt -map 0:v:0 -map 0:a:0 -c copy -movflags +faststart Echoes_TV_Volume_01_Test_Broadcast.mp4
+          ffprobe -v error -show_streams -show_format -of json Echoes_TV_Volume_01_Test_Broadcast.mp4 > probe.json
+          python - <<'PY'
+          import json
+          i=json.load(open('probe.json'))
+          duration=float(i['format']['duration'])
+          v=next(s for s in i['streams'] if s['codec_type']=='video')
+          a=next(s for s in i['streams'] if s['codec_type']=='audio')
+          assert 3992 <= duration <= 3994, duration
+          assert (v['codec_name'],v['width'],v['height'])==('h264',1280,720),v
+          assert a['codec_name']=='aac',a
+          print('BROADCAST_METADATA_OK',duration,v['width'],v['height'],a['codec_name'])
+          PY
+          ffmpeg -hide_banner -loglevel error -xerror -nostdin -i Echoes_TV_Volume_01_Test_Broadcast.mp4 -map 0:v:0 -map 0:a:0 -f null -
+          sha256sum Echoes_TV_Volume_01_Test_Broadcast.mp4
+          echo "FULL_DECODE_OK"
+      - name: Upload to the existing unpublished draft
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          release="$(gh api "repos/$GITHUB_REPOSITORY/releases/488792515")"
+          jq -e '.draft == true and .tag_name == "tv-volume-01-v44" and (.assets|length == 0)' <<< "$release" > /dev/null
+          file=Echoes_TV_Volume_01_Test_Broadcast.mp4
+          curl --fail-with-body --silent --show-error --max-time 420 -X POST \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            -H "Content-Type: video/mp4" \
+            --data-binary "@$file" \
+            "https://uploads.github.com/repos/$GITHUB_REPOSITORY/releases/488792515/assets?name=$file" > uploaded.json
+          jq -e --arg name "$file" --argjson size "$(stat -c%s "$file")" '.name == $name and .size == $size and .state == "uploaded"' uploaded.json > /dev/null
+          jq '{id, name, size, state, content_type, digest}' uploaded.json
+          echo "DRAFT_ASSET_UPLOAD_OK"
