@@ -1,6 +1,6 @@
 {
   "inventory": "portal-no-code-content-inventory-2026-12-15.json",
-  "scope": "integration/commerce-v4124 and explicitly authorized new staging home-card and About objects only; no Main/Admin V3/Oracle/existing security changes",
+  "scope": "integration/commerce-v4124 source and explicitly authorized isolated staging home-card and About objects only; owner-private synthetic acceptance Site; P03 source/local preview only; no Main/Admin V3/Oracle/existing security changes",
   "closure_rule": "No section closes until authorized upload/save/review/publish/reader/withdrawal and denial/retry tests pass",
   "sections": [
     {
@@ -51,20 +51,38 @@
         "2026-12-19 original rollback-only About SQL acceptance passed: create/replay/direct-write denial/self-approval denial/submit/anonymous pre-publication denial/private-column denial/stale version denial/approve/publish/anonymous visibility/withdrawal",
         "After rollback: snapshots 0, events 0, fixture memberships 0; no persistent fixture data or schema changes",
         "2026-12-19 About editor separate 9-language UI (44 message keys per language), RTL, translated state/role/validation/retry labels, accessible sign-in labels. Existing 378 text values preserved; staged writer remains opt-in/off in template.",
-        "2026-12-19 targeted P02 Node regression: 13/13 passed (9 existing + 4 new); DOM fixture and static/source checks, not real browser/device acceptance."
+        "2026-12-19 targeted P02 Node regression: 13/13 passed (9 existing + 4 new); DOM fixture and static/source checks, not real browser/device acceptance.",
+        "2026-12-19 actual Chrome staging preview: all nine localized editor headings, RTL for Arabic, 42 fields, independent UI/content language, in-tab draft preservation, no unauthenticated server save, no desktop horizontal overflow.",
+        "2026-12-19 actual anonymous HTTP GET acceptance against isolated staging: allowed public projection empty HTTP 200; base snapshot owner_id denial HTTP 401; private event request_id denial HTTP 401; unavailable public owner_id HTTP 400; draft filter empty HTTP 200. No login or mutation.",
+        "Owner-only private P02 Site deployment succeeded: bcd6f8a2dfd73ee4efc63c2182a971790567de3c; private test entry includes P02 editor and read-only HTTP test."
       ],
       "remaining": [
-        "Anonymous real HTTP boundary acceptance (SQL role acceptance passed; HTTP not yet tested)",
         "Configure and accept authenticated writer/reviewer publication and withdrawal in isolated staging",
         "Shared image/cover handling for About beyond text snapshots",
-        "Actual browser/mobile/Safari acceptance of the new nine-language editor; local Chromium executable unavailable (no browser success claimed)"
+        "Actual authenticated writer/reviewer browser acceptance, complete mobile and physical Safari/device acceptance; desktop Chrome preview passed, no Google or credential flow attempted.",
+        "Anonymous HTTP publication visibility with a synthetic published fixture and subsequent withdrawal remains part of the two-account acceptance; empty-view read-only checks passed."
       ]
     },
     {
       "id": "P03",
       "section": "Vizyon, Misyon, Manifesto",
-      "state": "queued",
-      "closed": false
+      "state": "in_progress",
+      "closed": false,
+      "verified": [
+        "Existing 27 page dictionaries and 15 page fragments inspected: Vision 57, Mission 66, Manifesto 68 fields; 191 unique bindings by page, 1719 original text values, no source dictionary or fragment changed.",
+        "Local staging editor supports separate page, content and UI language, local in-memory drafts, literal per-field previews, safe selected-range bold/italic for 88 paragraph fields, explicit synthetic draft download only.",
+        "P03 public reader wired to three integration pages; dormant without explicit isolated public provider, exact scope/key/status/version validation, complete DOM preflight, stale responses suppressed; no live service configured.",
+        "9/9 targeted Node tests passed: 1719 exact baseline values, DOM binding and rich allowlist, invalid field/range/role-projection rejection, safe literal DOM previews, stale scope and source checks.",
+        "Actual Chrome preview: 27 page+content-language combinations, exact field counts, nonempty values, RTL and no desktop horizontal overflow; nine localized UI headings and independent content language.",
+        "Actual Chrome preview: synthetic literal markup remained text, bold rendered as strong; no img element; switching page and language preserved text and emphasis.",
+        "Owner-only private test Site version 7 deployed successfully at source ae3b741b38c15c6ec6251d15a7e0128aac9e9ef7. After deployment access custom, one allowed user, no groups or external visitors."
+      ],
+      "remaining": [
+        "Separate isolated database/RLS/versioned snapshot and event workflow authorization, independent human review, approved publication and withdrawal; no P03 server write or provider configured.",
+        "Create positive, replay, stale, denial and withdrawal tests on new isolated objects; authenticated and anonymous HTTP/browser acceptance.",
+        "Real portal cinematic-reader rendering with approved staging snapshot, SEO and original-link preservation through actual browser; draft preview isn't full page rendering.",
+        "Mobile/physical Safari acceptance; safe rich paragraphs are limited to nonoverlapping bold/italic, not arbitrary HTML or links; editorial translation review."
+      ]
     },
     {
       "id": "P04",
@@ -278,3 +296,4 @@
     }
   ]
 }
+
