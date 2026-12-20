@@ -1,6 +1,6 @@
 {
   "inventory": "portal-no-code-content-inventory-2026-12-15.json",
-  "scope": "integration/commerce-v4124 source and explicitly authorized isolated staging P01 home-card, P02 About, P03 institutional, P04 Projects, P05 volunteers/clusters and P06 citizenship objects only; owner-private synthetic acceptance Site; no Main/Admin V3/Oracle/existing security changes; P36–P38 authorized isolated shared staging schema and owner-private acceptance; no live binding; P07–P09 explicitly authorized isolated protected staging installed and rollback accepted; private Site enabled only for synthetic testing, integration source disabled",
+  "scope": "integration/commerce-v4124 source and explicitly authorized isolated staging P01 home-card, P02 About, P03 institutional, P04 Projects, P05 volunteers/clusters and P06 citizenship objects only; owner-private synthetic acceptance Site; no Main/Admin V3/Oracle/existing security changes; P36–P38 authorized isolated shared staging schema and owner-private acceptance; no live binding; P07–P09 explicitly authorized isolated protected staging installed and rollback accepted; private Site enabled only for synthetic testing, integration source disabled; P10–P15 Academy source and read-only preview prepared only; no new DB schema installed",
   "closure_rule": "No section closes until authorized upload/save/review/publish/reader/withdrawal and denial/retry tests pass",
   "sections": [
     {
@@ -245,38 +245,104 @@
     {
       "id": "P10",
       "section": "Academy program kataloğu / kampüs",
-      "state": "queued",
-      "closed": false
+      "state": "acceptance_pending",
+      "closed": false,
+      "verified": [
+        "2026-12-21 inspected current Academy campus/catalog/Learning Lab/media/permission/live source and staging metadata; existing files preserved. Reuse P36–P38 approved P10/P11/P12 editorial records by exact version, no new storage.",
+        "Additive private Academy SQL prepared with 10 RLS tables, 3 invoker endpoints, 25 operations, version/replay/role controls, rollback fixture script. NOT installed or executed on PostgreSQL. Integration config disabled.",
+        "16/16 local Academy Node tests and 33/33 shared admin regression checks passed. Browser read-only sample in 9 UI languages, Arabic RTL, no observed desktop overflow; four role views and disabled writes, instructor-only test rubric absent in student DOM. No true session, real file or personal data.",
+        "Program create/save/open/close/archive, catalog version refresh, teacher, date, weeks, prerequisites, human enrollment approval, 2 active classes × 12 capacity.",
+        "Owner-private Site v18 successfully deployed from 2daaabfe822e40a70e62d98c1342052ed347f25a; access confirmed custom, one owner, no editors/groups/external visitors. Academy screen remains disabled/read-only sample; prior screens retained."
+      ],
+      "remaining": [
+        "Obtain explicit Package C staging authorization; apply migration, run rollback-only SQL and gated anonymous HTTP acceptance, verify zero persistent fixtures and unchanged prior infrastructure.",
+        "Authenticated role controls, catalog/campus and shared CMS route binding; final 9-language/physical devices."
+      ]
     },
     {
       "id": "P11",
       "section": "Academy yazılı ders ve kitapçık",
-      "state": "queued",
-      "closed": false
+      "state": "acceptance_pending",
+      "closed": false,
+      "verified": [
+        "2026-12-21 inspected current Academy campus/catalog/Learning Lab/media/permission/live source and staging metadata; existing files preserved. Reuse P36–P38 approved P10/P11/P12 editorial records by exact version, no new storage.",
+        "Additive private Academy SQL prepared with 10 RLS tables, 3 invoker endpoints, 25 operations, version/replay/role controls, rollback fixture script. NOT installed or executed on PostgreSQL. Integration config disabled.",
+        "16/16 local Academy Node tests and 33/33 shared admin regression checks passed. Browser read-only sample in 9 UI languages, Arabic RTL, no observed desktop overflow; four role views and disabled writes, instructor-only test rubric absent in student DOM. No true session, real file or personal data.",
+        "Approved written/PDF metadata by language/week; withdrawn or mismatched items fail closed. Original written curriculum remains unchanged.",
+        "Owner-private Site v18 successfully deployed from 2daaabfe822e40a70e62d98c1342052ed347f25a; access confirmed custom, one owner, no editors/groups/external visitors. Academy screen remains disabled/read-only sample; prior screens retained."
+      ],
+      "remaining": [
+        "Obtain explicit Package C staging authorization; apply migration, run rollback-only SQL and gated anonymous HTTP acceptance, verify zero persistent fixtures and unchanged prior infrastructure.",
+        "PDF delivery, trusted scanning and learner route; full content editorial acceptance including longer text."
+      ]
     },
     {
       "id": "P12",
       "section": "Academy video, ses ve altyazı",
-      "state": "queued",
-      "closed": false
+      "state": "acceptance_pending",
+      "closed": false,
+      "verified": [
+        "2026-12-21 inspected current Academy campus/catalog/Learning Lab/media/permission/live source and staging metadata; existing files preserved. Reuse P36–P38 approved P10/P11/P12 editorial records by exact version, no new storage.",
+        "Additive private Academy SQL prepared with 10 RLS tables, 3 invoker endpoints, 25 operations, version/replay/role controls, rollback fixture script. NOT installed or executed on PostgreSQL. Integration config disabled.",
+        "16/16 local Academy Node tests and 33/33 shared admin regression checks passed. Browser read-only sample in 9 UI languages, Arabic RTL, no observed desktop overflow; four role views and disabled writes, instructor-only test rubric absent in student DOM. No true session, real file or personal data.",
+        "Approved video/audio/VTT/transcript metadata and duration, type checks, gated learner access; no file delivery.",
+        "Owner-private Site v18 successfully deployed from 2daaabfe822e40a70e62d98c1342052ed347f25a; access confirmed custom, one owner, no editors/groups/external visitors. Academy screen remains disabled/read-only sample; prior screens retained."
+      ],
+      "remaining": [
+        "Obtain explicit Package C staging authorization; apply migration, run rollback-only SQL and gated anonymous HTTP acceptance, verify zero persistent fixtures and unchanged prior infrastructure.",
+        "Actual private upload and protected playback, large file processing and SRT conversion; external media service deferred."
+      ]
     },
     {
       "id": "P13",
       "section": "Learning Lab, ödev, sınav, ilerleme",
-      "state": "queued",
-      "closed": false
+      "state": "acceptance_pending",
+      "closed": false,
+      "verified": [
+        "2026-12-21 inspected current Academy campus/catalog/Learning Lab/media/permission/live source and staging metadata; existing files preserved. Reuse P36–P38 approved P10/P11/P12 editorial records by exact version, no new storage.",
+        "Additive private Academy SQL prepared with 10 RLS tables, 3 invoker endpoints, 25 operations, version/replay/role controls, rollback fixture script. NOT installed or executed on PostgreSQL. Integration config disabled.",
+        "16/16 local Academy Node tests and 33/33 shared admin regression checks passed. Browser read-only sample in 9 UI languages, Arabic RTL, no observed desktop overflow; four role views and disabled writes, instructor-only test rubric absent in student DOM. No true session, real file or personal data.",
+        "Private instructor answer key, scoped enrollment, text submission, return/resubmit, manual grade, per-item 70 TEST cutoff, progress, complete.",
+        "Owner-private Site v18 successfully deployed from 2daaabfe822e40a70e62d98c1342052ed347f25a; access confirmed custom, one owner, no editors/groups/external visitors. Academy screen remains disabled/read-only sample; prior screens retained."
+      ],
+      "remaining": [
+        "Obtain explicit Package C staging authorization; apply migration, run rollback-only SQL and gated anonymous HTTP acceptance, verify zero persistent fixtures and unchanged prior infrastructure.",
+        "Student private attachment flow, final grading policy approval, LMS route binding and actual synthetic Auth."
+      ]
     },
     {
       "id": "P14",
       "section": "Academy canlı ders ve kayıtlar",
-      "state": "queued",
-      "closed": false
+      "state": "acceptance_pending",
+      "closed": false,
+      "verified": [
+        "2026-12-21 inspected current Academy campus/catalog/Learning Lab/media/permission/live source and staging metadata; existing files preserved. Reuse P36–P38 approved P10/P11/P12 editorial records by exact version, no new storage.",
+        "Additive private Academy SQL prepared with 10 RLS tables, 3 invoker endpoints, 25 operations, version/replay/role controls, rollback fixture script. NOT installed or executed on PostgreSQL. Integration config disabled.",
+        "16/16 local Academy Node tests and 33/33 shared admin regression checks passed. Browser read-only sample in 9 UI languages, Arabic RTL, no observed desktop overflow; four role views and disabled writes, instructor-only test rubric absent in student DOM. No true session, real file or personal data.",
+        "UTC month 16h calendar cap, non-overlapping instructor session schedule/cancel/end, synthetic consent, approved restricted recording metadata; no room or external live service.",
+        "Owner-private Site v18 successfully deployed from 2daaabfe822e40a70e62d98c1342052ed347f25a; access confirmed custom, one owner, no editors/groups/external visitors. Academy screen remains disabled/read-only sample; prior screens retained."
+      ],
+      "remaining": [
+        "Obtain explicit Package C staging authorization; apply migration, run rollback-only SQL and gated anonymous HTTP acceptance, verify zero persistent fixtures and unchanged prior infrastructure.",
+        "Actual live provider and recording consent governance; recordings delivery; do not enable external live calls."
+      ]
     },
     {
       "id": "P15",
       "section": "Academy sertifika ve sonuç belgeleri",
-      "state": "queued",
-      "closed": false
+      "state": "acceptance_pending",
+      "closed": false,
+      "verified": [
+        "2026-12-21 inspected current Academy campus/catalog/Learning Lab/media/permission/live source and staging metadata; existing files preserved. Reuse P36–P38 approved P10/P11/P12 editorial records by exact version, no new storage.",
+        "Additive private Academy SQL prepared with 10 RLS tables, 3 invoker endpoints, 25 operations, version/replay/role controls, rollback fixture script. NOT installed or executed on PostgreSQL. Integration config disabled.",
+        "16/16 local Academy Node tests and 33/33 shared admin regression checks passed. Browser read-only sample in 9 UI languages, Arabic RTL, no observed desktop overflow; four role views and disabled writes, instructor-only test rubric absent in student DOM. No true session, real file or personal data.",
+        "Independent registrar issues/revokes TEST code from completed results; redacted public status only; no real certificate.",
+        "Owner-private Site v18 successfully deployed from 2daaabfe822e40a70e62d98c1342052ed347f25a; access confirmed custom, one owner, no editors/groups/external visitors. Academy screen remains disabled/read-only sample; prior screens retained."
+      ],
+      "remaining": [
+        "Obtain explicit Package C staging authorization; apply migration, run rollback-only SQL and gated anonymous HTTP acceptance, verify zero persistent fixtures and unchanged prior infrastructure.",
+        "Approved real certificate template/PDF, final policy and identity governance; no production certificates."
+      ]
     },
     {
       "id": "P16",
