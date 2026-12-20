@@ -1,6 +1,6 @@
 {
   "inventory": "portal-no-code-content-inventory-2026-12-15.json",
-  "scope": "integration/commerce-v4124 source and explicitly authorized isolated staging P01 home-card, P02 About, P03 institutional, P04 Projects and P05 volunteers/clusters objects only; owner-private synthetic acceptance Site; no Main/Admin V3/Oracle/existing security changes",
+  "scope": "integration/commerce-v4124 source and explicitly authorized isolated staging P01 home-card, P02 About, P03 institutional, P04 Projects and P05 volunteers/clusters objects only; owner-private synthetic acceptance Site (P06 source/pilot only, no P06 server authorization); no Main/Admin V3/Oracle/existing security changes",
   "closure_rule": "No section closes until authorized upload/save/review/publish/reader/withdrawal and denial/retry tests pass",
   "sections": [
     {
@@ -157,8 +157,18 @@
     {
       "id": "P06",
       "section": "Dijital vatandaşlık / Join",
-      "state": "queued",
-      "closed": false
+      "state": "acceptance_pending",
+      "closed": false,
+      "verified": [
+        "2026-12-20: isolated memory-only prototype, 18/18 Node tests passed. Nine languages incl Arabic RTL implementation; synthetic roles, application draft/save/submit/return/resubmit/approve/reject/withdraw, private profile, explicit directory opt-in, suspension and reactivation, private PDF metadata and authorized prototype download, member-only notices, version/replay guard and scoped audit.",
+        "Chrome preview verified initial page rendering, synthetic draft save, reviewer queue empty before submission. Browser session could not be reopened for remaining interactions, so end-to-end browser and viewport acceptance are open.",
+        "Owner-private acceptance Site v13 deployed successfully from 6ef11f09c0de4df1660790de2033db8b1af7dd19; custom scope one owner, no groups or external visitors. Earlier package pages retained; no server, Auth, binary upload, Main edit or existing policy change."
+      ],
+      "remaining": [
+        "Obtain P06-only permission to implement isolated staging schema and private PDF bucket, RLS, atomic RPC, immutable synthetic role lookup, reservation/validation and rollback tests; no P01–P05 security changes.",
+        "Complete real server acceptance with authorized synthetic accounts and actual file transfer; verify anonymous/cross-account denials, privacy revocation, retention/deletion, safe scan/proxy, signed URL exposure, and audit. Real Auth/mobile/Safari/320/390 px tests pending.",
+        "One application per synthetic actor in pilot; reapplication/retention rules need production decision. Role selector is simulation, not real access security; no legal citizenship, P05 volunteer, commerce, governance or protected case permissions granted. Preserve existing Join page, link only after common final acceptance."
+      ]
     },
     {
       "id": "P07",
