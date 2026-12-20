@@ -45,7 +45,7 @@ begin
  for n in 1..3 loop res:=public.eoh_stage_shared_change('media.reserve',null,null,gen_random_uuid(),jsonb_build_object('channel','P16','purpose','content','title','Test','mime','video/mp4','bytes',1048576,'sha256',h,'rights',true));files:=array_append(files,(res->>'id')::uuid);end loop;
  begin perform public.eoh_stage_shared_change('media.reserve',null,null,gen_random_uuid(),jsonb_build_object('channel','P16','purpose','content','title','Test','mime','video/mp4','bytes',1048576,'sha256',h,'rights',true));raise exception 'slot bypass';exception when sqlstate '22023' then null;end;
  begin perform public.eoh_stage_shared_change('media.release',f,1,gen_random_uuid(),'{}');raise exception 'premature release';exception when sqlstate '22023' then null;end;
- execute 'reset role';update eoh_stage_shared_private.media set expires_at=clock_timestamp()-interval '1 minute' where id=any(files);execute 'set local role authenticated';
+ execute 'reset role';update eoh_stage_shared_private.media m set expires_at=clock_timestamp()-interval '1 minute' where m.id=any(files);execute 'set local role authenticated';
  perform set_config('request.jwt.claim.sub',aa::text,true);
  if eoh_stage_shared_private.can_upload(path,aa::text) then raise exception 'expired upload';end if;
  foreach f in array files loop perform public.eoh_stage_shared_change('media.release',f,1,gen_random_uuid(),'{}');end loop;
