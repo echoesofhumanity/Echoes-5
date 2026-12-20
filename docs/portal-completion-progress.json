@@ -127,8 +127,23 @@
     {
       "id": "P05",
       "section": "Gönüllüler ve salkımlar",
-      "state": "queued",
-      "closed": false
+      "state": "acceptance_pending",
+      "closed": false,
+      "verified": [
+        "Read-only source inspection 2026-12-20: volunteers.html remains cinematic informational page, Join is a distinct P06 scope. No verified volunteer workflow in existing source; preserve both pages, fragments and locales, plus P01–P04 and governance.",
+        "P05 isolated tab-local synthetic workspace: six simulated actors (visitor, two applicants, coordinator, two scoped leads), six ordinary contribution categories, cluster creation/archive, private application draft/save/submit/return/reject/approve/withdraw, active membership only after explicit orientation, assigned task start/submit/review/return/accept/cancel, team notice draft/publish/withdraw, PDFs draft/team publish/withdraw/local download; activity history, stable IDs, record version and exact replay checks.",
+        "Privacy controls: no real account or case fields, no network or browser persistent storage APIs, no visitor list, no other applicant/cross-cluster reads, draft hidden from managers, no self approval, no protected-case or child-facing task category, withdraw/revoke cancels open assignments and removes team visibility. This is client simulation, not true Auth/RLS.",
+        "PDF local signature/type/size check, 512 KiB each, 2 MiB tab bytes, 10 files maximum. No actual upload or file security scanning, no public file delivery. PDF contract test uses synthetic bytes, not actual browser file chooser.",
+        "15/15 Node contract tests passed, including translation key parity, invalid input, scope, consent, stale/replay, private files, withdrawal, reset, no network/storage.",
+        "Actual Chrome desktop UI: created cluster, draft hidden from lead, submitted applicant hidden from unrelated lead, approved and orientation pending; activated and assigned task, started and submitted work, lead accepted, team notice with literal HTML rendered as plain text, unrelated applicant denied, member withdrawal removed notice and task and showed revoked; reset all records empty. All 9 locale headings + Arabic RTL without horizontal overflow at desktop viewport.",
+        "Owner-private acceptance Site v11 succeeds: 358ecef9f356ec6ec8169d2e7632c863dcca7303; custom audience confirmed one owner, zero groups and external visitors. P05 local only, P04 existing content retained."
+      ],
+      "remaining": [
+        "Obtain explicit P05-only authorization for new isolated staging schema and private P05 document bucket; no reuse or changes of P01–P04 security policies, existing records, real Auth accounts, Main, Oracle, or paid plan. Prepare and review DDL/rollback tests, verify plan and baseline, apply only authorized exact migration, run rollback acceptance/advisors and zero-data checks.",
+        "Server implementation: real authenticated role lookup, scoped RLS/atomic RPC, audit and idempotency, private document reservation and verified transfer, no anonymous reads or direct writes, server membership revocation invalidates access; attach opt-in server client only after verified migration.",
+        "Complete synthetic real-account cross-salkım/Auth and PDF upload/deny/revoke/cleanup, Android & Safari mobile/320/390 layout, data retention/deletion and safe doc review; true publication route stays disabled until common final.",
+        "P06 digital citizenship identity and P32 governance delegation are separate; no protected child/vulnerable-case eligibility or legal membership decisions based on this pilot."
+      ]
     },
     {
       "id": "P06",
