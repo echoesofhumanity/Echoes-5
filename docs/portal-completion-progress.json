@@ -1,6 +1,6 @@
 {
   "inventory": "portal-no-code-content-inventory-2026-12-15.json",
-  "scope": "integration/commerce-v4124 source and explicitly authorized isolated staging P01 home-card, P02 About, P03 institutional, P04 Projects, P05 volunteers/clusters and P06 citizenship objects only; owner-private synthetic acceptance Site; no Main/Admin V3/Oracle/existing security changes; P36–P38 authorized isolated shared staging schema and owner-private acceptance; no live binding; P07–P09 explicitly authorized isolated protected staging installed and rollback accepted; private Site enabled only for synthetic testing, integration source disabled; P10–P15 Academy explicitly authorized isolated staging migration installed, rollback and anonymous HTTP accepted; owner-private v19 Site staging-only enabled; integration source disabled; no Main/Admin V3/Oracle or prior security changes",
+  "scope": "integration/commerce-v4124 source and explicitly authorized isolated staging P01 home-card, P02 About, P03 institutional, P04 Projects, P05 volunteers/clusters and P06 citizenship objects only; owner-private synthetic acceptance Site; no Main/Admin V3/Oracle/existing security changes; P36–P38 authorized isolated shared staging schema and owner-private acceptance; no live binding; P07–P09 explicitly authorized isolated protected staging installed and rollback accepted; private Site enabled only for synthetic testing, integration source disabled; P10–P15 Academy explicitly authorized isolated staging migration installed, rollback and anonymous HTTP accepted; owner-private v19 Site staging-only enabled; integration source disabled; no Main/Admin V3/Oracle or prior security changes; P16–P20 isolated source and interactive memory-only owner-private preview prepared; broadcast migration and rollback SQL not executed, no DB changes, no live binding; Main TV implementation intentionally left untouched pending protected reconciliation.",
   "closure_rule": "No section closes until authorized upload/save/review/publish/reader/withdrawal and denial/retry tests pass",
   "sections": [
     {
@@ -371,32 +371,92 @@
     {
       "id": "P16",
       "section": "Media / Global Media Network / haber ve basın",
-      "state": "queued",
-      "closed": false
+      "state": "acceptance_pending",
+      "closed": false,
+      "verified": [
+        "2026-12-21: P16–P20 source implemented as isolated broadcast package, reusing P36–P38 approved editorial/media items (no second upload path), publisher-scoped reviewed source/rights metadata, version/CAS and replay-protected RPC, UTC planning, eligibility and metadata-only file gate, no actual live switch or delivery; DB migration/rollback prepared but not executed.",
+        "11/11 Node planning/client tests passed; managed Chrome 27 channel/language sample combinations (nine locales incl. AR RTL) with no observed overflow at the tested viewport. Actual UI sample plan entered, collision at identical time refused, fallback added, memory-only save succeeded. Local Chromium executable absent; scripted local browser suite prepared but not executed.",
+        "Private Site v20 deployed from d27e107908f7cfb99ed779618a2e86d00b5d48ea; custom one owner, no group/editor/external visitor. Integration source config disabled. No actual user login, file upload, PostgreSQL migration or live test here.",
+        "Main 82bf6342f65b5720b8c38482a56e1e5a9c298310 contains TV viewer, tv-control device content preparation, TV backend and locked Radio policies. Integration head f7cde9c96a620d9d89263be00fa9d4ba683184ff lacks TV implementation; preserve working Main TV, reconcile only after verified branch backups.",
+        "P16 redacted Media reader prepared; independently scoped publisher rights/source/attribution/territory/rating/version gate; current publication or rights withdrawal removes eligibility."
+      ],
+      "remaining": [
+        "Obtain explicit isolated staging install approval, then run prepared migration and rollback-only SQL, gated anonymous HTTP and zero fixture/security change proof. No new schema has been installed.",
+        "Final Media/Press route binding, independent editorial real account and actual media asset delivery.",
+        "Common final actual synthetic Auth roles, integrated regression and controlled branch reconciliation after verified backups."
+      ]
     },
     {
       "id": "P17",
       "section": "Echoes TV içerik yükleme",
-      "state": "queued",
-      "closed": false
+      "state": "acceptance_pending",
+      "closed": false,
+      "verified": [
+        "2026-12-21: P16–P20 source implemented as isolated broadcast package, reusing P36–P38 approved editorial/media items (no second upload path), publisher-scoped reviewed source/rights metadata, version/CAS and replay-protected RPC, UTC planning, eligibility and metadata-only file gate, no actual live switch or delivery; DB migration/rollback prepared but not executed.",
+        "11/11 Node planning/client tests passed; managed Chrome 27 channel/language sample combinations (nine locales incl. AR RTL) with no observed overflow at the tested viewport. Actual UI sample plan entered, collision at identical time refused, fallback added, memory-only save succeeded. Local Chromium executable absent; scripted local browser suite prepared but not executed.",
+        "Private Site v20 deployed from d27e107908f7cfb99ed779618a2e86d00b5d48ea; custom one owner, no group/editor/external visitor. Integration source config disabled. No actual user login, file upload, PostgreSQL migration or live test here.",
+        "Main 82bf6342f65b5720b8c38482a56e1e5a9c298310 contains TV viewer, tv-control device content preparation, TV backend and locked Radio policies. Integration head f7cde9c96a620d9d89263be00fa9d4ba683184ff lacks TV implementation; preserve working Main TV, reconcile only after verified branch backups.",
+        "P17 approved shared handoff metadata linked; plan gate requires matching confirmed file metadata. Main TV local no-code editor, IndexedDB original file persistence, existing upload/technical pipeline preserved, not copied or replaced."
+      ],
+      "remaining": [
+        "Obtain explicit isolated staging install approval, then run prepared migration and rollback-only SQL, gated anonymous HTTP and zero fixture/security change proof. No new schema has been installed.",
+        "Actual TV private upload, trusted probe/normalize, persistent cover/subtitles and age-guidance, physical devices; external server integration separately.",
+        "Common final actual synthetic Auth roles, integrated regression and controlled branch reconciliation after verified backups."
+      ]
     },
     {
       "id": "P18",
       "section": "TV yayın akışı, canlı geçiş, VOD ve tanıtımlar",
-      "state": "queued",
-      "closed": false
+      "state": "acceptance_pending",
+      "closed": false,
+      "verified": [
+        "2026-12-21: P16–P20 source implemented as isolated broadcast package, reusing P36–P38 approved editorial/media items (no second upload path), publisher-scoped reviewed source/rights metadata, version/CAS and replay-protected RPC, UTC planning, eligibility and metadata-only file gate, no actual live switch or delivery; DB migration/rollback prepared but not executed.",
+        "11/11 Node planning/client tests passed; managed Chrome 27 channel/language sample combinations (nine locales incl. AR RTL) with no observed overflow at the tested viewport. Actual UI sample plan entered, collision at identical time refused, fallback added, memory-only save succeeded. Local Chromium executable absent; scripted local browser suite prepared but not executed.",
+        "Private Site v20 deployed from d27e107908f7cfb99ed779618a2e86d00b5d48ea; custom one owner, no group/editor/external visitor. Integration source config disabled. No actual user login, file upload, PostgreSQL migration or live test here.",
+        "Main 82bf6342f65b5720b8c38482a56e1e5a9c298310 contains TV viewer, tv-control device content preparation, TV backend and locked Radio policies. Integration head f7cde9c96a620d9d89263be00fa9d4ba683184ff lacks TV implementation; preserve working Main TV, reconcile only after verified branch backups.",
+        "P18 planned now/next, UTC overlap, fallback rotation reorder, on-demand permission metadata, existing TV promotional maximum 180s/hour with conservative 90/54/36 limits; actual live controls disabled."
+      ],
+      "remaining": [
+        "Obtain explicit isolated staging install approval, then run prepared migration and rollback-only SQL, gated anonymous HTTP and zero fixture/security change proof. No new schema has been installed.",
+        "Existing Main TV implementation reconciliation, actual server schedule/VOD/ads and live/fallback health; no real audience or playout claim.",
+        "Common final actual synthetic Auth roles, integrated regression and controlled branch reconciliation after verified backups."
+      ]
     },
     {
       "id": "P19",
       "section": "Echoes Radio müzik, şiir, program dosyaları",
-      "state": "queued",
-      "closed": false
+      "state": "acceptance_pending",
+      "closed": false,
+      "verified": [
+        "2026-12-21: P16–P20 source implemented as isolated broadcast package, reusing P36–P38 approved editorial/media items (no second upload path), publisher-scoped reviewed source/rights metadata, version/CAS and replay-protected RPC, UTC planning, eligibility and metadata-only file gate, no actual live switch or delivery; DB migration/rollback prepared but not executed.",
+        "11/11 Node planning/client tests passed; managed Chrome 27 channel/language sample combinations (nine locales incl. AR RTL) with no observed overflow at the tested viewport. Actual UI sample plan entered, collision at identical time refused, fallback added, memory-only save succeeded. Local Chromium executable absent; scripted local browser suite prepared but not executed.",
+        "Private Site v20 deployed from d27e107908f7cfb99ed779618a2e86d00b5d48ea; custom one owner, no group/editor/external visitor. Integration source config disabled. No actual user login, file upload, PostgreSQL migration or live test here.",
+        "Main 82bf6342f65b5720b8c38482a56e1e5a9c298310 contains TV viewer, tv-control device content preparation, TV backend and locked Radio policies. Integration head f7cde9c96a620d9d89263be00fa9d4ba683184ff lacks TV implementation; preserve working Main TV, reconcile only after verified branch backups.",
+        "P19 scoped shared handoff audio metadata, author/rights basis, territory, permitted use, rating, expiry and attribution; actual playback or file delivery not enabled."
+      ],
+      "remaining": [
+        "Obtain explicit isolated staging install approval, then run prepared migration and rollback-only SQL, gated anonymous HTTP and zero fixture/security change proof. No new schema has been installed.",
+        "Trusted audio inspection, file preview/real private upload/delivery and actual Radio connection deferred.",
+        "Common final actual synthetic Auth roles, integrated regression and controlled branch reconciliation after verified backups."
+      ]
     },
     {
       "id": "P20",
       "section": "Radio program akışı / Poetry Hour / canlı",
-      "state": "queued",
-      "closed": false
+      "state": "acceptance_pending",
+      "closed": false,
+      "verified": [
+        "2026-12-21: P16–P20 source implemented as isolated broadcast package, reusing P36–P38 approved editorial/media items (no second upload path), publisher-scoped reviewed source/rights metadata, version/CAS and replay-protected RPC, UTC planning, eligibility and metadata-only file gate, no actual live switch or delivery; DB migration/rollback prepared but not executed.",
+        "11/11 Node planning/client tests passed; managed Chrome 27 channel/language sample combinations (nine locales incl. AR RTL) with no observed overflow at the tested viewport. Actual UI sample plan entered, collision at identical time refused, fallback added, memory-only save succeeded. Local Chromium executable absent; scripted local browser suite prepared but not executed.",
+        "Private Site v20 deployed from d27e107908f7cfb99ed779618a2e86d00b5d48ea; custom one owner, no group/editor/external visitor. Integration source config disabled. No actual user login, file upload, PostgreSQL migration or live test here.",
+        "Main 82bf6342f65b5720b8c38482a56e1e5a9c298310 contains TV viewer, tv-control device content preparation, TV backend and locked Radio policies. Integration head f7cde9c96a620d9d89263be00fa9d4ba683184ff lacks TV implementation; preserve working Main TV, reconcile only after verified branch backups.",
+        "P20 UTC rotation/plan ordering; Poetry Hour tests protect 09:00–10:00 and 21:00–22:00 Europe/Istanbul daily as TEST planning assumption, not locked policy update; true live source disabled."
+      ],
+      "remaining": [
+        "Obtain explicit isolated staging install approval, then run prepared migration and rollback-only SQL, gated anonymous HTTP and zero fixture/security change proof. No new schema has been installed.",
+        "Confirm Poetry Hour display timezone and duration before real operation, reconcile working Radio controls; genuine automation/presenter/standby/live/fallback health and promotion policy remain distinct external work.",
+        "Common final actual synthetic Auth roles, integrated regression and controlled branch reconciliation after verified backups."
+      ]
     },
     {
       "id": "P21",
