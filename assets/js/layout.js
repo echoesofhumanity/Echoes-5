@@ -38,59 +38,59 @@
     document.head.appendChild(script);
   });
 
+  const failures=new Set();
+  const errorText={
+    en:"This section could not be loaded. Please try again later.",
+    tr:"Bu bölüm yüklenemedi. Lütfen daha sonra tekrar deneyin.",
+    ar:"تعذر تحميل هذا القسم. يرجى المحاولة مرة أخرى لاحقًا.",
+    es:"No se pudo cargar esta sección. Inténtalo de nuevo más tarde.",
+    fr:"Cette section n’a pas pu être chargée. Veuillez réessayer plus tard.",
+    de:"Dieser Bereich konnte nicht geladen werden. Bitte versuche es später erneut.",
+    pt:"Não foi possível carregar esta seção. Tente novamente mais tarde.",
+    ru:"Не удалось загрузить этот раздел. Повторите попытку позже.",
+    zh:"无法加载此部分，请稍后重试。"
+  };
+  const showFailure=host=>{
+    const code=window.EchoesI18n?.getLanguage()||"en";
+    const message=document.createElement("p");
+    message.setAttribute("role","status");message.textContent=errorText[code]||errorText.en;
+    host.replaceChildren(message);host.dataset.layoutState="error";
+  };
+  document.addEventListener("echoes:language-change",()=>failures.forEach(showFailure));
   const load=async(selector,url)=>{
-    const host=document.querySelector(selector);
-    if(!host)return;
-    const response=await fetch(url,{cache:"no-store"});
-    if(!response.ok)throw new Error("Failed to load "+url);
-    host.innerHTML=await response.text();
+    const host=document.querySelector(selector);if(!host)return;
+    // Independent, read-only fragments: retry once and bound each network wait.
+    for(let attempt=0;attempt<2;attempt++){
+      const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),12000);
+      try{
+        const response=await fetch(url,{cache:"no-store",signal:controller.signal});
+        if(!response.ok)throw new Error("Failed to load "+url);
+        const html=await response.text();host.innerHTML=html;host.dataset.layoutState="loaded";return;
+      }catch(error){if(attempt===1){failures.add(host);showFailure(host);throw error;}}
+      finally{clearTimeout(timer);}
+    }
   };
 
   const start=async()=>{
     try{
-      await loadScript("assets/js/i18n.js?v=12e62b4");
-      await load('[data-component="header"]',"components/header/header.html");
-      await load('[data-section="hero"]',"sections/"+page+"/hero.html");
-
-      if(page==="marketplace"){
-        await load('[data-section="search"]',"sections/marketplace/search.html");
-        await load('[data-section="stores"]',"sections/marketplace/stores.html");
-        await load('[data-section="storefronts"]',"sections/marketplace/storefronts.html");
-        await load('[data-section="featured"]',"sections/marketplace/featured.html");
-        await load('[data-section="products"]',"sections/marketplace/products.html");
-        await load('[data-section="library"]',"sections/marketplace/library.html");
-        await load('[data-section="collections"]',"sections/marketplace/collections.html");
-        await load('[data-section="economy"]',"sections/marketplace/economy.html");
-      }
-
-      if(page==="merchandise"){
-        await load('[data-section="products"]',"sections/merchandise/products.html");
-      }
-
-      if(page!=="marketplace"){
-        await load('[data-section="section-01"]',"sections/"+page+"/section-01.html");
-        await load('[data-section="section-02"]',"sections/"+page+"/section-02.html");
-        await load('[data-section="section-03"]',"sections/"+page+"/section-03.html");
-        if(page==="media"){
-          await load('[data-section="section-04"]',"sections/media/section-04.html");
-        }
-        if(page==="partners"){
-          await load('[data-section="partnership-action"]',"sections/partners/partnership-action.html");
-        }
-      }
-
-      await load('[data-section="cta"]',"sections/"+page+"/cta.html");
-      await load('[data-component="footer"]',"components/footer/footer.html");
-
-      if(window.EchoesI18n){
-        await window.EchoesI18n.init({page});
-        document.addEventListener("echoes:languagechange",()=>window.EchoesI18n.translatePage());
-      }
-
-      document.dispatchEvent(new CustomEvent("echoes:layout-ready"));
-    }catch(error){
-      console.error(error);
-    }
+      await loadScript("assets/js/i18n.js?v=publication-preflight-v1");
+      const sections=["hero"];
+      if(page==="marketplace")sections.push("search","stores","storefronts","featured","products","library","collections","economy");
+      if(page==="merchandise")sections.push("products");
+      if(page!=="marketplace")sections.push("section-01","section-02","section-03");
+      if(page==="media")sections.push("section-04");
+      if(page==="partners")sections.push("partnership-action");
+      sections.push("cta");
+      const results=await Promise.allSettled([
+        load('[data-component="header"]',"components/header/header.html"),
+        ...sections.map(section=>load('[data-section="'+section+'"]',"sections/"+page+"/"+section+".html")),
+        load('[data-component="footer"]',"components/footer/footer.html")
+      ]);
+      results.filter(result=>result.status==="rejected").forEach(result=>console.error(result.reason));
+      if(window.EchoesI18n)await window.EchoesI18n.init({page});
+      // Emit once, after all fragments settle; existing handlers must not bind twice.
+      document.dispatchEvent(new CustomEvent("echoes:layout-ready",{detail:{partial:failures.size>0}}));
+    }catch(error){console.error(error);}
   };
 
   if(document.readyState==="loading"){

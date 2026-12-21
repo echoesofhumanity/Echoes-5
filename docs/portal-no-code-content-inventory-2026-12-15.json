@@ -1,0 +1,1849 @@
+{
+  "date": "2026-12-15",
+  "main_snapshot": "945f20e5b8927a1650a70943fb5cce8e32f33fb0",
+  "integration_snapshot": "2fc3213ecbb0347c3feaf1f3ce5acf101c832594",
+  "mode": "read-only repository source audit; existing integration acceptance records used for historical test evidence",
+  "no_auth_attempts": true,
+  "no_production_oracle_admin_changes": true,
+  "modules": [
+    {
+      "id": "P01",
+      "section": "Ana sayfa ve ortak kartlar",
+      "main_state": "Statik sayfa/kart kaynakları var.",
+      "integration_state": "Ortak menü ve ilk yükleme düzeltmeleri dalda.",
+      "upload_current": "Bölüme bağlı görsel içerik düzenleyicisi doğrulanmadı.",
+      "upload_required": "Kart metni, kapak, bağlantı, sıra, dil ve yayından kaldırma.",
+      "roles": "Bölüm admini + yayıncı",
+      "server_dependency": "İçerik API + portal okuyucusu",
+      "priority": "P1",
+      "sources": [
+        "index.html",
+        "components/header/header.html"
+      ],
+      "source_validation": [
+        {
+          "path": "index.html",
+          "exists_in_main": true
+        },
+        {
+          "path": "components/header/header.html",
+          "exists_in_main": true
+        }
+      ]
+    },
+    {
+      "id": "P02",
+      "section": "Hakkımızda",
+      "main_state": "Statik çok dilli bölüm mevcut.",
+      "integration_state": "Ortak kabuk düzeltmeleri dalda.",
+      "upload_current": "Doğrudan sayfa içeriği yönetimi kanıtlanmadı.",
+      "upload_required": "Metin, görsel, değer kartı ve çeviri sürümleri.",
+      "roles": "Kurumsal editör + yayıncı",
+      "server_dependency": "CMS okuyucu eşlemesi",
+      "priority": "P2",
+      "sources": [
+        "about.html"
+      ],
+      "source_validation": [
+        {
+          "path": "about.html",
+          "exists_in_main": true
+        }
+      ]
+    },
+    {
+      "id": "P03",
+      "section": "Vizyon, Misyon, Manifesto",
+      "main_state": "Üç ayrı statik bölüm mevcut.",
+      "integration_state": "Ortak kabuk düzeltmeleri dalda.",
+      "upload_current": "Yazılı kaynak değiştirmek hâlâ gerekiyor.",
+      "upload_required": "Sürümlü zengin metin, çeviri, önizleme ve insan onayı.",
+      "roles": "Kurumsal editör + yayıncı",
+      "server_dependency": "CMS + sürümleme",
+      "priority": "P2",
+      "sources": [
+        "vision.html",
+        "mission.html",
+        "manifesto.html"
+      ],
+      "source_validation": [
+        {
+          "path": "vision.html",
+          "exists_in_main": true
+        },
+        {
+          "path": "mission.html",
+          "exists_in_main": true
+        },
+        {
+          "path": "manifesto.html",
+          "exists_in_main": true
+        }
+      ]
+    },
+    {
+      "id": "P04",
+      "section": "Projeler",
+      "main_state": "Tanıtım bölümü; sayfada form yok.",
+      "integration_state": "Operasyonel proje zinciri tamamlanmış değil.",
+      "upload_current": "Proje yöneticisi için yayın paneli kanıtlanmadı.",
+      "upload_required": "Proje aç, kapak/belge/video ekle, ekip, aşama, sonuç ve arşiv.",
+      "roles": "Proje sorumlusu + bölüm admini",
+      "server_dependency": "Kalıcı proje kaydı + dosya sahipliği",
+      "priority": "P2",
+      "sources": [
+        "projects.html"
+      ],
+      "source_validation": [
+        {
+          "path": "projects.html",
+          "exists_in_main": true
+        }
+      ]
+    },
+    {
+      "id": "P05",
+      "section": "Gönüllüler ve salkımlar",
+      "main_state": "Tanıtım sayfası; katılım formu bu kaynakta yok.",
+      "integration_state": "Doğrulanmış gönüllü yaşam döngüsü açık.",
+      "upload_current": "Başvuru ve ekip içerik paneli kanıtlanmadı.",
+      "upload_required": "Başvuru, görev, salkım duyurusu, belge ve onay; sınırlı görünürlük.",
+      "roles": "Başvuran + salkım admini",
+      "server_dependency": "Kimlik + özel kayıt/API",
+      "priority": "P2",
+      "sources": [
+        "volunteers.html"
+      ],
+      "source_validation": [
+        {
+          "path": "volunteers.html",
+          "exists_in_main": true
+        }
+      ]
+    },
+    {
+      "id": "P06",
+      "section": "Dijital vatandaşlık / Join",
+      "main_state": "Tanıtım sayfası; kayıt formu bu kaynakta yok.",
+      "integration_state": "Üretim üyeliği kabulü yok.",
+      "upload_current": "Üyelik/profil yükleme zinciri kanıtlanmadı.",
+      "upload_required": "Kendi profili ve izinli ekleri, üyelik onayı, duyurular.",
+      "roles": "Vatandaş + üyelik admini",
+      "server_dependency": "Üyelik/RBAC + gizlilik",
+      "priority": "P2",
+      "sources": [
+        "join.html"
+      ],
+      "source_validation": [
+        {
+          "path": "join.html",
+          "exists_in_main": true
+        }
+      ]
+    },
+    {
+      "id": "P07",
+      "section": "Humanitarian Action / Response",
+      "main_state": "Tanıtım ve ayrı sentetik Response kaynakları mevcut.",
+      "integration_state": "Gerçek vaka üretim kabulü yok.",
+      "upload_current": "Ortak halka açık medya alanı bu iş için yeterli değil.",
+      "upload_required": "Korunan vaka, kanıt eki, yetkili görevlendirme; yayın için ayrı redaksiyon/onay.",
+      "roles": "Yetkili vaka görevlisi",
+      "server_dependency": "Özel vaka API + erişim kaydı",
+      "priority": "P3",
+      "sources": [
+        "humanitarian-action.html"
+      ],
+      "source_validation": [
+        {
+          "path": "humanitarian-action.html",
+          "exists_in_main": true
+        }
+      ]
+    },
+    {
+      "id": "P08",
+      "section": "Echoes Alert",
+      "main_state": "Uyarı arayüzü mevcut; operasyonel kaynak/teslim kabulü ayrı.",
+      "integration_state": "Sentetik kapsam üretim uyarısı değildir.",
+      "upload_current": "Yetkili uyarı yükleme/yayın zinciri doğrulanmadı.",
+      "upload_required": "Başlık, bölge, süre, görsel, aciliyet, doğrulama ve geri çekme.",
+      "roles": "Yetkili uyarı editörü + yayıncı",
+      "server_dependency": "Doğrulanmış uyarı kaynağı/API",
+      "priority": "P3",
+      "sources": [
+        "echoes-alert.html"
+      ],
+      "source_validation": [
+        {
+          "path": "echoes-alert.html",
+          "exists_in_main": true
+        }
+      ]
+    },
+    {
+      "id": "P09",
+      "section": "Echoes Missing",
+      "main_state": "Kayıp bildirim sayfası mevcut.",
+      "integration_state": "Gerçek kişi verisiyle test yapılmadı.",
+      "upload_current": "Korunan başvuru ve yayın onayı tamamlanmış değil.",
+      "upload_required": "Fotoğraf/başvuru eki, doğrulama, sınırlı yayın, güncelleme ve geri çekme.",
+      "roles": "Yetkili vaka editörü + yayıncı",
+      "server_dependency": "Özel kayıt + yayın görünümü",
+      "priority": "P3",
+      "sources": [
+        "echoes-missing.html"
+      ],
+      "source_validation": [
+        {
+          "path": "echoes-missing.html",
+          "exists_in_main": true
+        }
+      ]
+    },
+    {
+      "id": "P10",
+      "section": "Academy program kataloğu / kampüs",
+      "main_state": "Program ve okul tanıtımları/katalog okuyucusu mevcut.",
+      "integration_state": "Özgün okuma taslakları dalda; üretim ders yayını değil.",
+      "upload_current": "Program yükleme/yönetim paneli doğrulanmadı.",
+      "upload_required": "Program aç, eğitmen ata, kapak/takvim/önkoşul/başvuru yönet.",
+      "roles": "Academy admini + editör",
+      "server_dependency": "Kalıcı eğitim kataloğu/API",
+      "priority": "P1",
+      "sources": [
+        "academy.html",
+        "academy-campus.html",
+        "academy-program.html"
+      ],
+      "source_validation": [
+        {
+          "path": "academy.html",
+          "exists_in_main": true
+        },
+        {
+          "path": "academy-campus.html",
+          "exists_in_main": true
+        },
+        {
+          "path": "academy-program.html",
+          "exists_in_main": true
+        }
+      ]
+    },
+    {
+      "id": "P11",
+      "section": "Academy yazılı ders ve kitapçık",
+      "main_state": "Müfredat/katalog kaynakları mevcut; metin dosyalarıyla yönetim var.",
+      "integration_state": "32 Türkçe taslak okuma; ilk dersin dokuz dil sürümleri dalda.",
+      "upload_current": "Creator kanal tercihi Academy var; ders/hafta yayınına otomatik bağlantı kanıtlanmadı.",
+      "upload_required": "PDF/zengin metin yükle, ders/haftaya bağla, kaynak/uzman onayı ve dil sürümü.",
+      "roles": "Eğitmen + Academy editörü",
+      "server_dependency": "Dosya/CMS + ders eşlemesi",
+      "priority": "P1",
+      "sources": [
+        "academy/catalog/academy-catalog-reader.js",
+        "creator-portal.html"
+      ],
+      "source_validation": [
+        {
+          "path": "academy/catalog/academy-catalog-reader.js",
+          "exists_in_main": true
+        },
+        {
+          "path": "creator-portal.html",
+          "exists_in_main": true
+        }
+      ]
+    },
+    {
+      "id": "P12",
+      "section": "Academy video, ses ve altyazı",
+      "main_state": "Learning Lab oynatıcı alanı sentetik; gerçek video kabulü yok.",
+      "integration_state": "Okuma ve Lab bağları geliştirildi.",
+      "upload_current": "Eğitmen için kalıcı video ders yükleme zinciri yok.",
+      "upload_required": "Video/ses, kapak, VTT/SRT, transkript, süre, ders ataması ve özel erişim.",
+      "roles": "Eğitmen + Academy editörü",
+      "server_dependency": "Depolama + medya işleme/oynatıcı",
+      "priority": "P1",
+      "sources": [
+        "academy-learning-lab.html",
+        "academy/catalog/academy-media-bridge.js"
+      ],
+      "source_validation": [
+        {
+          "path": "academy-learning-lab.html",
+          "exists_in_main": true
+        },
+        {
+          "path": "academy/catalog/academy-media-bridge.js",
+          "exists_in_main": true
+        }
+      ]
+    },
+    {
+      "id": "P13",
+      "section": "Learning Lab, ödev, sınav, ilerleme",
+      "main_state": "Sentetik sınıf/izin/oturum modülleri var.",
+      "integration_state": "Vaka/haftalık/final soru taslakları salt okunur bağlandı.",
+      "upload_current": "Kalıcı ödev teslimi/notlandırma üretim kabulü yok.",
+      "upload_required": "Ödev eki, öğrenci teslimi, eğitmen geri bildirimi; cevap anahtarı ayrı yetkili alan.",
+      "roles": "Öğrenci + eğitmen",
+      "server_dependency": "LMS kimliği/ilerleme/değerlendirme API",
+      "priority": "P2",
+      "sources": [
+        "academy-learning-lab.html",
+        "academy/classroom/classroom-permission-gate.js"
+      ],
+      "source_validation": [
+        {
+          "path": "academy-learning-lab.html",
+          "exists_in_main": true
+        },
+        {
+          "path": "academy/classroom/classroom-permission-gate.js",
+          "exists_in_main": true
+        }
+      ]
+    },
+    {
+      "id": "P14",
+      "section": "Academy canlı ders ve kayıtlar",
+      "main_state": "Sınıf/oturum pilotları mevcut.",
+      "integration_state": "Gerçek canlı ders kapasite kabulü açık.",
+      "upload_current": "Canlı ders kaydı ve materyal yükleme/yayın akışı doğrulanmadı.",
+      "upload_required": "Ders odası, kayıt izni, kayıt dosyası, notlar ve kontrollü paylaşım.",
+      "roles": "Eğitmen + Academy admini",
+      "server_dependency": "Oda/kayıt hizmeti + korunan dosya",
+      "priority": "P3",
+      "sources": [
+        "academy/classroom/live-classroom-boundary.js",
+        "academy-learning-lab.html"
+      ],
+      "source_validation": [
+        {
+          "path": "academy/classroom/live-classroom-boundary.js",
+          "exists_in_main": true
+        },
+        {
+          "path": "academy-learning-lab.html",
+          "exists_in_main": true
+        }
+      ]
+    },
+    {
+      "id": "P15",
+      "section": "Academy sertifika ve sonuç belgeleri",
+      "main_state": "Mevcut Lab gerçek sertifika vermediğini bildiriyor.",
+      "integration_state": "Gerçek başarı belgesi akışı açık.",
+      "upload_current": "Belge şablonu ve doğrulanmış belge üretimi yok.",
+      "upload_required": "Onaylı sonuç, belge şablonu, doğrulanabilir kayıt; taslakla gerçek belgeyi ayır.",
+      "roles": "Academy yetkilisi",
+      "server_dependency": "LMS sonucu + belge API",
+      "priority": "P3",
+      "sources": [
+        "academy-learning-lab.html"
+      ],
+      "source_validation": [
+        {
+          "path": "academy-learning-lab.html",
+          "exists_in_main": true
+        }
+      ]
+    },
+    {
+      "id": "P16",
+      "section": "Media / Global Media Network / haber ve basın",
+      "main_state": "Tanıtım, haber ve basın alanları var.",
+      "integration_state": "İlk açılış/dil düzeltmeleri dalda.",
+      "upload_current": "Creator news/stories kanalı var; tüm Media okuyucularıyla yayın bağı kanıtlanmadı.",
+      "upload_required": "Haber, makale, röportaj, basın açıklaması, görsel/video; kaynak/hak ve insan onayı.",
+      "roles": "Creator + Media editörü + yayıncı",
+      "server_dependency": "CMS + bölüm okuyucuları",
+      "priority": "P1",
+      "sources": [
+        "media.html",
+        "sections/media/section-04.html",
+        "creator-portal.html"
+      ],
+      "source_validation": [
+        {
+          "path": "media.html",
+          "exists_in_main": true
+        },
+        {
+          "path": "sections/media/section-04.html",
+          "exists_in_main": true
+        },
+        {
+          "path": "creator-portal.html",
+          "exists_in_main": true
+        }
+      ]
+    },
+    {
+      "id": "P17",
+      "section": "Echoes TV içerik yükleme",
+      "main_state": "tv-control dosya seçimi ve özel API çağrıları mevcut; endpoint null.",
+      "integration_state": "Bu güncel TV yapısı dalda bulunmuyor; Main işlevleri korunmalı.",
+      "upload_current": "Video/ses seçimi var; özel yükleme yapılandırma nedeniyle pasif. Kapak/altyazı hazırlığı yerel.",
+      "upload_required": "Dosyayı özel depoya al, sunucu probe/normalize, kapak/altyazıyı kalıcı bağla; incele/onayla/yayımla.",
+      "roles": "TV üreticisi + editör + yayıncı",
+      "server_dependency": "TV HTTPS API + depolama + işlemci",
+      "priority": "P1",
+      "sources": [
+        "tv-control/index.html",
+        "tv-server/api.py",
+        "tv-server/control.py"
+      ],
+      "source_validation": [
+        {
+          "path": "tv-control/index.html",
+          "exists_in_main": true
+        },
+        {
+          "path": "tv-server/api.py",
+          "exists_in_main": true
+        },
+        {
+          "path": "tv-server/control.py",
+          "exists_in_main": true
+        }
+      ]
+    },
+    {
+      "id": "P18",
+      "section": "TV yayın akışı, canlı geçiş, VOD ve tanıtımlar",
+      "main_state": "Kontrol paneli/katalog/takvim/canlı/kampanya kaynakları gelişmiş; endpoint boş.",
+      "integration_state": "Ayrı dal katkısı olarak sayılmaz.",
+      "upload_current": "Panel ve sunucu modülleri var; portaldan canlı API kabulü yok.",
+      "upload_required": "Kod yazmadan zamanlama, şimdi/sonraki, canlı/fallback, VOD, kategori, sponsor/kurumsal tanıtım slotları.",
+      "roles": "TV editörü + yayıncı/admin",
+      "server_dependency": "Playout/HLS + yayın bilgi API",
+      "priority": "P3",
+      "sources": [
+        "tv.html",
+        "tv-control/index.html",
+        "tv-control/catalog-panel.js",
+        "tv-server/control.py"
+      ],
+      "source_validation": [
+        {
+          "path": "tv.html",
+          "exists_in_main": true
+        },
+        {
+          "path": "tv-control/index.html",
+          "exists_in_main": true
+        },
+        {
+          "path": "tv-control/catalog-panel.js",
+          "exists_in_main": true
+        },
+        {
+          "path": "tv-server/control.py",
+          "exists_in_main": true
+        }
+      ]
+    },
+    {
+      "id": "P19",
+      "section": "Echoes Radio müzik, şiir, program dosyaları",
+      "main_state": "Oynatıcı ve metadata/istatistik kodu mevcut; şarkı adı/anlık/zirve sayaçları var.",
+      "integration_state": "Mevcut çalışan fonksiyonlar korunacak.",
+      "upload_current": "Radio sayfasında yükleme formu yok. Creator radio tercihi yalnız alım/yönlendirme.",
+      "upload_required": "Ses dosyası, kapak, eser sahibi/hak bilgisi, tür, program; dinle/incele/onayla.",
+      "roles": "Radio içerik üreticisi + müzik editörü",
+      "server_dependency": "Özel dosya + yayın motoruna kontrollü aktarım",
+      "priority": "P1",
+      "sources": [
+        "radio.html",
+        "assets/js/radio.js",
+        "creator-portal.html"
+      ],
+      "source_validation": [
+        {
+          "path": "radio.html",
+          "exists_in_main": true
+        },
+        {
+          "path": "assets/js/radio.js",
+          "exists_in_main": true
+        },
+        {
+          "path": "creator-portal.html",
+          "exists_in_main": true
+        }
+      ]
+    },
+    {
+      "id": "P20",
+      "section": "Radio program akışı / Poetry Hour / canlı",
+      "main_state": "Program/oynatıcı kaynakları var; canlı sunucu incelenmedi.",
+      "integration_state": "Arka plan, geri dönüş ve cihaz kabulü açık.",
+      "upload_current": "Kod yazmadan playlist/takvim güncelleme bağlantısı kanıtlanmadı.",
+      "upload_required": "Sürükle-sırala playlist, yayın saati, Poetry Hour koruması, canlı/fallback, tanıtım slotu.",
+      "roles": "Radio program yöneticisi",
+      "server_dependency": "Liquidsoap/Icecast kontrol köprüsü; sunucu işi ayrı",
+      "priority": "P3",
+      "sources": [
+        "radio.html",
+        "assets/js/radio.js"
+      ],
+      "source_validation": [
+        {
+          "path": "radio.html",
+          "exists_in_main": true
+        },
+        {
+          "path": "assets/js/radio.js",
+          "exists_in_main": true
+        }
+      ]
+    },
+    {
+      "id": "P21",
+      "section": "Sosyal Medya içerik alımı",
+      "main_state": "Creator Portal'da social ve 7 platform tercihi bulunuyor.",
+      "integration_state": "İzole Creator gerçek metin/dosya zinciri test edildi.",
+      "upload_current": "Kod yazmadan gönderim örneği var; bağımsız sosyal sayfada form yok.",
+      "upload_required": "Tek yükleme, platforma göre başlık/açıklama/etiket, kapak/altyazı, hak ve editör kuyruğu.",
+      "roles": "Creator + sosyal medya editörü",
+      "server_dependency": "Ortak alım/depolama + insan onayı",
+      "priority": "P1",
+      "sources": [
+        "creator-portal.html",
+        "creator-editor.html",
+        "social-media.html"
+      ],
+      "source_validation": [
+        {
+          "path": "creator-portal.html",
+          "exists_in_main": true
+        },
+        {
+          "path": "creator-editor.html",
+          "exists_in_main": true
+        },
+        {
+          "path": "social-media.html",
+          "exists_in_main": true
+        }
+      ]
+    },
+    {
+      "id": "P22",
+      "section": "Sosyal Medya platforma yayın / takvim",
+      "main_state": "Sosyal sayfa operasyonları anlatıyor; gerçek platforma POST kabulü yok.",
+      "integration_state": "Staging içerik onayı dış platform yayını değildir.",
+      "upload_current": "Platform seçimi otomatik paylaşım anlamına gelmiyor.",
+      "upload_required": "Onaylı yayın paketi/indirme, planlama; desteklenen platform API yetkileri varsa gerçek gönderi kaydı.",
+      "roles": "Sosyal yayıncı",
+      "server_dependency": "Her platformun resmî API/kurumsal yetkisi ayrı",
+      "priority": "P3",
+      "sources": [
+        "social-media.html",
+        "sections/social-media/section-02.html",
+        "sections/social-media/section-03.html"
+      ],
+      "source_validation": [
+        {
+          "path": "social-media.html",
+          "exists_in_main": true
+        },
+        {
+          "path": "sections/social-media/section-02.html",
+          "exists_in_main": true
+        },
+        {
+          "path": "sections/social-media/section-03.html",
+          "exists_in_main": true
+        }
+      ]
+    },
+    {
+      "id": "P23",
+      "section": "Stories / topluluk hikâyeleri",
+      "main_state": "Okuyucu sayfası ve Creator stories kanalı var.",
+      "integration_state": "İzole taslak/inceleme/yayın/geri çekme ve kamu okuması doğrulandı.",
+      "upload_current": "Main'deki tüm okuyuculara bağlanmış ortak yayın kabulü açık.",
+      "upload_required": "Metin, fotoğraf, ses/video hikâye, yazar izni ve çok dil; insan onayıyla yayın.",
+      "roles": "Creator + hikâye editörü",
+      "server_dependency": "Ortak CMS + okuyucu eşlemesi",
+      "priority": "P1",
+      "sources": [
+        "stories.html",
+        "creator-portal.html",
+        "creator-editor.html"
+      ],
+      "source_validation": [
+        {
+          "path": "stories.html",
+          "exists_in_main": true
+        },
+        {
+          "path": "creator-portal.html",
+          "exists_in_main": true
+        },
+        {
+          "path": "creator-editor.html",
+          "exists_in_main": true
+        }
+      ]
+    },
+    {
+      "id": "P24",
+      "section": "Echoes / kitap, şiir, edebiyat",
+      "main_state": "Eser/kitap okuyucuları var; kaynaklarla yönetim kullanılıyor.",
+      "integration_state": "Dijital ekonomi bağlantılarının sentetik kapsamı geliştirildi.",
+      "upload_current": "Eser yüklemeden okuyucuya sürümlü yayın zinciri doğrulanmadı.",
+      "upload_required": "Kitap/PDF/EPUB, şiir, kapak, yazar, dil, hak/ücretli-ücretsiz tercihi; erişim politikası.",
+      "roles": "Yazar/Creator + edebiyat editörü",
+      "server_dependency": "Eser kataloğu + okuyucu + dijital hak",
+      "priority": "P2",
+      "sources": [
+        "echoes.html",
+        "living-blueprint-book.html",
+        "creator-portal.html"
+      ],
+      "source_validation": [
+        {
+          "path": "echoes.html",
+          "exists_in_main": true
+        },
+        {
+          "path": "living-blueprint-book.html",
+          "exists_in_main": true
+        },
+        {
+          "path": "creator-portal.html",
+          "exists_in_main": true
+        }
+      ]
+    },
+    {
+      "id": "P25",
+      "section": "Ayın / Yılın Echo'su",
+      "main_state": "Seçki sayfaları mevcut.",
+      "integration_state": "Stories dışındaki adaylık/sonuç akışları açık.",
+      "upload_current": "Aday içerik/kürasyon yönetimi doğrulanmadı.",
+      "upload_required": "Aday göster, görsel/eser ekle, değerlendirme, onaylı sonuç ve arşiv.",
+      "roles": "Creator + seçki kurulu",
+      "server_dependency": "Adaylık ve editoryal kayıt",
+      "priority": "P2",
+      "sources": [
+        "echo-of-month.html",
+        "echo-of-year.html"
+      ],
+      "source_validation": [
+        {
+          "path": "echo-of-month.html",
+          "exists_in_main": true
+        },
+        {
+          "path": "echo-of-year.html",
+          "exists_in_main": true
+        }
+      ]
+    },
+    {
+      "id": "P26",
+      "section": "Echoes Market ürünler / dijital eserler",
+      "main_state": "Gelişmiş sentetik vitrin ve üretici prototipleri var.",
+      "integration_state": "Kalıcı izole sentetik karma alışveriş/EC/iade ve özel dosya kabulü ilerledi.",
+      "upload_current": "Ürün/görsel yükleme örnekleri var; gerçek üretim satıcı açılımı tamamlanmadı.",
+      "upload_required": "Satıcı kendi hesabından ürün, fiyat, stok, varyant, 6 görsel, dijital ana dosya ve hak yönetimi.",
+      "roles": "Satıcı/üretici + ürün editörü",
+      "server_dependency": "Gerçek katalog/satıcı yetkisi + özel dosya adaptörü",
+      "priority": "P1",
+      "sources": [
+        "marketplace.html",
+        "commerce-v4124/index.html",
+        "producer-product-portal-v1.html"
+      ],
+      "source_validation": [
+        {
+          "path": "marketplace.html",
+          "exists_in_main": true
+        },
+        {
+          "path": "commerce-v4124/index.html",
+          "exists_in_main": true
+        },
+        {
+          "path": "producer-product-portal-v1.html",
+          "exists_in_main": true
+        }
+      ]
+    },
+    {
+      "id": "P27",
+      "section": "Echoes Collection fiziksel ürün / tasarım",
+      "main_state": "Fiziksel ürün ve varyantlı sentetik mağaza var.",
+      "integration_state": "Stok/teslim/fiziksel iade sentetik kabulü geçti.",
+      "upload_current": "Görsel/yayın örnekleri var; gerçek üretim/depo/kargo zinciri değil.",
+      "upload_required": "Tasarım/ürün görseli, ölçü/renk, stok, teslimat ve üretici açıklaması; onay.",
+      "roles": "Üretici/satıcı + ürün editörü",
+      "server_dependency": "Katalog + stok/depo/kargo adaptörü",
+      "priority": "P1",
+      "sources": [
+        "merchandise.html",
+        "commerce-v4124/index.html",
+        "producer-product-portal-v1.html"
+      ],
+      "source_validation": [
+        {
+          "path": "merchandise.html",
+          "exists_in_main": true
+        },
+        {
+          "path": "commerce-v4124/index.html",
+          "exists_in_main": true
+        },
+        {
+          "path": "producer-product-portal-v1.html",
+          "exists_in_main": true
+        }
+      ]
+    },
+    {
+      "id": "P28",
+      "section": "Üretici vitrini / profil / hikâye",
+      "main_state": "Üretici galeri/vitrin prototipleri var.",
+      "integration_state": "Gerçek izole Creator dosya testi ve ürün politika kontrolleri var.",
+      "upload_current": "Pazar alanındaki model yeniden kullanılabilir; genel üretim hesap yaşam döngüsü açık.",
+      "upload_required": "Logo/portre, üretici hikâyesi, görsel/video, ülke ve sahiplik; kendi kayıtlarını düzenleme.",
+      "roles": "Üretici/satıcı + editör",
+      "server_dependency": "Kimlik/sahiplik + ortak medya",
+      "priority": "P1",
+      "sources": [
+        "producer-storefront-v1-synthetic-preview.html",
+        "producer-unified-flow-v1-synthetic-test.html",
+        "storefront.html"
+      ],
+      "source_validation": [
+        {
+          "path": "producer-storefront-v1-synthetic-preview.html",
+          "exists_in_main": true
+        },
+        {
+          "path": "producer-unified-flow-v1-synthetic-test.html",
+          "exists_in_main": true
+        },
+        {
+          "path": "storefront.html",
+          "exists_in_main": true
+        }
+      ]
+    },
+    {
+      "id": "P29",
+      "section": "EC bakiye / sipariş / iade belgeleri",
+      "main_state": "Eski sentetik motor kaynakları var.",
+      "integration_state": "Ayrı staging defteri ve mutabakat geçti; gerçek para kapalı.",
+      "upload_current": "Genel dosya yükleme alanı değildir.",
+      "upload_required": "Gerekirse yalnız izinli sipariş destek eki; EC defteri manuel dosyayla/bakiye alanıyla değiştirilemez.",
+      "roles": "Alıcı/satıcı + yetkili destek",
+      "server_dependency": "Sunucu defteri + özel destek kaydı",
+      "priority": "P2",
+      "sources": [
+        "ec-wallet-preview.html",
+        "commerce-v4124/index.html"
+      ],
+      "source_validation": [
+        {
+          "path": "ec-wallet-preview.html",
+          "exists_in_main": true
+        },
+        {
+          "path": "commerce-v4124/index.html",
+          "exists_in_main": true
+        }
+      ]
+    },
+    {
+      "id": "P30",
+      "section": "Dijital Kütüphanem",
+      "main_state": "Sentetik kütüphane kaynakları var.",
+      "integration_state": "Gerçek sentetik satın alma hakkı, indirme ve iade sonrası Edge reddi geçti.",
+      "upload_current": "Müşteri buraya serbest dosya yüklemez; onaylı satın alma haklarından oluşur.",
+      "upload_required": "Yükleyen üretici/eğitmen/Media sahibi; müşteri yetkili içeriğe erişir, sürüm/iade hakkı korunur.",
+      "roles": "İçerik sahibi + editör; müşteri okuyucu",
+      "server_dependency": "Korunan depolama + güncel hak kontrolü",
+      "priority": "P1",
+      "sources": [
+        "commerce-v4124/index.html"
+      ],
+      "source_validation": [
+        {
+          "path": "commerce-v4124/index.html",
+          "exists_in_main": true
+        }
+      ]
+    },
+    {
+      "id": "P31",
+      "section": "Partners / sponsorlar",
+      "main_state": "Kurumsal tanıtım sayfası var.",
+      "integration_state": "Başvuru/inceleme/yayın zinciri açık.",
+      "upload_current": "Kurumların dosya gönderme paneli kanıtlanmadı.",
+      "upload_required": "Kurum profili, logo, belge, teklif ve tanıtım videosu; yetkili insan onayı.",
+      "roles": "Kurum temsilcisi + ortaklık admini",
+      "server_dependency": "Özel başvuru + kamu profil okuyucusu",
+      "priority": "P2",
+      "sources": [
+        "partners.html"
+      ],
+      "source_validation": [
+        {
+          "path": "partners.html",
+          "exists_in_main": true
+        }
+      ]
+    },
+    {
+      "id": "P32",
+      "section": "Yönetim / kurul / salkım belgeleri",
+      "main_state": "Governance ve belge/merkez pilotları mevcut.",
+      "integration_state": "Gerçek bağlayıcı kayıt/yetki kabulü açık.",
+      "upload_current": "Belge ekranı bulunması tek başına kalıcı yetkili yükleme değildir.",
+      "upload_required": "Gündem, tutanak, karar, rapor ve ek; kurul/salkım görünürlüğü ve sürüm kaydı.",
+      "roles": "Kurul sekreteryası + salkım yöneticisi",
+      "server_dependency": "Özel belge deposu + rol/karar API",
+      "priority": "P2",
+      "sources": [
+        "governance.html",
+        "governance-documents.html",
+        "governance-center.html"
+      ],
+      "source_validation": [
+        {
+          "path": "governance.html",
+          "exists_in_main": true
+        },
+        {
+          "path": "governance-documents.html",
+          "exists_in_main": true
+        },
+        {
+          "path": "governance-center.html",
+          "exists_in_main": true
+        }
+      ]
+    },
+    {
+      "id": "P33",
+      "section": "Toplantı odası / tercüme / kayıt",
+      "main_state": "Çok sayıda oda/çeviri pilotu mevcut.",
+      "integration_state": "Başarılı pilotları üretim odasına birleştirme açık.",
+      "upload_current": "Toplantı materyali ve izinli kayıt paylaşımı uçtan uca doğrulanmadı.",
+      "upload_required": "Sunum/belge ekle, kayıt/transkript/altyazı, erişim süresi ve katılımcı yetkisi.",
+      "roles": "Toplantı yöneticisi + izinli katılımcı",
+      "server_dependency": "Oda/çeviri/kayıt hizmeti + özel dosya",
+      "priority": "P3",
+      "sources": [
+        "governance-center.html",
+        "governance-center-jaas-v12.html"
+      ],
+      "source_validation": [
+        {
+          "path": "governance-center.html",
+          "exists_in_main": true
+        },
+        {
+          "path": "governance-center-jaas-v12.html",
+          "exists_in_main": true
+        }
+      ]
+    },
+    {
+      "id": "P34",
+      "section": "İletişim",
+      "main_state": "Main'de tanıtım; form bu kaynakta yok.",
+      "integration_state": "Yerel taslak ve açık teslimat sınırı dalda.",
+      "upload_current": "Gerçek alıcıya teslim ve özel ek yükleme kabulü yok.",
+      "upload_required": "Mesaj, isteğe bağlı sınırlı ek, teslim alındısı, konuya göre görevliye yönlendirme.",
+      "roles": "Ziyaretçi + iletişim sorumlusu",
+      "server_dependency": "Teslim servisi + kötüye kullanım kontrolü",
+      "priority": "P2",
+      "sources": [
+        "contact.html"
+      ],
+      "source_validation": [
+        {
+          "path": "contact.html",
+          "exists_in_main": true
+        }
+      ]
+    },
+    {
+      "id": "P35",
+      "section": "Nexus / Echoes Hub",
+      "main_state": "Tanıtım/bağlantı alanı mevcut.",
+      "integration_state": "Operasyonel paylaşım zinciri açık.",
+      "upload_current": "Kaynak/duyuru gönderme ve moderasyon paneli kanıtlanmadı.",
+      "upload_required": "İzinli bağlantı/kaynak, duyuru ve paylaşılan dosya; bölüm yetkisi ve onay.",
+      "roles": "Vatandaş/Creator + Hub editörü",
+      "server_dependency": "Ortak CMS + üyelik/görünürlük",
+      "priority": "P2",
+      "sources": [
+        "nexus.html"
+      ],
+      "source_validation": [
+        {
+          "path": "nexus.html",
+          "exists_in_main": true
+        }
+      ]
+    },
+    {
+      "id": "P36",
+      "section": "Ortak Admin V3 medya kütüphanesi",
+      "main_state": "Dosya seç/sürükle-bırak, metadata, boyut/tür kontrolü, resumable upload ve Storage çağrıları kaynakta var.",
+      "integration_state": "Admin V3 değiştirilmedi; ayrı staging örnekleri geliştirildi.",
+      "upload_current": "Somut kodsuz medya örneği var; canlı rol/depolama/yayın bütünlüğü bu incelemede test edilmedi.",
+      "upload_required": "Örneği yeni ortak akışa model al; yükleme ilerlemesi/tekrar, önizleme ve içerikten dosya seçici.",
+      "roles": "Admin + yetkili medya editörü",
+      "server_dependency": "Mevcut echoes-media/media_assets; üretime müdahale ayrı kapsam",
+      "priority": "P0",
+      "sources": [
+        "admin-v3/index.html",
+        "admin-v3/media/media.js"
+      ],
+      "source_validation": [
+        {
+          "path": "admin-v3/index.html",
+          "exists_in_main": true
+        },
+        {
+          "path": "admin-v3/media/media.js",
+          "exists_in_main": true
+        }
+      ]
+    },
+    {
+      "id": "P37",
+      "section": "Admin içerik, kategori, dil ve sayfa yönetimi",
+      "main_state": "content_items üzerinde metin formu, draft/review/published/archived ve kütüphane işlemleri var.",
+      "integration_state": "Stories izole yayın örneği ayrı; Admin V3 bağlantısı açılmadı.",
+      "upload_current": "Kapak URL ve file_path elle giriliyor; her portal okuyucusuna otomatik bağ kanıtlanmadı.",
+      "upload_required": "Medya seçiciyle bağlama; bölüm/kanal/dil hedefi, önizleme, yayın/geri çekme, arşiv ve sürüm.",
+      "roles": "Bölüm editörü + yayıncı/admin",
+      "server_dependency": "Ortak içerik API + tüm bölüm okuyucuları",
+      "priority": "P0",
+      "sources": [
+        "admin-v3/content/content.js",
+        "admin-v3/content/library.js",
+        "admin-v3/categories/categories.js"
+      ],
+      "source_validation": [
+        {
+          "path": "admin-v3/content/content.js",
+          "exists_in_main": true
+        },
+        {
+          "path": "admin-v3/content/library.js",
+          "exists_in_main": true
+        },
+        {
+          "path": "admin-v3/categories/categories.js",
+          "exists_in_main": true
+        }
+      ]
+    },
+    {
+      "id": "P38",
+      "section": "Hesap / profil görselleri ve ortak dosya politikası",
+      "main_state": "Creator/satıcı girişleri mevcut; tek portal hesap modeli tamamlanmış sayılmaz.",
+      "integration_state": "Sentetik iki ayrı hesap/rol korunuyor.",
+      "upload_current": "Genel avatar/profil/yetki başvuru akışı kanıtlanmadı.",
+      "upload_required": "Her kişi kendi hesabı; dosya sahibi/sınırları, rol talebi ve erişimi kaldırma; ortak hesap yok.",
+      "roles": "Kullanıcı + kimlik admini",
+      "server_dependency": "Kimlik/RBAC + özel profil deposu",
+      "priority": "P2",
+      "sources": [
+        "creator-portal.html",
+        "creator-editor.html"
+      ],
+      "source_validation": [
+        {
+          "path": "creator-portal.html",
+          "exists_in_main": true
+        },
+        {
+          "path": "creator-editor.html",
+          "exists_in_main": true
+        }
+      ]
+    }
+  ],
+  "reference_patterns": {
+    "admin_media": {
+      "paths": [
+        "admin-v3/index.html",
+        "admin-v3/media/media.js"
+      ],
+      "file_input_line": 1141,
+      "storage_upload_line": 502,
+      "tus_resumable_line": 530,
+      "dropzone_line": 1708,
+      "bucket": "echoes-media",
+      "metadata_table": "media_assets",
+      "note": "Source capability, not current live acceptance. Configured per-file policy is not a quota/capacity guarantee."
+    },
+    "admin_content": {
+      "path": "admin-v3/content/content.js",
+      "form_reader_line": 555,
+      "save_form_line": 688,
+      "table": "content_items",
+      "statuses": [
+        "draft",
+        "review",
+        "published",
+        "archived"
+      ],
+      "note": "Cover Image URL and File Path fields in admin-v3/index.html:983-988 are manual metadata; not a shared media picker."
+    },
+    "social_creator": {
+      "path": "creator-portal.html",
+      "file_input_line": 145,
+      "insert_line": 246,
+      "storage_upload_line": 251,
+      "channels": [
+        "radio",
+        "tv",
+        "news",
+        "social",
+        "stories",
+        "academy",
+        "editor_choice"
+      ],
+      "platforms": [
+        "instagram",
+        "tiktok",
+        "youtube",
+        "facebook",
+        "x",
+        "linkedin",
+        "editor_choice"
+      ],
+      "note": "Destination preference and editorial intake do not prove external platform publication or radio/TV playlist insertion."
+    },
+    "tv": {
+      "path": "tv-control/index.html",
+      "file_controls_line": 4,
+      "api_config_line": 28,
+      "api_endpoint": null,
+      "upload_handler_line": 38,
+      "backend": [
+        "tv-server/api.py",
+        "tv-server/control.py"
+      ],
+      "note": "Advanced control UI and API source exist on current Main; deployment/runtime acceptance was not checked."
+    },
+    "radio": {
+      "path": "assets/js/radio.js",
+      "now_playing_line": 107,
+      "listeners_line": 190,
+      "fields": [
+        "title",
+        "listeners",
+        "peakListeners"
+      ],
+      "note": "Track title, current listeners and peak concurrent listeners are implemented in source. Peak is not total unique listeners. No radio/Oracle request made."
+    }
+  },
+  "root_pages": [
+    {
+      "path": "about.html",
+      "title": "About — Echoes of Humanity",
+      "forms": [],
+      "file_inputs": [],
+      "scripts": [
+        "assets/js/layout.js?v=cbf1199",
+        "assets/js/navigation.js"
+      ],
+      "sha256": "44e74f632c3a1fbd4bc8e11abb2efc96189d01a81eee9c96830edc11b3c77e93",
+      "scope": "root entry / prototype; not a production acceptance result"
+    },
+    {
+      "path": "academy-campus.html",
+      "title": "Academy Campus Preview — Echoes of Humanity",
+      "forms": [],
+      "file_inputs": [],
+      "scripts": [
+        "assets/js/i18n.js?v=12e62b4",
+        "assets/js/navigation.js",
+        "assets/js/echoes-universe.js",
+        "assets/js/symphony.js"
+      ],
+      "sha256": "9d8225fe1f8ea676b4ac120b6fb5b52ef5b3531d70dcf57323823636bac8edcd",
+      "scope": "root entry / prototype; not a production acceptance result"
+    },
+    {
+      "path": "academy-learning-lab.html",
+      "title": "Academy Learning Lab — Synthetic Preview",
+      "forms": [],
+      "file_inputs": [],
+      "scripts": [
+        "assets/js/i18n.js",
+        "academy/classroom/room-transition-policy.js",
+        "academy/classroom/room-state-compatibility.js",
+        "academy/classroom/existing-lab-event-projection.js",
+        "academy/classroom/live-classroom-boundary.js",
+        "academy/classroom/classroom-permission-gate.js",
+        "academy/classroom/session-lifecycle-policy.js",
+        "academy/classroom/existing-lab-readiness-contract.js",
+        "academy/classroom/existing-lab-bridge.js",
+        "academy/catalog/academy-catalog-reader.js",
+        "academy/catalog/academy-media-bridge.js",
+        "academy/classroom/lesson-session-policy.js",
+        "assets/js/academy-learning-lab-cinematic.js?v=2"
+      ],
+      "sha256": "eb607ce400afa2c0dd3b47b73e209e8177c88d5b3ca4131da635c71254542ca0",
+      "scope": "root entry / prototype; not a production acceptance result"
+    },
+    {
+      "path": "academy-program.html",
+      "title": "Program Preview — Echoes Academy",
+      "forms": [],
+      "file_inputs": [],
+      "scripts": [
+        "assets/js/i18n.js?v=12e62b4",
+        "assets/js/navigation.js"
+      ],
+      "sha256": "85f6c2ef1940ac468bf9bcfb9c2783211dd3a1c89407534dc1cd54d717a41ba5",
+      "scope": "root entry / prototype; not a production acceptance result"
+    },
+    {
+      "path": "academy.html",
+      "title": "Academy — Echoes of Humanity",
+      "forms": [],
+      "file_inputs": [],
+      "scripts": [
+        "assets/js/layout.js?v=cbf1199",
+        "assets/js/navigation.js",
+        "assets/js/academy-access-cinematic.js?v=3"
+      ],
+      "sha256": "06c961528a92e825b1f2a30c39ae0f9e8e66f440b2d495c1ef594f69d02a9a75",
+      "scope": "root entry / prototype; not a production acceptance result"
+    },
+    {
+      "path": "contact.html",
+      "title": "Contact — Echoes of Humanity",
+      "forms": [],
+      "file_inputs": [],
+      "scripts": [
+        "assets/js/layout.js?v=cbf1199",
+        "assets/js/navigation.js"
+      ],
+      "sha256": "dd3ad6c4c03233f62484905673c3ed55850af7ea34a83c1861adf95c0e58f45d",
+      "scope": "root entry / prototype; not a production acceptance result"
+    },
+    {
+      "path": "creator-editor.html",
+      "title": "Echoes — Editör İnceleme",
+      "forms": [
+        "login"
+      ],
+      "file_inputs": [],
+      "scripts": [
+        "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.min.js",
+        "assets/js/supabase-config.js"
+      ],
+      "sha256": "c6cbcca7d8d050559ebdc60ea9415a71d5d617d8557c910b0bfaf2d61a9efbdc",
+      "scope": "root entry / prototype; not a production acceptance result"
+    },
+    {
+      "path": "creator-portal.html",
+      "title": "Echoes Creator Portal — Tasarım Önizlemesi",
+      "forms": [
+        "creator-auth-form",
+        "creator-submission-form"
+      ],
+      "file_inputs": [
+        {
+          "id": "file",
+          "type": "file",
+          "accept": ".jpg,.jpeg,.png,.webp,.mp4,.webm,.mp3,.wav,.pdf,.txt"
+        }
+      ],
+      "scripts": [
+        "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.min.js",
+        "assets/js/supabase-config.js"
+      ],
+      "sha256": "b21508b4fd2073293467c5ae90c04d252f2e77ea50cdff19f6354f28c73c8870",
+      "scope": "root entry / prototype; not a production acceptance result"
+    },
+    {
+      "path": "ec-checkout-test.html",
+      "title": "EC Checkout Test — Echoes",
+      "forms": [],
+      "file_inputs": [],
+      "scripts": [],
+      "sha256": "f688e6351788f44c233cec4e7c4b5f77df7f161960a237c508171717a721554d",
+      "scope": "root entry / prototype; not a production acceptance result"
+    },
+    {
+      "path": "ec-wallet-preview.html",
+      "title": "Echoes of Humanity",
+      "forms": [],
+      "file_inputs": [],
+      "scripts": [],
+      "sha256": "f1aac433b6b99141966b62436067045f473c21b86e4e576426c46926d4221645",
+      "scope": "root entry / prototype; not a production acceptance result"
+    },
+    {
+      "path": "echo-of-month.html",
+      "title": "Echo of the Month — Echoes of Humanity",
+      "forms": [],
+      "file_inputs": [],
+      "scripts": [
+        "assets/js/layout.js?v=cbf1199",
+        "assets/js/navigation.js"
+      ],
+      "sha256": "c5a8460d85e8ddf8ef6c5c89198604a0570b3bae9eb8fdbb65cbd2fa1ec83429",
+      "scope": "root entry / prototype; not a production acceptance result"
+    },
+    {
+      "path": "echo-of-year.html",
+      "title": "Echo of the Year — Echoes of Humanity",
+      "forms": [],
+      "file_inputs": [],
+      "scripts": [
+        "assets/js/layout.js?v=cbf1199",
+        "assets/js/navigation.js"
+      ],
+      "sha256": "45fd8362cd4ec61426de30dd70e7fdbe71d816543f47c79731763c09dbb7ef6b",
+      "scope": "root entry / prototype; not a production acceptance result"
+    },
+    {
+      "path": "echoes-alert.html",
+      "title": "Echoes Alert — Echoes of Humanity",
+      "forms": [],
+      "file_inputs": [],
+      "scripts": [],
+      "sha256": "95d78f7ea2afd8fd53ce1341a24b0e7e44b07d71b83bbd3106a63813043d139a",
+      "scope": "root entry / prototype; not a production acceptance result"
+    },
+    {
+      "path": "echoes-missing.html",
+      "title": "Echoes Missing — Echoes of Humanity",
+      "forms": [],
+      "file_inputs": [],
+      "scripts": [],
+      "sha256": "cba5b48164a83bb0ca6fec2131ee8938cd9e8abbb799650435d95266d8a29804",
+      "scope": "root entry / prototype; not a production acceptance result"
+    },
+    {
+      "path": "echoes.html",
+      "title": "Echoes — Echoes of Humanity",
+      "forms": [],
+      "file_inputs": [],
+      "scripts": [
+        "assets/js/layout.js?v=cbf1199",
+        "assets/js/navigation.js"
+      ],
+      "sha256": "ddf7152cadb80224ee622af14e1a481dff172f569585908aa6f3c9e7687ecef8",
+      "scope": "root entry / prototype; not a production acceptance result"
+    },
+    {
+      "path": "governance-argos-phone-captions.html",
+      "title": "Echoes Governance — Beş Dilli Altyazı Önizlemesi",
+      "forms": [],
+      "file_inputs": [],
+      "scripts": [],
+      "sha256": "684589e463fe4096e97fd6faf13c9fba5892c798194a52c5e8f618a3dc8b8fc7",
+      "scope": "root entry / prototype; not a production acceptance result"
+    },
+    {
+      "path": "governance-browser-stt-pilot.html",
+      "title": "Echoes | Yerel Mikrofon Konuşma Tanıma Pilotu",
+      "forms": [],
+      "file_inputs": [],
+      "scripts": [],
+      "sha256": "d2da4ac87310d5b64c28b69245ae4aeede78cbbc75dcb0c6fd94b2d9785e6035",
+      "scope": "root entry / prototype; not a production acceptance result"
+    },
+    {
+      "path": "governance-browser-translation-pilot.html",
+      "title": "Echoes | Tarayıcı Çeviri Uyumluluk Pilotu",
+      "forms": [],
+      "file_inputs": [],
+      "scripts": [],
+      "sha256": "9179473e85e02422bcc1d13438795dec63d4a8b11f2a39ab9a0862e39cc883ae",
+      "scope": "root entry / prototype; not a production acceptance result"
+    },
+    {
+      "path": "governance-center-caption-overlay-v4.html",
+      "title": "Governance Center V4 — In-Video Caption Layout Pilot | Echoes of Humanity",
+      "forms": [],
+      "file_inputs": [],
+      "scripts": [],
+      "sha256": "dd2f1cc5be6fef0521f7167db5b1b3d6177df21bd68670d88c74097356c89ef8",
+      "scope": "root entry / prototype; not a production acceptance result"
+    },
+    {
+      "path": "governance-center-demo.html",
+      "title": "Governance Center — Synthetic Working Version | Echoes of Humanity",
+      "forms": [],
+      "file_inputs": [],
+      "scripts": [],
+      "sha256": "edca252ec9b3333c9a05c56e948ca3b57b9340277277795fa4fd25efde76b2ed",
+      "scope": "root entry / prototype; not a production acceptance result"
+    },
+    {
+      "path": "governance-center-immersive-v5.html",
+      "title": "Governance Center V5 — Immersive Meeting Pilot | Echoes of Humanity",
+      "forms": [],
+      "file_inputs": [],
+      "scripts": [],
+      "sha256": "30a2e8a77900df0e321d63f35271cc542061220966bbf04ebda1cd5f45a13be8",
+      "scope": "root entry / prototype; not a production acceptance result"
+    },
+    {
+      "path": "governance-center-jaas-v10.html",
+      "title": "Governance Center V10 — Council Workspace Pilot | Echoes of Humanity",
+      "forms": [],
+      "file_inputs": [],
+      "scripts": [
+        "https://8x8.vc/vpaas-magic-cookie-ab58a90696094960bb7d5651306e9a35/external_api.js"
+      ],
+      "sha256": "cf1b494344e4b89a22982320d8c7264c533d91c07a3b4177ef966a66857fecaf",
+      "scope": "root entry / prototype; not a production acceptance result"
+    },
+    {
+      "path": "governance-center-jaas-v11b.html",
+      "title": "Governance Center V11-B — Council Roles and Voting Pilot | Echoes of Humanity",
+      "forms": [],
+      "file_inputs": [],
+      "scripts": [
+        "https://8x8.vc/vpaas-magic-cookie-ab58a90696094960bb7d5651306e9a35/external_api.js",
+        "assets/js/governance-locale-engine.js",
+        "assets/js/governance-v14b-seat-translations.js",
+        "assets/js/governance-i18n.js?v=11"
+      ],
+      "sha256": "1e28685e4e74f81cb84e35d63e68305e008b7eeccb2c4fb1add1bb4437c4fc4a",
+      "scope": "root entry / prototype; not a production acceptance result"
+    },
+    {
+      "path": "governance-center-jaas-v12-ct2-pilot.html",
+      "title": "Governance Center V11-B — Council Roles and Voting Pilot | Echoes of Humanity",
+      "forms": [],
+      "file_inputs": [],
+      "scripts": [
+        "https://8x8.vc/vpaas-magic-cookie-ab58a90696094960bb7d5651306e9a35/external_api.js",
+        "assets/js/governance-locale-engine.js",
+        "assets/js/governance-v14b-seat-translations.js",
+        "assets/js/governance-i18n.js?v=11"
+      ],
+      "sha256": "3cbb64391931c326d6fbbffbd8e26207afbda079ff3993139827a72a8913c3cc",
+      "scope": "root entry / prototype; not a production acceptance result"
+    },
+    {
+      "path": "governance-center-jaas-v12.html",
+      "title": "Governance Center V12 — Activity Coordination Pilot | Echoes of Humanity",
+      "forms": [],
+      "file_inputs": [],
+      "scripts": [
+        "https://8x8.vc/vpaas-magic-cookie-ab58a90696094960bb7d5651306e9a35/external_api.js"
+      ],
+      "sha256": "1c4ad9dc23ba24b80cdf297f797f3deafa9340ee170400c856aecdd8af59dbe1",
+      "scope": "root entry / prototype; not a production acceptance result"
+    },
+    {
+      "path": "governance-center-jaas-v7.html",
+      "title": "Governance Center V7 — JaaS Integration Pilot | Echoes of Humanity",
+      "forms": [],
+      "file_inputs": [],
+      "scripts": [],
+      "sha256": "44a0673c4ed32713dbe1b8b83c29053f85f98bcd2aaee2b82928d58aca6b6bd7",
+      "scope": "root entry / prototype; not a production acceptance result"
+    },
+    {
+      "path": "governance-center-jaas-v8.html",
+      "title": "Governance Center V8 — JaaS API Loader Fix | Echoes of Humanity",
+      "forms": [],
+      "file_inputs": [],
+      "scripts": [
+        "https://8x8.vc/vpaas-magic-cookie-ab58a90696094960bb7d5651306e9a35/external_api.js",
+        "assets/js/governance-locale-engine.js?v=2",
+        "assets/js/governance-i18n.js?v=11"
+      ],
+      "sha256": "1c61c11c5ce445cfdfb5e3e80e496f7c1814fd8d2cbdfca10c8bbef1c42351a7",
+      "scope": "root entry / prototype; not a production acceptance result"
+    },
+    {
+      "path": "governance-center-multilingual-v3.html",
+      "title": "Governance Center V3 — Five-Language Subtitle Pilot | Echoes of Humanity",
+      "forms": [],
+      "file_inputs": [],
+      "scripts": [],
+      "sha256": "09be3466dc23ab606981c7604d2a91b683d44e8b661a9f1a60d5e986131f5f6b",
+      "scope": "root entry / prototype; not a production acceptance result"
+    },
+    {
+      "path": "governance-center-video-v2.html",
+      "title": "Governance Center V2 — Video Integration Test | Echoes of Humanity",
+      "forms": [],
+      "file_inputs": [],
+      "scripts": [],
+      "sha256": "32815b32b153d9d7f5807e93f3ccf6c3c5bc6479fe98cb3575446f186fdb028f",
+      "scope": "root entry / prototype; not a production acceptance result"
+    },
+    {
+      "path": "governance-center.html",
+      "title": "Echoes | Yönetim Merkezi",
+      "forms": [],
+      "file_inputs": [],
+      "scripts": [
+        "assets/js/governance-i18n.js?v=3"
+      ],
+      "sha256": "a3e0b86ef17feb6736a9ddbe160f29c1eb7eb250bab6114f5b47229f66e8de2e",
+      "scope": "root entry / prototype; not a production acceptance result"
+    },
+    {
+      "path": "governance-documents.html",
+      "title": "Echoes | Yönetim Belgeleri",
+      "forms": [],
+      "file_inputs": [],
+      "scripts": [
+        "assets/js/governance-i18n.js?v=1"
+      ],
+      "sha256": "9e68a24201def281424020572d1acccd341d2e985aa83d00bfe146a3357f71b0",
+      "scope": "root entry / prototype; not a production acceptance result"
+    },
+    {
+      "path": "governance-translation-pilot.html",
+      "title": "Echoes Governance · Çeviri Pilotu v2",
+      "forms": [],
+      "file_inputs": [],
+      "scripts": [],
+      "sha256": "01d6d24f791e274252d14a0ec4828dbcfab324c162b4651e333ceaea21c85de5",
+      "scope": "root entry / prototype; not a production acceptance result"
+    },
+    {
+      "path": "governance-tts-five-language-pilot.html",
+      "title": "Echoes | Five-language TTS Pilot",
+      "forms": [],
+      "file_inputs": [],
+      "scripts": [],
+      "sha256": "cb804d429dd4358caf8202af59cf4547464b378c83b48be3e8985287c093a50a",
+      "scope": "root entry / prototype; not a production acceptance result"
+    },
+    {
+      "path": "governance-v13b.html",
+      "title": "Echoes · V13-B Sentetik Görev Paneli",
+      "forms": [],
+      "file_inputs": [],
+      "scripts": [],
+      "sha256": "c5d8e2a061f470afbb5feff53c38e785d6bc4d58b4b6d9b0c04cb63266ea99bc",
+      "scope": "root entry / prototype; not a production acceptance result"
+    },
+    {
+      "path": "governance-v14b.html",
+      "title": "Echoes | V14-B Organizasyon Pilot",
+      "forms": [],
+      "file_inputs": [],
+      "scripts": [
+        "assets/js/governance-v14b-seat-translations.js?v=1",
+        "assets/js/governance-i18n.js?v=5"
+      ],
+      "sha256": "30b1ae0cae0b51dc03efc238d378425847f4a68b0f8d00b28f9659f8999b443b",
+      "scope": "root entry / prototype; not a production acceptance result"
+    },
+    {
+      "path": "governance-v14c.html",
+      "title": "Echoes V14-C | Görev ve Yetki Pilotu",
+      "forms": [],
+      "file_inputs": [],
+      "scripts": [
+        "assets/js/governance-v14b-seat-translations.js?v=2",
+        "assets/js/governance-locale-engine.js?v=2",
+        "assets/js/governance-i18n.js?v=11"
+      ],
+      "sha256": "fffcc9288ec289fdeb4b5d4da41699b81ed26e57abf8e081ddd6661be0819dbf",
+      "scope": "root entry / prototype; not a production acceptance result"
+    },
+    {
+      "path": "governance-v15.html",
+      "title": "Echoes V15 | Görev Devri ve Hesap Verebilirlik",
+      "forms": [],
+      "file_inputs": [],
+      "scripts": [
+        "assets/js/governance-locale-engine.js?v=2",
+        "assets/js/governance-i18n.js?v=11",
+        "assets/js/governance-v14b-seat-translations.js?v=2"
+      ],
+      "sha256": "2dcf2254a83eac0e893728a8a6eaf5e1a256f0fbafc815884c3803d82dac0029",
+      "scope": "root entry / prototype; not a production acceptance result"
+    },
+    {
+      "path": "governance.html",
+      "title": "Governance & Transparency — Echoes of Humanity",
+      "forms": [],
+      "file_inputs": [],
+      "scripts": [
+        "assets/js/layout.js?v=cbf1199",
+        "assets/js/navigation.js"
+      ],
+      "sha256": "edf05d711fe1e230f50931cd5768af4eac47089a39c42b9f4cc954d03d13644b",
+      "scope": "root entry / prototype; not a production acceptance result"
+    },
+    {
+      "path": "humanitarian-action.html",
+      "title": "Humanitarian Action — Echoes of Humanity",
+      "forms": [],
+      "file_inputs": [],
+      "scripts": [
+        "assets/js/layout.js?v=cbf1199",
+        "assets/js/navigation.js"
+      ],
+      "sha256": "d49aef6c021acc2d041c433a7ab58e03181e35697db5ceba460a7418acf7dab2",
+      "scope": "root entry / prototype; not a production acceptance result"
+    },
+    {
+      "path": "index.html",
+      "title": "Home — Echoes of Humanity",
+      "forms": [],
+      "file_inputs": [],
+      "scripts": [
+        "assets/js/echoes-universe.js",
+        "assets/js/layout.js?v=cbf1199",
+        "assets/js/navigation.js"
+      ],
+      "sha256": "e8fa671174b9abddbf27ecb03d399d85954771a5f57a88b749e908f3a47b52ea",
+      "scope": "root entry / prototype; not a production acceptance result"
+    },
+    {
+      "path": "join.html",
+      "title": "Join the Movement — Echoes of Humanity",
+      "forms": [],
+      "file_inputs": [],
+      "scripts": [
+        "assets/js/layout.js?v=cbf1199",
+        "assets/js/navigation.js"
+      ],
+      "sha256": "ab8ececb4dc220e51c0a02fd90ba159707fcc29deeead7ee516da8c1993de8b4",
+      "scope": "root entry / prototype; not a production acceptance result"
+    },
+    {
+      "path": "living-blueprint-book.html",
+      "title": "İnsanlığın Yaşayan Tasarısı · A. Efe Evciman",
+      "forms": [],
+      "file_inputs": [],
+      "scripts": [],
+      "sha256": "53fec795fe96a9619c577542f1ad49bcb5866feeb5f80496b9513bcc77737d8e",
+      "scope": "root entry / prototype; not a production acceptance result"
+    },
+    {
+      "path": "manifesto.html",
+      "title": "Manifesto — Echoes of Humanity",
+      "forms": [],
+      "file_inputs": [],
+      "scripts": [
+        "assets/js/layout.js?v=cbf1199",
+        "assets/js/navigation.js"
+      ],
+      "sha256": "4a971d20336cb1dbdefbc06a43de276801df5f3c79172a1c85f348c04103c58b",
+      "scope": "root entry / prototype; not a production acceptance result"
+    },
+    {
+      "path": "marketplace-v2-standalone-preview.html",
+      "title": "Echoes Marketplace · Standalone Experience Preview",
+      "forms": [],
+      "file_inputs": [],
+      "scripts": [
+        "assets/js/marketplace-catalog.js",
+        "assets/js/marketplace-cart.js",
+        "assets/js/marketplace-selection.js"
+      ],
+      "sha256": "221e3ee448e531a86d85c234936fd11550589d3e25e9d5b0f5bf77abe44c2007",
+      "scope": "root entry / prototype; not a production acceptance result"
+    },
+    {
+      "path": "marketplace.html",
+      "title": "Echoes of Humanity",
+      "forms": [],
+      "file_inputs": [],
+      "scripts": [],
+      "sha256": "3e9451cff69fe12ebd5a0a8138d06558f3324c0c2625cedab68833b8234fea77",
+      "scope": "root entry / prototype; not a production acceptance result"
+    },
+    {
+      "path": "media.html",
+      "title": "Media — Echoes of Humanity",
+      "forms": [],
+      "file_inputs": [],
+      "scripts": [
+        "assets/js/layout.js?v=cbf1199",
+        "assets/js/navigation.js"
+      ],
+      "sha256": "9ad9b6db14ceed0fc713c70649c643b8c00df3aa5c55b1e217ff65b2f348298d",
+      "scope": "root entry / prototype; not a production acceptance result"
+    },
+    {
+      "path": "merchandise.html",
+      "title": "Echoes of Humanity",
+      "forms": [],
+      "file_inputs": [],
+      "scripts": [],
+      "sha256": "6bf4b797ba1119eebef5cc0f707e60d76fcb65665f04ef077e546858bcca9d74",
+      "scope": "root entry / prototype; not a production acceptance result"
+    },
+    {
+      "path": "mission.html",
+      "title": "Mission — Echoes of Humanity",
+      "forms": [],
+      "file_inputs": [],
+      "scripts": [
+        "assets/js/layout.js?v=cbf1199",
+        "assets/js/navigation.js"
+      ],
+      "sha256": "14be066929fe885df601ed90d59bcae9ee9ee632c653ea9ac51c4780ea607df5",
+      "scope": "root entry / prototype; not a production acceptance result"
+    },
+    {
+      "path": "nexus.html",
+      "title": "Humanity Nexus — Echoes of Humanity",
+      "forms": [],
+      "file_inputs": [],
+      "scripts": [
+        "assets/js/layout.js?v=cbf1199",
+        "assets/js/navigation.js"
+      ],
+      "sha256": "bb3e0a7b871bec3e488efcf10f213f674917b170df2226b506f03c00dda93ca5",
+      "scope": "root entry / prototype; not a production acceptance result"
+    },
+    {
+      "path": "partners.html",
+      "title": "Partners — Echoes of Humanity",
+      "forms": [],
+      "file_inputs": [],
+      "scripts": [
+        "assets/js/layout.js?v=cbf1199",
+        "assets/js/navigation.js"
+      ],
+      "sha256": "dce55a3594f9a8e0c53e50870ac8fb204f9281431fc9b305f020e8e3e1b07c5d",
+      "scope": "root entry / prototype; not a production acceptance result"
+    },
+    {
+      "path": "producer-end-to-end-v1-synthetic.html",
+      "title": "Echoes · End-to-End Synthetic Workflow",
+      "forms": [],
+      "file_inputs": [],
+      "scripts": [],
+      "sha256": "1535cf6e82231e6bc9699645cb1db07bf6652128ebbd45df58e2c4920f6f0946",
+      "scope": "root entry / prototype; not a production acceptance result"
+    },
+    {
+      "path": "producer-image-policy-integration-v1-synthetic-test.html",
+      "title": "Echoes · Synthetic image policy test",
+      "forms": [],
+      "file_inputs": [],
+      "scripts": [
+        "assets/js/producer-publication-policy-v1-synthetic.js"
+      ],
+      "sha256": "6195dc3f1393c05f85ee2537cb04a71043194baca0a96d1fed796daa46e4fe86",
+      "scope": "root entry / prototype; not a production acceptance result"
+    },
+    {
+      "path": "producer-image-upload-v1-isolated-preview.html",
+      "title": "Echoes · Ürün Görsel Yönetimi · İzole Test",
+      "forms": [],
+      "file_inputs": [
+        {
+          "id": "photos",
+          "type": "file",
+          "accept": "image/jpeg,image/png,image/webp,image/avif,image/gif",
+          "multiple": null
+        }
+      ],
+      "scripts": [],
+      "sha256": "23a35a91155fb2e1ec2f3f6464ab2e2c1dfff573cb308402a3fdeef8d7402875",
+      "scope": "root entry / prototype; not a production acceptance result"
+    },
+    {
+      "path": "producer-product-image-link-v1-synthetic-test.html",
+      "title": "Echoes · Ürün-Görsel Bağlantısı V1 · Sentetik",
+      "forms": [],
+      "file_inputs": [
+        {
+          "id": "files",
+          "type": "file",
+          "accept": "image/jpeg,image/png,image/webp,image/avif,image/gif",
+          "multiple": null
+        }
+      ],
+      "scripts": [],
+      "sha256": "5539bd0f6a63870d893afee5804fdc321fe8adf27f8c6938c23a57bdb2616057",
+      "scope": "root entry / prototype; not a production acceptance result"
+    },
+    {
+      "path": "producer-product-portal-v1.html",
+      "title": "Echoes Producer & Product Portal V1 — Synthetic Preview",
+      "forms": [],
+      "file_inputs": [],
+      "scripts": [],
+      "sha256": "42001ecbe56fe1b316d9e160d45641585c6e2b8c6ed17b7e685f3ff55072af7b",
+      "scope": "root entry / prototype; not a production acceptance result"
+    },
+    {
+      "path": "producer-role-policy-v1-synthetic-test.html",
+      "title": "Echoes · Yetki ve Yayın Testi",
+      "forms": [],
+      "file_inputs": [],
+      "scripts": [],
+      "sha256": "2bd895fa0452a6bed78264524a591838f4053d794c9a580cafd0260e23c5e25f",
+      "scope": "root entry / prototype; not a production acceptance result"
+    },
+    {
+      "path": "producer-storefront-handoff-v1-synthetic.html",
+      "title": "Echoes · Synthetic Product Handoff",
+      "forms": [],
+      "file_inputs": [],
+      "scripts": [],
+      "sha256": "2b865617dee8168d59782f5135f4e170309205817aa72c3c5bdca6e2cc5ea79b",
+      "scope": "root entry / prototype; not a production acceptance result"
+    },
+    {
+      "path": "producer-storefront-v1-synthetic-preview.html",
+      "title": "Echoes · Synthetic Storefront V1",
+      "forms": [],
+      "file_inputs": [],
+      "scripts": [],
+      "sha256": "5b3fb225b7f5ced9c394416a8c79e6c38b37eed913926796b6de972e605b889d",
+      "scope": "root entry / prototype; not a production acceptance result"
+    },
+    {
+      "path": "producer-unified-flow-v1-synthetic-test.html",
+      "title": "Echoes · Unified synthetic product flow",
+      "forms": [],
+      "file_inputs": [
+        {
+          "id": "files",
+          "type": "file",
+          "accept": "image/jpeg,image/png,image/webp,image/gif,image/avif",
+          "multiple": null
+        },
+        {
+          "id": "replaceFile",
+          "type": "file",
+          "accept": "image/jpeg,image/png,image/webp,image/gif,image/avif"
+        }
+      ],
+      "scripts": [
+        "assets/js/producer-publication-policy-v1-synthetic.js"
+      ],
+      "sha256": "f849dd152b13b167d41f558d23631dbb4cf6248abda3199a1679e42ca68bb32e",
+      "scope": "root entry / prototype; not a production acceptance result"
+    },
+    {
+      "path": "projects.html",
+      "title": "Projects — Echoes of Humanity",
+      "forms": [],
+      "file_inputs": [],
+      "scripts": [
+        "assets/js/layout.js?v=cbf1199",
+        "assets/js/navigation.js"
+      ],
+      "sha256": "23bb0b66d6860b037f2b9002132700df53d020c12b7afe40de38f9e5036f26fd",
+      "scope": "root entry / prototype; not a production acceptance result"
+    },
+    {
+      "path": "radio-earth-test.html",
+      "title": "Echoes Radio — Rotating Earth Test",
+      "forms": [],
+      "file_inputs": [],
+      "scripts": [],
+      "sha256": "af9472b853a2073246c4b0a7d32a2498d23150c5c78df7de6d05405260eb0a31",
+      "scope": "root entry / prototype; not a production acceptance result"
+    },
+    {
+      "path": "radio.html",
+      "title": "Echoes Radio — Echoes of Humanity",
+      "forms": [],
+      "file_inputs": [],
+      "scripts": [
+        "assets/js/layout.js?v=cbf1199",
+        "assets/js/navigation.js",
+        "assets/js/radio-stream.js",
+        "assets/js/radio-player.js",
+        "assets/js/radio.js?v=player-status-8c39fa5"
+      ],
+      "sha256": "2251d42ecc9cd63abf1202c617d5d34cce9f42917b58d6634e7b299399a1318f",
+      "scope": "root entry / prototype; not a production acceptance result"
+    },
+    {
+      "path": "social-media.html",
+      "title": "Social Media Hub — Echoes of Humanity",
+      "forms": [],
+      "file_inputs": [],
+      "scripts": [
+        "assets/js/layout.js?v=cbf1199",
+        "assets/js/navigation.js"
+      ],
+      "sha256": "04a65247597db12ffa2f7ed93d25ac90176b61e7a7881606978f02af691c6776",
+      "scope": "root entry / prototype; not a production acceptance result"
+    },
+    {
+      "path": "storefront.html",
+      "title": "Creator Storefront — Echoes of Humanity",
+      "forms": [],
+      "file_inputs": [],
+      "scripts": [
+        "assets/js/layout.js?v=cbf1199",
+        "assets/js/navigation.js"
+      ],
+      "sha256": "bf33895dd5b150d08c782d287f087ece34e604be2f14a452a13812d2d06fe39d",
+      "scope": "root entry / prototype; not a production acceptance result"
+    },
+    {
+      "path": "stories.html",
+      "title": "Stories — Echoes of Humanity",
+      "forms": [],
+      "file_inputs": [],
+      "scripts": [
+        "assets/js/layout.js?v=cbf1199",
+        "assets/js/navigation.js"
+      ],
+      "sha256": "fcde4117f37db49cca255b9f9f2083bc2bb0f19077d6dd17b1d8db1633491ceb",
+      "scope": "root entry / prototype; not a production acceptance result"
+    },
+    {
+      "path": "tv.html",
+      "title": "Echoes TV — The Human Channel",
+      "forms": [],
+      "file_inputs": [],
+      "scripts": [],
+      "sha256": "1d815d11790fe4fa3aff2aeaeabed918d028bbb5f6fa64eea2b1d502a8928ebc",
+      "scope": "root entry / prototype; not a production acceptance result"
+    },
+    {
+      "path": "vision.html",
+      "title": "Vision — Echoes of Humanity",
+      "forms": [],
+      "file_inputs": [],
+      "scripts": [
+        "assets/js/layout.js?v=cbf1199",
+        "assets/js/navigation.js"
+      ],
+      "sha256": "5209b902f17eb7c11761242d9c185499158200a59e57b896fcaf72e4781618a1",
+      "scope": "root entry / prototype; not a production acceptance result"
+    },
+    {
+      "path": "volunteers.html",
+      "title": "Volunteers — Echoes of Humanity",
+      "forms": [],
+      "file_inputs": [],
+      "scripts": [
+        "assets/js/layout.js?v=cbf1199",
+        "assets/js/navigation.js"
+      ],
+      "sha256": "6cc96fbfca2d2e3f7c272198f360d889adc2933f1ce0e05683bfe54b0e45256e",
+      "scope": "root entry / prototype; not a production acceptance result"
+    }
+  ],
+  "root_page_count": 68,
+  "source_validation_errors": []
+}

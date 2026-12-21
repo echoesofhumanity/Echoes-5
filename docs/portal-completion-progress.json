@@ -1,0 +1,772 @@
+{
+  "inventory": "portal-no-code-content-inventory-2026-12-15.json",
+  "scope": "integration/commerce-v4124 source and explicitly authorized isolated staging P01 home-card, P02 About, P03 institutional, P04 Projects, P05 volunteers/clusters and P06 citizenship objects only; owner-private synthetic acceptance Site; no Main/Admin V3/Oracle/existing security changes; P36–P38 authorized isolated shared staging schema and owner-private acceptance; no live binding; P07–P09 explicitly authorized isolated protected staging installed and rollback accepted; private Site enabled only for synthetic testing, integration source disabled; P10–P15 Academy explicitly authorized isolated staging migration installed, rollback and anonymous HTTP accepted; owner-private v19 Site staging-only enabled; integration source disabled; no Main/Admin V3/Oracle or prior security changes; P16–P20 explicitly authorized FREE isolated broadcast staging migration installed; rollback-only SQL and 15/15 anonymous HTTP accepted; owner-private Site v21 staging-only enabled; integration code disabled; Main TV implementation intentionally left untouched pending protected reconciliation; no real file or live delivery.; P21–P25 source and owner-only memory-sample staging v22 only; no SQL migration installed yet, no true credentials or file/delivery, no change to shared publication policies.; P21–P25 explicitly authorized isolated migration 20261221025425 installed with rollback acceptance and anonymous HTTP 36/36; owner-private v23 staging-only server UI, integration disabled. Existing shared generic publication, real Auth/file/paid delivery and external APIs remain blocked.; P26–P30 current source/existing isolated commerce revalidation: 36/36 cases plus 13/13 policy self-check; read-only staging reconciliation, no commerce DB mutations; digital producer browser-local placement denied pending verified file/entitlement; existing fixtures unchanged.",
+  "closure_rule": "No section closes until authorized upload/save/review/publish/reader/withdrawal and denial/retry tests pass",
+  "sections": [
+    {
+      "id": "P01",
+      "section": "Ana sayfa ve ortak kartlar",
+      "state": "acceptance_pending",
+      "closed": false,
+      "verified": [
+        "20261215024459 isolated_home_card_review_publication installed in ymxpbkviadypsvahrqwt",
+        "PostgreSQL rollback-only draft/review/approval/publication/withdrawal acceptance passed",
+        "Replay, stale version, direct write and anonymous private-column denial passed",
+        "Temporary cards/events/memberships all zero after rollback",
+        "Existing catalog fingerprint unchanged: ec4452bdbcc086e6864530143b9a01a0",
+        "Public home-card reader wired into integration index, dormant without an explicit anonymous staging provider",
+        "Local cover selection/re-encoding preview prepared; not a server upload",
+        "38 local checks passed, including late-language reader response and explicit failure/retry",
+        "20261215035131 isolated_home_card_png_cover installed; own-draft PNG cover attach/remove path",
+        "Rollback SQL cover save/replay/invalid-input/publication/withdrawal acceptance passed with CRC-verified synthetic PNG",
+        "41 local checks passed",
+        "Cloud Chrome: Arabic preview RTL, stale preview invalidation, unauthenticated save disabled, anonymous reader language direction verified",
+        "Owner-only private staging deployment succeeded: 0c7519b95c272042e3a4c165aae931e27105cacf",
+        "Independent nine-language workspace/reader UI dictionaries; content language and user text preserved across UI switches",
+        "44 local checks passed, including translation-key coverage and placeholder substitution",
+        "Actual Cloud Chrome nine-language editor headings, direction and unauthenticated save gate passed",
+        "Actual Cloud Chrome 18 iframe viewport checks: 320px -> client/scroll 305px, 390px -> 375px, all nine languages without horizontal overflow",
+        "Private i18n staging deployment succeeded: 95106e4418ff1fc15a7feb38839a8819ad1e5027"
+      ],
+      "remaining": [
+        "Two-account authenticated browser save/review/cover/withdrawal acceptance; no Google/credential flow resumed",
+        "Physical Android and Safari acceptance; iframe layouts are not real-device tests",
+        "Full portal destination navigation acceptance in isolated build; current private deployment contains selected test surfaces only",
+        "Reusable large-file media library remains separate; inline PNG support is only for bounded home-card covers"
+      ]
+    },
+    {
+      "id": "P02",
+      "section": "Hakkımızda",
+      "state": "acceptance_pending",
+      "closed": false,
+      "verified": [
+        "42 fields across all nine existing About dictionaries copied without rewriting original source (378 baseline values)",
+        "About editor preserves separate in-memory drafts by content language; exports validated full snapshots only",
+        "Dormant visitor adapter checks published status, exact field allowlist, complete DOM bindings and stale-language suppression",
+        "Existing i18n now emits a completion event; no change to dictionary fetching or existing translation values",
+        "53 local tests passed including 9 new About contract/client/shared-i18n checks",
+        "20261216082821 isolated_about_snapshot_review_publication installed in echoes-response-staging (migration history reconfirmed 2026-12-19)",
+        "2026-12-19 metadata: both About tables RLS enabled; public About view security_invoker=true and security_barrier=true; invoker mutation RPC exists",
+        "2026-12-19 original rollback-only About SQL acceptance passed: create/replay/direct-write denial/self-approval denial/submit/anonymous pre-publication denial/private-column denial/stale version denial/approve/publish/anonymous visibility/withdrawal",
+        "After rollback: snapshots 0, events 0, fixture memberships 0; no persistent fixture data or schema changes",
+        "2026-12-19 About editor separate 9-language UI (44 message keys per language), RTL, translated state/role/validation/retry labels, accessible sign-in labels. Existing 378 text values preserved; staged writer remains opt-in/off in template.",
+        "2026-12-19 targeted P02 Node regression: 13/13 passed (9 existing + 4 new); DOM fixture and static/source checks, not real browser/device acceptance.",
+        "2026-12-19 actual Chrome staging preview: all nine localized editor headings, RTL for Arabic, 42 fields, independent UI/content language, in-tab draft preservation, no unauthenticated server save, no desktop horizontal overflow.",
+        "2026-12-19 actual anonymous HTTP GET acceptance against isolated staging: allowed public projection empty HTTP 200; base snapshot owner_id denial HTTP 401; private event request_id denial HTTP 401; unavailable public owner_id HTTP 400; draft filter empty HTTP 200. No login or mutation.",
+        "Owner-only private P02 Site deployment succeeded: bcd6f8a2dfd73ee4efc63c2182a971790567de3c; private test entry includes P02 editor and read-only HTTP test."
+      ],
+      "remaining": [
+        "Configure and accept authenticated writer/reviewer publication and withdrawal in isolated staging",
+        "Shared image/cover handling for About beyond text snapshots",
+        "Actual authenticated writer/reviewer browser acceptance, complete mobile and physical Safari/device acceptance; desktop Chrome preview passed, no Google or credential flow attempted.",
+        "Anonymous HTTP publication visibility with a synthetic published fixture and subsequent withdrawal remains part of the two-account acceptance; empty-view read-only checks passed."
+      ]
+    },
+    {
+      "id": "P03",
+      "section": "Vizyon, Misyon, Manifesto",
+      "state": "acceptance_pending",
+      "closed": false,
+      "verified": [
+        "Existing 27 page dictionaries and 15 page fragments inspected: Vision 57, Mission 66, Manifesto 68 fields; 191 unique bindings by page, 1719 original text values, no source dictionary or fragment changed.",
+        "Local staging editor supports separate page, content and UI language, local in-memory drafts, literal per-field previews, safe selected-range bold/italic for 88 paragraph fields, explicit synthetic draft download only.",
+        "P03 public reader wired to three integration pages; dormant without explicit isolated public provider, exact scope/key/status/version validation, complete DOM preflight, stale responses suppressed; no live service configured.",
+        "9/9 targeted Node tests passed: 1719 exact baseline values, DOM binding and rich allowlist, invalid field/range/role-projection rejection, safe literal DOM previews, stale scope and source checks.",
+        "Actual Chrome preview: 27 page+content-language combinations, exact field counts, nonempty values, RTL and no desktop horizontal overflow; nine localized UI headings and independent content language.",
+        "Actual Chrome preview: synthetic literal markup remained text, bold rendered as strong; no img element; switching page and language preserved text and emphasis.",
+        "Owner-only private test Site version 7 deployed successfully at source ae3b741b38c15c6ec6251d15a7e0128aac9e9ef7. After deployment access custom, one allowed user, no groups or external visitors.",
+        "20261219165332 isolated_institutional_snapshot_review_publication installed only in echoes-response-staging ymxpbkviadypsvahrqwt; two new RLS tables, private validation/mutation schema, invoker API and invoker/barrier anonymous view. No existing table/role/policy/bucket changes.",
+        "Actual PostgreSQL validator accepted 27 of 27 original page-language dictionaries (1719 values), no invalid scopes. SQL validator checks exact keys, plain or bounded selected-range bold/italic, UTF-16 count and surrogate splits.",
+        "Actual rollback-only PostgreSQL workflow P03_INSTITUTIONAL_ROLLBACK_ACCEPTANCE_OK: five synthetic snapshots and 24 audit events; create/edit/submit/return/independent approve/publish, exact same request replay, changed replay denied, stale version denied, other-author and nonmember denial, direct writes denied, anonymous private columns/history/RPC denial, approved-but-unpublished invisibility, positive published visibility, atomic same-page/language replacement, isolated unrelated publications, explicit withdrawal, owner version history, no archive republish.",
+        "Rollback verified snapshots 0, events 0, synthetic fixture memberships 0, existing memberships 2, About rows/events 0 and home-card rows 0. Security advisor findings unchanged (four existing categories, no P03 findings). Two new indexes flagged informational unused on empty test data; retained.",
+        "Staging-only P03 writer and anonymous provider wired with independent opt-in flags. Source default off. Writer supports scoped record/history pagination, in-tab editor connection, confirmed receipts, same request ID retry, separate synthetic account controls, localized messages, explicit publish/withdraw confirmation.",
+        "Targeted P03 Node regressions 16/16 (9 prior + 7 new client/provider/UI tests); P02 shared client regression 3/3. No actual authenticated browser session attempted.",
+        "Actual Chrome anonymous HTTP: 200 empty public projection for Vision/Mission/Manifesto, 401 owner column and event access denial, 400 owner_id absent from projection, 200 empty draft filter, provider returned null safely: 8/8 controls (7 direct GET + 1 provider GET).",
+        "Actual Chrome after writer wiring: 9 localized server headings/login labels, all unauthenticated write controls disabled, 27 page/content-language combinations with expected field counts and Arabic RTL. Dar ekran: 18 combinations (320/390 CSS px, 9 languages), one German heading overflow fixed, final all clientWidth=scrollWidth 305/375; physical devices not claimed.",
+        "Owner-only private Site version 8 deployed successfully from source a8a1d00d9a3c83f3b989be0d9b1e9b6c8dd4e648; access reconfirmed custom, one allowed user, zero groups/external visitors. P03 writer and reader enabled only in private Site deployment config."
+      ],
+      "remaining": [
+        "Two-account authenticated HTTP/browser acceptance with actual synthetic author and independent reviewer; positive publish/replace/withdraw and history UI with real sessions; no password, Google or login attempt made yet.",
+        "Whole portal cinematic reader browser acceptance with approved staging publication, exact page/language, SEO and original link preservation; empty public projection and fallback adapter passed, positive projection verified in rollback SQL only.",
+        "Physical Android/Safari and editorial localization acceptance; iframe/dark staging desktop QA is not a real device. Concurrent browser publication stress test remains separate; scope locks and unique partial index installed, serial replacement tested. Rich formatting limited to nonoverlapping bold/italic on 88 paragraph bindings, no arbitrary HTML/links."
+      ]
+    },
+    {
+      "id": "P04",
+      "section": "Projeler",
+      "state": "acceptance_pending",
+      "closed": false,
+      "verified": [
+        "Existing static Projects page and all five fragments and nine locale dictionaries preserved; no operational project record/publishing route found.",
+        "P04 local synthetic editor with stable project IDs, project revisions, seven phases, localized title/summary/team roles/outcome, nine UI languages and independent content translations; archive publication distinct from withdrawal.",
+        "Local role simulation: owner, unrelated owner, reviewer, visitor; draft/review/return/approve/publish/revision/withdraw, stale/replay/private history, attachments linked to project and author. No true Auth or network persistence.",
+        "Local file inputs and signature checks: PNG/JPEG/WebP cover, PDF, MP4; 10 MiB each, 30 MiB per revision, 60 MiB tab memory; browser object URLs only. Not malware scan or server upload.",
+        "Dormant additive public reader in projects.html; exact approved public projection, literal rendering, current language/request check, owner/private columns excluded; no server provider configured.",
+        "11/11 targeted Node checks passed.",
+        "Actual Chrome desktop manual flow: two-language draft, role distinction and other-owner denial, private review, publish visitor projection/literal text, replacement with archive, withdrawal, nine UI languages and Arabic RTL, no horizontal overflow.",
+        "Actual Chrome browser acceptance harness passed 20/20 twice: 18 viewport tests (320px 305/305 client/scroll, 390px 375/375) and 2 local synthetic PNG/PDF/MP4 preview, invalid signature, review/publish/withdrawal tests.",
+        "Owner-only private Site v9 published successfully: source 95f19f68b2af1b5e23a11776bad8afce6cdd0327; custom audience reconfirmed, one owner, no external visitors or groups.",
+        "2026-12-19 explicit user authorization for P04-only new staging tables, role table, private bucket and policies granted; retrieved staging Free plan, ACTIVE_HEALTHY, 2 existing private buckets and 2 existing creator members. Existing object metadata total 242 bytes across 4 objects.",
+        "P04 reviewed migration source durably saved in integration branch commit 3e8bbc936fb166e4434ef7602b679e55d60a3762. Actual DDL application unverified/not installed: execution runtime disconnected on three calls; subsequent read-only queries showed 0 P04 schema, 0 P04 public objects, 0 P04 bucket, prior migration history unchanged.",
+        "Rollback-only acceptance SQL prepared but NOT run because migration is absent. No Auth account, permanent member, file upload, billing, live system or existing policy change.",
+        "2026-12-20: prior disconnected status superseded. Exact reviewed 27,307-character SQL applied as 20261220082843 isolated_projects_revision_and_private_files to echoes-response-staging (ymxpbkviadypsvahrqwt, Free). Seven new tables RLS ON; private P04 bucket; no existing policy or bucket changes.",
+        "Executed source-controlled docs/sql/staging-projects-acceptance.sql at 4219814c9b03953aee07087746818bc18bfb56be: P04_PROJECTS_ROLLBACK_ACCEPTANCE_OK. Actual DB role/ownership, idempotent retry, stale edit denial, private review, attachment reservation/expiration/release, independent approval, replacement/archive/withdrawal and public projection checks passed. Rollback all P04 counts zero, existing creator members 2 and existing objects 4 unchanged.",
+        "Security advisor categories unchanged before/after; 3 new unused-index INFO on empty P04 tables retained. Private bucket restricts PNG/JPEG/WebP/PDF/MP4, 10 MiB each, 30 MiB per revision, 10 nonreleased slots, 60 MiB declared and 100 MiB physical bound. No public media delivery.",
+        "P04-specific server client + separate 9-language no-code editor with opt-in public text provider. GitHub default provider remains disabled; no credentials in source, token in memory only, verified membership and exact receipt, private no-overwrite upload + download SHA256 check. 19/19 local tests pass, including mocked HTTP/transfer.",
+        "Actual Chrome local-preview to staging anonymous HTTP acceptance 8/8: public/draft-filter 200 empty, four private resources 401, unavailable owner column 400, nine-language provider fallback. Actual desktop Chrome nine UI languages including Arabic RTL, no horizontal overflow, unauthenticated editor hidden and credentials empty. No login or actual file transfer.",
+        "Private Site v10 publication succeeded, source e196c33e1e3be42e961cb9491afb4e573ac4457d; audience reconfirmed custom one owner, zero groups/external. P04 server UI and anonymous checks available; no change to live portal."
+      ],
+      "remaining": [
+        "Common final acceptance: two real authorized synthetic Auth accounts (owner/reviewer); actual positive login, private file upload/verify/download, save/submit/return/independent approve/publish/read, replacement/archive/withdrawal, unauthorized/retry tests and cleanup. No actual account or upload yet.",
+        "Actual server editor mobile Android and iOS Safari viewport and interaction tests (local synthetic editor's Chrome 320/390 checks done earlier).",
+        "Safe attachment content/scanning/authorized public delivery and large video/library path remain unverified; public reader deliberately text-only. Verify full cinematic Projects integration with actual published records before enabling provider on live portal.",
+        "Do not merge Main or claim closure before common final acceptance and explicit authorization."
+      ]
+    },
+    {
+      "id": "P05",
+      "section": "Gönüllüler ve salkımlar",
+      "state": "acceptance_pending",
+      "closed": false,
+      "verified": [
+        "Read-only source inspection 2026-12-20: volunteers.html remains cinematic informational page, Join is a distinct P06 scope. No verified volunteer workflow in existing source; preserve both pages, fragments and locales, plus P01–P04 and governance.",
+        "P05 isolated tab-local synthetic workspace: six simulated actors (visitor, two applicants, coordinator, two scoped leads), six ordinary contribution categories, cluster creation/archive, private application draft/save/submit/return/reject/approve/withdraw, active membership only after explicit orientation, assigned task start/submit/review/return/accept/cancel, team notice draft/publish/withdraw, PDFs draft/team publish/withdraw/local download; activity history, stable IDs, record version and exact replay checks.",
+        "Privacy controls: no real account or case fields, no network or browser persistent storage APIs, no visitor list, no other applicant/cross-cluster reads, draft hidden from managers, no self approval, no protected-case or child-facing task category, withdraw/revoke cancels open assignments and removes team visibility. This is client simulation, not true Auth/RLS.",
+        "PDF local signature/type/size check, 512 KiB each, 2 MiB tab bytes, 10 files maximum. No actual upload or file security scanning, no public file delivery. PDF contract test uses synthetic bytes, not actual browser file chooser.",
+        "15/15 Node contract tests passed, including translation key parity, invalid input, scope, consent, stale/replay, private files, withdrawal, reset, no network/storage.",
+        "Actual Chrome desktop UI: created cluster, draft hidden from lead, submitted applicant hidden from unrelated lead, approved and orientation pending; activated and assigned task, started and submitted work, lead accepted, team notice with literal HTML rendered as plain text, unrelated applicant denied, member withdrawal removed notice and task and showed revoked; reset all records empty. All 9 locale headings + Arabic RTL without horizontal overflow at desktop viewport.",
+        "Owner-private acceptance Site v11 succeeds: 358ecef9f356ec6ec8169d2e7632c863dcca7303; custom audience confirmed one owner, zero groups and external visitors. P05 local only, P04 existing content retained.",
+        "2026-12-20: user approved P05-only installation, staging project echoes-response-staging ymxpbkviadypsvahrqwt ACTIVE_HEALTHY, organization Free. Exact 33,767-character migration and 13,842-character rollback SQL saved and verified at integration commit efba6d49f9aa0cb6790033c393dc69f4c5ac6a75. Migration 20261220090817 isolated_volunteers_clusters_and_private_pdf applied successfully.",
+        "Nine P05 private tables verified RLS enabled with default-deny policies, no direct authenticated SELECT/INSERT; anonymous public RPC execute privilege false. Public SECURITY INVOKER wrappers lead to narrowly scoped definer implementation in private schema, explicit auth.uid and synthetic role gate, no client role writes.",
+        "Executed exact source-controlled rollback SQL: P05_VOLUNTEERS_ROLLBACK_ACCEPTANCE_OK. Actual PostgreSQL verified unapproved/anonymous denial, no direct role/read access, draft/cross-cluster denial, exact replay and stale guards, return/save/resubmit approval, explicit orientation, task create/start/finish/return/accept and cancellation, notice publish/private scope/withdrawal, own PDF reservation/expiry/release, 4-slot quota and reject absent binary confirmation/publication, withdrawal revoking membership and cancelling open tasks.",
+        "All nine P05 tables and P05 storage objects zero after rollback. Existing policy fingerprint 0c948e736b9227311d4c0c0e4129010a unchanged; 3 prior private bucket configs, 4 existing objects, P04 members/projects 0 unchanged. No Auth user, binary upload, real data, billing, Main write or prior policy edit.",
+        "Security advisors before/after identical 31 findings (pre-existing only); 10 new unused-index INFO on empty P05 tables, keep needed FK/query indexes. No new security finding. Existing findings not corrected outside scope.",
+        "New private PDF-only bucket 512 KiB/file, 4 nonreleased reservations, max 2 MiB of permitted objects; 10 document records total, expired empty slot release. Only uploader manager gets reserved/confirmed verification bytes; team gets published document metadata only, no team direct binary access/public/signed link generated by client. Actual binary/hash validation and signed URL exposure/revocation require future proxy/common acceptance; client SHA256 check is not server malware scanning.",
+        "Separate server-only nine-language no-code workspace; source config disabled by default; owner-private Site explicitly enabled using existing publishable key, token memory-only, server identity and scoped response validation, stable request retry, PDF reservation/no overwrite/download/hash/confirm mocked. 25/25 combined local Node checks (15 pilot, 10 server).",
+        "Actual Chrome desktop local preview to staging anonymous HTTP 6/6: snapshot 401, applications, roles, memberships, documents, events private schema 406. Nine UI languages, Arabic RTL, desktop no horizontal overflow, management and session hidden and login fields empty. No actual Auth or file upload.",
+        "Owner-private Site v12 publication succeeded at source d8ba0b6a6df2604ca09dd90d99146558c0e0c600; custom one owner, zero groups/external audience reconfirmed. P01–P04 and P05 pilot retained."
+      ],
+      "remaining": [
+        "Common final acceptance with authorized synthetic applicant(s), coordinator, scoped leads and unrelated identities: real Auth sign-in/server eligibility, positive and negative HTTP operations, actual PDF reserve/no-overwrite upload, download verify/confirm, safe publication metadata, withdrawal/revocation and cleanup. No actual binary upload or real account yet.",
+        "Server-side content/hash validation, safe file scanning and authenticated proxy for team binary delivery; signed URLs issued by uploader could outlive direct permission changes, so no team binary delivery enabled. Production retention/deletion policy, role provisioning/revocation and audit validation remain open.",
+        "Physical Android/iOS Safari and mobile viewport/positive authenticated UI acceptance; verified desktop login gate and local synthetic workflow only.",
+        "Integration page preserved; enable real route only after common acceptance and explicit Main authorization. P06 citizen identity and P32 governance remain separate; no protected-case access, no legal membership decisions from pilot."
+      ]
+    },
+    {
+      "id": "P06",
+      "section": "Dijital vatandaşlık / Join",
+      "state": "acceptance_pending",
+      "closed": false,
+      "verified": [
+        "2026-12-20: isolated memory-only prototype, 18/18 Node tests passed. Nine languages incl Arabic RTL implementation; synthetic roles, application draft/save/submit/return/resubmit/approve/reject/withdraw, private profile, explicit directory opt-in, suspension and reactivation, private PDF metadata and authorized prototype download, member-only notices, version/replay guard and scoped audit.",
+        "Chrome preview verified initial page rendering, synthetic draft save, reviewer queue empty before submission. Browser session could not be reopened for remaining interactions, so end-to-end browser and viewport acceptance are open.",
+        "Owner-private acceptance Site v13 deployed successfully from 6ef11f09c0de4df1660790de2033db8b1af7dd19; custom scope one owner, no groups or external visitors. Earlier package pages retained; no server, Auth, binary upload, Main edit or existing policy change.",
+        "2026-12-20: user approved P06-only isolated free staging installation. Project echoes-response-staging ACTIVE_HEALTHY, Free plan. Exact 27,386-character DDL and 17,003-character rollback acceptance committed at e19e1ebac2795193f79313197b66d0e219a197a0. Migration 20261220193117 isolated_citizenship_profiles_and_private_pdf applied successfully.",
+        "Eight new private tables with RLS and default-deny; anon/auth direct SELECT and authenticated direct INSERT false; public SECURITY INVOKER wrappers to private role-gated functions. Anonymous execute on both RPCs false. No Auth account created or changed.",
+        "Actual PostgreSQL rollback acceptance P06_CITIZENSHIP_ROLLBACK_ACCEPTANCE_OK: anonymous/unassigned account denial despite user_metadata claim, direct role/table denial, draft and returned draft privacy, cross-account denial, consent, optimistic version and exact replay, human approval/rejection, private profile default, explicit limited directory opt-in, suspension/reactivation/withdrawal, member notices and author control, deactivated role denial, PDF reservation and four-slot quota, expired empty release, unfinished or missing file confirmation denied, scoped audit.",
+        "After rollback all eight P06 tables and bucket objects zero. Existing policy fingerprint ef0cd501dff8437dcd32a1541e6e4155 identical; four existing private bucket configurations and four existing objects unchanged. Security advisor 31 before/after identical, no new finding; three unused index INFO in empty P06 schema. No Main/Admin V3/Oracle/paid plan or old policy edits.",
+        "Private PDF-only 512 KiB/file, global 4 nonreleased physical slots, 2 MiB upper bound, max 12 records. Reviewer sees submitted metadata only, owner verification bytes only in draft/returned; no reviewer binary delivery or signed link generation in UI. Client SHA-256 recheck and database metadata/size/mimetype validation do not replace trusted server-side binary scanning. Actual upload not performed.",
+        "Separate nine-language no-code server screen, default source configuration disabled; owner-private Site enabled with same publishable key, tokens memory-only, server identity/response validation, exact request retry, client PDF no overwrite/hash verify mocked. 29/29 Node tests (18 pilot + 11 server).",
+        "Actual Chrome desktop anonymous HTTP 7/7: snapshot 401, private applications/roles/profiles/submissions/documents/events 406. All nine UI translations shown, Arabic RTL, no desktop horizontal overflow, login empty, session and workspace hidden. No real Auth or file upload.",
+        "Owner-private Site v14 deployed successfully at source 71cfdd599c4c8a1b0702be1059ffafcdaca5fec3, custom one owner, no group/external audience. P01–P05 and local P06 prototype retained."
+      ],
+      "remaining": [
+        "Common final acceptance with authorized synthetic applicant(s), reviewer and unassigned identity: real Auth sign-in/server role provisioning, actual positive/negative HTTP workflow, actual PDF reserve/no-overwrite upload, owner hash verify/confirm, review metadata, revocation and cleanup. No actual Auth or binary upload yet.",
+        "Trusted server-side binary and malware scan plus authenticated proxy before reviewer binary delivery; uploader signed URL capability and retention/deletion policy need production design/validation, including release of occupied slots and reapplication policy. Pilot one application per actor.",
+        "Positive authenticated browser and real Android/iOS Safari mobile/320/390 layout acceptance still pending. Desktop login and anonymous HTTP verified.",
+        "Preserve existing cinematic Join route, activate only after common final acceptance and explicit Main authorization. Digital community membership is not legal citizenship and never grants P05 volunteer, commerce, governance or protected-case rights."
+      ]
+    },
+    {
+      "id": "P07",
+      "section": "Humanitarian Action / Response",
+      "state": "acceptance_pending",
+      "closed": false,
+      "verified": [
+        "2026-12-20: inspected existing integration portal P07 Humanitarian Action, P08 Echoes Alert, P09 Echoes Missing. Existing routes remain informational/in-development. Existing response_private cases, assignments, events and assignment function inspected schema-only; untouched.",
+        "One isolated P07–P09 protected staging migration and explicit rollback acceptance script prepared, not applied/tested on PostgreSQL pending authorization. Six private RLS tables, role/scoped reporter/coordinator/worker/publisher, owner-only draft/read, assigned worker expiry, audited explicit details, two independent verification stages, separate redacted proposal and publisher approval, automatic expiration and withdrawal. P07 never public; P08/P09 public projection generic TEST-only region/urgency/expiry/random notice code, no names, addresses, exact location, photos, source code, contact or case ID. No notification, dispatch, external API.",
+        "Protected evidence reservation supports synthetic PDF/PNG/JPEG, 4 global nonreleased slots × 512 KiB (2 MiB physical cap), no direct binary reads, no overwrite or signed links. Server confirmation metadata only, not malware scanning. Real photographs and personal records forbidden in this staging interface.",
+        "Nine-language gated no-code UI, integration source disabled, memory-only Auth, 5-minute idle clearance and expiry UI, no session or real credential used. Test code passed 18/18 Node checks (mocked client and static schema checks), not actual server acceptance. Existing Main, Admin V3, Oracle and staging schemas/policies untouched.",
+        "2026-12-21: 20261220212314 isolated_protection_response_alert_missing applied only to free echoes-response-staging ymxpbkviadypsvahrqwt; source SQL confirmed against integration commit b2bc0f21d5c40dba160137c24d51d6138350dce5. Actual PostgreSQL P07_P09_PROTECTION_ROLLBACK_ACCEPTANCE_OK passed.",
+        "Post-rollback: six new private RLS tables, zero rows; direct anon/auth SELECT and auth INSERT denied. New eoh-stage-protection-synthetic bucket private (512 KiB object cap, 4 slots / 2 MiB total), zero new objects. Existing 118 tables, six private buckets, four objects, four Auth users, policy fingerprint baf9c85793e2ec2a1774dc44eeedf049, 24 INFO and 7 pre-existing WARN findings unchanged; response_private untouched.",
+        "18/18 targeted Node tests passed. Actual Chrome anonymous HTTP 12/12 passed: P08/P09 synthetic public reader HTTP 200 empty, P07 public denied 400, protected snapshot/detail/mutation 401, six private table endpoints 406. Actual authenticated positive/negative HTTP and binary upload not exercised.",
+        "Actual Chrome nine-language login gate passed: each language heading localized; Arabic RTL, other languages LTR; protected session hidden; no horizontal overflow at observed browser viewport. Not physical mobile or Safari acceptance.",
+        "Owner-private Site v17 deployed successfully from 28db5345459080e53f2856e080e53f41de401374; access reconfirmed custom, one owner, zero editors/groups/external visitors. Only private Site uses enabled staging publishable configuration; integration source remains disabled."
+      ],
+      "remaining": [
+        "Final common real synthetic Auth, protected file positive/negative HTTP, trustworthy server scanning/proxy retention, actual authorized integration with response_private where appropriate, true devices and protected governance. Production alert/missing verification, institution contacts, legal/privacy and real rescue/notification outside this pilot; no real personal data or live dispatch until independently authorized and verified.",
+        "Common final authenticated synthetic role and cross-package regression gate; positive published/withdrawn redacted notice via HTTP and private file metadata/transport tests, real-device 9-language QA, no live integration until backups and approvals."
+      ]
+    },
+    {
+      "id": "P08",
+      "section": "Echoes Alert",
+      "state": "acceptance_pending",
+      "closed": false,
+      "verified": [
+        "2026-12-20: inspected existing integration portal P07 Humanitarian Action, P08 Echoes Alert, P09 Echoes Missing. Existing routes remain informational/in-development. Existing response_private cases, assignments, events and assignment function inspected schema-only; untouched.",
+        "One isolated P07–P09 protected staging migration and explicit rollback acceptance script prepared, not applied/tested on PostgreSQL pending authorization. Six private RLS tables, role/scoped reporter/coordinator/worker/publisher, owner-only draft/read, assigned worker expiry, audited explicit details, two independent verification stages, separate redacted proposal and publisher approval, automatic expiration and withdrawal. P07 never public; P08/P09 public projection generic TEST-only region/urgency/expiry/random notice code, no names, addresses, exact location, photos, source code, contact or case ID. No notification, dispatch, external API.",
+        "Protected evidence reservation supports synthetic PDF/PNG/JPEG, 4 global nonreleased slots × 512 KiB (2 MiB physical cap), no direct binary reads, no overwrite or signed links. Server confirmation metadata only, not malware scanning. Real photographs and personal records forbidden in this staging interface.",
+        "Nine-language gated no-code UI, integration source disabled, memory-only Auth, 5-minute idle clearance and expiry UI, no session or real credential used. Test code passed 18/18 Node checks (mocked client and static schema checks), not actual server acceptance. Existing Main, Admin V3, Oracle and staging schemas/policies untouched.",
+        "2026-12-21: 20261220212314 isolated_protection_response_alert_missing applied only to free echoes-response-staging ymxpbkviadypsvahrqwt; source SQL confirmed against integration commit b2bc0f21d5c40dba160137c24d51d6138350dce5. Actual PostgreSQL P07_P09_PROTECTION_ROLLBACK_ACCEPTANCE_OK passed.",
+        "Post-rollback: six new private RLS tables, zero rows; direct anon/auth SELECT and auth INSERT denied. New eoh-stage-protection-synthetic bucket private (512 KiB object cap, 4 slots / 2 MiB total), zero new objects. Existing 118 tables, six private buckets, four objects, four Auth users, policy fingerprint baf9c85793e2ec2a1774dc44eeedf049, 24 INFO and 7 pre-existing WARN findings unchanged; response_private untouched.",
+        "18/18 targeted Node tests passed. Actual Chrome anonymous HTTP 12/12 passed: P08/P09 synthetic public reader HTTP 200 empty, P07 public denied 400, protected snapshot/detail/mutation 401, six private table endpoints 406. Actual authenticated positive/negative HTTP and binary upload not exercised.",
+        "Actual Chrome nine-language login gate passed: each language heading localized; Arabic RTL, other languages LTR; protected session hidden; no horizontal overflow at observed browser viewport. Not physical mobile or Safari acceptance.",
+        "Owner-private Site v17 deployed successfully from 28db5345459080e53f2856e080e53f41de401374; access reconfirmed custom, one owner, zero editors/groups/external visitors. Only private Site uses enabled staging publishable configuration; integration source remains disabled."
+      ],
+      "remaining": [
+        "Final common real synthetic Auth, protected file positive/negative HTTP, trustworthy server scanning/proxy retention, actual authorized integration with response_private where appropriate, true devices and protected governance. Production alert/missing verification, institution contacts, legal/privacy and real rescue/notification outside this pilot; no real personal data or live dispatch until independently authorized and verified.",
+        "Common final authenticated synthetic role and cross-package regression gate; positive published/withdrawn redacted notice via HTTP and private file metadata/transport tests, real-device 9-language QA, no live integration until backups and approvals."
+      ]
+    },
+    {
+      "id": "P09",
+      "section": "Echoes Missing",
+      "state": "acceptance_pending",
+      "closed": false,
+      "verified": [
+        "2026-12-20: inspected existing integration portal P07 Humanitarian Action, P08 Echoes Alert, P09 Echoes Missing. Existing routes remain informational/in-development. Existing response_private cases, assignments, events and assignment function inspected schema-only; untouched.",
+        "One isolated P07–P09 protected staging migration and explicit rollback acceptance script prepared, not applied/tested on PostgreSQL pending authorization. Six private RLS tables, role/scoped reporter/coordinator/worker/publisher, owner-only draft/read, assigned worker expiry, audited explicit details, two independent verification stages, separate redacted proposal and publisher approval, automatic expiration and withdrawal. P07 never public; P08/P09 public projection generic TEST-only region/urgency/expiry/random notice code, no names, addresses, exact location, photos, source code, contact or case ID. No notification, dispatch, external API.",
+        "Protected evidence reservation supports synthetic PDF/PNG/JPEG, 4 global nonreleased slots × 512 KiB (2 MiB physical cap), no direct binary reads, no overwrite or signed links. Server confirmation metadata only, not malware scanning. Real photographs and personal records forbidden in this staging interface.",
+        "Nine-language gated no-code UI, integration source disabled, memory-only Auth, 5-minute idle clearance and expiry UI, no session or real credential used. Test code passed 18/18 Node checks (mocked client and static schema checks), not actual server acceptance. Existing Main, Admin V3, Oracle and staging schemas/policies untouched.",
+        "2026-12-21: 20261220212314 isolated_protection_response_alert_missing applied only to free echoes-response-staging ymxpbkviadypsvahrqwt; source SQL confirmed against integration commit b2bc0f21d5c40dba160137c24d51d6138350dce5. Actual PostgreSQL P07_P09_PROTECTION_ROLLBACK_ACCEPTANCE_OK passed.",
+        "Post-rollback: six new private RLS tables, zero rows; direct anon/auth SELECT and auth INSERT denied. New eoh-stage-protection-synthetic bucket private (512 KiB object cap, 4 slots / 2 MiB total), zero new objects. Existing 118 tables, six private buckets, four objects, four Auth users, policy fingerprint baf9c85793e2ec2a1774dc44eeedf049, 24 INFO and 7 pre-existing WARN findings unchanged; response_private untouched.",
+        "18/18 targeted Node tests passed. Actual Chrome anonymous HTTP 12/12 passed: P08/P09 synthetic public reader HTTP 200 empty, P07 public denied 400, protected snapshot/detail/mutation 401, six private table endpoints 406. Actual authenticated positive/negative HTTP and binary upload not exercised.",
+        "Actual Chrome nine-language login gate passed: each language heading localized; Arabic RTL, other languages LTR; protected session hidden; no horizontal overflow at observed browser viewport. Not physical mobile or Safari acceptance.",
+        "Owner-private Site v17 deployed successfully from 28db5345459080e53f2856e080e53f41de401374; access reconfirmed custom, one owner, zero editors/groups/external visitors. Only private Site uses enabled staging publishable configuration; integration source remains disabled."
+      ],
+      "remaining": [
+        "Final common real synthetic Auth, protected file positive/negative HTTP, trustworthy server scanning/proxy retention, actual authorized integration with response_private where appropriate, true devices and protected governance. Production alert/missing verification, institution contacts, legal/privacy and real rescue/notification outside this pilot; no real personal data or live dispatch until independently authorized and verified.",
+        "Common final authenticated synthetic role and cross-package regression gate; positive published/withdrawn redacted notice via HTTP and private file metadata/transport tests, real-device 9-language QA, no live integration until backups and approvals."
+      ]
+    },
+    {
+      "id": "P10",
+      "section": "Academy program kataloğu / kampüs",
+      "state": "acceptance_pending",
+      "closed": false,
+      "verified": [
+        "2026-12-21 inspected current Academy campus/catalog/Learning Lab/media/permission/live source and staging metadata; existing files preserved. Reuse P36–P38 approved P10/P11/P12 editorial records by exact version, no new storage.",
+        "Additive private Academy SQL prepared with 10 RLS tables, 3 invoker endpoints, 25 operations, version/replay/role controls, rollback fixture script. NOT installed or executed on PostgreSQL. Integration config disabled.",
+        "16/16 local Academy Node tests and 33/33 shared admin regression checks passed. Browser read-only sample in 9 UI languages, Arabic RTL, no observed desktop overflow; four role views and disabled writes, instructor-only test rubric absent in student DOM. No true session, real file or personal data.",
+        "Program create/save/open/close/archive, catalog version refresh, teacher, date, weeks, prerequisites, human enrollment approval, 2 active classes × 12 capacity.",
+        "Owner-private Site v18 successfully deployed from 2daaabfe822e40a70e62d98c1342052ed347f25a; access confirmed custom, one owner, no editors/groups/external visitors. Academy screen remains disabled/read-only sample; prior screens retained.",
+        "2026-12-21: isolated staging project ymxpbkviadypsvahrqwt (FREE, ACTIVE_HEALTHY); migration 20261220223642 isolated_academy_program_learning_certificates applied; P10_P15_ACADEMY_ROLLBACK_ACCEPTANCE_OK on first rollback-only SQL acceptance, synthetic fixtures rolled back. Shared publication and Academy workflow, role segregation, program/enrollment, assignment/retry/manual grade/completion, consent and redacted TEST certificate lifecycle verified.",
+        "10 new empty RLS-protected Academy tables; anonymous and authenticated direct SELECT plus authenticated INSERT denied; server-only functions protected; anonymous verification returns redacted not_found. Public tables 124 to 134; previous policy fingerprint 9a41bda758a5dc1e3486540391bee833 unchanged; 7 prior private buckets, 4 objects, 4 Auth accounts unchanged; shared tables/bucket remain empty. Existing advisor 24 INFO and 7 WARN unchanged.",
+        "Browser preview with staging connection: anonymous HTTP acceptance 13/13 (unknown TEST certificate 200 redacted not_found; snapshot/change 401; 10 private table reads 406). Nine language login gates (TR/EN/DE/FR/ES/PT/RU/ZH/AR), Arabic RTL; no session, sample or management navigation rendered, no observed overflow. No authenticated UI action performed.",
+        "Owner-private Site v19 successfully published, 95a4d4a3941a8e6f0ebf2c5aa0504b56ec517be7, custom access one owner, no editors/groups/external visitors. Only private acceptance Site config enabled for staging; integration config remains disabled."
+      ],
+      "remaining": [
+        "Common final: actual synthetic Auth role sessions and end-to-end cross-package regression; controlled integration route binding only after verified Main/integration backups, commit reconciliation and user-approved integration. Do not repeat completed SQL or anonymous acceptance unless code changes or common regression requires it.",
+        "Authenticated role controls, catalog/campus and shared CMS route binding; final 9-language/physical devices."
+      ]
+    },
+    {
+      "id": "P11",
+      "section": "Academy yazılı ders ve kitapçık",
+      "state": "acceptance_pending",
+      "closed": false,
+      "verified": [
+        "2026-12-21 inspected current Academy campus/catalog/Learning Lab/media/permission/live source and staging metadata; existing files preserved. Reuse P36–P38 approved P10/P11/P12 editorial records by exact version, no new storage.",
+        "Additive private Academy SQL prepared with 10 RLS tables, 3 invoker endpoints, 25 operations, version/replay/role controls, rollback fixture script. NOT installed or executed on PostgreSQL. Integration config disabled.",
+        "16/16 local Academy Node tests and 33/33 shared admin regression checks passed. Browser read-only sample in 9 UI languages, Arabic RTL, no observed desktop overflow; four role views and disabled writes, instructor-only test rubric absent in student DOM. No true session, real file or personal data.",
+        "Approved written/PDF metadata by language/week; withdrawn or mismatched items fail closed. Original written curriculum remains unchanged.",
+        "Owner-private Site v18 successfully deployed from 2daaabfe822e40a70e62d98c1342052ed347f25a; access confirmed custom, one owner, no editors/groups/external visitors. Academy screen remains disabled/read-only sample; prior screens retained.",
+        "2026-12-21: isolated staging project ymxpbkviadypsvahrqwt (FREE, ACTIVE_HEALTHY); migration 20261220223642 isolated_academy_program_learning_certificates applied; P10_P15_ACADEMY_ROLLBACK_ACCEPTANCE_OK on first rollback-only SQL acceptance, synthetic fixtures rolled back. Shared publication and Academy workflow, role segregation, program/enrollment, assignment/retry/manual grade/completion, consent and redacted TEST certificate lifecycle verified.",
+        "10 new empty RLS-protected Academy tables; anonymous and authenticated direct SELECT plus authenticated INSERT denied; server-only functions protected; anonymous verification returns redacted not_found. Public tables 124 to 134; previous policy fingerprint 9a41bda758a5dc1e3486540391bee833 unchanged; 7 prior private buckets, 4 objects, 4 Auth accounts unchanged; shared tables/bucket remain empty. Existing advisor 24 INFO and 7 WARN unchanged.",
+        "Browser preview with staging connection: anonymous HTTP acceptance 13/13 (unknown TEST certificate 200 redacted not_found; snapshot/change 401; 10 private table reads 406). Nine language login gates (TR/EN/DE/FR/ES/PT/RU/ZH/AR), Arabic RTL; no session, sample or management navigation rendered, no observed overflow. No authenticated UI action performed.",
+        "Owner-private Site v19 successfully published, 95a4d4a3941a8e6f0ebf2c5aa0504b56ec517be7, custom access one owner, no editors/groups/external visitors. Only private acceptance Site config enabled for staging; integration config remains disabled."
+      ],
+      "remaining": [
+        "Common final: actual synthetic Auth role sessions and end-to-end cross-package regression; controlled integration route binding only after verified Main/integration backups, commit reconciliation and user-approved integration. Do not repeat completed SQL or anonymous acceptance unless code changes or common regression requires it.",
+        "PDF delivery, trusted scanning and learner route; full content editorial acceptance including longer text."
+      ]
+    },
+    {
+      "id": "P12",
+      "section": "Academy video, ses ve altyazı",
+      "state": "acceptance_pending",
+      "closed": false,
+      "verified": [
+        "2026-12-21 inspected current Academy campus/catalog/Learning Lab/media/permission/live source and staging metadata; existing files preserved. Reuse P36–P38 approved P10/P11/P12 editorial records by exact version, no new storage.",
+        "Additive private Academy SQL prepared with 10 RLS tables, 3 invoker endpoints, 25 operations, version/replay/role controls, rollback fixture script. NOT installed or executed on PostgreSQL. Integration config disabled.",
+        "16/16 local Academy Node tests and 33/33 shared admin regression checks passed. Browser read-only sample in 9 UI languages, Arabic RTL, no observed desktop overflow; four role views and disabled writes, instructor-only test rubric absent in student DOM. No true session, real file or personal data.",
+        "Approved video/audio/VTT/transcript metadata and duration, type checks, gated learner access; no file delivery.",
+        "Owner-private Site v18 successfully deployed from 2daaabfe822e40a70e62d98c1342052ed347f25a; access confirmed custom, one owner, no editors/groups/external visitors. Academy screen remains disabled/read-only sample; prior screens retained.",
+        "2026-12-21: isolated staging project ymxpbkviadypsvahrqwt (FREE, ACTIVE_HEALTHY); migration 20261220223642 isolated_academy_program_learning_certificates applied; P10_P15_ACADEMY_ROLLBACK_ACCEPTANCE_OK on first rollback-only SQL acceptance, synthetic fixtures rolled back. Shared publication and Academy workflow, role segregation, program/enrollment, assignment/retry/manual grade/completion, consent and redacted TEST certificate lifecycle verified.",
+        "10 new empty RLS-protected Academy tables; anonymous and authenticated direct SELECT plus authenticated INSERT denied; server-only functions protected; anonymous verification returns redacted not_found. Public tables 124 to 134; previous policy fingerprint 9a41bda758a5dc1e3486540391bee833 unchanged; 7 prior private buckets, 4 objects, 4 Auth accounts unchanged; shared tables/bucket remain empty. Existing advisor 24 INFO and 7 WARN unchanged.",
+        "Browser preview with staging connection: anonymous HTTP acceptance 13/13 (unknown TEST certificate 200 redacted not_found; snapshot/change 401; 10 private table reads 406). Nine language login gates (TR/EN/DE/FR/ES/PT/RU/ZH/AR), Arabic RTL; no session, sample or management navigation rendered, no observed overflow. No authenticated UI action performed.",
+        "Owner-private Site v19 successfully published, 95a4d4a3941a8e6f0ebf2c5aa0504b56ec517be7, custom access one owner, no editors/groups/external visitors. Only private acceptance Site config enabled for staging; integration config remains disabled."
+      ],
+      "remaining": [
+        "Common final: actual synthetic Auth role sessions and end-to-end cross-package regression; controlled integration route binding only after verified Main/integration backups, commit reconciliation and user-approved integration. Do not repeat completed SQL or anonymous acceptance unless code changes or common regression requires it.",
+        "Actual private upload and protected playback, large file processing and SRT conversion; external media service deferred."
+      ]
+    },
+    {
+      "id": "P13",
+      "section": "Learning Lab, ödev, sınav, ilerleme",
+      "state": "acceptance_pending",
+      "closed": false,
+      "verified": [
+        "2026-12-21 inspected current Academy campus/catalog/Learning Lab/media/permission/live source and staging metadata; existing files preserved. Reuse P36–P38 approved P10/P11/P12 editorial records by exact version, no new storage.",
+        "Additive private Academy SQL prepared with 10 RLS tables, 3 invoker endpoints, 25 operations, version/replay/role controls, rollback fixture script. NOT installed or executed on PostgreSQL. Integration config disabled.",
+        "16/16 local Academy Node tests and 33/33 shared admin regression checks passed. Browser read-only sample in 9 UI languages, Arabic RTL, no observed desktop overflow; four role views and disabled writes, instructor-only test rubric absent in student DOM. No true session, real file or personal data.",
+        "Private instructor answer key, scoped enrollment, text submission, return/resubmit, manual grade, per-item 70 TEST cutoff, progress, complete.",
+        "Owner-private Site v18 successfully deployed from 2daaabfe822e40a70e62d98c1342052ed347f25a; access confirmed custom, one owner, no editors/groups/external visitors. Academy screen remains disabled/read-only sample; prior screens retained.",
+        "2026-12-21: isolated staging project ymxpbkviadypsvahrqwt (FREE, ACTIVE_HEALTHY); migration 20261220223642 isolated_academy_program_learning_certificates applied; P10_P15_ACADEMY_ROLLBACK_ACCEPTANCE_OK on first rollback-only SQL acceptance, synthetic fixtures rolled back. Shared publication and Academy workflow, role segregation, program/enrollment, assignment/retry/manual grade/completion, consent and redacted TEST certificate lifecycle verified.",
+        "10 new empty RLS-protected Academy tables; anonymous and authenticated direct SELECT plus authenticated INSERT denied; server-only functions protected; anonymous verification returns redacted not_found. Public tables 124 to 134; previous policy fingerprint 9a41bda758a5dc1e3486540391bee833 unchanged; 7 prior private buckets, 4 objects, 4 Auth accounts unchanged; shared tables/bucket remain empty. Existing advisor 24 INFO and 7 WARN unchanged.",
+        "Browser preview with staging connection: anonymous HTTP acceptance 13/13 (unknown TEST certificate 200 redacted not_found; snapshot/change 401; 10 private table reads 406). Nine language login gates (TR/EN/DE/FR/ES/PT/RU/ZH/AR), Arabic RTL; no session, sample or management navigation rendered, no observed overflow. No authenticated UI action performed.",
+        "Owner-private Site v19 successfully published, 95a4d4a3941a8e6f0ebf2c5aa0504b56ec517be7, custom access one owner, no editors/groups/external visitors. Only private acceptance Site config enabled for staging; integration config remains disabled."
+      ],
+      "remaining": [
+        "Common final: actual synthetic Auth role sessions and end-to-end cross-package regression; controlled integration route binding only after verified Main/integration backups, commit reconciliation and user-approved integration. Do not repeat completed SQL or anonymous acceptance unless code changes or common regression requires it.",
+        "Student private attachment flow, final grading policy approval, LMS route binding and actual synthetic Auth."
+      ]
+    },
+    {
+      "id": "P14",
+      "section": "Academy canlı ders ve kayıtlar",
+      "state": "acceptance_pending",
+      "closed": false,
+      "verified": [
+        "2026-12-21 inspected current Academy campus/catalog/Learning Lab/media/permission/live source and staging metadata; existing files preserved. Reuse P36–P38 approved P10/P11/P12 editorial records by exact version, no new storage.",
+        "Additive private Academy SQL prepared with 10 RLS tables, 3 invoker endpoints, 25 operations, version/replay/role controls, rollback fixture script. NOT installed or executed on PostgreSQL. Integration config disabled.",
+        "16/16 local Academy Node tests and 33/33 shared admin regression checks passed. Browser read-only sample in 9 UI languages, Arabic RTL, no observed desktop overflow; four role views and disabled writes, instructor-only test rubric absent in student DOM. No true session, real file or personal data.",
+        "UTC month 16h calendar cap, non-overlapping instructor session schedule/cancel/end, synthetic consent, approved restricted recording metadata; no room or external live service.",
+        "Owner-private Site v18 successfully deployed from 2daaabfe822e40a70e62d98c1342052ed347f25a; access confirmed custom, one owner, no editors/groups/external visitors. Academy screen remains disabled/read-only sample; prior screens retained.",
+        "2026-12-21: isolated staging project ymxpbkviadypsvahrqwt (FREE, ACTIVE_HEALTHY); migration 20261220223642 isolated_academy_program_learning_certificates applied; P10_P15_ACADEMY_ROLLBACK_ACCEPTANCE_OK on first rollback-only SQL acceptance, synthetic fixtures rolled back. Shared publication and Academy workflow, role segregation, program/enrollment, assignment/retry/manual grade/completion, consent and redacted TEST certificate lifecycle verified.",
+        "10 new empty RLS-protected Academy tables; anonymous and authenticated direct SELECT plus authenticated INSERT denied; server-only functions protected; anonymous verification returns redacted not_found. Public tables 124 to 134; previous policy fingerprint 9a41bda758a5dc1e3486540391bee833 unchanged; 7 prior private buckets, 4 objects, 4 Auth accounts unchanged; shared tables/bucket remain empty. Existing advisor 24 INFO and 7 WARN unchanged.",
+        "Browser preview with staging connection: anonymous HTTP acceptance 13/13 (unknown TEST certificate 200 redacted not_found; snapshot/change 401; 10 private table reads 406). Nine language login gates (TR/EN/DE/FR/ES/PT/RU/ZH/AR), Arabic RTL; no session, sample or management navigation rendered, no observed overflow. No authenticated UI action performed.",
+        "Owner-private Site v19 successfully published, 95a4d4a3941a8e6f0ebf2c5aa0504b56ec517be7, custom access one owner, no editors/groups/external visitors. Only private acceptance Site config enabled for staging; integration config remains disabled."
+      ],
+      "remaining": [
+        "Common final: actual synthetic Auth role sessions and end-to-end cross-package regression; controlled integration route binding only after verified Main/integration backups, commit reconciliation and user-approved integration. Do not repeat completed SQL or anonymous acceptance unless code changes or common regression requires it.",
+        "Actual live provider and recording consent governance; recordings delivery; do not enable external live calls."
+      ]
+    },
+    {
+      "id": "P15",
+      "section": "Academy sertifika ve sonuç belgeleri",
+      "state": "acceptance_pending",
+      "closed": false,
+      "verified": [
+        "2026-12-21 inspected current Academy campus/catalog/Learning Lab/media/permission/live source and staging metadata; existing files preserved. Reuse P36–P38 approved P10/P11/P12 editorial records by exact version, no new storage.",
+        "Additive private Academy SQL prepared with 10 RLS tables, 3 invoker endpoints, 25 operations, version/replay/role controls, rollback fixture script. NOT installed or executed on PostgreSQL. Integration config disabled.",
+        "16/16 local Academy Node tests and 33/33 shared admin regression checks passed. Browser read-only sample in 9 UI languages, Arabic RTL, no observed desktop overflow; four role views and disabled writes, instructor-only test rubric absent in student DOM. No true session, real file or personal data.",
+        "Independent registrar issues/revokes TEST code from completed results; redacted public status only; no real certificate.",
+        "Owner-private Site v18 successfully deployed from 2daaabfe822e40a70e62d98c1342052ed347f25a; access confirmed custom, one owner, no editors/groups/external visitors. Academy screen remains disabled/read-only sample; prior screens retained.",
+        "2026-12-21: isolated staging project ymxpbkviadypsvahrqwt (FREE, ACTIVE_HEALTHY); migration 20261220223642 isolated_academy_program_learning_certificates applied; P10_P15_ACADEMY_ROLLBACK_ACCEPTANCE_OK on first rollback-only SQL acceptance, synthetic fixtures rolled back. Shared publication and Academy workflow, role segregation, program/enrollment, assignment/retry/manual grade/completion, consent and redacted TEST certificate lifecycle verified.",
+        "10 new empty RLS-protected Academy tables; anonymous and authenticated direct SELECT plus authenticated INSERT denied; server-only functions protected; anonymous verification returns redacted not_found. Public tables 124 to 134; previous policy fingerprint 9a41bda758a5dc1e3486540391bee833 unchanged; 7 prior private buckets, 4 objects, 4 Auth accounts unchanged; shared tables/bucket remain empty. Existing advisor 24 INFO and 7 WARN unchanged.",
+        "Browser preview with staging connection: anonymous HTTP acceptance 13/13 (unknown TEST certificate 200 redacted not_found; snapshot/change 401; 10 private table reads 406). Nine language login gates (TR/EN/DE/FR/ES/PT/RU/ZH/AR), Arabic RTL; no session, sample or management navigation rendered, no observed overflow. No authenticated UI action performed.",
+        "Owner-private Site v19 successfully published, 95a4d4a3941a8e6f0ebf2c5aa0504b56ec517be7, custom access one owner, no editors/groups/external visitors. Only private acceptance Site config enabled for staging; integration config remains disabled."
+      ],
+      "remaining": [
+        "Common final: actual synthetic Auth role sessions and end-to-end cross-package regression; controlled integration route binding only after verified Main/integration backups, commit reconciliation and user-approved integration. Do not repeat completed SQL or anonymous acceptance unless code changes or common regression requires it.",
+        "Approved real certificate template/PDF, final policy and identity governance; no production certificates."
+      ]
+    },
+    {
+      "id": "P16",
+      "section": "Media / Global Media Network / haber ve basın",
+      "state": "acceptance_pending",
+      "closed": false,
+      "verified": [
+        "2026-12-21: P16–P20 source implemented as isolated broadcast package, reusing P36–P38 approved editorial/media items (no second upload path), publisher-scoped reviewed source/rights metadata, version/CAS and replay-protected RPC, UTC planning, eligibility and metadata-only file gate, no actual live switch or delivery; DB migration/rollback prepared but not executed.",
+        "11/11 Node planning/client tests passed; managed Chrome 27 channel/language sample combinations (nine locales incl. AR RTL) with no observed overflow at the tested viewport. Actual UI sample plan entered, collision at identical time refused, fallback added, memory-only save succeeded. Local Chromium executable absent; scripted local browser suite prepared but not executed.",
+        "Private Site v20 deployed from d27e107908f7cfb99ed779618a2e86d00b5d48ea; custom one owner, no group/editor/external visitor. Integration source config disabled. No actual user login, file upload, PostgreSQL migration or live test here.",
+        "Main 82bf6342f65b5720b8c38482a56e1e5a9c298310 contains TV viewer, tv-control device content preparation, TV backend and locked Radio policies. Integration head f7cde9c96a620d9d89263be00fa9d4ba683184ff lacks TV implementation; preserve working Main TV, reconcile only after verified branch backups.",
+        "P16 redacted Media reader prepared; independently scoped publisher rights/source/attribution/territory/rating/version gate; current publication or rights withdrawal removes eligibility.",
+        "2026-12-21: authorized isolated FREE staging project ymxpbkviadypsvahrqwt ACTIVE_HEALTHY; migration 20261221023143 isolated_broadcast_rights_and_planning applied and P16_P20_BROADCAST_ROLLBACK_ACCEPTANCE_OK returned on first acceptance run. Actual shared publisher/editor scope, independent rights metadata, redacted Media language read, simulated confirmed file metadata only, planned slot version/idempotency/overlap/Poetry Hour, withdrawal and prohibited live control exercised; all fixture rows rolled back. No actual upload, probe, playback or Auth login.",
+        "PostgreSQL: total tables 134→138; entries/events/plans/replays RLS enabled, anon/auth direct select and auth insert denied, empty. Public invoker wrappers snapshot/change executable only by authenticated; media anonymized read allowed. Prior policy hash f62fe78b8ff192b0e54482ce56fe5d2a unchanged; seven private buckets, four existing objects, four accounts unchanged; shared roles/items/categories/media/events/replays and bucket empty; security findings unchanged when observation times ignored (24 INFO + 7 WARN, pre-existing).",
+        "Real staging HTTP in managed browser: 15/15; Media in nine languages returns [] 200; unauthenticated snapshot/change 401; 4 private table reads 406. Nine-language login gate including Arabic RTL confirmed with no visible sample, session, nav, workspace or observed overflow. No actual Auth session.",
+        "Owner-private Site v21 deployed from 197c059cb744f20c5f40529a04b3c199b9bd3a09; one owner, custom audience, no editors/groups/external visitors. Only acceptance Site config enabled; integration config disabled. No Main/Admin V3/Oracle or real delivery changes."
+      ],
+      "remaining": [
+        "Final Media/Press route binding, independent editorial real account and actual media asset delivery.",
+        "Common final actual synthetic Auth roles, integrated regression and controlled branch reconciliation after verified backups."
+      ]
+    },
+    {
+      "id": "P17",
+      "section": "Echoes TV içerik yükleme",
+      "state": "acceptance_pending",
+      "closed": false,
+      "verified": [
+        "2026-12-21: P16–P20 source implemented as isolated broadcast package, reusing P36–P38 approved editorial/media items (no second upload path), publisher-scoped reviewed source/rights metadata, version/CAS and replay-protected RPC, UTC planning, eligibility and metadata-only file gate, no actual live switch or delivery; DB migration/rollback prepared but not executed.",
+        "11/11 Node planning/client tests passed; managed Chrome 27 channel/language sample combinations (nine locales incl. AR RTL) with no observed overflow at the tested viewport. Actual UI sample plan entered, collision at identical time refused, fallback added, memory-only save succeeded. Local Chromium executable absent; scripted local browser suite prepared but not executed.",
+        "Private Site v20 deployed from d27e107908f7cfb99ed779618a2e86d00b5d48ea; custom one owner, no group/editor/external visitor. Integration source config disabled. No actual user login, file upload, PostgreSQL migration or live test here.",
+        "Main 82bf6342f65b5720b8c38482a56e1e5a9c298310 contains TV viewer, tv-control device content preparation, TV backend and locked Radio policies. Integration head f7cde9c96a620d9d89263be00fa9d4ba683184ff lacks TV implementation; preserve working Main TV, reconcile only after verified branch backups.",
+        "P17 approved shared handoff metadata linked; plan gate requires matching confirmed file metadata. Main TV local no-code editor, IndexedDB original file persistence, existing upload/technical pipeline preserved, not copied or replaced.",
+        "2026-12-21: authorized isolated FREE staging project ymxpbkviadypsvahrqwt ACTIVE_HEALTHY; migration 20261221023143 isolated_broadcast_rights_and_planning applied and P16_P20_BROADCAST_ROLLBACK_ACCEPTANCE_OK returned on first acceptance run. Actual shared publisher/editor scope, independent rights metadata, redacted Media language read, simulated confirmed file metadata only, planned slot version/idempotency/overlap/Poetry Hour, withdrawal and prohibited live control exercised; all fixture rows rolled back. No actual upload, probe, playback or Auth login.",
+        "PostgreSQL: total tables 134→138; entries/events/plans/replays RLS enabled, anon/auth direct select and auth insert denied, empty. Public invoker wrappers snapshot/change executable only by authenticated; media anonymized read allowed. Prior policy hash f62fe78b8ff192b0e54482ce56fe5d2a unchanged; seven private buckets, four existing objects, four accounts unchanged; shared roles/items/categories/media/events/replays and bucket empty; security findings unchanged when observation times ignored (24 INFO + 7 WARN, pre-existing).",
+        "Real staging HTTP in managed browser: 15/15; Media in nine languages returns [] 200; unauthenticated snapshot/change 401; 4 private table reads 406. Nine-language login gate including Arabic RTL confirmed with no visible sample, session, nav, workspace or observed overflow. No actual Auth session.",
+        "Owner-private Site v21 deployed from 197c059cb744f20c5f40529a04b3c199b9bd3a09; one owner, custom audience, no editors/groups/external visitors. Only acceptance Site config enabled; integration config disabled. No Main/Admin V3/Oracle or real delivery changes."
+      ],
+      "remaining": [
+        "Actual TV private upload, trusted probe/normalize, persistent cover/subtitles and age-guidance, physical devices; external server integration separately.",
+        "Common final actual synthetic Auth roles, integrated regression and controlled branch reconciliation after verified backups."
+      ]
+    },
+    {
+      "id": "P18",
+      "section": "TV yayın akışı, canlı geçiş, VOD ve tanıtımlar",
+      "state": "acceptance_pending",
+      "closed": false,
+      "verified": [
+        "2026-12-21: P16–P20 source implemented as isolated broadcast package, reusing P36–P38 approved editorial/media items (no second upload path), publisher-scoped reviewed source/rights metadata, version/CAS and replay-protected RPC, UTC planning, eligibility and metadata-only file gate, no actual live switch or delivery; DB migration/rollback prepared but not executed.",
+        "11/11 Node planning/client tests passed; managed Chrome 27 channel/language sample combinations (nine locales incl. AR RTL) with no observed overflow at the tested viewport. Actual UI sample plan entered, collision at identical time refused, fallback added, memory-only save succeeded. Local Chromium executable absent; scripted local browser suite prepared but not executed.",
+        "Private Site v20 deployed from d27e107908f7cfb99ed779618a2e86d00b5d48ea; custom one owner, no group/editor/external visitor. Integration source config disabled. No actual user login, file upload, PostgreSQL migration or live test here.",
+        "Main 82bf6342f65b5720b8c38482a56e1e5a9c298310 contains TV viewer, tv-control device content preparation, TV backend and locked Radio policies. Integration head f7cde9c96a620d9d89263be00fa9d4ba683184ff lacks TV implementation; preserve working Main TV, reconcile only after verified branch backups.",
+        "P18 planned now/next, UTC overlap, fallback rotation reorder, on-demand permission metadata, existing TV promotional maximum 180s/hour with conservative 90/54/36 limits; actual live controls disabled.",
+        "2026-12-21: authorized isolated FREE staging project ymxpbkviadypsvahrqwt ACTIVE_HEALTHY; migration 20261221023143 isolated_broadcast_rights_and_planning applied and P16_P20_BROADCAST_ROLLBACK_ACCEPTANCE_OK returned on first acceptance run. Actual shared publisher/editor scope, independent rights metadata, redacted Media language read, simulated confirmed file metadata only, planned slot version/idempotency/overlap/Poetry Hour, withdrawal and prohibited live control exercised; all fixture rows rolled back. No actual upload, probe, playback or Auth login.",
+        "PostgreSQL: total tables 134→138; entries/events/plans/replays RLS enabled, anon/auth direct select and auth insert denied, empty. Public invoker wrappers snapshot/change executable only by authenticated; media anonymized read allowed. Prior policy hash f62fe78b8ff192b0e54482ce56fe5d2a unchanged; seven private buckets, four existing objects, four accounts unchanged; shared roles/items/categories/media/events/replays and bucket empty; security findings unchanged when observation times ignored (24 INFO + 7 WARN, pre-existing).",
+        "Real staging HTTP in managed browser: 15/15; Media in nine languages returns [] 200; unauthenticated snapshot/change 401; 4 private table reads 406. Nine-language login gate including Arabic RTL confirmed with no visible sample, session, nav, workspace or observed overflow. No actual Auth session.",
+        "Owner-private Site v21 deployed from 197c059cb744f20c5f40529a04b3c199b9bd3a09; one owner, custom audience, no editors/groups/external visitors. Only acceptance Site config enabled; integration config disabled. No Main/Admin V3/Oracle or real delivery changes."
+      ],
+      "remaining": [
+        "Existing Main TV implementation reconciliation, actual server schedule/VOD/ads and live/fallback health; no real audience or playout claim.",
+        "Common final actual synthetic Auth roles, integrated regression and controlled branch reconciliation after verified backups."
+      ]
+    },
+    {
+      "id": "P19",
+      "section": "Echoes Radio müzik, şiir, program dosyaları",
+      "state": "acceptance_pending",
+      "closed": false,
+      "verified": [
+        "2026-12-21: P16–P20 source implemented as isolated broadcast package, reusing P36–P38 approved editorial/media items (no second upload path), publisher-scoped reviewed source/rights metadata, version/CAS and replay-protected RPC, UTC planning, eligibility and metadata-only file gate, no actual live switch or delivery; DB migration/rollback prepared but not executed.",
+        "11/11 Node planning/client tests passed; managed Chrome 27 channel/language sample combinations (nine locales incl. AR RTL) with no observed overflow at the tested viewport. Actual UI sample plan entered, collision at identical time refused, fallback added, memory-only save succeeded. Local Chromium executable absent; scripted local browser suite prepared but not executed.",
+        "Private Site v20 deployed from d27e107908f7cfb99ed779618a2e86d00b5d48ea; custom one owner, no group/editor/external visitor. Integration source config disabled. No actual user login, file upload, PostgreSQL migration or live test here.",
+        "Main 82bf6342f65b5720b8c38482a56e1e5a9c298310 contains TV viewer, tv-control device content preparation, TV backend and locked Radio policies. Integration head f7cde9c96a620d9d89263be00fa9d4ba683184ff lacks TV implementation; preserve working Main TV, reconcile only after verified branch backups.",
+        "P19 scoped shared handoff audio metadata, author/rights basis, territory, permitted use, rating, expiry and attribution; actual playback or file delivery not enabled.",
+        "2026-12-21: authorized isolated FREE staging project ymxpbkviadypsvahrqwt ACTIVE_HEALTHY; migration 20261221023143 isolated_broadcast_rights_and_planning applied and P16_P20_BROADCAST_ROLLBACK_ACCEPTANCE_OK returned on first acceptance run. Actual shared publisher/editor scope, independent rights metadata, redacted Media language read, simulated confirmed file metadata only, planned slot version/idempotency/overlap/Poetry Hour, withdrawal and prohibited live control exercised; all fixture rows rolled back. No actual upload, probe, playback or Auth login.",
+        "PostgreSQL: total tables 134→138; entries/events/plans/replays RLS enabled, anon/auth direct select and auth insert denied, empty. Public invoker wrappers snapshot/change executable only by authenticated; media anonymized read allowed. Prior policy hash f62fe78b8ff192b0e54482ce56fe5d2a unchanged; seven private buckets, four existing objects, four accounts unchanged; shared roles/items/categories/media/events/replays and bucket empty; security findings unchanged when observation times ignored (24 INFO + 7 WARN, pre-existing).",
+        "Real staging HTTP in managed browser: 15/15; Media in nine languages returns [] 200; unauthenticated snapshot/change 401; 4 private table reads 406. Nine-language login gate including Arabic RTL confirmed with no visible sample, session, nav, workspace or observed overflow. No actual Auth session.",
+        "Owner-private Site v21 deployed from 197c059cb744f20c5f40529a04b3c199b9bd3a09; one owner, custom audience, no editors/groups/external visitors. Only acceptance Site config enabled; integration config disabled. No Main/Admin V3/Oracle or real delivery changes."
+      ],
+      "remaining": [
+        "Trusted audio inspection, file preview/real private upload/delivery and actual Radio connection deferred.",
+        "Common final actual synthetic Auth roles, integrated regression and controlled branch reconciliation after verified backups."
+      ]
+    },
+    {
+      "id": "P20",
+      "section": "Radio program akışı / Poetry Hour / canlı",
+      "state": "acceptance_pending",
+      "closed": false,
+      "verified": [
+        "2026-12-21: P16–P20 source implemented as isolated broadcast package, reusing P36–P38 approved editorial/media items (no second upload path), publisher-scoped reviewed source/rights metadata, version/CAS and replay-protected RPC, UTC planning, eligibility and metadata-only file gate, no actual live switch or delivery; DB migration/rollback prepared but not executed.",
+        "11/11 Node planning/client tests passed; managed Chrome 27 channel/language sample combinations (nine locales incl. AR RTL) with no observed overflow at the tested viewport. Actual UI sample plan entered, collision at identical time refused, fallback added, memory-only save succeeded. Local Chromium executable absent; scripted local browser suite prepared but not executed.",
+        "Private Site v20 deployed from d27e107908f7cfb99ed779618a2e86d00b5d48ea; custom one owner, no group/editor/external visitor. Integration source config disabled. No actual user login, file upload, PostgreSQL migration or live test here.",
+        "Main 82bf6342f65b5720b8c38482a56e1e5a9c298310 contains TV viewer, tv-control device content preparation, TV backend and locked Radio policies. Integration head f7cde9c96a620d9d89263be00fa9d4ba683184ff lacks TV implementation; preserve working Main TV, reconcile only after verified branch backups.",
+        "P20 UTC rotation/plan ordering; Poetry Hour tests protect 09:00–10:00 and 21:00–22:00 Europe/Istanbul daily as TEST planning assumption, not locked policy update; true live source disabled.",
+        "2026-12-21: authorized isolated FREE staging project ymxpbkviadypsvahrqwt ACTIVE_HEALTHY; migration 20261221023143 isolated_broadcast_rights_and_planning applied and P16_P20_BROADCAST_ROLLBACK_ACCEPTANCE_OK returned on first acceptance run. Actual shared publisher/editor scope, independent rights metadata, redacted Media language read, simulated confirmed file metadata only, planned slot version/idempotency/overlap/Poetry Hour, withdrawal and prohibited live control exercised; all fixture rows rolled back. No actual upload, probe, playback or Auth login.",
+        "PostgreSQL: total tables 134→138; entries/events/plans/replays RLS enabled, anon/auth direct select and auth insert denied, empty. Public invoker wrappers snapshot/change executable only by authenticated; media anonymized read allowed. Prior policy hash f62fe78b8ff192b0e54482ce56fe5d2a unchanged; seven private buckets, four existing objects, four accounts unchanged; shared roles/items/categories/media/events/replays and bucket empty; security findings unchanged when observation times ignored (24 INFO + 7 WARN, pre-existing).",
+        "Real staging HTTP in managed browser: 15/15; Media in nine languages returns [] 200; unauthenticated snapshot/change 401; 4 private table reads 406. Nine-language login gate including Arabic RTL confirmed with no visible sample, session, nav, workspace or observed overflow. No actual Auth session.",
+        "Owner-private Site v21 deployed from 197c059cb744f20c5f40529a04b3c199b9bd3a09; one owner, custom audience, no editors/groups/external visitors. Only acceptance Site config enabled; integration config disabled. No Main/Admin V3/Oracle or real delivery changes."
+      ],
+      "remaining": [
+        "Confirm Poetry Hour display timezone and duration before real operation, reconcile working Radio controls; genuine automation/presenter/standby/live/fallback health and promotion policy remain distinct external work.",
+        "Common final actual synthetic Auth roles, integrated regression and controlled branch reconciliation after verified backups."
+      ]
+    },
+    {
+      "id": "P21",
+      "section": "Sosyal Medya içerik alımı",
+      "state": "acceptance_pending",
+      "closed": false,
+      "verified": [
+        "Platform-specific metadata variants and consent/rights/asset checks",
+        "Metadata handoff without asset paths or evidence",
+        "10/10 local model/client/dictionary tests passed across package",
+        "Cloud Chrome sample UI flow passed; all nine language headings and direction checked",
+        "Owner-private Site v22 deployed 546ee10a9c78d2ef5e1a81cba338ca4e6ba19cb8 (memory sample; no server binding)",
+        "20261221025425 isolated_editorial_social_literature_honours installed in ymxpbkviadypsvahrqwt (FREE isolated staging)",
+        "P21_P25_EDITORIAL_ROLLBACK_ACCEPTANCE_OK; all five tables protected and empty after rollback",
+        "Old policies/relations/functions exact hashes unchanged; four Auth accounts, seven private buckets, four objects unchanged; existing 24 INFO and seven WARN unchanged",
+        "Actual Cloud Chrome anonymous HTTP 36/36, nine languages and unauthenticated editor gate passed",
+        "Owner-private v23 server UI deployed 363399059fc82aa9430aa3b07b922825ad126987; source configuration remains disabled"
+      ],
+      "remaining": [
+        "Real scoped two-account Auth and genuine file upload/confirmation; authenticated server UI source connected but not signed-in tested",
+        "Reconcile existing generic shared publication route with specialized approval projection; never use identifiable nominations or paid full manuscripts in generic public workflow",
+        "Actual authenticated file or paid entitlement delivery, EPUB and external platform credentials as applicable",
+        "Mobile narrow viewport and full production integration tests; no final closure"
+      ]
+    },
+    {
+      "id": "P22",
+      "section": "Sosyal Medya platforma yayın / takvim",
+      "state": "acceptance_pending",
+      "closed": false,
+      "verified": [
+        "Manual UTC scheduling, duplicate prevention and cancellation",
+        "Actual external send deliberately disabled",
+        "10/10 local model/client/dictionary tests passed across package",
+        "Cloud Chrome sample UI flow passed; all nine language headings and direction checked",
+        "Owner-private Site v22 deployed 546ee10a9c78d2ef5e1a81cba338ca4e6ba19cb8 (memory sample; no server binding)",
+        "20261221025425 isolated_editorial_social_literature_honours installed in ymxpbkviadypsvahrqwt (FREE isolated staging)",
+        "P21_P25_EDITORIAL_ROLLBACK_ACCEPTANCE_OK; all five tables protected and empty after rollback",
+        "Old policies/relations/functions exact hashes unchanged; four Auth accounts, seven private buckets, four objects unchanged; existing 24 INFO and seven WARN unchanged",
+        "Actual Cloud Chrome anonymous HTTP 36/36, nine languages and unauthenticated editor gate passed",
+        "Owner-private v23 server UI deployed 363399059fc82aa9430aa3b07b922825ad126987; source configuration remains disabled"
+      ],
+      "remaining": [
+        "Real scoped two-account Auth and genuine file upload/confirmation; authenticated server UI source connected but not signed-in tested",
+        "Reconcile existing generic shared publication route with specialized approval projection; never use identifiable nominations or paid full manuscripts in generic public workflow",
+        "Actual authenticated file or paid entitlement delivery, EPUB and external platform credentials as applicable",
+        "Mobile narrow viewport and full production integration tests; no final closure"
+      ]
+    },
+    {
+      "id": "P23",
+      "section": "Stories / topluluk hikâyeleri",
+      "state": "acceptance_pending",
+      "closed": false,
+      "verified": [
+        "Text/photo/audio/video validation and private consent evidence; sample reader",
+        "10/10 local model/client/dictionary tests passed across package",
+        "Cloud Chrome sample UI flow passed; all nine language headings and direction checked",
+        "Owner-private Site v22 deployed 546ee10a9c78d2ef5e1a81cba338ca4e6ba19cb8 (memory sample; no server binding)",
+        "20261221025425 isolated_editorial_social_literature_honours installed in ymxpbkviadypsvahrqwt (FREE isolated staging)",
+        "P21_P25_EDITORIAL_ROLLBACK_ACCEPTANCE_OK; all five tables protected and empty after rollback",
+        "Old policies/relations/functions exact hashes unchanged; four Auth accounts, seven private buckets, four objects unchanged; existing 24 INFO and seven WARN unchanged",
+        "Actual Cloud Chrome anonymous HTTP 36/36, nine languages and unauthenticated editor gate passed",
+        "Owner-private v23 server UI deployed 363399059fc82aa9430aa3b07b922825ad126987; source configuration remains disabled"
+      ],
+      "remaining": [
+        "Real scoped two-account Auth and genuine file upload/confirmation; authenticated server UI source connected but not signed-in tested",
+        "Reconcile existing generic shared publication route with specialized approval projection; never use identifiable nominations or paid full manuscripts in generic public workflow",
+        "Actual authenticated file or paid entitlement delivery, EPUB and external platform credentials as applicable",
+        "Mobile narrow viewport and full production integration tests; no final closure"
+      ]
+    },
+    {
+      "id": "P24",
+      "section": "Echoes / kitap, şiir, edebiyat",
+      "state": "acceptance_pending",
+      "closed": false,
+      "verified": [
+        "Free/paid reader redaction, author/format metadata and PDF prerequisite; EPUB deliberately not enabled",
+        "10/10 local model/client/dictionary tests passed across package",
+        "Cloud Chrome sample UI flow passed; all nine language headings and direction checked",
+        "Owner-private Site v22 deployed 546ee10a9c78d2ef5e1a81cba338ca4e6ba19cb8 (memory sample; no server binding)",
+        "20261221025425 isolated_editorial_social_literature_honours installed in ymxpbkviadypsvahrqwt (FREE isolated staging)",
+        "P21_P25_EDITORIAL_ROLLBACK_ACCEPTANCE_OK; all five tables protected and empty after rollback",
+        "Old policies/relations/functions exact hashes unchanged; four Auth accounts, seven private buckets, four objects unchanged; existing 24 INFO and seven WARN unchanged",
+        "Actual Cloud Chrome anonymous HTTP 36/36, nine languages and unauthenticated editor gate passed",
+        "Owner-private v23 server UI deployed 363399059fc82aa9430aa3b07b922825ad126987; source configuration remains disabled"
+      ],
+      "remaining": [
+        "Real scoped two-account Auth and genuine file upload/confirmation; authenticated server UI source connected but not signed-in tested",
+        "Reconcile existing generic shared publication route with specialized approval projection; never use identifiable nominations or paid full manuscripts in generic public workflow",
+        "Actual authenticated file or paid entitlement delivery, EPUB and external platform credentials as applicable",
+        "Mobile narrow viewport and full production integration tests; no final closure"
+      ]
+    },
+    {
+      "id": "P25",
+      "section": "Ayın / Yılın Echo'su",
+      "state": "acceptance_pending",
+      "closed": false,
+      "verified": [
+        "Candidate hidden in dedicated sample reader until human period selection; one selection per period; withdrawal",
+        "10/10 local model/client/dictionary tests passed across package",
+        "Cloud Chrome sample UI flow passed; all nine language headings and direction checked",
+        "Owner-private Site v22 deployed 546ee10a9c78d2ef5e1a81cba338ca4e6ba19cb8 (memory sample; no server binding)",
+        "20261221025425 isolated_editorial_social_literature_honours installed in ymxpbkviadypsvahrqwt (FREE isolated staging)",
+        "P21_P25_EDITORIAL_ROLLBACK_ACCEPTANCE_OK; all five tables protected and empty after rollback",
+        "Old policies/relations/functions exact hashes unchanged; four Auth accounts, seven private buckets, four objects unchanged; existing 24 INFO and seven WARN unchanged",
+        "Actual Cloud Chrome anonymous HTTP 36/36, nine languages and unauthenticated editor gate passed",
+        "Owner-private v23 server UI deployed 363399059fc82aa9430aa3b07b922825ad126987; source configuration remains disabled"
+      ],
+      "remaining": [
+        "Real scoped two-account Auth and genuine file upload/confirmation; authenticated server UI source connected but not signed-in tested",
+        "Reconcile existing generic shared publication route with specialized approval projection; never use identifiable nominations or paid full manuscripts in generic public workflow",
+        "Actual authenticated file or paid entitlement delivery, EPUB and external platform credentials as applicable",
+        "Mobile narrow viewport and full production integration tests; no final closure"
+      ]
+    },
+    {
+      "id": "P26",
+      "section": "Echoes Market ürünler / dijital eserler",
+      "state": "acceptance_pending",
+      "closed": false,
+      "verified": [
+        "Prior six-image gallery/role synthetic flow and mixed cart acceptance, 2026-12-06; prior real isolated customer/creator TXT acceptance 2026-12-14/15",
+        "New producer digital placement fail-closed, including stale browser registry and approved-rights-only records",
+        "Current exact integration source regression 36/36 and distinct producer self-test 13/13; no fresh signed-in browser claim",
+        "Read-only isolated commerce reconciliation; no writes"
+      ],
+      "remaining": [
+        "Protected no-code persistent seller catalogue, seller/profile and independent product reviewer roles, private digital master verification and real entitlement integration (implementation, not just a test)",
+        "Six real images/actual file types, authenticated current-version end-to-end, production seller onboarding and external delivery"
+      ]
+    },
+    {
+      "id": "P27",
+      "section": "Echoes Collection fiziksel ürün / tasarım",
+      "state": "acceptance_pending",
+      "closed": false,
+      "verified": [
+        "Prior synthetic physical variants, curated Collection and real scoped synthetic physical fulfilment/return",
+        "Fresh physical producer gate, gallery preservation, stock lifecycle and mixed regression pass",
+        "Current exact integration source regression 36/36 and distinct producer self-test 13/13; no fresh signed-in browser claim",
+        "Read-only isolated commerce reconciliation; no writes"
+      ],
+      "remaining": [
+        "Persistent no-code producer catalogue/curator, actual product images and true device acceptance; warehouse/carrier external adapters separate"
+      ]
+    },
+    {
+      "id": "P28",
+      "section": "Üretici vitrini / profil / hikâye",
+      "state": "acceptance_pending",
+      "closed": false,
+      "verified": [
+        "Previous independent consented story policy and local gallery history, tiny genuine private producer TXT upload/retry",
+        "Fresh producer role and revision policy checks",
+        "Current exact integration source regression 36/36 and distinct producer self-test 13/13; no fresh signed-in browser claim",
+        "Read-only isolated commerce reconciliation; no writes"
+      ],
+      "remaining": [
+        "Persistent no-code producer profile/logo/story/video ownership connection to storefront and independent reviewer; real non-TXT file/auth acceptance"
+      ]
+    },
+    {
+      "id": "P29",
+      "section": "EC bakiye / sipariş / iade belgeleri",
+      "state": "acceptance_pending",
+      "closed": false,
+      "verified": [
+        "Previous actual two-account synthetic mixed order/refund plus last-stock test",
+        "Current owner read-only wallet-ledger, order totals, allocation, duplicate debit/refund, reviewer and stock checks zero anomalies",
+        "Current exact integration source regression 36/36 and distinct producer self-test 13/13; no fresh signed-in browser claim",
+        "Read-only isolated commerce reconciliation; no writes"
+      ],
+      "remaining": [
+        "Latest authenticated single-session customer/editor and actual request retry/device acceptance; optional proof upload only via order ownership and private support adapter; no manual EC edits; real payment/cargo external"
+      ]
+    },
+    {
+      "id": "P30",
+      "section": "Dijital Kütüphanem",
+      "state": "acceptance_pending",
+      "closed": false,
+      "verified": [
+        "Prior authorized private TXT download and stale Edge HTTP 403 after refund, fresh mixed refund/entitlement regression",
+        "Current read-only active entitlement count zero and invalid rights zero",
+        "Current exact integration source regression 36/36 and distinct producer self-test 13/13; no fresh signed-in browser claim",
+        "Read-only isolated commerce reconciliation; no writes"
+      ],
+      "remaining": [
+        "Latest populated signed-in library / nine languages; former direct Storage cached URL expiry verification; approved arbitrary producer/Academy/Media version-bound delivery; real files and devices"
+      ]
+    },
+    {
+      "id": "P31",
+      "section": "Partners / sponsorlar",
+      "state": "queued",
+      "closed": false
+    },
+    {
+      "id": "P32",
+      "section": "Yönetim / kurul / salkım belgeleri",
+      "state": "queued",
+      "closed": false
+    },
+    {
+      "id": "P33",
+      "section": "Toplantı odası / tercüme / kayıt",
+      "state": "queued",
+      "closed": false
+    },
+    {
+      "id": "P34",
+      "section": "İletişim",
+      "state": "queued",
+      "closed": false
+    },
+    {
+      "id": "P35",
+      "section": "Nexus / Echoes Hub",
+      "state": "queued",
+      "closed": false
+    },
+    {
+      "id": "P36",
+      "section": "Ortak Admin V3 medya kütüphanesi",
+      "state": "acceptance_pending",
+      "closed": false,
+      "verified": [
+        "2026-12-20: one shared browser-local synthetic contract and no-code screen; registry includes all 38 functions, with 12 shared content channels (7 public, 3 external handoff only, 2 restricted). Other channels fail closed.",
+        "23/23 Node tests passed, including separate editorial roles, draft/review snapshot privacy, previous approved revision retention, withdrawal, exact replay/version, scoped asset ownership, MIME/size and rights, restricted channels, role/identity revocation, and nine locale dictionary parity.",
+        "Chrome local preview: P16 category creation, editor draft, submit, independent publisher approval, publication, simulated anonymous reader, withdrawal and empty reader passed.",
+        "Owner-private acceptance Site deployed successfully at 0d2eecdcb9cef20723c0469f5076e492397e2aee. No Main, live Admin V3, Oracle, paid service, actual Auth, actual files, existing staging policies or P01–P06 database changes.",
+        "2026-12-20: explicit user authorization for the P36–P38-only shared free staging installation, echoes-response-staging ACTIVE_HEALTHY. Schema commit cffc70b040c2b35e33fd7f93135850ad0bd313a5; migration 20261220202820 isolated_shared_editorial_media_profiles applied successfully.",
+        "Rollback SQL P36_P38_SHARED_ROLLBACK_ACCEPTANCE_OK: anonymous and unassigned denial, user_metadata ignored, direct roles/tables denied, channel scope, exact replay and expected versions, rights, URL/path injection denial, missing media confirmation, private draft and returned revision, independent approval, public projection and language, earlier publication during revision, withdrawal, P11/P12/P17/P19/P21 ready only, profile version and privacy, human grant/revoke/disable, four capped storage slots with owner-only reservation/expiry checks. First test script had an ambiguous id; corrected test passed. No real Auth or actual files.",
+        "Post-test all eight new tables and new bucket empty. Existing policy fingerprint a113faef15c9d38ac578647d11a64301 unchanged; all five previous private bucket definitions and four objects unchanged; Auth count still four. All eight new tables RLS default-deny; anon/auth direct SELECT false and auth direct INSERT false. Public wrappers security invoker, anon management RPC execute false. Security advisor counts unchanged (24 INFO, seven existing WARN); no new findings.",
+        "New private bucket, four global nonreleased slots, 1 MiB max each (4 MiB physical cap); avatar 256 KiB and per-type limits, no overwrite/public/direct read/delete/signing policy. Metadata confirmation plus client SHA-256 declaration/signature is not trusted server-side file validation. No binary delivery.",
+        "Nine-language server UI, integration source disabled by default, private acceptance explicitly enabled with publishable key. Auth tokens in memory only, explicit server actor validation, exact retry, no signed links. 33/33 combined Node tests. Actual Chrome anonymous HTTP 12/12: public reader 200, restricted reader 400, snapshot and mutation 401, eight private tables 406. Nine language headings, Arabic RTL, closed session and no desktop overflow verified.",
+        "Owner-private Site v16 deployed successfully from 901a2a7ec730f295af85c3a7ea6287bdfb177546. All prior workspace screens retained."
+      ],
+      "remaining": [
+        "One consolidated final acceptance using authorized synthetic identities across packages: real Auth positive/negative HTTP, actual file reserve/no-overwrite upload/metadata confirm, role assignment and revocation, cleanup. No new Auth user, role row or actual media object persisted.",
+        "Trusted server-side binary/malware scan and safe authenticated proxy or approved delivery service, storage retention and occupied-slot release design; no real binary delivery or public files yet. Larger production video/radio/written material depends on later external server/workflow decision.",
+        "Portal route binding and coexistence with existing Admin V3/Creator/commerce in merge candidate, preservation of P01–P06; positive authenticated browser, true Android/iOS/Safari acceptance and full section label localization pending. Public launch requires cookie/privacy and external server work.",
+        "Do not revisit synthetic-only tests as separate cycles unless a regression appears. Package B P07–P09 protected humanitarian workflows next, use separate restricted role policy, never generic public content route."
+      ]
+    },
+    {
+      "id": "P37",
+      "section": "Admin içerik, kategori, dil ve sayfa yönetimi",
+      "state": "acceptance_pending",
+      "closed": false,
+      "verified": [
+        "2026-12-20: one shared browser-local synthetic contract and no-code screen; registry includes all 38 functions, with 12 shared content channels (7 public, 3 external handoff only, 2 restricted). Other channels fail closed.",
+        "23/23 Node tests passed, including separate editorial roles, draft/review snapshot privacy, previous approved revision retention, withdrawal, exact replay/version, scoped asset ownership, MIME/size and rights, restricted channels, role/identity revocation, and nine locale dictionary parity.",
+        "Chrome local preview: P16 category creation, editor draft, submit, independent publisher approval, publication, simulated anonymous reader, withdrawal and empty reader passed.",
+        "Owner-private acceptance Site deployed successfully at 0d2eecdcb9cef20723c0469f5076e492397e2aee. No Main, live Admin V3, Oracle, paid service, actual Auth, actual files, existing staging policies or P01–P06 database changes.",
+        "2026-12-20: explicit user authorization for the P36–P38-only shared free staging installation, echoes-response-staging ACTIVE_HEALTHY. Schema commit cffc70b040c2b35e33fd7f93135850ad0bd313a5; migration 20261220202820 isolated_shared_editorial_media_profiles applied successfully.",
+        "Rollback SQL P36_P38_SHARED_ROLLBACK_ACCEPTANCE_OK: anonymous and unassigned denial, user_metadata ignored, direct roles/tables denied, channel scope, exact replay and expected versions, rights, URL/path injection denial, missing media confirmation, private draft and returned revision, independent approval, public projection and language, earlier publication during revision, withdrawal, P11/P12/P17/P19/P21 ready only, profile version and privacy, human grant/revoke/disable, four capped storage slots with owner-only reservation/expiry checks. First test script had an ambiguous id; corrected test passed. No real Auth or actual files.",
+        "Post-test all eight new tables and new bucket empty. Existing policy fingerprint a113faef15c9d38ac578647d11a64301 unchanged; all five previous private bucket definitions and four objects unchanged; Auth count still four. All eight new tables RLS default-deny; anon/auth direct SELECT false and auth direct INSERT false. Public wrappers security invoker, anon management RPC execute false. Security advisor counts unchanged (24 INFO, seven existing WARN); no new findings.",
+        "New private bucket, four global nonreleased slots, 1 MiB max each (4 MiB physical cap); avatar 256 KiB and per-type limits, no overwrite/public/direct read/delete/signing policy. Metadata confirmation plus client SHA-256 declaration/signature is not trusted server-side file validation. No binary delivery.",
+        "Nine-language server UI, integration source disabled by default, private acceptance explicitly enabled with publishable key. Auth tokens in memory only, explicit server actor validation, exact retry, no signed links. 33/33 combined Node tests. Actual Chrome anonymous HTTP 12/12: public reader 200, restricted reader 400, snapshot and mutation 401, eight private tables 406. Nine language headings, Arabic RTL, closed session and no desktop overflow verified.",
+        "Owner-private Site v16 deployed successfully from 901a2a7ec730f295af85c3a7ea6287bdfb177546. All prior workspace screens retained."
+      ],
+      "remaining": [
+        "One consolidated final acceptance using authorized synthetic identities across packages: real Auth positive/negative HTTP, actual file reserve/no-overwrite upload/metadata confirm, role assignment and revocation, cleanup. No new Auth user, role row or actual media object persisted.",
+        "Trusted server-side binary/malware scan and safe authenticated proxy or approved delivery service, storage retention and occupied-slot release design; no real binary delivery or public files yet. Larger production video/radio/written material depends on later external server/workflow decision.",
+        "Portal route binding and coexistence with existing Admin V3/Creator/commerce in merge candidate, preservation of P01–P06; positive authenticated browser, true Android/iOS/Safari acceptance and full section label localization pending. Public launch requires cookie/privacy and external server work.",
+        "Do not revisit synthetic-only tests as separate cycles unless a regression appears. Package B P07–P09 protected humanitarian workflows next, use separate restricted role policy, never generic public content route."
+      ]
+    },
+    {
+      "id": "P38",
+      "section": "Hesap / profil görselleri ve ortak dosya politikası",
+      "state": "acceptance_pending",
+      "closed": false,
+      "verified": [
+        "2026-12-20: one shared browser-local synthetic contract and no-code screen; registry includes all 38 functions, with 12 shared content channels (7 public, 3 external handoff only, 2 restricted). Other channels fail closed.",
+        "23/23 Node tests passed, including separate editorial roles, draft/review snapshot privacy, previous approved revision retention, withdrawal, exact replay/version, scoped asset ownership, MIME/size and rights, restricted channels, role/identity revocation, and nine locale dictionary parity.",
+        "Chrome local preview: P16 category creation, editor draft, submit, independent publisher approval, publication, simulated anonymous reader, withdrawal and empty reader passed.",
+        "Owner-private acceptance Site deployed successfully at 0d2eecdcb9cef20723c0469f5076e492397e2aee. No Main, live Admin V3, Oracle, paid service, actual Auth, actual files, existing staging policies or P01–P06 database changes.",
+        "2026-12-20: explicit user authorization for the P36–P38-only shared free staging installation, echoes-response-staging ACTIVE_HEALTHY. Schema commit cffc70b040c2b35e33fd7f93135850ad0bd313a5; migration 20261220202820 isolated_shared_editorial_media_profiles applied successfully.",
+        "Rollback SQL P36_P38_SHARED_ROLLBACK_ACCEPTANCE_OK: anonymous and unassigned denial, user_metadata ignored, direct roles/tables denied, channel scope, exact replay and expected versions, rights, URL/path injection denial, missing media confirmation, private draft and returned revision, independent approval, public projection and language, earlier publication during revision, withdrawal, P11/P12/P17/P19/P21 ready only, profile version and privacy, human grant/revoke/disable, four capped storage slots with owner-only reservation/expiry checks. First test script had an ambiguous id; corrected test passed. No real Auth or actual files.",
+        "Post-test all eight new tables and new bucket empty. Existing policy fingerprint a113faef15c9d38ac578647d11a64301 unchanged; all five previous private bucket definitions and four objects unchanged; Auth count still four. All eight new tables RLS default-deny; anon/auth direct SELECT false and auth direct INSERT false. Public wrappers security invoker, anon management RPC execute false. Security advisor counts unchanged (24 INFO, seven existing WARN); no new findings.",
+        "New private bucket, four global nonreleased slots, 1 MiB max each (4 MiB physical cap); avatar 256 KiB and per-type limits, no overwrite/public/direct read/delete/signing policy. Metadata confirmation plus client SHA-256 declaration/signature is not trusted server-side file validation. No binary delivery.",
+        "Nine-language server UI, integration source disabled by default, private acceptance explicitly enabled with publishable key. Auth tokens in memory only, explicit server actor validation, exact retry, no signed links. 33/33 combined Node tests. Actual Chrome anonymous HTTP 12/12: public reader 200, restricted reader 400, snapshot and mutation 401, eight private tables 406. Nine language headings, Arabic RTL, closed session and no desktop overflow verified.",
+        "Owner-private Site v16 deployed successfully from 901a2a7ec730f295af85c3a7ea6287bdfb177546. All prior workspace screens retained."
+      ],
+      "remaining": [
+        "One consolidated final acceptance using authorized synthetic identities across packages: real Auth positive/negative HTTP, actual file reserve/no-overwrite upload/metadata confirm, role assignment and revocation, cleanup. No new Auth user, role row or actual media object persisted.",
+        "Trusted server-side binary/malware scan and safe authenticated proxy or approved delivery service, storage retention and occupied-slot release design; no real binary delivery or public files yet. Larger production video/radio/written material depends on later external server/workflow decision.",
+        "Portal route binding and coexistence with existing Admin V3/Creator/commerce in merge candidate, preservation of P01–P06; positive authenticated browser, true Android/iOS/Safari acceptance and full section label localization pending. Public launch requires cookie/privacy and external server work.",
+        "Do not revisit synthetic-only tests as separate cycles unless a regression appears. Package B P07–P09 protected humanitarian workflows next, use separate restricted role policy, never generic public content route."
+      ]
+    }
+  ]
+}

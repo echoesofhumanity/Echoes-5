@@ -36,7 +36,7 @@ function transition(current,a,action,input){
    if(!reviewer("merchandise_curator")||current.target!=="merchandise"||current.product!=="approved"||current.collection)fail("Collection approval denied");
    requireReason();next.collection=true;event=action;break;
  case "place":
-   if(!role(a,"publisher")||isOwner||current.placed||current.seller!=="approved"||current.product!=="approved"||(current.target==="merchandise"&&!current.collection))fail("Publication denied");
+   if(!role(a,"publisher")||isOwner||current.placed||!eligible(current))fail(current.productData?.kind==="digital"?"Digital producer placement requires verified server file and entitlement integration":"Publication denied");
    next.placed=true;event="synthetic_placement";break;
  case "remove":
    if(!current.placed||!(role(a,"publisher")||role(a,"administrator")))fail("Removal denied");
@@ -75,7 +75,10 @@ function transition(current,a,action,input){
  next.events.push(Object.freeze({sequence:next.version,action:event,actorId:a.id,role:a.roles.slice(),reason:typeof data.reason==="string"?data.reason.trim():null}));
  next.events=Object.freeze(next.events);return Object.freeze(next);
 }
-function eligible(s){return !!(s&&s.seller==="approved"&&s.product==="approved"&&(s.target!=="merchandise"||s.collection))}
+// The producer registry is browser-local and cannot verify a private file or grant
+// a server entitlement. Keep producer digital placement fail-closed; the existing
+// separately verified synthetic digital fixture and server commerce engine are unchanged.
+function eligible(s){return !!(s&&s.productData?.kind==="physical"&&s.seller==="approved"&&s.product==="approved"&&(s.target!=="merchandise"||s.collection))}
 function selfTest(){
  const owner={id:"producer-A",roles:["producer","seller_reviewer","product_reviewer","publisher"]},sr={id:"reviewer-B",roles:["seller_reviewer"]},pr={id:"reviewer-C",roles:["product_reviewer"]},cur={id:"curator-D",roles:["merchandise_curator"]},pub={id:"publisher-E",roles:["publisher"]};
  const checks=[];const check=(name,fn)=>{fn();checks.push(name)};const denied=(fn)=>{let threw=false;try{fn()}catch(e){threw=true}if(!threw)fail("Expected denial")};

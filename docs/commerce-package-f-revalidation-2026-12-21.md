@@ -1,0 +1,26 @@
+# P26–P30 · existing commerce revalidation
+2026-12-21. Integration base 54cec1d0b7e01447e09624a1ebb7ba48395e8db1. Main unchanged 82bf6342f65b5720b8c38482a56e1e5a9c298310.
+Do not replace the functioning commerce engine. No commerce database mutations, no new accounts, no production connection or external payment/cargo service; no Main/Admin V3/Oracle write.
+
+## Current source and earlier evidence
+The earlier committed browser report (docs/commerce-v4124-browser-acceptance-2026-12-06.md) documents six synthetic PNGs, approval, cover revision and image history, mixed cart, partial refunds and nine-language layout. Current exact branch source is revalidated below.
+docs/commerce-acceptance-status-2026-12-15.md and docs/commerce-real-browser-acceptance-2026-12-14.md document real isolated two-account customer/editor mixed purchase, refunds, physical simulated fulfilment, Edge private TXT download and revoked stale Edge button 403, and two-tab last-stock. Real Auth or file HTTP tests were not repeated this turn.
+docs/creator-real-file-acceptance-2026-12-14.md documents real tiny synthetic TXT upload and download, including controlled loss of confirmation and retry, not six real product images or every type.
+The 139 historical local test count is NOT added to the fresh count.
+
+## Fresh source test
+Exact integration source: 36 Node test cases/suites passed, including all current route tests, shared stock, allocation, settlement, file gates, gallery replacement, mixed physical + Academy + Media lifecycle and four new producer digital placement regression tests. Existing producer policy self-test 13/13 separately passed. No external connection was used by the Node tests.
+New hardening: Browser-local producer digital placement is explicitly denied even after editorial rights approval, because this prototype cannot verify an actual private master file/entitlement. A stale locally placed digital record is filtered from the public registry without deleting history. Existing physical Market/curated Collection placement, verified server commerce path, and separately gated synthetic digital fixture are unchanged. This is an intentional security boundary, not delivery of digital producer publication. Only active integration commerce-v4124 source changed, not root/Main copy; protected branch reconciliation required.
+
+## Fresh read-only server check
+Isolated ymxpbkviadypsvahrqwt schema eoh_stage_commerce_private: eleven tables all RLS; five commerce RPCs authenticated only, no anonymous access.
+Two test wallets 100000 EC / 100000 EC. Two refunded orders, two cancelled orders; held reservations 0, active entitlements 0. Wallet versus ledger drift 0, order-line totals drift 0, allocation cap/total errors 0, duplicate debit/refund 0/0, invalid refund reviewer 0, negative stock 0, invalid active rights 0. Existing fixture stock: physical Collection 1, Academy digital 99, Media digital 99 (digital return without restock). No records mutated.
+No current signed-in browser test; earlier real browser acceptance remains separate.
+
+## Consolidated acceptance matrix
+- P26 Market: browser-local seller approval, variants/price/gallery, digital rights request exist. New publish safety gate passed. Actual authenticated seller-to-protected-catalog workflow for arbitrary products and digital master verification/entitlement not connected; existing synthetic fixture engine must not be rebuilt. No production seller opening.
+- P27 Collection: local producer/gallery, physical variants and mixed checkout/returns proven in prior evidence; real persistent catalog seller/curator connection, actual product images, physical device and real stock/warehouse/carrier not proven.
+- P28 producer storefront: independent consent/story review and registry gallery versioning, producer TXT file acceptance in separate workflow. Real persistent profile/logo/story/video ownership and role link into storefront still requires secure catalog/profile integration; private editor file test remains open.
+- P29 ledger/orders/refunds: read-only reconciliation today green, previous actual scoped synthetic customer/editor flow and fresh mixed regression green. Ledger is not a file upload area. Optional order support attachment requires explicit buyer/order ownership and private storage adapter; no manual wallet balance edit. Final latest UI authenticated single-session, network interruption and true device tests pending, real cash/provider blocked.
+- P30 library: prior actual authorized TXT download and revoked Edge request denial, current ledger and entitlement reconciliation clean. Latest signed-in localized populated library, old direct Storage cached URL expiry verification, arbitrary approved producer/Academy/Media delivery entitlement, version binding and true devices remain; no customer arbitrary upload.
+All five move to acceptance_pending for existing source and evidence, not closed. Next distinct engineering work is protected no-code persistent catalog/profile workflow and optional support attachment boundary, plus a single authorized account-based acceptance session; reuse existing commerce RPC/ledger, no duplicate motor. Production adapter and real money/external delivery only after separate approval.
