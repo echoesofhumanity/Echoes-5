@@ -1,6 +1,6 @@
 {
   "inventory": "portal-no-code-content-inventory-2026-12-15.json",
-  "scope": "integration/commerce-v4124 source and explicitly authorized isolated staging P01 home-card, P02 About, P03 institutional, P04 Projects, P05 volunteers/clusters and P06 citizenship objects only; owner-private synthetic acceptance Site; no Main/Admin V3/Oracle/existing security changes; P36–P38 authorized isolated shared staging schema and owner-private acceptance; no live binding; P07–P09 explicitly authorized isolated protected staging installed and rollback accepted; private Site enabled only for synthetic testing, integration source disabled; P10–P15 Academy explicitly authorized isolated staging migration installed, rollback and anonymous HTTP accepted; owner-private v19 Site staging-only enabled; integration source disabled; no Main/Admin V3/Oracle or prior security changes; P16–P20 explicitly authorized FREE isolated broadcast staging migration installed; rollback-only SQL and 15/15 anonymous HTTP accepted; owner-private Site v21 staging-only enabled; integration code disabled; Main TV implementation intentionally left untouched pending protected reconciliation; no real file or live delivery.",
+  "scope": "integration/commerce-v4124 source and explicitly authorized isolated staging P01 home-card, P02 About, P03 institutional, P04 Projects, P05 volunteers/clusters and P06 citizenship objects only; owner-private synthetic acceptance Site; no Main/Admin V3/Oracle/existing security changes; P36–P38 authorized isolated shared staging schema and owner-private acceptance; no live binding; P07–P09 explicitly authorized isolated protected staging installed and rollback accepted; private Site enabled only for synthetic testing, integration source disabled; P10–P15 Academy explicitly authorized isolated staging migration installed, rollback and anonymous HTTP accepted; owner-private v19 Site staging-only enabled; integration source disabled; no Main/Admin V3/Oracle or prior security changes; P16–P20 explicitly authorized FREE isolated broadcast staging migration installed; rollback-only SQL and 15/15 anonymous HTTP accepted; owner-private Site v21 staging-only enabled; integration code disabled; Main TV implementation intentionally left untouched pending protected reconciliation; no real file or live delivery.; P21–P25 source and owner-only memory-sample staging v22 only; no SQL migration installed yet, no true credentials or file/delivery, no change to shared publication policies.",
   "closure_rule": "No section closes until authorized upload/save/review/publish/reader/withdrawal and denial/retry tests pass",
   "sections": [
     {
@@ -476,32 +476,99 @@
     {
       "id": "P21",
       "section": "Sosyal Medya içerik alımı",
-      "state": "queued",
-      "closed": false
+      "state": "acceptance_pending",
+      "closed": false,
+      "verified": [
+        "Platform-specific metadata variants and consent/rights/asset checks",
+        "Metadata handoff without asset paths or evidence",
+        "10/10 local model/client/dictionary tests passed across package",
+        "Cloud Chrome sample UI flow passed; all nine language headings and direction checked",
+        "Owner-private Site v22 deployed 546ee10a9c78d2ef5e1a81cba338ca4e6ba19cb8 (memory sample; no server binding)"
+      ],
+      "remaining": [
+        "Explicit staging migration approval; PostgreSQL migration and rollback-only acceptance unrun",
+        "Integrate specialized server client into UI, real scoped two-account Auth and actual file confirmation",
+        "Reconcile existing generic shared publication route with specialized approval projection; never use identifiable nominations or paid full manuscripts in generic public workflow",
+        "Actual authenticated file or paid entitlement delivery, EPUB and external platform credentials as applicable",
+        "Mobile narrow viewport and full production integration tests; no final closure"
+      ]
     },
     {
       "id": "P22",
       "section": "Sosyal Medya platforma yayın / takvim",
-      "state": "queued",
-      "closed": false
+      "state": "acceptance_pending",
+      "closed": false,
+      "verified": [
+        "Manual UTC scheduling, duplicate prevention and cancellation",
+        "Actual external send deliberately disabled",
+        "10/10 local model/client/dictionary tests passed across package",
+        "Cloud Chrome sample UI flow passed; all nine language headings and direction checked",
+        "Owner-private Site v22 deployed 546ee10a9c78d2ef5e1a81cba338ca4e6ba19cb8 (memory sample; no server binding)"
+      ],
+      "remaining": [
+        "Explicit staging migration approval; PostgreSQL migration and rollback-only acceptance unrun",
+        "Integrate specialized server client into UI, real scoped two-account Auth and actual file confirmation",
+        "Reconcile existing generic shared publication route with specialized approval projection; never use identifiable nominations or paid full manuscripts in generic public workflow",
+        "Actual authenticated file or paid entitlement delivery, EPUB and external platform credentials as applicable",
+        "Mobile narrow viewport and full production integration tests; no final closure"
+      ]
     },
     {
       "id": "P23",
       "section": "Stories / topluluk hikâyeleri",
-      "state": "queued",
-      "closed": false
+      "state": "acceptance_pending",
+      "closed": false,
+      "verified": [
+        "Text/photo/audio/video validation and private consent evidence; sample reader",
+        "10/10 local model/client/dictionary tests passed across package",
+        "Cloud Chrome sample UI flow passed; all nine language headings and direction checked",
+        "Owner-private Site v22 deployed 546ee10a9c78d2ef5e1a81cba338ca4e6ba19cb8 (memory sample; no server binding)"
+      ],
+      "remaining": [
+        "Explicit staging migration approval; PostgreSQL migration and rollback-only acceptance unrun",
+        "Integrate specialized server client into UI, real scoped two-account Auth and actual file confirmation",
+        "Reconcile existing generic shared publication route with specialized approval projection; never use identifiable nominations or paid full manuscripts in generic public workflow",
+        "Actual authenticated file or paid entitlement delivery, EPUB and external platform credentials as applicable",
+        "Mobile narrow viewport and full production integration tests; no final closure"
+      ]
     },
     {
       "id": "P24",
       "section": "Echoes / kitap, şiir, edebiyat",
-      "state": "queued",
-      "closed": false
+      "state": "acceptance_pending",
+      "closed": false,
+      "verified": [
+        "Free/paid reader redaction, author/format metadata and PDF prerequisite; EPUB deliberately not enabled",
+        "10/10 local model/client/dictionary tests passed across package",
+        "Cloud Chrome sample UI flow passed; all nine language headings and direction checked",
+        "Owner-private Site v22 deployed 546ee10a9c78d2ef5e1a81cba338ca4e6ba19cb8 (memory sample; no server binding)"
+      ],
+      "remaining": [
+        "Explicit staging migration approval; PostgreSQL migration and rollback-only acceptance unrun",
+        "Integrate specialized server client into UI, real scoped two-account Auth and actual file confirmation",
+        "Reconcile existing generic shared publication route with specialized approval projection; never use identifiable nominations or paid full manuscripts in generic public workflow",
+        "Actual authenticated file or paid entitlement delivery, EPUB and external platform credentials as applicable",
+        "Mobile narrow viewport and full production integration tests; no final closure"
+      ]
     },
     {
       "id": "P25",
       "section": "Ayın / Yılın Echo'su",
-      "state": "queued",
-      "closed": false
+      "state": "acceptance_pending",
+      "closed": false,
+      "verified": [
+        "Candidate hidden in dedicated sample reader until human period selection; one selection per period; withdrawal",
+        "10/10 local model/client/dictionary tests passed across package",
+        "Cloud Chrome sample UI flow passed; all nine language headings and direction checked",
+        "Owner-private Site v22 deployed 546ee10a9c78d2ef5e1a81cba338ca4e6ba19cb8 (memory sample; no server binding)"
+      ],
+      "remaining": [
+        "Explicit staging migration approval; PostgreSQL migration and rollback-only acceptance unrun",
+        "Integrate specialized server client into UI, real scoped two-account Auth and actual file confirmation",
+        "Reconcile existing generic shared publication route with specialized approval projection; never use identifiable nominations or paid full manuscripts in generic public workflow",
+        "Actual authenticated file or paid entitlement delivery, EPUB and external platform credentials as applicable",
+        "Mobile narrow viewport and full production integration tests; no final closure"
+      ]
     },
     {
       "id": "P26",
