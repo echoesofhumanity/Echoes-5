@@ -1,6 +1,6 @@
 {
   "inventory": "portal-no-code-content-inventory-2026-12-15.json",
-  "scope": "integration/commerce-v4124 source and explicitly authorized isolated staging P01 home-card, P02 About, P03 institutional, P04 Projects, P05 volunteers/clusters and P06 citizenship objects only; owner-private synthetic acceptance Site; no Main/Admin V3/Oracle/existing security changes; P36–P38 authorized isolated shared staging schema and owner-private acceptance; no live binding; P07–P09 explicitly authorized isolated protected staging installed and rollback accepted; private Site enabled only for synthetic testing, integration source disabled; P10–P15 Academy explicitly authorized isolated staging migration installed, rollback and anonymous HTTP accepted; owner-private v19 Site staging-only enabled; integration source disabled; no Main/Admin V3/Oracle or prior security changes; P16–P20 explicitly authorized FREE isolated broadcast staging migration installed; rollback-only SQL and 15/15 anonymous HTTP accepted; owner-private Site v21 staging-only enabled; integration code disabled; Main TV implementation intentionally left untouched pending protected reconciliation; no real file or live delivery.; P21–P25 source and owner-only memory-sample staging v22 only; no SQL migration installed yet, no true credentials or file/delivery, no change to shared publication policies.; P21–P25 explicitly authorized isolated migration 20261221025425 installed with rollback acceptance and anonymous HTTP 36/36; owner-private v23 staging-only server UI, integration disabled. Existing shared generic publication, real Auth/file/paid delivery and external APIs remain blocked.",
+  "scope": "integration/commerce-v4124 source and explicitly authorized isolated staging P01 home-card, P02 About, P03 institutional, P04 Projects, P05 volunteers/clusters and P06 citizenship objects only; owner-private synthetic acceptance Site; no Main/Admin V3/Oracle/existing security changes; P36–P38 authorized isolated shared staging schema and owner-private acceptance; no live binding; P07–P09 explicitly authorized isolated protected staging installed and rollback accepted; private Site enabled only for synthetic testing, integration source disabled; P10–P15 Academy explicitly authorized isolated staging migration installed, rollback and anonymous HTTP accepted; owner-private v19 Site staging-only enabled; integration source disabled; no Main/Admin V3/Oracle or prior security changes; P16–P20 explicitly authorized FREE isolated broadcast staging migration installed; rollback-only SQL and 15/15 anonymous HTTP accepted; owner-private Site v21 staging-only enabled; integration code disabled; Main TV implementation intentionally left untouched pending protected reconciliation; no real file or live delivery.; P21–P25 source and owner-only memory-sample staging v22 only; no SQL migration installed yet, no true credentials or file/delivery, no change to shared publication policies.; P21–P25 explicitly authorized isolated migration 20261221025425 installed with rollback acceptance and anonymous HTTP 36/36; owner-private v23 staging-only server UI, integration disabled. Existing shared generic publication, real Auth/file/paid delivery and external APIs remain blocked.; P26–P30 current source/existing isolated commerce revalidation: 36/36 cases plus 13/13 policy self-check; read-only staging reconciliation, no commerce DB mutations; digital producer browser-local placement denied pending verified file/entitlement; existing fixtures unchanged.",
   "closure_rule": "No section closes until authorized upload/save/review/publish/reader/withdrawal and denial/retry tests pass",
   "sections": [
     {
@@ -593,32 +593,78 @@
     {
       "id": "P26",
       "section": "Echoes Market ürünler / dijital eserler",
-      "state": "queued",
-      "closed": false
+      "state": "acceptance_pending",
+      "closed": false,
+      "verified": [
+        "Prior six-image gallery/role synthetic flow and mixed cart acceptance, 2026-12-06; prior real isolated customer/creator TXT acceptance 2026-12-14/15",
+        "New producer digital placement fail-closed, including stale browser registry and approved-rights-only records",
+        "Current exact integration source regression 36/36 and distinct producer self-test 13/13; no fresh signed-in browser claim",
+        "Read-only isolated commerce reconciliation; no writes"
+      ],
+      "remaining": [
+        "Protected no-code persistent seller catalogue, seller/profile and independent product reviewer roles, private digital master verification and real entitlement integration (implementation, not just a test)",
+        "Six real images/actual file types, authenticated current-version end-to-end, production seller onboarding and external delivery"
+      ]
     },
     {
       "id": "P27",
       "section": "Echoes Collection fiziksel ürün / tasarım",
-      "state": "queued",
-      "closed": false
+      "state": "acceptance_pending",
+      "closed": false,
+      "verified": [
+        "Prior synthetic physical variants, curated Collection and real scoped synthetic physical fulfilment/return",
+        "Fresh physical producer gate, gallery preservation, stock lifecycle and mixed regression pass",
+        "Current exact integration source regression 36/36 and distinct producer self-test 13/13; no fresh signed-in browser claim",
+        "Read-only isolated commerce reconciliation; no writes"
+      ],
+      "remaining": [
+        "Persistent no-code producer catalogue/curator, actual product images and true device acceptance; warehouse/carrier external adapters separate"
+      ]
     },
     {
       "id": "P28",
       "section": "Üretici vitrini / profil / hikâye",
-      "state": "queued",
-      "closed": false
+      "state": "acceptance_pending",
+      "closed": false,
+      "verified": [
+        "Previous independent consented story policy and local gallery history, tiny genuine private producer TXT upload/retry",
+        "Fresh producer role and revision policy checks",
+        "Current exact integration source regression 36/36 and distinct producer self-test 13/13; no fresh signed-in browser claim",
+        "Read-only isolated commerce reconciliation; no writes"
+      ],
+      "remaining": [
+        "Persistent no-code producer profile/logo/story/video ownership connection to storefront and independent reviewer; real non-TXT file/auth acceptance"
+      ]
     },
     {
       "id": "P29",
       "section": "EC bakiye / sipariş / iade belgeleri",
-      "state": "queued",
-      "closed": false
+      "state": "acceptance_pending",
+      "closed": false,
+      "verified": [
+        "Previous actual two-account synthetic mixed order/refund plus last-stock test",
+        "Current owner read-only wallet-ledger, order totals, allocation, duplicate debit/refund, reviewer and stock checks zero anomalies",
+        "Current exact integration source regression 36/36 and distinct producer self-test 13/13; no fresh signed-in browser claim",
+        "Read-only isolated commerce reconciliation; no writes"
+      ],
+      "remaining": [
+        "Latest authenticated single-session customer/editor and actual request retry/device acceptance; optional proof upload only via order ownership and private support adapter; no manual EC edits; real payment/cargo external"
+      ]
     },
     {
       "id": "P30",
       "section": "Dijital Kütüphanem",
-      "state": "queued",
-      "closed": false
+      "state": "acceptance_pending",
+      "closed": false,
+      "verified": [
+        "Prior authorized private TXT download and stale Edge HTTP 403 after refund, fresh mixed refund/entitlement regression",
+        "Current read-only active entitlement count zero and invalid rights zero",
+        "Current exact integration source regression 36/36 and distinct producer self-test 13/13; no fresh signed-in browser claim",
+        "Read-only isolated commerce reconciliation; no writes"
+      ],
+      "remaining": [
+        "Latest populated signed-in library / nine languages; former direct Storage cached URL expiry verification; approved arbitrary producer/Academy/Media version-bound delivery; real files and devices"
+      ]
     },
     {
       "id": "P31",
