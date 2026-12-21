@@ -2,3 +2,5 @@
 
 [hidden]{display:none!important}
 nav{display:flex;flex-wrap:wrap;gap:.4rem;margin:1rem 0}nav button[aria-current=true]{background:#62eadb;color:#06202d}nav button:not([aria-current=true]){background:transparent;border-color:#31576a;color:#e9f7f7}.record>details{border-block-start:1px solid var(--line);padding-top:.5rem}.record pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;margin:.5rem 0}.summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:.7rem}.summary p{padding:.6rem;background:#0d2437;border-radius:.5rem}label span{font-weight:550}.formgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:.5rem}.formgrid textarea{min-height:100px}button[disabled]{opacity:.47;cursor:not-allowed}.preview-note{color:var(--warn)}.record code{unicode-bidi:isolate;overflow-wrap:anywhere}
+
+[hidden]{display:none!important}

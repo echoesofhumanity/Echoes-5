@@ -1,6 +1,6 @@
 {
   "inventory": "portal-no-code-content-inventory-2026-12-15.json",
-  "scope": "integration/commerce-v4124 source and explicitly authorized isolated staging P01 home-card, P02 About, P03 institutional, P04 Projects, P05 volunteers/clusters and P06 citizenship objects only; owner-private synthetic acceptance Site; no Main/Admin V3/Oracle/existing security changes; P36–P38 authorized isolated shared staging schema and owner-private acceptance; no live binding; P07–P09 explicitly authorized isolated protected staging installed and rollback accepted; private Site enabled only for synthetic testing, integration source disabled; P10–P15 Academy explicitly authorized isolated staging migration installed, rollback and anonymous HTTP accepted; owner-private v19 Site staging-only enabled; integration source disabled; no Main/Admin V3/Oracle or prior security changes; P16–P20 explicitly authorized FREE isolated broadcast staging migration installed; rollback-only SQL and 15/15 anonymous HTTP accepted; owner-private Site v21 staging-only enabled; integration code disabled; Main TV implementation intentionally left untouched pending protected reconciliation; no real file or live delivery.; P21–P25 source and owner-only memory-sample staging v22 only; no SQL migration installed yet, no true credentials or file/delivery, no change to shared publication policies.",
+  "scope": "integration/commerce-v4124 source and explicitly authorized isolated staging P01 home-card, P02 About, P03 institutional, P04 Projects, P05 volunteers/clusters and P06 citizenship objects only; owner-private synthetic acceptance Site; no Main/Admin V3/Oracle/existing security changes; P36–P38 authorized isolated shared staging schema and owner-private acceptance; no live binding; P07–P09 explicitly authorized isolated protected staging installed and rollback accepted; private Site enabled only for synthetic testing, integration source disabled; P10–P15 Academy explicitly authorized isolated staging migration installed, rollback and anonymous HTTP accepted; owner-private v19 Site staging-only enabled; integration source disabled; no Main/Admin V3/Oracle or prior security changes; P16–P20 explicitly authorized FREE isolated broadcast staging migration installed; rollback-only SQL and 15/15 anonymous HTTP accepted; owner-private Site v21 staging-only enabled; integration code disabled; Main TV implementation intentionally left untouched pending protected reconciliation; no real file or live delivery.; P21–P25 source and owner-only memory-sample staging v22 only; no SQL migration installed yet, no true credentials or file/delivery, no change to shared publication policies.; P21–P25 explicitly authorized isolated migration 20261221025425 installed with rollback acceptance and anonymous HTTP 36/36; owner-private v23 staging-only server UI, integration disabled. Existing shared generic publication, real Auth/file/paid delivery and external APIs remain blocked.",
   "closure_rule": "No section closes until authorized upload/save/review/publish/reader/withdrawal and denial/retry tests pass",
   "sections": [
     {
@@ -483,11 +483,15 @@
         "Metadata handoff without asset paths or evidence",
         "10/10 local model/client/dictionary tests passed across package",
         "Cloud Chrome sample UI flow passed; all nine language headings and direction checked",
-        "Owner-private Site v22 deployed 546ee10a9c78d2ef5e1a81cba338ca4e6ba19cb8 (memory sample; no server binding)"
+        "Owner-private Site v22 deployed 546ee10a9c78d2ef5e1a81cba338ca4e6ba19cb8 (memory sample; no server binding)",
+        "20261221025425 isolated_editorial_social_literature_honours installed in ymxpbkviadypsvahrqwt (FREE isolated staging)",
+        "P21_P25_EDITORIAL_ROLLBACK_ACCEPTANCE_OK; all five tables protected and empty after rollback",
+        "Old policies/relations/functions exact hashes unchanged; four Auth accounts, seven private buckets, four objects unchanged; existing 24 INFO and seven WARN unchanged",
+        "Actual Cloud Chrome anonymous HTTP 36/36, nine languages and unauthenticated editor gate passed",
+        "Owner-private v23 server UI deployed 363399059fc82aa9430aa3b07b922825ad126987; source configuration remains disabled"
       ],
       "remaining": [
-        "Explicit staging migration approval; PostgreSQL migration and rollback-only acceptance unrun",
-        "Integrate specialized server client into UI, real scoped two-account Auth and actual file confirmation",
+        "Real scoped two-account Auth and genuine file upload/confirmation; authenticated server UI source connected but not signed-in tested",
         "Reconcile existing generic shared publication route with specialized approval projection; never use identifiable nominations or paid full manuscripts in generic public workflow",
         "Actual authenticated file or paid entitlement delivery, EPUB and external platform credentials as applicable",
         "Mobile narrow viewport and full production integration tests; no final closure"
@@ -503,11 +507,15 @@
         "Actual external send deliberately disabled",
         "10/10 local model/client/dictionary tests passed across package",
         "Cloud Chrome sample UI flow passed; all nine language headings and direction checked",
-        "Owner-private Site v22 deployed 546ee10a9c78d2ef5e1a81cba338ca4e6ba19cb8 (memory sample; no server binding)"
+        "Owner-private Site v22 deployed 546ee10a9c78d2ef5e1a81cba338ca4e6ba19cb8 (memory sample; no server binding)",
+        "20261221025425 isolated_editorial_social_literature_honours installed in ymxpbkviadypsvahrqwt (FREE isolated staging)",
+        "P21_P25_EDITORIAL_ROLLBACK_ACCEPTANCE_OK; all five tables protected and empty after rollback",
+        "Old policies/relations/functions exact hashes unchanged; four Auth accounts, seven private buckets, four objects unchanged; existing 24 INFO and seven WARN unchanged",
+        "Actual Cloud Chrome anonymous HTTP 36/36, nine languages and unauthenticated editor gate passed",
+        "Owner-private v23 server UI deployed 363399059fc82aa9430aa3b07b922825ad126987; source configuration remains disabled"
       ],
       "remaining": [
-        "Explicit staging migration approval; PostgreSQL migration and rollback-only acceptance unrun",
-        "Integrate specialized server client into UI, real scoped two-account Auth and actual file confirmation",
+        "Real scoped two-account Auth and genuine file upload/confirmation; authenticated server UI source connected but not signed-in tested",
         "Reconcile existing generic shared publication route with specialized approval projection; never use identifiable nominations or paid full manuscripts in generic public workflow",
         "Actual authenticated file or paid entitlement delivery, EPUB and external platform credentials as applicable",
         "Mobile narrow viewport and full production integration tests; no final closure"
@@ -522,11 +530,15 @@
         "Text/photo/audio/video validation and private consent evidence; sample reader",
         "10/10 local model/client/dictionary tests passed across package",
         "Cloud Chrome sample UI flow passed; all nine language headings and direction checked",
-        "Owner-private Site v22 deployed 546ee10a9c78d2ef5e1a81cba338ca4e6ba19cb8 (memory sample; no server binding)"
+        "Owner-private Site v22 deployed 546ee10a9c78d2ef5e1a81cba338ca4e6ba19cb8 (memory sample; no server binding)",
+        "20261221025425 isolated_editorial_social_literature_honours installed in ymxpbkviadypsvahrqwt (FREE isolated staging)",
+        "P21_P25_EDITORIAL_ROLLBACK_ACCEPTANCE_OK; all five tables protected and empty after rollback",
+        "Old policies/relations/functions exact hashes unchanged; four Auth accounts, seven private buckets, four objects unchanged; existing 24 INFO and seven WARN unchanged",
+        "Actual Cloud Chrome anonymous HTTP 36/36, nine languages and unauthenticated editor gate passed",
+        "Owner-private v23 server UI deployed 363399059fc82aa9430aa3b07b922825ad126987; source configuration remains disabled"
       ],
       "remaining": [
-        "Explicit staging migration approval; PostgreSQL migration and rollback-only acceptance unrun",
-        "Integrate specialized server client into UI, real scoped two-account Auth and actual file confirmation",
+        "Real scoped two-account Auth and genuine file upload/confirmation; authenticated server UI source connected but not signed-in tested",
         "Reconcile existing generic shared publication route with specialized approval projection; never use identifiable nominations or paid full manuscripts in generic public workflow",
         "Actual authenticated file or paid entitlement delivery, EPUB and external platform credentials as applicable",
         "Mobile narrow viewport and full production integration tests; no final closure"
@@ -541,11 +553,15 @@
         "Free/paid reader redaction, author/format metadata and PDF prerequisite; EPUB deliberately not enabled",
         "10/10 local model/client/dictionary tests passed across package",
         "Cloud Chrome sample UI flow passed; all nine language headings and direction checked",
-        "Owner-private Site v22 deployed 546ee10a9c78d2ef5e1a81cba338ca4e6ba19cb8 (memory sample; no server binding)"
+        "Owner-private Site v22 deployed 546ee10a9c78d2ef5e1a81cba338ca4e6ba19cb8 (memory sample; no server binding)",
+        "20261221025425 isolated_editorial_social_literature_honours installed in ymxpbkviadypsvahrqwt (FREE isolated staging)",
+        "P21_P25_EDITORIAL_ROLLBACK_ACCEPTANCE_OK; all five tables protected and empty after rollback",
+        "Old policies/relations/functions exact hashes unchanged; four Auth accounts, seven private buckets, four objects unchanged; existing 24 INFO and seven WARN unchanged",
+        "Actual Cloud Chrome anonymous HTTP 36/36, nine languages and unauthenticated editor gate passed",
+        "Owner-private v23 server UI deployed 363399059fc82aa9430aa3b07b922825ad126987; source configuration remains disabled"
       ],
       "remaining": [
-        "Explicit staging migration approval; PostgreSQL migration and rollback-only acceptance unrun",
-        "Integrate specialized server client into UI, real scoped two-account Auth and actual file confirmation",
+        "Real scoped two-account Auth and genuine file upload/confirmation; authenticated server UI source connected but not signed-in tested",
         "Reconcile existing generic shared publication route with specialized approval projection; never use identifiable nominations or paid full manuscripts in generic public workflow",
         "Actual authenticated file or paid entitlement delivery, EPUB and external platform credentials as applicable",
         "Mobile narrow viewport and full production integration tests; no final closure"
@@ -560,11 +576,15 @@
         "Candidate hidden in dedicated sample reader until human period selection; one selection per period; withdrawal",
         "10/10 local model/client/dictionary tests passed across package",
         "Cloud Chrome sample UI flow passed; all nine language headings and direction checked",
-        "Owner-private Site v22 deployed 546ee10a9c78d2ef5e1a81cba338ca4e6ba19cb8 (memory sample; no server binding)"
+        "Owner-private Site v22 deployed 546ee10a9c78d2ef5e1a81cba338ca4e6ba19cb8 (memory sample; no server binding)",
+        "20261221025425 isolated_editorial_social_literature_honours installed in ymxpbkviadypsvahrqwt (FREE isolated staging)",
+        "P21_P25_EDITORIAL_ROLLBACK_ACCEPTANCE_OK; all five tables protected and empty after rollback",
+        "Old policies/relations/functions exact hashes unchanged; four Auth accounts, seven private buckets, four objects unchanged; existing 24 INFO and seven WARN unchanged",
+        "Actual Cloud Chrome anonymous HTTP 36/36, nine languages and unauthenticated editor gate passed",
+        "Owner-private v23 server UI deployed 363399059fc82aa9430aa3b07b922825ad126987; source configuration remains disabled"
       ],
       "remaining": [
-        "Explicit staging migration approval; PostgreSQL migration and rollback-only acceptance unrun",
-        "Integrate specialized server client into UI, real scoped two-account Auth and actual file confirmation",
+        "Real scoped two-account Auth and genuine file upload/confirmation; authenticated server UI source connected but not signed-in tested",
         "Reconcile existing generic shared publication route with specialized approval projection; never use identifiable nominations or paid full manuscripts in generic public workflow",
         "Actual authenticated file or paid entitlement delivery, EPUB and external platform credentials as applicable",
         "Mobile narrow viewport and full production integration tests; no final closure"
