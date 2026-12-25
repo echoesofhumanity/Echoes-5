@@ -41,7 +41,27 @@ async function businessRequest(path,options={}){
  else throw Object.assign(Error('business_path_denied'),{definite:true,confirmedRejected:true});
  try{const result=await call(path,params);if(g!==generation||now()>=expiry)throw Error('session_changed');return result}catch(e){if(g===generation&&e.status===401)clear();throw e}
 }
+/* Parent-only corporate editor transport: fixed read projections and scope RPCs. */
+async function editorialRequest(section,path,options={}){
+ const g=active(),method=options.method||'GET',body=options.body,allowed=['home','about','institutional'];
+ if(!allowed.includes(section))throw Error('editorial_scope_denied');
+ const deny=()=>Object.assign(Error('editorial_path_denied'),{definite:true,confirmedRejected:true});
+ const rest='/rest/v1/',rpc=rest+'rpc/',id='[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}';
+ const exact={home:rest+'eoh_stage_home_cards?select=id,title,summary,language,target,position,status,version,owner_id,cover_png&order=position.asc,id.asc&limit=50',about:rest+'eoh_stage_about_snapshots?select=id,owner_id,fields,language,status,version&order=updated_at.desc&limit=50'};
+ const instRead=new RegExp('^/rest/v1/eoh_stage_institutional_snapshots\\?select=id,owner_id,page,language,fields,status,version&page=eq\\.(vision|mission|manifesto)&language=eq\\.(en|tr|ru|de|es|fr|pt|zh|ar)&order=updated_at.desc,id.asc&limit=50&offset=[0-9]{1,5}$');
+ const instHistory=new RegExp('^/rest/v1/eoh_stage_institutional_events\\?select=action,resulting_version,created_at,current_record&snapshot_id=eq\\.'+id+'&order=resulting_version.desc&limit=10&offset=[0-9]{1,5}$','i');
+ const writes={home:['eoh_stage_home_card_change','eoh_stage_home_card_cover'],about:['eoh_stage_about_change'],institutional:['eoh_stage_institutional_change']};
+ let params={method,bearer:token};
+ if(method==='GET'&&body===undefined&&(path===exact[section]||section==='institutional'&&(instRead.test(path)||instHistory.test(path)))){}
+ else if(method==='POST'&&typeof body==='string'&&body.length<=1700000){
+  const data=JSON.parse(body);if(!data||typeof data!=='object'||Array.isArray(data))throw deny();
+  if(path===rpc+'eoh_stage_section_editor_membership'){if(Object.keys(data).length!==1||data.p_section!==section)throw deny();}
+  else if(!allowWrites||!writes[section].some(n=>path===rpc+n))throw deny();
+  params.data=data;
+ }else throw deny();
+ try{const result=await call(path,params);if(g!==generation||now()>=expiry)throw Error('session_changed');return result}catch(e){if(g===generation&&e.status===401)clear();throw e}
+}
 async function logout(){const old=token;clear();if(old)await call('/auth/v1/logout?scope=local',{bearer:old})}
-return Object.freeze({login,rpc,mutate,cmsPublicRead,cmsStore,businessRequest,logout,clear,identity:()=>{try{active();return actor}catch{return null}},onClear(fn){listeners.add(fn);return()=>listeners.delete(fn)}})}
+return Object.freeze({login,rpc,mutate,cmsPublicRead,cmsStore,businessRequest,editorialRequest,logout,clear,identity:()=>{try{active();return actor}catch{return null}},onClear(fn){listeners.add(fn);return()=>listeners.delete(fn)}})}
 const api=Object.freeze({create});if(typeof module==='object')module.exports=api;else root.EchoesSharedSession=api;
 })(globalThis);

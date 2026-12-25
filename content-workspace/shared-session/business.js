@@ -4,14 +4,24 @@ const uuid=x=>typeof x==='string'&&/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f
 const deny=()=>Object.assign(Error('business_access_denied'),{definite:true,confirmedRejected:true});
 function create(broker,commerceFactory,creatorFactory){
  const session={identity:broker.identity,request:broker.businessRequest},commerce=commerceFactory.create({sharedSession:session}),creator=creatorFactory.create({sharedSession:session});
+ const corpMethods={home:['membership','homeCards','changeHomeCard','setHomeCardCover'],about:['membership','aboutSnapshots','changeAbout'],institutional:['institutionalMembership','institutionalSnapshots','institutionalHistory','changeInstitutional']};
+ const corpClients=Object.fromEntries(Object.keys(corpMethods).map(section=>[section,creatorFactory.create({sharedSession:{identity:broker.identity,request:(path,options)=>broker.editorialRequest(section,path,options)},homeCardsEnabled:section==='home',aboutEnabled:section==='about',institutionalEnabled:section==='institutional'})]));
+ async function corporateMember(section){const check=guard(),m=await corpClients[section].membership(section);check();if(!m||typeof m.active!=='boolean'||typeof m.can_submit!=='boolean'||(!m.active&&!m.can_submit))throw deny();return m}
  function guard(){const actor=broker.identity();if(!actor)throw deny();return ()=>{if(broker.identity()!==actor)throw deny();return actor}}
  async function member(){const check=guard(),m=await creator.membership();check();if(!m||typeof m.active!=='boolean'||typeof m.can_submit!=='boolean'||(!m.active&&!m.can_submit))throw deny();return m}
  function creatorRole(m){return m.can_submit?'creator':'editor'}
  async function rows(m){const actor=guard(),r=await creator.list();if(!Array.isArray(r)||r.length>50||r.some(x=>!uuid(x.id)||!uuid(x.creator_id)||x.synthetic_only!==true||!Number.isInteger(x.version)||x.version<1||typeof x.title!=='string'||typeof x.body!=='string'||!['submitted','in_review','revision_requested','approved','rejected','published','archived'].includes(x.status)))throw deny();const me=actor();return creatorRole(m)==='creator'?r.filter(x=>x.creator_id===me):r.filter(x=>x.creator_id!==me)}
- async function open(section){const check=guard();if(section==='commerce'){const state=await commerce.snapshot();await commerce.library();return {actor:check(),role:state.can_review?'Bağımsız inceleyici':'Alıcı',state}}
+ async function open(section){const check=guard();if(Object.hasOwn(corpMethods,section)){const m=await corporateMember(section);return {actor:check(),role:m.can_submit?'İçerik yazarı':'Bağımsız onaycı',membership:m}}if(section==='commerce'){const state=await commerce.snapshot();await commerce.library();return {actor:check(),role:state.can_review?'Bağımsız inceleyici':'Alıcı',state}}
  if(section==='creator'){const m=await member();return {actor:check(),role:creatorRole(m)==='creator'?'Üretici':'Editör',membership:m}}throw deny()}
  async function invoke(section,method,args){
  const check=guard();
+ if(Object.hasOwn(corpMethods,section)){
+  if(!corpMethods[section].includes(method))throw deny();
+  const m=await corporateMember(section);check();
+  if(method==='membership'){if(args.length!==1||args[0]!==section)throw deny();return m}
+  if(method==='institutionalMembership'){if(args.length!==0)throw deny();return m}
+  const result=await corpClients[section][method](...args);check();return result
+ }
  if(section==='commerce'){
   let result;
   if(method==='snapshot'&&args.length===0)result=await commerce.snapshot();

@@ -64,20 +64,35 @@ async function publicRead(channel,language){
  cms.safeRead([],channel,language);const result=await broker.cmsPublicRead({p_channel:channel,p_language:language});check();return cms.safeRead(result,channel,language)
 }
 async function upload(file,title,channel,purpose,rights,reserveId,confirmId){
- if(!allowWrites||!cms||!(file instanceof Blob)||rights!==true||!['content','avatar'].includes(purpose)||typeof title!=='string'||!title.trim()||title.length>120)throw Error('invalid_upload');
+ if(!allowWrites||!cms||!(file instanceof Blob)||rights!==true||!['content','avatar'].includes(purpose)||typeof title!=='string'||!title.trim()||title.length>120)throw Object.assign(Error('invalid_upload'),{definite:true});
  const check=guard(),s=await read('shared');
- if(purpose==='content'&&(s.role!=='editor'||!s.scopes.includes(channel))||purpose==='avatar'&&channel!==null)throw Error('role_denied');
- const data={channel,purpose,title,...await cms.fileInfo(file,purpose),rights};check();
+ if(purpose==='content'&&(s.role!=='editor'||!s.scopes.includes(channel))||purpose==='avatar'&&channel!==null)throw Object.assign(Error('role_denied'),{definite:true});
+ let data;try{data={channel,purpose,title,...await cms.fileInfo(file,purpose),rights}}catch(e){e.definite=true;throw e}check();
  const payload=cms.changeRequest('media.reserve',null,null,reserveId,data);
  const result=await broker.mutate('eoh_stage_shared_change',payload),r=cms.changeReceipt(result,check(),'media.reserve',null,data);
  const next=await read('shared'),m=next.media.find(x=>x.id===r.id);
  if(!m||m.path!==r.path||m.channel!==channel||m.purpose!==purpose||m.bytes!==data.bytes||m.mime!==data.mime||m.sha256!==data.sha256)throw Error('invalid_response');
  if(m.state==='confirmed')return {id:m.id,version:m.version,state:m.state};
  if(m.state!=='reserved')throw Error('invalid_response');
- check();await broker.cmsStore(m.path,file);check();
- return write('shared','media.confirm',m.id,m.version,confirmId,{sha256:m.sha256})
+ return transferReserved(file,m,confirmId,check)
 }
-return Object.freeze({read,write,publicRead,upload,dispose:unsubscribe});
+async function transferReserved(file,m,confirmId,check){
+ check();let transferError=null;
+ try{await broker.cmsStore(m.path,file)}catch(e){if(e.status===401||e.status===403)throw e;transferError=e}
+ check();
+ try{return await write('shared','media.confirm',m.id,m.version,confirmId,{sha256:m.sha256})}
+ catch(e){check();if(transferError&&![401,403].includes(e.status))throw Object.assign(Error('upload_pending_retry_same_file'),{definite:false});throw e}
+}
+async function resumeUpload(file,id,confirmId){
+ if(!allowWrites||!cms||!(file instanceof Blob))throw Object.assign(Error('invalid_upload'),{definite:true});
+ const check=guard(),s=await read('shared'),m=s.media.find(x=>x.id===id);
+ if(!m||!['reserved','confirmed'].includes(m.state)||m.purpose==='content'&&(s.role!=='editor'||!s.scopes.includes(m.channel)))throw Object.assign(Error('role_denied'),{definite:true});
+ let info;try{info=await cms.fileInfo(file,m.purpose)}catch(e){e.definite=true;throw e}
+ if(info.mime!==m.mime||info.bytes!==m.bytes||info.sha256!==m.sha256)throw Object.assign(Error('same_file_required'),{definite:true});
+ check();if(m.state==='confirmed')return {id:m.id,version:m.version,state:m.state};
+ return transferReserved(file,m,confirmId,check)
+}
+return Object.freeze({read,write,publicRead,upload,resumeUpload,dispose:unsubscribe});
 }
 const api=Object.freeze({create});if(typeof module==='object')module.exports=api;else root.EchoesSharedSections=api;
 })(globalThis);

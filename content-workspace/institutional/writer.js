@@ -9,8 +9,8 @@ function labelInput(key,input){const label=make('label');label.append(make('span
 function relabel(){for(const [n,o] of bound){if(!n.isConnected){bound.delete(n);continue;}n.textContent=t(o.key)+(typeof o.suffix==='function'?o.suffix():o.suffix);}}
 delete mainNotice.dataset.ui;bind(mainNotice,'draftWarning');ui.addEventListener('change',relabel);
 host.replaceChildren(make('h2','heading'));
-if(config?.institutionalEnabled!==true){host.append(make('p','disabled'));return;}
-let client;try{client=EchoesStagingCreator.create({publishableKey:config.publishableKey,institutionalEnabled:true});}catch(_){host.append(make('p','disabled'));return;}
+const embedded=window.parent!==window;if(embedded?!window.EchoesEmbeddedSession:config?.institutionalEnabled!==true){host.append(make('p','disabled'));return;}
+let client;try{client=embedded?window.EchoesEmbeddedSession:EchoesStagingCreator.create({publishableKey:config.publishableKey,institutionalEnabled:true});}catch(_){host.append(make('p','disabled'));return;}
 host.append(make('p','notice'));
 const login=make('form'),email=make('input'),password=make('input'),enter=make('button','login'),logout=make('button','logout'),refresh=make('button','refresh'),save=make('button','save'),newDraft=make('button','newDraft'),retry=make('button','retry'),state=make('p'),status=make('p'),list=make('div'),prev=make('button','previous'),next=make('button','next');
 email.type='email';email.autocomplete='username';email.required=true;password.type='password';password.autocomplete='current-password';password.required=true;login.method='post';enter.type='submit';login.append(labelInput('email',email),labelInput('password',password),enter);
@@ -22,7 +22,7 @@ const states={draft:'draft',review:'inReview',approved:'approved',published:'pub
 const scope=()=>draft.scope(),scopeKey=()=>{const s=scope();return s.page+':'+s.language;},actor=()=>client.identity()?.id;
 const say=(key,suffix='')=>bind(status,key,suffix);
 function sync(){const b=bindings.get(scopeKey()),current=rows.find(r=>r.id===b?.id),stale=!!b&&!!current&&(current.version!==b.version||current.status!==b.status);
- const auth=!!member&&!!actor(),locked=busy||!!pending;login.hidden=auth;enter.disabled=busy;save.disabled=!auth||!member?.can_submit||!draft.ready()||locked||loading||!!b&&(b.status!=='draft'||!draft.dirty()||stale);
+ const auth=!!member&&!!actor(),locked=busy||!!pending;login.hidden=embedded||auth;logout.hidden=embedded;enter.disabled=busy;save.disabled=!auth||!member?.can_submit||!draft.ready()||locked||loading||!!b&&(b.status!=='draft'||!draft.dirty()||stale);
  newDraft.disabled=!auth||!member?.can_submit||locked||loading||!draft.ready();logout.disabled=!auth||locked;refresh.disabled=!auth||busy||loading;retry.hidden=!pending;retry.disabled=busy||!auth||actor()!==pending?.actor;
  prev.disabled=!auth||loading||locked||offset===0;next.disabled=!auth||loading||locked||rows.length<50;
  for(const el of list.querySelectorAll('button'))el.disabled=locked||loading||!auth||el.dataset.boundary==='disabled';
@@ -48,10 +48,11 @@ async function run(op){if(busy||(pending&&pending!==op)||!member||op.actor!==act
  say('confirmed',()=> ' · '+t(states[receipt.status])+' · v'+receipt.version);await reload(false);
  }catch(e){if(e.confirmedRejected&&!(wasPending&&[401,403].includes(e.status)))pending=null;sessionLost();say(pending?'pending':'rejectedHint');}
  finally{busy=false;sync();}}
-login.onsubmit=async e=>{e.preventDefault();if(busy)return;busy=true;sync();try{const identity=await client.login(email.value,password.value);member=await client.institutionalMembership();if(!member||(!member.can_submit&&!member.active)||(pending&&identity.id!==pending.actor)){member=null;await client.logout();throw Error('Membership or pending actor mismatch');}email.value='';say('signedIn');await reload(true);}catch(_){member=null;try{if(actor())await client.logout();}catch{}say('signInFailed');}finally{password.value='';busy=false;sync();}};
+login.onsubmit=async e=>{e.preventDefault();if(busy||embedded)return;busy=true;sync();try{const identity=await client.login(email.value,password.value);member=await client.institutionalMembership();if(!member||(!member.can_submit&&!member.active)||(pending&&identity.id!==pending.actor)){member=null;await client.logout();throw Error('Membership or pending actor mismatch');}email.value='';say('signedIn');await reload(true);}catch(_){member=null;try{if(actor())await client.logout();}catch{}say('signInFailed');}finally{password.value='';busy=false;sync();}};
 save.onclick=()=>{if(save.disabled)return;try{const data=draft.get(),b=bindings.get(scopeKey());const op={action:b?'edit':'create',id:b?.id||crypto.randomUUID(),version:b?.version??null,requestId:crypto.randomUUID(),page:data.page,language:data.language,data:b?{fields:data.fields}:{...data,synthetic_confirmation:'SYNTHETIC ONLY'},actor:actor()};run(op);}catch(_){say('checkFields');}};
 newDraft.onclick=()=>{if(!newDraft.disabled){bindings.delete(scopeKey());say('newSelected');sync();}};
 refresh.onclick=()=>reload(false);prev.onclick=()=>{if(!prev.disabled){offset=Math.max(0,offset-50);reload(false);}};next.onclick=()=>{if(!next.disabled){offset+=50;reload(false);}};retry.onclick=()=>{if(pending)run(pending);};
 logout.onclick=async()=>{if(logout.disabled)return;busy=true;generation++;loading=false;member=null;bindings.clear();rows=[];list.replaceChildren();sync();try{await client.logout();say('signedOut');}catch(_){say('logoutUnknown');}finally{busy=false;sync();}};
 window.addEventListener('echoes:institutional-ready',()=>{sync();if(member&&!busy&&!pending)reload(true);});window.addEventListener('echoes:institutional-changed',sync);sync();
+if(embedded){document.querySelector('a[href="../index.html"]').hidden=true;busy=true;sync();(async()=>{try{member=await client.institutionalMembership();if(!member||(!member.active&&!member.can_submit))throw Error('role');say('signedIn');await reload(true)}catch{member=null;say('signInFailed')}finally{busy=false;sync()}})()}
 })();
