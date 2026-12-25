@@ -35,6 +35,17 @@ function safeSnapshot(s,me){
  list(s.events,300,r=>exact(r,['id','actor','cluster','operation','record_id','version','happened_at'])&&clusterRef(r)&&isUUID(r.actor)&&isUUID(r.record_id)&&Object.hasOwn(rules,r.operation)&&Number.isFinite(Date.parse(r.happened_at))&&(r.actor===me||manages(r.cluster)));
  return s;
 }
+function changeRequest(op,id,version,requestId,data={}){
+  assert(Object.hasOwn(rules,op)&&isUUID(requestId),'invalid_request');
+  const create=creates.includes(op);assert(op==='cluster.create'?id===null:isUUID(id),'invalid_request');assert(create?version===null:isVersion(version),'invalid_request');
+  assert(exact(data,rules[op][1]),'invalid_request');
+  for(const [key,value] of Object.entries(data)){if(['consent','orientation'].includes(key))assert(typeof value==='boolean','invalid_request');else if(key==='bytes')assert(Number.isSafeInteger(value)&&value>=8&&value<=524288,'invalid_request');else if(['lead','assignee'].includes(key))assert(isUUID(value),'invalid_request');else if(key==='language')assert(lang(value),'invalid_request');else if(key==='area')assert(area(value),'invalid_request');else if(key==='sha256')assert(sha.test(value),'invalid_request');else assert(str(value,({title:120,alias:60,skills:500,availability:180,note:500,description:800,body:1000})[key]||0),'invalid_request')}
+  return {p_op:op,p_id:id,p_expected:version,p_request:requestId,p_data:data};
+}
+function changeReceipt(r,op,id,version){
+ const create=creates.includes(op);
+  assert(exact(r,['id','version','state','op'])&&r.op===op&&isUUID(r.id)&&[rules[op][0]].flat().includes(r.state)&&r.version===(create?1:version+1)&&(create||r.id===id));return r;
+}
 function create({enabled=false,publishableKey,fetch:transport=root.fetch,crypto:crypt=root.crypto}={}){
  assert(enabled===true&&/^sb_publishable_[\w-]{10,}$/.test(publishableKey||''),'disabled');
  let token=null,expiry=0,identity=null,epoch=0;
@@ -57,12 +68,10 @@ function create({enabled=false,publishableKey,fetch:transport=root.fetch,crypto:
  async function logout(){const old=token;clear();if(old)await request('/auth/v1/logout?scope=local',{method:'POST',auth:false,headers:{Authorization:'Bearer '+old}});}
  function who(){return identity&&Date.now()<expiry?{...identity}:null;}
  async function change(op,id,version,requestId,data={}){
-  assert(identity&&Object.hasOwn(rules,op)&&isUUID(requestId),'invalid_request');
-  const create=creates.includes(op);assert(op==='cluster.create'?id===null:isUUID(id),'invalid_request');assert(create?version===null:isVersion(version),'invalid_request');
-  assert(exact(data,rules[op][1]),'invalid_request');
-  for(const [key,value] of Object.entries(data)){if(['consent','orientation'].includes(key))assert(typeof value==='boolean','invalid_request');else if(key==='bytes')assert(Number.isSafeInteger(value)&&value>=8&&value<=524288,'invalid_request');else if(['lead','assignee'].includes(key))assert(isUUID(value),'invalid_request');else if(key==='language')assert(lang(value),'invalid_request');else if(key==='area')assert(area(value),'invalid_request');else if(key==='sha256')assert(sha.test(value),'invalid_request');else assert(str(value,({title:120,alias:60,skills:500,availability:180,note:500,description:800,body:1000})[key]||0),'invalid_request')}
-  const r=await request('/rest/v1/rpc/eoh_stage_volunteers_change',{method:'POST',data:{p_op:op,p_id:id,p_expected:version,p_request:requestId,p_data:data}});
-  assert(exact(r,['id','version','state','op'])&&r.op===op&&isUUID(r.id)&&[rules[op][0]].flat().includes(r.state)&&r.version===(create?1:version+1)&&(create||r.id===id));return r;
+  assert(identity,'session_required');
+  const payload=changeRequest(op,id,version,requestId,data);
+  const r=await request('/rest/v1/rpc/eoh_stage_volunteers_change',{method:'POST',data:payload});
+  return changeReceipt(r,op,id,version);
  }
  async function digest(blob){return [...new Uint8Array(await crypt.subtle.digest('SHA-256',await blob.arrayBuffer()))].map(n=>n.toString(16).padStart(2,'0')).join('');}
  async function inspect(file){assert(file&&file.type==='application/pdf'&&Number.isSafeInteger(file.size)&&file.size>=8&&file.size<=524288,'invalid_file');const head=new Uint8Array(await file.slice(0,5).arrayBuffer());assert(head.join(',')==='37,80,68,70,45','invalid_file');return digest(file)}
@@ -83,6 +92,6 @@ function create({enabled=false,publishableKey,fetch:transport=root.fetch,crypto:
  }
  return Object.freeze({login,logout,who,snapshot,change,inspect,uploadPdf,verificationDownload,clear});
 }
-root.EchoesVolunteerServer=Object.freeze({create,safeSnapshot});
+root.EchoesVolunteerServer=Object.freeze({create,safeSnapshot,changeRequest,changeReceipt});
 if(typeof module==='object'&&module.exports)module.exports=root.EchoesVolunteerServer;
 })(typeof window==='undefined'?globalThis:window);

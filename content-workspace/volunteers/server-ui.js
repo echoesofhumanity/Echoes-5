@@ -1,6 +1,6 @@
 'use strict';
 (()=>{const M=window.EchoesVolunteerPilot,D=window.EchoesVolunteerI18n,$=id=>document.getElementById(id);
-let client=null,view=null,locale='tr',actor=null,working=false,pending=null;const S=window.EchoesVolunteerServerI18n;try{client=window.EchoesVolunteerServer.create(window.EchoesVolunteerServerConfig)}catch{}
+let client=null,view=null,locale='tr',actor=null,working=false,pending=null;const S=window.EchoesVolunteerServerI18n;const embedded=location.pathname.endsWith('/shared.html');try{client=embedded?window.EchoesEmbeddedSession:window.EchoesVolunteerServer.create(window.EchoesVolunteerServerConfig)}catch{}
 const names={en:'English',tr:'Türkçe',ru:'Русский',de:'Deutsch',es:'Español',fr:'Français',pt:'Português',zh:'简体中文',ar:'العربية'};
 const t=k=>S[locale][k]||D[locale][k]||k;
 const el=(tag,txt,cls)=>{const e=document.createElement(tag);if(txt!==undefined)e.textContent=txt;if(cls)e.className=cls;return e};
@@ -34,10 +34,11 @@ function applicationFields(r={}){return [['alias','alias','text',60,r.alias],fie
 function render(){
 document.documentElement.lang=locale;document.documentElement.dir=locale==='ar'?'rtl':'ltr';
 document.querySelectorAll('[data-ui]').forEach(x=>x.textContent=t(x.dataset.ui));options($('ui'),langs(),locale);
-$('workspace').replaceChildren();const signed=!!(view&&client?.who());$('login').hidden=signed;$('session').hidden=!signed;$('workspace').hidden=!signed;$('retry').hidden=!pending;$('login').querySelector('button').disabled=!client;if(!signed){if(!client)status('disabled',true);return;}
+$('workspace').replaceChildren();const signed=!!(view&&client?.who());$('login').hidden=embedded||signed;$('session').hidden=!signed;$('workspace').hidden=!signed;$('retry').hidden=!pending;$('login').querySelector('button').disabled=!client;if(!signed){if(!client)status('disabled',true);return;}
 const v=view,admin=v.role==='coordinator',isApplicant=v.role==='applicant';$('role').textContent=t('signedIn')+' · '+t(v.role==='lead'?'lead':v.role==='applicant'?'apply':v.role);
 const manage=c=>admin||c.lead===actor, active=v.clusters.filter(c=>c.state==='active'), managed=active.filter(manage), choices=managed.map(c=>[c.id,c.title]), cname=id=>v.clusters.find(c=>c.id===id)?.title||id, areas=M.AREAS.map(x=>[x,t(x)]);
 const cs=section('clusters');none(cs,v.clusters);
+if(embedded&&admin&&!v.leads.length)cs.append(el('p','Atanabilir Salkım lideri bulunmuyor. Lider yetkisi ayrı olarak tanımlanmalıdır.','muted'));
 if(admin&&v.leads.length)form(cs,'createCluster',[['title','title','text',100],['area','area','select',areas],['lead','lead','select',v.leads.map(id=>[id,idLabel(id)])]],p=>send('cluster.create',p));
 for(const c of v.clusters){let a=card(cs,c.title,c.state);line(a,'area',t(c.area));if(c.lead)line(a,'lead',idLabel(c.lead));if(admin&&c.state==='active')simple(a,c,'archive','cluster.archive');
 if(isApplicant&&c.state==='active'&&!v.applications.some(r=>r.cluster===c.id&&!['withdrawn','rejected'].includes(r.state))&&!v.members.some(r=>r.cluster===c.id&&r.state==='revoked'))form(a,'apply',applicationFields(),p=>send('application.create',{...p,cluster:c.id}),'apply')}
@@ -55,9 +56,9 @@ if(r.assignee===actor){if(r.state==='assigned')simple(c,r,'start','task.start');
 else {if(r.state==='review'){note(c,r,'accept','task.accept');note(c,r,'return','task.return')}if(!['done','cancelled'].includes(r.state))simple(c,r,'cancel','task.cancel')}}
 const ns=section('notices');none(ns,v.notices);if(choices.length)form(ns,'newNotice',[['cluster','clusters','select',choices],['title','title','text',120],fieldLang(),['body','body','textarea',1000]],p=>send('notice.create',p));
 for(const r of v.notices){const c=card(ns,r.title,r.state);line(c,'clusters',cname(r.cluster));line(c,'language',names[r.language]);line(c,'body',r.body);if(managed.some(cl=>cl.id===r.cluster)){if(r.state==='draft')simple(c,r,'publish','notice.publish');if(r.state==='published')simple(c,r,'withdraw','notice.withdraw')}}
-const ds=section('docs');none(ds,v.docs);if(choices.length)form(ds,'newDoc',[['cluster','clusters','select',choices],['title','title','text',120],fieldLang(),['bytes','file','file']],p=>send('doc.create',p));
+const ds=section('docs');none(ds,v.docs);if(!embedded&&choices.length)form(ds,'newDoc',[['cluster','clusters','select',choices],['title','title','text',120],fieldLang(),['bytes','file','file']],p=>send('doc.create',p));
 for(const r of v.docs){const c=card(ds,r.title,r.state);line(c,'clusters',cname(r.cluster));line(c,'language',names[r.language]);c.append(el('small',Math.ceil(r.bytes/1024)+' KiB'));c.append(el('p',t('hold'),'muted'));
-if(managed.some(cl=>cl.id===r.cluster)){if(r.uploader===actor&&['reserved','confirmed'].includes(r.state))button(actions(c),'verify',async()=>{if(working)return;working=true;try{await client.verificationDownload(r);status('saved')}catch(e){status(e.message,true)}finally{working=false}});
+if(!embedded&&managed.some(cl=>cl.id===r.cluster)){if(r.uploader===actor&&['reserved','confirmed'].includes(r.state))button(actions(c),'verify',async()=>{if(working)return;working=true;try{await client.verificationDownload(r);status('saved')}catch(e){status(e.message,true)}finally{working=false}});
 if(r.uploader===actor&&r.state==='reserved'&&Date.parse(r.expires_at)<=Date.now())simple(c,r,'release','doc.release');
 if(r.state==='confirmed')simple(c,r,'publish','doc.publish');if(r.state==='published')simple(c,r,'withdraw','doc.withdraw')}}
 const hs=section('history');none(hs,v.events);for(const r of v.events.slice().reverse()){const p=el('p',idLabel(r.actor)+' · '+t(r.operation.split('.')[1])+' · '+cname(r.cluster)+' · v'+r.version,'event');hs.append(p)}
@@ -67,4 +68,5 @@ $('login').addEventListener('submit',async e=>{e.preventDefault();if(working||!c
 $('refresh').addEventListener('click',refresh);$('retry').addEventListener('click',executePending);
 $('logout').addEventListener('click',async()=>{if(working)return;working=true;view=null;actor=null;pending=null;try{await client.logout();render();status('saved')}catch(e){render();status(e.message,true)}finally{working=false}});
 render();
+if(embedded&&client)refresh();
 })();

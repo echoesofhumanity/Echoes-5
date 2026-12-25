@@ -1,6 +1,6 @@
 (function(){'use strict';
 const $=id=>document.getElementById(id),cfg=window.ECHOES_ACADEMY_CONFIG;
-const choices={academy:{section:'academy',name:'Academy'},media:{section:'broadcast',channel:'P16',name:'Media'},tv:{section:'broadcast',channel:'P17',name:'TV'},radio:{section:'broadcast',channel:'P19',name:'Radio'},cms:{section:'shared',name:'İçerik Yönetimi'},market:{section:'commerce',name:'Echoes Market',path:'../../staging-commerce/shared.html'},collection:{section:'commerce',name:'Echoes Collection',path:'../../staging-commerce/shared.html'},producer:{section:'creator',name:'Üretici Portalı',path:'../../staging-creator/shared.html'}};
+const choices={academy:{section:'academy',name:'Academy'},media:{section:'broadcast',channel:'P16',name:'Media'},tv:{section:'broadcast',channel:'P17',name:'TV'},radio:{section:'broadcast',channel:'P19',name:'Radio'},volunteers:{section:'volunteers',name:'Salkım ve Gönüllü Yönetimi'},cms:{section:'shared',name:'İçerik Yönetimi'},market:{section:'commerce',name:'Echoes Market',path:'../../staging-commerce/shared.html'},collection:{section:'commerce',name:'Echoes Collection',path:'../../staging-commerce/shared.html'},producer:{section:'creator',name:'Üretici Portalı',path:'../../staging-creator/shared.html'}};
 let broker,sections,business,bridge,generation=0,busy=false;
 function status(s){$('status').textContent=s}
 function closePanel(){generation++;bridge?.revoke();$('frameHost').replaceChildren();$('panel').hidden=true;for(const id of Object.keys(choices))$(id).setAttribute('aria-current','false')}
@@ -8,7 +8,7 @@ function reset(){closePanel();$('login').hidden=false;$('sections').hidden=true;
 try{
  if(cfg?.enabled!==true)throw Error('disabled');
  broker=EchoesSharedSession.create({key:cfg.publishableKey,allowWrites:true});
- sections=EchoesSharedSections.create(broker,EchoesAcademy,EchoesBroadcast,{allowWrites:true,cms:EchoesSharedServer});
+ sections=EchoesSharedSections.create(broker,EchoesAcademy,EchoesBroadcast,{allowWrites:true,cms:EchoesSharedServer,volunteers:EchoesVolunteerServer});
  business=EchoesSharedBusiness.create(broker,EchoesStagingCommerce,EchoesStagingCreator);
  bridge=EchoesPanelBridge.create({identity:broker.identity,read:sections.read,write:sections.write,publicRead:sections.publicRead,upload:sections.upload,business,logout:broker.logout,onBusy:flag=>{for(const id of Object.keys(choices))$(id).disabled=flag;$('closePanel').disabled=flag}});
  Object.defineProperty(window,'EchoesSharedPanel',{value:Object.freeze({connect:bridge.connect})});
