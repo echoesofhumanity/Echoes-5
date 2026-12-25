@@ -1,8 +1,8 @@
 /* Isolated shared-session adapters; server authorization remains authoritative. */
 (function(root){'use strict';
-function create(broker,academy,broadcast,{allowWrites=false,cms=null,volunteers=null,delegation=null}={}){
+function create(broker,academy,broadcast,{allowWrites=false,cms=null,volunteers=null,delegation=null,moduleDelegation=null}={}){
 let epoch=0;const unsubscribe=broker.onClear(()=>{epoch++});
-function validator(section){const v=section==='academy'?academy:section==='broadcast'?broadcast:section==='shared'?cms:section==='volunteers'?volunteers:section==='delegation'?delegation:null;if(!v)throw Error('invalid_section');return v}
+function validator(section){const v=section==='academy'?academy:section==='broadcast'?broadcast:section==='shared'?cms:section==='volunteers'?volunteers:section==='delegation'?delegation:section==='module_delegation'?moduleDelegation:null;if(!v)throw Error('invalid_section');return v}
 function guard(){const actor=broker.identity(),g=epoch;if(!actor)throw Error('session_required');return ()=>{if(g!==epoch||broker.identity()!==actor)throw Error('session_changed');return actor}}
 async function read(section){const check=guard(),v=validator(section);const result=await broker.rpc('eoh_stage_'+section+'_snapshot');const snapshot=v.safeSnapshot(result,check());if(section==='shared'&&snapshot.role==='identity_admin')throw Error('identity_management_deferred');return snapshot}
 async function write(section,...args){
@@ -19,6 +19,13 @@ async function write(section,...args){
   if(target&&!([...snapshot.categories,...snapshot.items,...snapshot.media].some(x=>x.id===target)))throw Object.assign(Error('target_denied'),{definite:true});
   let payload;try{payload=v.changeRequest(op,target,expected,requestId,values)}catch(e){e.definite=true;throw e}
   const result=await broker.mutate('eoh_stage_shared_change',payload);return v.changeReceipt(result,check(),op,target,values)
+ }
+ if(section==='module_delegation'){
+  const [m,target,request,expected,value]=frozenArgs;
+  if(target===check())throw Object.assign(Error('self_denied'),{definite:true});
+  let payload;try{payload=v.changeRequest(m,target,request,expected,value)}catch(e){e.definite=true;throw e}
+  const result=await broker.mutate('eoh_stage_module_delegation_change',payload);check();
+  return v.receipt(result,m,target,request,expected,value)
  }
  if(section==='delegation'){
   const [op,target,request,expected,value]=frozenArgs;
