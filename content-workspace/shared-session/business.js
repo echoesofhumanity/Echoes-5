@@ -1,0 +1,44 @@
+/* Parent-only adapter; existing synthetic commerce and creator clients, one authenticated session. */
+(function(root){'use strict';
+const uuid=x=>typeof x==='string'&&/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(x);
+const deny=()=>Object.assign(Error('business_access_denied'),{definite:true,confirmedRejected:true});
+function create(broker,commerceFactory,creatorFactory){
+ const session={identity:broker.identity,request:broker.businessRequest},commerce=commerceFactory.create({sharedSession:session}),creator=creatorFactory.create({sharedSession:session});
+ function guard(){const actor=broker.identity();if(!actor)throw deny();return ()=>{if(broker.identity()!==actor)throw deny();return actor}}
+ async function member(){const check=guard(),m=await creator.membership();check();if(!m||typeof m.active!=='boolean'||typeof m.can_submit!=='boolean'||(!m.active&&!m.can_submit))throw deny();return m}
+ function creatorRole(m){return m.can_submit?'creator':'editor'}
+ async function rows(m){const actor=guard(),r=await creator.list();if(!Array.isArray(r)||r.length>50||r.some(x=>!uuid(x.id)||!uuid(x.creator_id)||x.synthetic_only!==true||!Number.isInteger(x.version)||x.version<1||typeof x.title!=='string'||typeof x.body!=='string'||!['submitted','in_review','revision_requested','approved','rejected','published','archived'].includes(x.status)))throw deny();const me=actor();return creatorRole(m)==='creator'?r.filter(x=>x.creator_id===me):r.filter(x=>x.creator_id!==me)}
+ async function open(section){const check=guard();if(section==='commerce'){const state=await commerce.snapshot();await commerce.library();return {actor:check(),role:state.can_review?'Bağımsız inceleyici':'Alıcı',state}}
+ if(section==='creator'){const m=await member();return {actor:check(),role:creatorRole(m)==='creator'?'Üretici':'Editör',membership:m}}throw deny()}
+ async function invoke(section,method,args){
+ const check=guard();
+ if(section==='commerce'){
+  let result;
+  if(method==='snapshot'&&args.length===0)result=await commerce.snapshot();
+  else if(method==='library'&&args.length===0)result=await commerce.library();
+  else if(method==='mutate'&&args.length===2)result=await commerce.mutate(...args);
+  else if(method==='download'&&args.length===1){const item=args[0];const actual=(await commerce.library()).find(x=>x.line_id===item?.line_id);if(!actual||actual.download_enabled!==true)throw deny();result=await commerce.download(actual)}
+  else throw deny();check();return result
+ }
+ if(section!=='creator')throw deny();
+ const m=await member(),role=creatorRole(m),me=check();
+ if(method==='membership'&&args.length===0)return {...m,role};
+ if(method==='list'&&args.length===0)return rows(m);
+ if(method==='validateFile'&&args.length===1&&role==='creator')return creator.validateFile(args[0]);
+ if(method==='mutate'&&args.length===6){
+  const [kind,action,id,version,requestId,data]=args;
+  if(kind==='save'&&action==='submit'&&role==='creator'){if(data?.synthetic_confirmation!=='SYNTHETIC ONLY')throw deny()}
+  else{const row=(await rows(m)).find(x=>x.id===id);if(!row)throw deny();
+   if(role==='editor'&&(!['review','publish'].includes(kind)||row.creator_id===me)||role==='creator'&&(kind!=='save'||action!=='revise'||row.creator_id!==me))throw deny()}
+  const result=await creator.mutate(kind,action,id,version,requestId,data);check();if(!result||!Number.isInteger(result.version)||result.version<1||typeof result.status!=='string')throw deny();return result
+ }
+ if(method==='files'&&args.length===1){if(!(await rows(m)).some(x=>x.id===args[0]))throw deny();const result=await creator.files(args[0]);check();return result}
+ if(method==='downloadFile'&&args.length===1){const asked=args[0];if(!(await rows(m)).some(x=>x.id===asked?.submission_id))throw deny();const intent=(await creator.files(asked.submission_id)).find(x=>x.id===asked.id);if(!intent)throw deny();const result=await creator.downloadFile(intent);check();return result}
+ if(role==='creator'&&method==='reserveFile'&&args.length===3){const [asked,file,request]=args,row=(await rows(m)).find(x=>x.id===asked?.id&&x.creator_id===me);if(!row||!['submitted','revision_requested'].includes(row.status))throw deny();const result=await creator.reserveFile(row,file,request);check();return result}
+ if(role==='creator'&&method==='uploadAndConfirm'&&args.length===4){const [asked,intent,file,request]=args,row=(await rows(m)).find(x=>x.id===asked?.id&&x.creator_id===me);if(!row||!['submitted','revision_requested'].includes(row.status))throw deny();const actual=(await creator.files(row.id)).find(x=>x.id===intent?.id&&x.creator_id===me);if(!actual)throw deny();const result=await creator.uploadAndConfirm(row,actual,file,request);check();return result}
+ throw deny()
+ }
+ return Object.freeze({open,invoke})
+}
+const api=Object.freeze({create});if(typeof module==='object')module.exports=api;else root.EchoesSharedBusiness=api;
+})(globalThis);

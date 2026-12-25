@@ -1,13 +1,14 @@
 /* Isolated staging commerce HTTP adapter. No demo fallback or browser storage. */
 (function(root){'use strict';
  const origin='https://ymxpbkviadypsvahrqwt.supabase.co',uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
- function create({publishableKey,fetch:transport=root.fetch}={}){
-  if(!/^sb_publishable_[\w-]{10,}$/.test(publishableKey||''))throw Error('İzole staging anahtarı yapılandırılmadı.');
+ function create({publishableKey,fetch:transport=root.fetch,sharedSession=null}={}){
+  if(!sharedSession&&!/^sb_publishable_[\w-]{10,}$/.test(publishableKey||''))throw Error('İzole staging anahtarı yapılandırılmadı.');
   let token=null,user=null,expires=0,generation=0;
   function clear(){token=null;user=null;expires=0;generation++;}
   function current(version){if(version!==generation)throw Error('Oturum değişti; eski yanıt kullanılmadı.');}
   async function request(path,options={},authenticated=true){
    if(!/^\/auth\/v1\/(token\?grant_type=password|user|logout)$/.test(path)&&!/^\/rest\/v1\/rpc\/eoh_stage_commerce_(snapshot|library|checkout|fulfil|refund)$/.test(path)&&path!=='/functions/v1/eoh-stage-commerce-download')throw Error('İzin dışı staging yolu');
+   if(sharedSession){if(!authenticated||!sharedSession.identity())throw Error('session_required');return sharedSession.request(path,options)}
    if(authenticated&&(!token||!user&&path!=='/auth/v1/user'||Date.now()>=expires)){clear();throw Error('Staging oturumu gerekli.');}
    const version=generation,controller=new AbortController(),timer=setTimeout(()=>controller.abort(),12000);
    try{
@@ -16,14 +17,14 @@
     if(response.status===204)return null;const result=blob?await response.blob():await response.json();current(version);return result;
    }finally{clearTimeout(timer);}
   }
-  async function login(email,password){clear();const version=generation;
+  async function login(email,password){if(sharedSession)throw Error('shared_session_only');clear();const version=generation;
    try{const data=await request('/auth/v1/token?grant_type=password',{method:'POST',body:JSON.stringify({email,password})},false);current(version);
     if(typeof data.access_token!=='string'||!Number.isFinite(data.expires_in)||data.expires_in<=0)throw Error('Geçersiz oturum yanıtı');token=data.access_token;expires=Date.now()+data.expires_in*1000;
     const verified=await request('/auth/v1/user');current(version);if(!uuid.test(verified.id))throw Error('Kimlik doğrulanamadı');user=verified.id;
     await snapshot();return {id:user};
    }catch(e){if(version===generation)clear();throw e;}
   }
-  async function logout(){const saved=token;clear();if(saved)await request('/auth/v1/logout',{method:'POST',headers:{Authorization:'Bearer '+saved}},false);}
+  async function logout(){if(sharedSession)throw Error('shared_session_only');const saved=token;clear();if(saved)await request('/auth/v1/logout',{method:'POST',headers:{Authorization:'Bearer '+saved}},false);}
   async function rpc(name,body={}){return request('/rest/v1/rpc/eoh_stage_commerce_'+name,{method:'POST',body:JSON.stringify(body)});}
   async function snapshot(){const data=await rpc('snapshot');if(data?.mode!=='synthetic_only'||!Number.isSafeInteger(data.balance_ec)||data.balance_ec<0||!['products','orders','ledger','review_queue'].every(k=>Array.isArray(data[k])))throw Error('Geçersiz commerce snapshot');return data;}
   async function library(){const data=await rpc('library');if(data?.mode!=='synthetic_only'||!Array.isArray(data.items))throw Error('Geçersiz kütüphane yanıtı');return data.items;}

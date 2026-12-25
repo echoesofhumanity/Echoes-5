@@ -1,9 +1,9 @@
 (function(){'use strict';
- const i18n=EchoesCommerceI18n,t=i18n.t,stateLabel=value=>t('state.'+value),error=i18n.error;let cached=null;
+ const embedded=location.pathname.endsWith('/shared.html');const i18n=EchoesCommerceI18n,t=i18n.t,stateLabel=value=>t('state.'+value),error=i18n.error;let cached=null;
  i18n.apply();
  const $=id=>document.getElementById(id),say=text=>$('status').textContent=text;let client,pending=null,busy=false,epoch=0;const controlStates=new Map();
  const make=(tag,text,parent)=>{const node=document.createElement(tag);if(text!==undefined)node.textContent=text;if(parent)parent.append(node);return node;};
- try{client=EchoesStagingCommerce.create({publishableKey:window.EchoesStagingCommerceConfig?.publishableKey,fetch:window.EchoesStagingCommerceConfig?.fetch||window.fetch});$('setup').textContent=t('ready');$('login').querySelector('button').disabled=false;}catch(e){$('setup').textContent=t('setupError');}
+ try{client=embedded?window.EchoesEmbeddedSession:EchoesStagingCommerce.create({publishableKey:window.EchoesStagingCommerceConfig?.publishableKey,fetch:window.EchoesStagingCommerceConfig?.fetch||window.fetch});if(!client)throw Error('shared_session_required');$('setup').textContent=t('ready');$('login').querySelector('button').disabled=false;}catch(e){$('setup').textContent=t('setupError');}
  function lock(value){busy=value;$('language').disabled=value;document.querySelectorAll('#workspace button').forEach(b=>{if(value){if(!controlStates.has(b))controlStates.set(b,b.disabled);b.disabled=true;}else if(controlStates.has(b))b.disabled=controlStates.get(b);});if(!value)controlStates.clear();}
  function button(parent,label,kind,action,order,data={}){const b=make('button',label,parent);b.type='button';b.onclick=()=>run({kind,action,orderId:order.id,expected:order.version,requestId:crypto.randomUUID(),data});return b;}
  async function refresh(){const version=epoch,[state,items]=await Promise.all([client.snapshot(),client.library()]);if(version!==epoch)return;cached={state,items};render(state,items);
@@ -43,4 +43,5 @@
  $('logout').onclick=async()=>{epoch++;pending=null;cached=null;controlStates.clear();busy=false;$('language').disabled=false;$('login').elements.namedItem('password').value='';$('login').querySelector('button').disabled=false;$('workspace').hidden=true;$('login').hidden=false;$('logout').hidden=true;for(const id of ['products','orders','library','reviews','ledger'])$(id).replaceChildren();try{await client.logout();say(t('signedOut'));}catch{say(t('signoutUnknown'));}};
  $('reserve').onclick=()=>{const cart=Array.from(document.querySelectorAll('[data-variant]')).map(q=>({variant_id:q.dataset.variant,quantity:Number(q.value)})).filter(x=>x.quantity>0);if(!cart.length||cart.some(x=>!Number.isInteger(x.quantity)||x.quantity>99)){say(t('choose'));return;}run({kind:'checkout',action:'reserve',orderId:null,expected:0,requestId:crypto.randomUUID(),data:{country:$('country').value,cart}});};
  $('retry').onclick=()=>pending&&run(pending);$('refresh').onclick=async()=>{if(busy)return;const version=epoch;lock(true);try{await refresh();}catch(e){if(version===epoch)say(error(e));}finally{if(version===epoch)lock(false);}};
+ if(embedded&&client){$('login').hidden=true;$('workspace').hidden=false;$('logout').hidden=false;refresh().then(()=>say(t('signedIn'))).catch(e=>{$('workspace').hidden=true;say(error(e))});}
 })();

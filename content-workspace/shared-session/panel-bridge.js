@@ -1,11 +1,11 @@
 /* Parent-only capability: one active panel; tokens never cross the frame boundary. */
 (function(root){'use strict';
-function create({identity,read,logout,write,publicRead,upload,onBusy=()=>{}}){
+function create({identity,read,logout,write,publicRead,upload,business,onBusy=()=>{}}){
  let active=null,pending=false;
  function revoke(){active=null}
  function bind({section,channel=null,caller,path,snapshot}){
   const actor=identity();
-  if(pending||!actor||!['academy','broadcast','shared'].includes(section)||!caller||snapshot?.actor!==actor||
+  if(pending||!actor||!['academy','broadcast','shared','commerce','creator'].includes(section)||!caller||snapshot?.actor!==actor||
    (section==='broadcast'&&(!['P16','P17','P19'].includes(channel)||!snapshot.channels?.includes(channel))))throw Error('panel_denied');
   active={section,channel,caller,path,actor,snapshot};
  }
@@ -13,6 +13,19 @@ function create({identity,read,logout,write,publicRead,upload,onBusy=()=>{}}){
   const grant=active,writable=typeof write==='function';
   function valid(){try{return !!grant&&active===grant&&grant.section===section&&grant.caller===caller&&identity()===grant.actor&&caller.location.pathname===grant.path}catch{return false}}
   if(!valid())throw Error('panel_denied');
+  if(['commerce','creator'].includes(section)){
+   if(!business)throw Error('panel_denied');
+   const methods=section==='commerce'?['snapshot','library','mutate','download']:['membership','list','mutate','files','downloadFile','validateFile','reserveFile','uploadAndConfirm'];
+   const api={logout:async()=>{if(!valid())throw Error('panel_revoked');await logout()}};
+   for(const name of methods)api[name]=async(...args)=>{
+    if(!valid()||pending)throw Error('panel_denied');
+    const locked=['mutate','reserveFile','uploadAndConfirm','download','downloadFile'].includes(name);
+    if(locked){pending=true;onBusy(true)}
+    try{const result=await business.invoke(section,name,structuredClone(args));if(!valid())throw Error('panel_revoked');return structuredClone(result)}
+    finally{if(locked){pending=false;onBusy(false)}}
+   };
+   return Object.freeze(api)
+  }
   return Object.freeze({channel:grant.channel,writable,who:()=>valid()?{actor:grant.actor}:null,
    async snapshot(){if(!valid())throw Error('panel_revoked');const cached=grant.snapshot;grant.snapshot=null;
     const value=cached??await read(section);
