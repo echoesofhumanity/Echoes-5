@@ -1,15 +1,17 @@
 (function(){'use strict';
 const B=EchoesBroadcast,P=EchoesBroadcastPlanner,I=EchoesBroadcastI18n,$=id=>document.getElementById(id);
+const embedded=location.pathname.endsWith('/shared.html');
 let lang='tr',s=null,ch='P16',client=null,sample=false,draft=null,busy=false;
+if(embedded){$('shared').hidden=true;$('back').hidden=true;$('logout').hidden=true;client=window.EchoesEmbeddedSession;if(!client){$('status').textContent='Bu paneli ortak oturumdan açın.';return}}
 const tt=k=>I[lang][k]||EchoesBroadcastOptions[lang][k]||k;const optionLabel=k=>EchoesBroadcastOptions[lang][k]||k;
 const el=(tag,text)=>{const n=document.createElement(tag);
 if(text!==undefined)n.textContent=text;
 return n};
 const add=(parent,...nodes)=>{parent.append(...nodes);
 return parent};
-function btn(text,fn,disabled=false){const b=el('button',text);
+function btn(text,fn,disabled=false,navigation=false){const b=el('button',text);
 b.type='button';
-b.disabled=disabled;
+b.disabled=disabled||(embedded&&!navigation);
 b.addEventListener('click',fn);
 return b}function field(label,control){return add(el('label'),el('span',tt(label)),control)}function select(values,label=x=>x,selected){const x=el('select');
 for(const v of values){const o=el('option',label(v));
@@ -27,7 +29,7 @@ function sampleState(){const pool=['P16','P17','P19'].map((channel,i)=>({id:`bd1
 const entries=pool.map((p,i)=>{const record={id:p.id,channel:p.channel,item_version:4,version:1,kind:['press','video','music'][i],source_note:'TEST',rights_basis:'owned-by-echoes',territory:'worldwide',attribution:'TEST',uses:i?['scheduled-broadcast','on-demand']:['editorial'],until_date:'2099-12-31',rating:'general',duration_seconds:i?60:0,sponsor_approved:false};
 return {record,current:{...record,title:p.title,language:p.language,file_metadata_confirmed:i>0,technical_verified:false,delivery_enabled:false}}});
 return {actor:'bd160000-0000-4000-8000-000000000009',channels:B.channels,synthetic:true,live_enabled:false,pool,entries,plans:[]}}
-async function save(op,data){if(busy)return;
+async function save(op,data){if(embedded||busy)return;
 busy=true;
 try{if(!B.valid(op,data))throw Error('invalid');
 if(sample){if(op==='entry.save'){const p=s.pool.find(x=>x.id===data.id&&x.item_version===data.item_version),old=s.entries.find(x=>x.record.id===data.id);
@@ -47,7 +49,7 @@ function descriptor(){const sec=box('metadata'),pool=s.pool.filter(x=>x.channel=
 if(!pool.length){sec.append(el('p',tt('none')));
 return sec}const selected=select(pool.map(x=>x.id),id=>pool.find(x=>x.id===id).title),form=el('form');
 sec.append(field('item',selected),form);
-function draw(){form.replaceChildren();
+function draw(){form.replaceChildren();if(embedded)form.inert=true;
 const p=pool.find(x=>x.id===selected.value),existing=s.entries.find(x=>x.record.id===p.id),r=existing?.record||{};
 const kind=select(B.kinds[ch],optionLabel,r.kind),source=input('text',r.source_note||'',300),basis=select(B.bases,tt,r.rights_basis),territory=select(['worldwide','restricted'],tt,r.territory),credit=input('text',r.attribution||'',200),expiry=input('date',r.until_date||P.utc(Date.now()).slice(0,10)),rating=select(['general','guidance','restricted'],tt,r.rating),duration=input('number',r.duration_seconds??(ch==='P16'?0:60)),sponsor=input('checkbox');
 sponsor.checked=r.sponsor_approved===true;
@@ -93,7 +95,7 @@ const canRotate=eligible.filter(x=>!['institutional','department','sponsor','poe
 if(canRotate.length){const sel=select(canRotate.map(x=>x.id),title);sel.setAttribute('aria-label',tt('rotation'));
 sec.append(sel,btn(tt('add'),()=>change(()=>draft.rotation.push(sel.value))))}draft.rotation.forEach((id,i)=>{const row=el('div');
 row.className='record';
-row.draggable=true;
+row.draggable=!embedded;
 row.addEventListener('dragstart',ev=>ev.dataTransfer.setData('text/plain',String(i)));
 row.addEventListener('dragover',ev=>ev.preventDefault());
 row.addEventListener('drop',ev=>{ev.preventDefault();
@@ -104,7 +106,7 @@ return sec}
 function render(){document.documentElement.lang=lang;
 document.documentElement.dir=lang==='ar'?'rtl':'ltr';
 for(const [id,key] of Object.entries({heading:'heading',languageLabel:'language',warning:'warning',previewNote:'preview',emailLabel:'email',passwordLabel:'password',signIn:'login',refresh:'refresh',logout:'logout',shared:'shared',back:'back'}))$(id).textContent=tt(key);
-$('login').hidden=sample||!!s;
+$('login').hidden=embedded||sample||!!s;
 $('previewNote').hidden=!sample;
 $('session').hidden=sample||!s;
 $('nav').replaceChildren();
@@ -113,7 +115,7 @@ if(!s)return;
 if(!s.channels.includes(ch))ch=s.channels[0];
 for(const c of s.channels){const b=btn(tt({P16:'media',P17:'tv',P19:'radio'}[c]),()=>{ch=c;
 resetDraft();
-render()});
+render()},false,true);
 b.setAttribute('aria-current',String(c===ch));
 $('nav').append(b)}try{$('workspace').append(descriptor());
 if(ch!=='P16')$('workspace').append(planning())}catch(e){message('failure')}}
@@ -122,7 +124,7 @@ o.value=k;
 $('language').append(o)}$('language').value=lang;
 $('language').onchange=()=>{lang=$('language').value;
 render()};
-$('login').onsubmit=async e=>{e.preventDefault();
+$('login').onsubmit=async e=>{e.preventDefault();if(embedded)return;
 try{s=await client.login($('email').value,$('password').value);
 ch=s.channels[0];
 resetDraft();
@@ -141,6 +143,7 @@ render();
 try{await client.logout()}catch{}};
 window.addEventListener('pagehide',()=>{client?.clear();
 s=null});
+if(embedded){render();client.snapshot().then(v=>{s=v;ch=client.channel||s.channels[0];resetDraft();render()}).catch(()=>{message('failure');render()});return}
 if(EchoesBroadcastConfig.enabled){try{client=B.create(EchoesBroadcastConfig)}catch{message('failure')}}else{sample=true;
 s=sampleState();
 resetDraft()}render();
