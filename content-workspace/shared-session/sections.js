@@ -1,18 +1,48 @@
 /* Isolated shared-session adapters; server authorization remains authoritative. */
 (function(root){'use strict';
-function create(broker,academy,broadcast,{allowWrites=false}={}){
+function create(broker,academy,broadcast,{allowWrites=false,cms=null}={}){
 let epoch=0;const unsubscribe=broker.onClear(()=>{epoch++});
-function validator(section){const v=section==='academy'?academy:section==='broadcast'?broadcast:null;if(!v)throw Error('invalid_section');return v}
+function validator(section){const v=section==='academy'?academy:section==='broadcast'?broadcast:section==='shared'?cms:null;if(!v)throw Error('invalid_section');return v}
 function guard(){const actor=broker.identity(),g=epoch;if(!actor)throw Error('session_required');return ()=>{if(g!==epoch||broker.identity()!==actor)throw Error('session_changed');return actor}}
-async function read(section){const check=guard(),v=validator(section);const result=await broker.rpc('eoh_stage_'+section+'_snapshot');return v.safeSnapshot(result,check())}
+async function read(section){const check=guard(),v=validator(section);const result=await broker.rpc('eoh_stage_'+section+'_snapshot');const snapshot=v.safeSnapshot(result,check());if(section==='shared'&&snapshot.role==='identity_admin')throw Error('identity_management_deferred');return snapshot}
 async function write(section,...args){
  if(allowWrites!==true)throw Error('read_only');
  const check=guard(),v=validator(section),frozenArgs=structuredClone(args);
+ if(section==='shared'){
+  const [op,target,expected,requestId,values={}]=frozenArgs;
+  const allowed=['category.create','category.archive','media.confirm','media.release','media.withdraw','content.create','content.save','content.submit','content.approve','content.return','content.reject','content.publish','content.withdraw','content.revise','content.archive','profile.save'];
+  if(!allowed.includes(op))throw Object.assign(Error('operation_denied'),{definite:true});
+  const snapshot=await read(section);check();
+  const roleOps={publisher:['category.create','category.archive','content.approve','content.return','content.reject','content.publish','content.withdraw'],editor:['media.confirm','media.release','media.withdraw','content.create','content.save','content.submit','content.revise','content.archive'],member:[]};
+  if(op!=='profile.save'&&!(roleOps[snapshot.role]||[]).includes(op)&&!(op.startsWith('media.')&&snapshot.media.some(m=>m.id===target&&m.purpose==='avatar')))throw Object.assign(Error('role_denied'),{definite:true});
+  if(values.channel&&!snapshot.scopes.includes(values.channel))throw Object.assign(Error('channel_denied'),{definite:true});
+  if(target&&!([...snapshot.categories,...snapshot.items,...snapshot.media].some(x=>x.id===target)))throw Object.assign(Error('target_denied'),{definite:true});
+  let payload;try{payload=v.changeRequest(op,target,expected,requestId,values)}catch(e){e.definite=true;throw e}
+  const result=await broker.mutate('eoh_stage_shared_change',payload);return v.changeReceipt(result,check(),op,target,values)
+ }
  let data;try{data=v.changeRequest(...frozenArgs)}catch(e){e.definite=true;throw e}
  const result=await broker.mutate('eoh_stage_'+section+'_change',data);check();
  return section==='academy'?v.changeReceipt(result,frozenArgs[0],frozenArgs[1]):v.changeReceipt(result,frozenArgs[0],frozenArgs[2]);
 }
-return Object.freeze({read,write,dispose:unsubscribe});
+async function publicRead(channel,language){
+ const check=guard(),s=await read('shared');if(!s.scopes.includes(channel))throw Error('channel_denied');
+ cms.safeRead([],channel,language);const result=await broker.cmsPublicRead({p_channel:channel,p_language:language});check();return cms.safeRead(result,channel,language)
+}
+async function upload(file,title,channel,purpose,rights,reserveId,confirmId){
+ if(!allowWrites||!cms||!(file instanceof Blob)||rights!==true||!['content','avatar'].includes(purpose)||typeof title!=='string'||!title.trim()||title.length>120)throw Error('invalid_upload');
+ const check=guard(),s=await read('shared');
+ if(purpose==='content'&&(s.role!=='editor'||!s.scopes.includes(channel))||purpose==='avatar'&&channel!==null)throw Error('role_denied');
+ const data={channel,purpose,title,...await cms.fileInfo(file,purpose),rights};check();
+ const payload=cms.changeRequest('media.reserve',null,null,reserveId,data);
+ const result=await broker.mutate('eoh_stage_shared_change',payload),r=cms.changeReceipt(result,check(),'media.reserve',null,data);
+ const next=await read('shared'),m=next.media.find(x=>x.id===r.id);
+ if(!m||m.path!==r.path||m.channel!==channel||m.purpose!==purpose||m.bytes!==data.bytes||m.mime!==data.mime||m.sha256!==data.sha256)throw Error('invalid_response');
+ if(m.state==='confirmed')return {id:m.id,version:m.version,state:m.state};
+ if(m.state!=='reserved')throw Error('invalid_response');
+ check();await broker.cmsStore(m.path,file);check();
+ return write('shared','media.confirm',m.id,m.version,confirmId,{sha256:m.sha256})
+}
+return Object.freeze({read,write,publicRead,upload,dispose:unsubscribe});
 }
 const api=Object.freeze({create});if(typeof module==='object')module.exports=api;else root.EchoesSharedSections=api;
 })(globalThis);

@@ -1,6 +1,6 @@
 (function(){'use strict';
 const $=id=>document.getElementById(id),cfg=window.ECHOES_ACADEMY_CONFIG;
-const choices={academy:{section:'academy',name:'Academy'},media:{section:'broadcast',channel:'P16',name:'Media'},tv:{section:'broadcast',channel:'P17',name:'TV'},radio:{section:'broadcast',channel:'P19',name:'Radio'}};
+const choices={academy:{section:'academy',name:'Academy'},media:{section:'broadcast',channel:'P16',name:'Media'},tv:{section:'broadcast',channel:'P17',name:'TV'},radio:{section:'broadcast',channel:'P19',name:'Radio'},cms:{section:'shared',name:'İçerik Yönetimi'}};
 let broker,sections,bridge,generation=0,busy=false;
 function status(s){$('status').textContent=s}
 function closePanel(){generation++;bridge?.revoke();$('frameHost').replaceChildren();$('panel').hidden=true;for(const id of Object.keys(choices))$(id).setAttribute('aria-current','false')}
@@ -8,8 +8,8 @@ function reset(){closePanel();$('login').hidden=false;$('sections').hidden=true;
 try{
  if(cfg?.enabled!==true)throw Error('disabled');
  broker=EchoesSharedSession.create({key:cfg.publishableKey,allowWrites:true});
- sections=EchoesSharedSections.create(broker,EchoesAcademy,EchoesBroadcast,{allowWrites:true});
- bridge=EchoesPanelBridge.create({identity:broker.identity,read:sections.read,write:sections.write,logout:broker.logout,onBusy:flag=>{for(const id of Object.keys(choices))$(id).disabled=flag;$('closePanel').disabled=flag}});
+ sections=EchoesSharedSections.create(broker,EchoesAcademy,EchoesBroadcast,{allowWrites:true,cms:EchoesSharedServer});
+ bridge=EchoesPanelBridge.create({identity:broker.identity,read:sections.read,write:sections.write,publicRead:sections.publicRead,upload:sections.upload,logout:broker.logout,onBusy:flag=>{for(const id of Object.keys(choices))$(id).disabled=flag;$('closePanel').disabled=flag}});
  Object.defineProperty(window,'EchoesSharedPanel',{value:Object.freeze({connect:bridge.connect})});
  broker.onClear(reset);
 }catch{$('login').hidden=true;status('Test bağlantısı devre dışı');return}
@@ -27,7 +27,7 @@ async function openPanel(id){
   $('frameHost').append(frame);
   bridge.bind({section:c.section,channel:c.channel,caller:frame.contentWindow,path:url.pathname,snapshot});
   frame.src=url.href;$('panelTitle').textContent=c.name;$('panel').hidden=false;$(id).setAttribute('aria-current','true');
-  status(c.name+' · '+(c.channel?'yetki doğrulandı':'Academy: '+snapshot.role));
+  status(c.name+' · '+(c.channel?'yetki doğrulandı':snapshot.role));
   $('panel').scrollIntoView({block:'start',behavior:'smooth'});
  }catch{if(g===generation){closePanel();status('Bölüm erişimi reddedildi veya bağlantı hatası')}}
 }

@@ -17,6 +17,21 @@ function safeSnapshot(s,me){
  ok(arr(s.events,600,x=>Number.isInteger(x.id)&&id(x.actor)&&id(x.target)&&ver(x.version)&&Object.hasOwn(rules,x.op)));
  return s;
 }
+function changeRequest(op,target,expected,requestId,data={}){
+  ok(Object.hasOwn(rules,op)&&exact(data,rules[op])&&id(requestId),'invalid_request');
+  const newOp=['category.create','media.reserve','content.create','role.request'].includes(op),identityOp=['role.revoke','identity.disable'].includes(op);
+  ok(newOp?target===null&&expected===null:op==='profile.save'?target===null&&Number.isInteger(expected)&&expected>=0:identityOp?id(target)&&expected===null:id(target)&&ver(expected),'invalid_request');
+  return {p_op:op,p_id:target,p_expected:expected,p_request:requestId,p_data:data}
+}
+function changeReceipt(r,actor,op,target,data){
+  ok(exact(r,op==='media.reserve'?['id','version','state','path']:['id','version','state'])&&id(r.id)&&ver(r.version)&&typeof r.state==='string'&&(target===null||r.id===target)&&(op!=='profile.save'||r.id===actor));
+  if(op==='media.reserve')ok(mime(data.mime)&&r.path===actor+'/'+r.id+'.'+contract.types[data.mime].ext&&r.version===1&&r.state==='reserved');return r
+}
+function safeRead(x,channel,language){
+ ok(chan(channel)&&reg.get(channel).mode==='public'&&lang(language),'channel');
+ ok(arr(x,60,p=>exact(p,['id','channel','category','language','title','body','assets','version'])&&p.channel===channel&&p.language===language&&id(p.id)&&id(p.category)&&str(p.title,120)&&str(p.body,1800)&&ver(p.version)&&arr(p.assets,6,a=>exact(a,['title','mime','size'])&&str(a.title,120)&&mime(a.mime)&&Number.isInteger(a.size))));return x
+}
+ async function fileInfo(f,purpose,crypt=root.crypto){ok(f&&mime(f.type)&&f.size<=contract.types[f.type].max&&(purpose!=='avatar'||f.type.startsWith('image/')&&f.size<=262144),'invalid_file');const bytes=await f.arrayBuffer();contract.inspect(f.type,[...new Uint8Array(bytes)]);const digest=[...new Uint8Array(await crypt.subtle.digest('SHA-256',bytes))].map(n=>n.toString(16).padStart(2,'0')).join('');return {mime:f.type,bytes:f.size,sha256:digest}}
 function create({enabled=false,publishableKey,fetch:transport=root.fetch,crypto:crypt=root.crypto}={}){
  ok(enabled===true&&/^sb_publishable_[\w-]{10,}$/.test(publishableKey||''),'disabled');let token=null,identity=null,expiry=0,epoch=0;
  function clear(){token=null;identity=null;expiry=0;epoch++}
@@ -30,18 +45,18 @@ function create({enabled=false,publishableKey,fetch:transport=root.fetch,crypto:
  async function snapshot(){ok(identity&&id(identity.id),'session_required');try{const s=safeSnapshot(await request(rpc+'snapshot',{data:{}}),identity.id);identity={id:s.actor,role:s.role};return s}catch(e){if([401,403].includes(e.status)||e.message==='invalid_response')clear();throw e}}
  async function login(email,password){clear();const e=epoch;try{const t=await request('/auth/v1/token?grant_type=password',{auth:false,data:{email,password}});ok(epoch===e&&typeof t.access_token==='string'&&t.access_token.length>20&&Number.isFinite(t.expires_in)&&t.expires_in>0);token=t.access_token;expiry=Date.now()+t.expires_in*1000;const me=await request('/auth/v1/user',{method:'GET'});ok(id(me.id));identity={id:me.id};return await snapshot()}catch(e){clear();throw e}}
  async function logout(){const old=token;clear();if(old)await request('/auth/v1/logout?scope=local',{auth:false,headers:{Authorization:'Bearer '+old}})}
- async function read(channel,language){ok(chan(channel)&&reg.get(channel).mode==='public'&&lang(language),'channel');const x=await request(rpc+'read',{auth:false,data:{p_channel:channel,p_language:language}});ok(arr(x,60,p=>exact(p,['id','channel','category','language','title','body','assets','version'])&&p.channel===channel&&p.language===language&&id(p.id)&&id(p.category)&&str(p.title,120)&&str(p.body,1800)&&ver(p.version)&&arr(p.assets,6,a=>exact(a,['title','mime','size'])&&str(a.title,120)&&mime(a.mime)&&Number.isInteger(a.size))));return x}
+ async function read(channel,language){ok(chan(channel)&&reg.get(channel).mode==='public'&&lang(language),'channel');return safeRead(await request(rpc+'read',{auth:false,data:{p_channel:channel,p_language:language}}),channel,language)}
+
  async function change(op,target,expected,requestId,data={}){
-  ok(identity&&Object.hasOwn(rules,op)&&exact(data,rules[op])&&id(requestId),'invalid_request');
-  const newOp=['category.create','media.reserve','content.create','role.request'].includes(op),identityOp=['role.revoke','identity.disable'].includes(op);
-  ok(newOp?target===null&&expected===null:op==='profile.save'?target===null&&Number.isInteger(expected)&&expected>=0:identityOp?id(target)&&expected===null:id(target)&&ver(expected),'invalid_request');
-  const r=await request(rpc+'change',{data:{p_op:op,p_id:target,p_expected:expected,p_request:requestId,p_data:data}});
-  ok(exact(r,op==='media.reserve'?['id','version','state','path']:['id','version','state'])&&id(r.id)&&ver(r.version)&&typeof r.state==='string'&&(target===null||r.id===target)&&(op!=='profile.save'||r.id===identity.id));
-  if(op==='media.reserve')ok(mime(data.mime)&&r.path===identity.id+'/'+r.id+'.'+contract.types[data.mime].ext&&r.version===1&&r.state==='reserved');return r
+  ok(identity,'session_required');
+  const payload=changeRequest(op,target,expected,requestId,data);
+  const r=await request(rpc+'change',{data:payload});
+  return changeReceipt(r,identity.id,op,target,data)
+
  }
- async function fileInfo(f,purpose){ok(f&&mime(f.type)&&f.size<=contract.types[f.type].max&&(purpose!=='avatar'||f.type.startsWith('image/')&&f.size<=262144),'invalid_file');const bytes=await f.arrayBuffer();contract.inspect(f.type,[...new Uint8Array(bytes)]);const digest=[...new Uint8Array(await crypt.subtle.digest('SHA-256',bytes))].map(n=>n.toString(16).padStart(2,'0')).join('');return {mime:f.type,bytes:f.size,sha256:digest}}
+ async function fileInfoLocal(f,purpose){return fileInfo(f,purpose,crypt)}
  async function upload(file,title,channel,purpose,rights,reserveId,confirmId){
-  const epochStart=active(),data={channel,purpose,title,...await fileInfo(file,purpose),rights};ok(epoch===epochStart&&rights===true,'invalid_file');
+  const epochStart=active(),data={channel,purpose,title,...await fileInfoLocal(file,purpose),rights};ok(epoch===epochStart&&rights===true,'invalid_file');
   const r=await change('media.reserve',null,null,reserveId,data),s=await snapshot(),m=s.media.find(x=>x.id===r.id);ok(m&&safeMedia(m,s.actor)&&m.sha256===data.sha256&&m.bytes===data.bytes&&m.mime===data.mime&&m.channel===channel&&m.purpose===purpose&&m.path===r.path,'invalid_response');
   if(m.state==='confirmed')return {id:m.id,state:m.state,version:m.version};
   ok(m.state==='reserved'&&epoch===epochStart,'invalid_response');
@@ -50,7 +65,7 @@ function create({enabled=false,publishableKey,fetch:transport=root.fetch,crypto:
   ok(epoch===epochStart,'session_changed');
   return change('media.confirm',m.id,m.version,confirmId,{sha256:m.sha256});
  }
- return Object.freeze({login,logout,clear,snapshot,change,read,upload,fileInfo,who:()=>identity&&Date.now()<expiry?{...identity}:null})
+ return Object.freeze({login,logout,clear,snapshot,change,read,upload,fileInfo:fileInfoLocal,who:()=>identity&&Date.now()<expiry?{...identity}:null})
 }
-const api=Object.freeze({create,safeSnapshot,rules});if(typeof module==='object')module.exports=api;else root.EchoesSharedServer=api;
+const api=Object.freeze({create,safeSnapshot,changeRequest,changeReceipt,safeRead,fileInfo,rules});if(typeof module==='object')module.exports=api;else root.EchoesSharedServer=api;
 })(globalThis);
