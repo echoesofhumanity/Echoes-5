@@ -10,7 +10,7 @@ function fixture({commerce=true,creator=true,producer=false}={}){
  else if(url.endsWith('commerce_snapshot')){if(!commerce)status=403;else data=state}
  else if(url.endsWith('commerce_library'))data={mode:'synthetic_only',items:[]};
  else if(url.endsWith('commerce_checkout'))data={mode:'synthetic_only',order_id:id,version:1,status:'reserved'};
- else if(url.includes('creator_editors?'))data=creator||producer?[member]:[];
+ else if(url.endsWith('section_editor_membership'))data=member;
  else if(url.includes('creator_submissions?'))data=[row];
  else if(url.endsWith('creator_review'))data={id,status:'in_review',version:2};
  else if(url.endsWith('creator_save'))data={id,status:'submitted',version:1};
@@ -24,7 +24,7 @@ test('one sign-in: existing commerce state and creator editorial membership, no 
  assert.equal((await api.invoke('commerce','mutate',['checkout',{action:'reserve',orderId:null,expected:0,requestId:request,data:{country:'TR',cart:[{variant_id:id,quantity:1}]}}])).status,'reserved');
  assert.equal((await api.invoke('creator','mutate',['review','in_review',id,1,request,{}])).status,'in_review');
  assert.equal(calls.filter(x=>x.url.includes('/token?')).length,1);assert.ok(calls.every(x=>x.opts.credentials==='omit'&&x.opts.cache==='no-store'));
- assert.ok(calls.some(x=>x.url.includes('synthetic_only=eq.true')&&x.url.includes('creator_editors?')));
+ assert.ok(calls.some(x=>x.url.endsWith('section_editor_membership')&&JSON.parse(x.opts.body).p_section==='creator'));
  await assert.rejects(api.invoke('creator','mutate',['save','submit',id,null,request,{synthetic_confirmation:'SYNTHETIC ONLY'}]));
 });
 test('missing commerce membership rejects that panel only; creator remains signed in',async()=>{

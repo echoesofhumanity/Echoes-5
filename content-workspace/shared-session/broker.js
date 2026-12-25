@@ -12,8 +12,8 @@ async function call(path,{method='POST',data,bearer=null,raw,headers={},timeout=
 }
 async function login(email,password){clear();const g=generation;try{const started=now();const t=await call('/auth/v1/token?grant_type=password',{data:{email,password}});if(g!==generation||typeof t?.access_token!=='string'||t.access_token.length<20||t.access_token.length>20000||!Number.isFinite(t.expires_in)||t.expires_in<=0)throw Error('invalid_session');const u=await call('/auth/v1/user',{method:'GET',bearer:t.access_token});if(g!==generation||now()>=started+t.expires_in*1000||! /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(u?.id||''))throw Error('invalid_identity');token=t.access_token;actor=u.id;expiry=started+t.expires_in*1000;return actor}catch(e){if(g===generation)clear();throw e}}
 async function authorized(name,data){const g=active();try{const x=await call('/rest/v1/rpc/'+name,{data,bearer:token});if(g!==generation||now()>=expiry)throw Error('session_changed');return x}catch(e){if(g===generation&&e.status===401)clear();throw e}}
-async function rpc(name,data={}){if(!/^eoh_stage_(academy|broadcast|shared|volunteers|delegation|module_delegation)_snapshot$/.test(name))throw Error('invalid_rpc');return authorized(name,data)}
-async function mutate(name,data){if(allowWrites!==true||!/^eoh_stage_(academy|broadcast|shared|volunteers|delegation|module_delegation)_change$/.test(name))throw Error('invalid_rpc');return authorized(name,data)}
+async function rpc(name,data={}){if(!/^eoh_stage_(academy|broadcast|shared|volunteers|delegation|module_delegation|section_admin|section_catalog)_snapshot$/.test(name))throw Error('invalid_rpc');return authorized(name,data)}
+async function mutate(name,data){if(allowWrites!==true||!/^eoh_stage_(academy|broadcast|shared|volunteers|delegation|module_delegation|section_admin|section_catalog)_change$/.test(name))throw Error('invalid_rpc');return authorized(name,data)}
 async function cmsPublicRead(data){const g=active();const result=await call('/rest/v1/rpc/eoh_stage_shared_read',{data});if(g!==generation||now()>=expiry)throw Error('session_changed');return result}
 async function cmsStore(path,file){
  const g=active();
@@ -25,18 +25,18 @@ async function businessRequest(path,options={}){
  const g=active(),method=options.method||'GET',body=options.body,uuid='[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}';
  const rest='/rest/v1/',storage='/storage/v1/object/eoh-stage-creator-synthetic/';
  const readPaths=[
-  rest+'eoh_stage_creator_editors?select=active,can_submit&synthetic_only=eq.true&user_id=eq.'+actor+'&limit=1',
   rest+'eoh_stage_creator_submissions?select=id,creator_id,title,summary,body,language,status,version,content_id,synthetic_only&synthetic_only=eq.true&order=created_at.desc&limit=50'
  ];
  const fileRead=new RegExp('^/rest/v1/eoh_stage_creator_files\\?select=id,submission_id,creator_id,path,mime_type,size_bytes,state&submission_id=eq\\.'+uuid+'&limit=2$','i');
  const objectPath=new RegExp('^'+storage+uuid+'/'+uuid+'/'+uuid+'$','i');
  const postRead=/^\/rest\/v1\/rpc\/eoh_stage_commerce_(snapshot|library)$/;
  const postWrite=/^\/rest\/v1\/rpc\/(eoh_stage_commerce_(checkout|fulfil|refund)|eoh_stage_creator_(save|review|publish))$/;
+ const membership=path==='/rest/v1/rpc/eoh_stage_section_editor_membership';
  const edge=path==='/functions/v1/eoh-stage-commerce-download';
  let params={method,bearer:token};
  if(method==='GET'&&(readPaths.includes(path)||fileRead.test(path))&&body===undefined){/* fixed projection */}
  else if(method==='GET'&&objectPath.test(path)&&options.responseType==='blob'&&body===undefined){params.blob=true}
- else if(method==='POST'&&(postRead.test(path)||edge||(allowWrites&&postWrite.test(path)))&&typeof body==='string'&&body.length<=250000){const data=JSON.parse(body);if(!data||Array.isArray(data)||typeof data!=='object')throw Error('invalid_business_payload');params.data=data;if(edge)params.blob=true}
+ else if(method==='POST'&&(postRead.test(path)||membership||edge||(allowWrites&&postWrite.test(path)))&&typeof body==='string'&&body.length<=250000){const data=JSON.parse(body);if(!data||Array.isArray(data)||typeof data!=='object')throw Error('invalid_business_payload');if(membership&&(Object.keys(data).length!==1||data.p_section!=='creator'))throw Error('business_path_denied');params.data=data;if(edge)params.blob=true}
  else if(method==='POST'&&allowWrites&&objectPath.test(path)&&path.startsWith(storage+actor+'/')&&body instanceof Blob&&body.size>0&&body.size<=10485760&&['text/plain','application/pdf','image/png','image/jpeg','image/webp','audio/mpeg','audio/wav','video/mp4','video/webm'].includes(body.type)){params.raw=body;params.headers={'Content-Type':body.type,'x-upsert':'false','Cache-Control':'no-store'};params.timeout=60000}
  else throw Object.assign(Error('business_path_denied'),{definite:true,confirmedRejected:true});
  try{const result=await call(path,params);if(g!==generation||now()>=expiry)throw Error('session_changed');return result}catch(e){if(g===generation&&e.status===401)clear();throw e}

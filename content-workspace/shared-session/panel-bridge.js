@@ -5,7 +5,7 @@ function create({identity,read,logout,write,publicRead,upload,business,onBusy=()
  function revoke(){active=null}
  function bind({section,channel=null,caller,path,snapshot}){
   const actor=identity();
-  if(pending||!actor||!['academy','broadcast','shared','commerce','creator','volunteers','delegation','module_delegation'].includes(section)||!caller||snapshot?.actor!==actor||
+  if(pending||!actor||!['academy','broadcast','shared','commerce','creator','volunteers','delegation','module_delegation','section_admin','section_catalog'].includes(section)||!caller||snapshot?.actor!==actor||
    (section==='broadcast'&&(!['P16','P17','P19'].includes(channel)||!snapshot.channels?.includes(channel))))throw Error('panel_denied');
   active={section,channel,caller,path,actor,snapshot};
  }

@@ -1,8 +1,8 @@
 /* Isolated shared-session adapters; server authorization remains authoritative. */
 (function(root){'use strict';
-function create(broker,academy,broadcast,{allowWrites=false,cms=null,volunteers=null,delegation=null,moduleDelegation=null}={}){
+function create(broker,academy,broadcast,{allowWrites=false,cms=null,volunteers=null,delegation=null,moduleDelegation=null,sectionScopes=null}={}){
 let epoch=0;const unsubscribe=broker.onClear(()=>{epoch++});
-function validator(section){const v=section==='academy'?academy:section==='broadcast'?broadcast:section==='shared'?cms:section==='volunteers'?volunteers:section==='delegation'?delegation:section==='module_delegation'?moduleDelegation:null;if(!v)throw Error('invalid_section');return v}
+function validator(section){const v=section==='academy'?academy:section==='broadcast'?broadcast:section==='shared'?cms:section==='volunteers'?volunteers:section==='delegation'?delegation:section==='module_delegation'?moduleDelegation:section==='section_admin'?sectionScopes?.admin:section==='section_catalog'?sectionScopes?.manager:null;if(!v)throw Error('invalid_section');return v}
 function guard(){const actor=broker.identity(),g=epoch;if(!actor)throw Error('session_required');return ()=>{if(g!==epoch||broker.identity()!==actor)throw Error('session_changed');return actor}}
 async function read(section){const check=guard(),v=validator(section);const result=await broker.rpc('eoh_stage_'+section+'_snapshot');const snapshot=v.safeSnapshot(result,check());if(section==='shared'&&snapshot.role==='identity_admin')throw Error('identity_management_deferred');return snapshot}
 async function write(section,...args){
@@ -19,6 +19,19 @@ async function write(section,...args){
   if(target&&!([...snapshot.categories,...snapshot.items,...snapshot.media].some(x=>x.id===target)))throw Object.assign(Error('target_denied'),{definite:true});
   let payload;try{payload=v.changeRequest(op,target,expected,requestId,values)}catch(e){e.definite=true;throw e}
   const result=await broker.mutate('eoh_stage_shared_change',payload);return v.changeReceipt(result,check(),op,target,values)
+ }
+ if(section==='section_admin'){
+  const [f,target,request,expected,value]=frozenArgs;
+  if(target===check())throw Object.assign(Error('self_denied'),{definite:true});
+  let payload;try{payload=v.changeRequest(...frozenArgs)}catch(e){e.definite=true;throw e}
+  const result=await broker.mutate('eoh_stage_section_admin_change',payload);check();
+  return v.receipt(result,f,expected,value)
+ }
+ if(section==='section_catalog'){
+  const [product,request,version,published]=frozenArgs;
+  let payload;try{payload=v.changeRequest(...frozenArgs)}catch(e){e.definite=true;throw e}
+  const result=await broker.mutate('eoh_stage_section_catalog_change',payload);check();
+  return v.receipt(result,product,version,published)
  }
  if(section==='module_delegation'){
   const [m,target,request,expected,value]=frozenArgs;
