@@ -7,9 +7,9 @@ function closePanel(){generation++;bridge?.revoke();$('frameHost').replaceChildr
 function reset(){closePanel();$('login').hidden=false;$('sections').hidden=true;$('password').value='';status('Oturum kapalı')}
 try{
  if(cfg?.enabled!==true)throw Error('disabled');
- broker=EchoesSharedSession.create({key:cfg.publishableKey});
- sections=EchoesSharedSections.create(broker,EchoesAcademy,EchoesBroadcast);
- bridge=EchoesPanelBridge.create({identity:broker.identity,read:sections.read,logout:broker.logout});
+ broker=EchoesSharedSession.create({key:cfg.publishableKey,allowWrites:true});
+ sections=EchoesSharedSections.create(broker,EchoesAcademy,EchoesBroadcast,{allowWrites:true});
+ bridge=EchoesPanelBridge.create({identity:broker.identity,read:sections.read,write:sections.write,logout:broker.logout,onBusy:flag=>{for(const id of Object.keys(choices))$(id).disabled=flag;$('closePanel').disabled=flag}});
  Object.defineProperty(window,'EchoesSharedPanel',{value:Object.freeze({connect:bridge.connect})});
  broker.onClear(reset);
 }catch{$('login').hidden=true;status('Test bağlantısı devre dışı');return}
@@ -17,12 +17,12 @@ $('login').onsubmit=async e=>{e.preventDefault();if(busy)return;busy=true;$('sig
  try{await broker.login($('email').value,password);$('login').hidden=true;$('sections').hidden=false;status('Giriş başarılı; çalışma alanını seçin')}
  catch{status('Giriş reddedildi')}finally{busy=false;$('signIn').disabled=false}};
 async function openPanel(id){
- const c=choices[id];closePanel();const g=generation;status(c.name+' erişimi doğrulanıyor…');
+ if(bridge.busy())return;const c=choices[id];closePanel();const g=generation;status(c.name+' erişimi doğrulanıyor…');
  try{
   const snapshot=await sections.read(c.section);
   if(g!==generation)return;
   if(c.channel&&!snapshot.channels.includes(c.channel))throw Error('denied');
-  const frame=document.createElement('iframe');frame.title=c.name+' çalışma paneli';frame.setAttribute('sandbox','allow-scripts allow-same-origin');
+  const frame=document.createElement('iframe');frame.title=c.name+' çalışma paneli';frame.setAttribute('sandbox','allow-scripts allow-same-origin allow-forms');
   const url=new URL('../'+c.section+'/shared.html',location.href);
   $('frameHost').append(frame);
   bridge.bind({section:c.section,channel:c.channel,caller:frame.contentWindow,path:url.pathname,snapshot});
@@ -32,7 +32,7 @@ async function openPanel(id){
  }catch{if(g===generation){closePanel();status('Bölüm erişimi reddedildi veya bağlantı hatası')}}
 }
 for(const id of Object.keys(choices))$(id).onclick=()=>openPanel(id);
-$('closePanel').onclick=()=>{closePanel();status('Çalışma alanını seçin');window.scrollTo({top:0,behavior:'smooth'})};
+$('closePanel').onclick=()=>{if(bridge.busy())return;closePanel();status('Çalışma alanını seçin');window.scrollTo({top:0,behavior:'smooth'})};
 $('logout').onclick=async()=>{try{await broker.logout()}catch{status('Yerel oturum kapalı; sunucu çıkışı doğrulanamadı')}};
 window.addEventListener('pagehide',()=>broker.clear());setInterval(()=>{if(!$('sections').hidden)broker.identity()},1000);
 })();

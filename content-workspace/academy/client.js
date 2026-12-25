@@ -28,6 +28,8 @@ function validPayload(op,d){
  if(!Object.hasOwn(rules,op)||!exact(d,rules[op]))return false;
  return rules[op].every(k=>{const t=fieldTypes[k],value=d[k];if(t==='id')return id(value);if(t==='ver')return ver(value);if(t==='date')return dt(value);if(t==='bool')return typeof value==='boolean';if(t==='kind')return (op==='link.add'?linkKinds:assignmentKinds).includes(value);if(k==='channel')return channels.includes(value);if(Array.isArray(t))return num(value,...t);return str(value,t);});
 }
+function changeRequest(op,target,expected,requestId,data={}){ok(validPayload(op,data)&&id(requestId),'invalid_request');ok(op==='program.create'?target===null&&expected===null:id(target)&&ver(expected),'invalid_request');return {p_op:op,p_id:target,p_expected:expected,p_request:requestId,p_data:data}}
+function changeReceipt(x,op,target){ok(exact(x,['id','version','state'])&&id(x.id)&&ver(x.version)&&str(x.state,30)&&(created.includes(op)||x.id===target));return x}
 function create({enabled=false,publishableKey,fetch:transport=root.fetch}={}){
  ok(enabled===true&&/^sb_publishable_[\w-]{10,}$/.test(publishableKey||''),'disabled');let token=null,session=null,expires=0,epoch=0;
  function clear(){token=null;session=null;expires=0;epoch++}
@@ -42,9 +44,9 @@ function create({enabled=false,publishableKey,fetch:transport=root.fetch}={}){
  async function snapshot(){ok(session,'session_required');try{session=safeSnapshot(await request(rpc+'snapshot',{data:{}}),session.actor);return session}catch(e){if([401,403].includes(e.status)||e.message==='invalid_response')clear();throw e}}
  async function login(email,password){clear();const e=epoch;try{const t=await request('/auth/v1/token?grant_type=password',{auth:false,data:{email,password}});ok(e===epoch&&str(t.access_token,20000)&&t.access_token.length>20&&Number.isFinite(t.expires_in)&&t.expires_in>0);token=t.access_token;expires=Date.now()+t.expires_in*1000;const me=await request('/auth/v1/user',{method:'GET'});ok(id(me.id));session={actor:me.id};return await snapshot()}catch(e){clear();throw e}}
  async function logout(){const old=token;clear();if(old)await request('/auth/v1/logout?scope=local',{auth:false,headers:{Authorization:'Bearer '+old}})}
- async function change(op,target,expected,requestId,data={}){ok(session&&validPayload(op,data)&&id(requestId),'invalid_request');ok(op==='program.create'?target===null&&expected===null:id(target)&&ver(expected),'invalid_request');const x=await request(rpc+'change',{data:{p_op:op,p_id:target,p_expected:expected,p_request:requestId,p_data:data}});ok(exact(x,['id','version','state'])&&id(x.id)&&ver(x.version)&&str(x.state,30)&&(created.includes(op)||x.id===target));return x}
+ async function change(op,target,expected,requestId,data={}){ok(session,'invalid_request');return changeReceipt(await request(rpc+'change',{data:changeRequest(op,target,expected,requestId,data)}),op,target)}
  async function verify(code){ok(id(code),'invalid_request');const x=await request(rpc+'verify',{auth:false,data:{p_code:code}});ok(exact(x,['synthetic','status'])&&x.synthetic===true&&['test_issued','revoked','not_found'].includes(x.status));return x}
  return Object.freeze({login,logout,snapshot,clear,change,verify,who:()=>session&&Date.now()<expires?{actor:session.actor,role:session.role}:null})
 }
-const api=Object.freeze({create,safeSnapshot,validPayload,rules,roles,langs,linkKinds,assignmentKinds,fieldTypes});if(typeof module==='object')module.exports=api;else root.EchoesAcademy=api;
+const api=Object.freeze({create,safeSnapshot,validPayload,changeRequest,changeReceipt,rules,roles,langs,linkKinds,assignmentKinds,fieldTypes});if(typeof module==='object')module.exports=api;else root.EchoesAcademy=api;
 })(globalThis);

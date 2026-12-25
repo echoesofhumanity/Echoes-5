@@ -1,7 +1,7 @@
 (function(){'use strict';
 const B=EchoesBroadcast,P=EchoesBroadcastPlanner,I=EchoesBroadcastI18n,$=id=>document.getElementById(id);
 const embedded=location.pathname.endsWith('/shared.html');
-let lang='tr',s=null,ch='P16',client=null,sample=false,draft=null,busy=false;
+let lang='tr',s=null,ch='P16',client=null,sample=false,draft=null,busy=false,pendingWrite=null;
 if(embedded){$('shared').hidden=true;$('back').hidden=true;$('logout').hidden=true;client=window.EchoesEmbeddedSession;if(!client){$('status').textContent='Bu paneli ortak oturumdan açın.';return}}
 const tt=k=>I[lang][k]||EchoesBroadcastOptions[lang][k]||k;const optionLabel=k=>EchoesBroadcastOptions[lang][k]||k;
 const el=(tag,text)=>{const n=document.createElement(tag);
@@ -11,7 +11,7 @@ const add=(parent,...nodes)=>{parent.append(...nodes);
 return parent};
 function btn(text,fn,disabled=false,navigation=false){const b=el('button',text);
 b.type='button';
-b.disabled=disabled||(embedded&&!navigation);
+b.disabled=disabled||(embedded&&!navigation&&!client?.writable);
 b.addEventListener('click',fn);
 return b}function field(label,control){return add(el('label'),el('span',tt(label)),control)}function select(values,label=x=>x,selected){const x=el('select');
 for(const v of values){const o=el('option',label(v));
@@ -29,7 +29,7 @@ function sampleState(){const pool=['P16','P17','P19'].map((channel,i)=>({id:`bd1
 const entries=pool.map((p,i)=>{const record={id:p.id,channel:p.channel,item_version:4,version:1,kind:['press','video','music'][i],source_note:'TEST',rights_basis:'owned-by-echoes',territory:'worldwide',attribution:'TEST',uses:i?['scheduled-broadcast','on-demand']:['editorial'],until_date:'2099-12-31',rating:'general',duration_seconds:i?60:0,sponsor_approved:false};
 return {record,current:{...record,title:p.title,language:p.language,file_metadata_confirmed:i>0,technical_verified:false,delivery_enabled:false}}});
 return {actor:'bd160000-0000-4000-8000-000000000009',channels:B.channels,synthetic:true,live_enabled:false,pool,entries,plans:[]}}
-async function save(op,data){if(embedded||busy)return;
+async function save(op,data){if((embedded&&!client?.writable)||busy)return;
 busy=true;
 try{if(!B.valid(op,data))throw Error('invalid');
 if(sample){if(op==='entry.save'){const p=s.pool.find(x=>x.id===data.id&&x.item_version===data.item_version),old=s.entries.find(x=>x.record.id===data.id);
@@ -38,10 +38,15 @@ const {expected,...rest}=data;
 const record={...rest,version:expected+1};
 const entry={record,current:{...record,title:p.title,language:p.language,file_metadata_confirmed:old?.current?.file_metadata_confirmed??false,technical_verified:false,delivery_enabled:false}};
 s.entries=s.entries.filter(x=>x.record.id!==data.id).concat(entry)}else{const p=P.build(ch,data.slots,data.rotation,current());
-s.plans=s.plans.filter(x=>x.channel!==ch).concat({channel:ch,version:data.expected+1,slots:p.slots,rotation:p.rotation.map(id=>({entry:id,version:current().find(x=>x.id===id).version}))})}}else{await client.change(op,crypto.randomUUID(),data);
-s=await client.snapshot()}resetDraft();
+s.plans=s.plans.filter(x=>x.channel!==ch).concat({channel:ch,version:data.expected+1,slots:p.slots,rotation:p.rotation.map(id=>({entry:id,version:current().find(x=>x.id===id).version}))})}}else{
+ const sig=JSON.stringify([op,data]);
+ if(embedded&&pendingWrite&&pendingWrite.sig!==sig){message('failure');return}
+ const req=embedded?(pendingWrite??={sig,id:crypto.randomUUID()}).id:crypto.randomUUID();
+ await client.change(op,req,data);
+ s=await client.snapshot();pendingWrite=null
+ }resetDraft();
 message('saved');
-render()}catch(e){message('failure');
+render()}catch(e){if(embedded&&e.definite)pendingWrite=null;message('failure');
 if(!sample&&[401,403].includes(e.status)){client.clear();
 s=null;
 render()}}finally{busy=false}}
@@ -49,7 +54,7 @@ function descriptor(){const sec=box('metadata'),pool=s.pool.filter(x=>x.channel=
 if(!pool.length){sec.append(el('p',tt('none')));
 return sec}const selected=select(pool.map(x=>x.id),id=>pool.find(x=>x.id===id).title),form=el('form');
 sec.append(field('item',selected),form);
-function draw(){form.replaceChildren();if(embedded)form.inert=true;
+function draw(){form.replaceChildren();if(embedded&&!client?.writable)form.inert=true;
 const p=pool.find(x=>x.id===selected.value),existing=s.entries.find(x=>x.record.id===p.id),r=existing?.record||{};
 const kind=select(B.kinds[ch],optionLabel,r.kind),source=input('text',r.source_note||'',300),basis=select(B.bases,tt,r.rights_basis),territory=select(['worldwide','restricted'],tt,r.territory),credit=input('text',r.attribution||'',200),expiry=input('date',r.until_date||P.utc(Date.now()).slice(0,10)),rating=select(['general','guidance','restricted'],tt,r.rating),duration=input('number',r.duration_seconds??(ch==='P16'?0:60)),sponsor=input('checkbox');
 sponsor.checked=r.sponsor_approved===true;
@@ -95,7 +100,7 @@ const canRotate=eligible.filter(x=>!['institutional','department','sponsor','poe
 if(canRotate.length){const sel=select(canRotate.map(x=>x.id),title);sel.setAttribute('aria-label',tt('rotation'));
 sec.append(sel,btn(tt('add'),()=>change(()=>draft.rotation.push(sel.value))))}draft.rotation.forEach((id,i)=>{const row=el('div');
 row.className='record';
-row.draggable=!embedded;
+row.draggable=!embedded||client?.writable===true;
 row.addEventListener('dragstart',ev=>ev.dataTransfer.setData('text/plain',String(i)));
 row.addEventListener('dragover',ev=>ev.preventDefault());
 row.addEventListener('drop',ev=>{ev.preventDefault();
@@ -113,7 +118,7 @@ $('nav').replaceChildren();
 $('workspace').replaceChildren();
 if(!s)return;
 if(!s.channels.includes(ch))ch=s.channels[0];
-for(const c of s.channels){const b=btn(tt({P16:'media',P17:'tv',P19:'radio'}[c]),()=>{ch=c;
+for(const c of (embedded?[client.channel].filter(x=>s.channels.includes(x)):s.channels)){const b=btn(tt({P16:'media',P17:'tv',P19:'radio'}[c]),()=>{ch=c;
 resetDraft();
 render()},false,true);
 b.setAttribute('aria-current',String(c===ch));
@@ -131,7 +136,7 @@ resetDraft();
 message('saved')}catch(e){s=null;
 message('failure')}finally{$('password').value='';
 render()}};
-$('refresh').onclick=async()=>{try{s=await client.snapshot();
+$('refresh').onclick=async()=>{if(busy)return;try{s=await client.snapshot();pendingWrite=null;
 resetDraft();
 render()}catch{client.clear();
 s=null;

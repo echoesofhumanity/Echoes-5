@@ -5,7 +5,7 @@ if(embedded){$('shared').hidden=true;$('back').hidden=true;$('logout').hidden=tr
 let language='tr',s=null,tab='programs',busy=false,pending=null,activity=Date.now(),lastStatus='';
 const tr=k=>D[language][k]||k,txt=(tag,value,cls)=>{const e=document.createElement(tag);if(value!==undefined)e.textContent=value;if(cls)e.className=cls;return e},mk=(tag,cls)=>txt(tag,undefined,cls),short=x=>String(x).slice(-8);
 const names={tr:'Türkçe',en:'English',de:'Deutsch',fr:'Français',es:'Español',pt:'Português',ru:'Русский',zh:'简体中文',ar:'العربية'};
-const arr=(key)=>s?.[key]||[],pBy=id=>arr('programs').find(x=>x.id===id),aBy=id=>arr('assignments').find(x=>x.id===id),kindLabel=x=>tr(x==='catalog'?'catalogKind':x),contentTitle=p=>p?.catalog_content?.title||tr('unavailable'),isTeacher=p=>s?.role==='instructor'&&p?.instructor===s.actor,allowed=()=>!embedded&&!!api&&!!s&&!busy&&!pending;
+const arr=(key)=>s?.[key]||[],pBy=id=>arr('programs').find(x=>x.id===id),aBy=id=>arr('assignments').find(x=>x.id===id),kindLabel=x=>tr(x==='catalog'?'catalogKind':x),contentTitle=p=>p?.catalog_content?.title||tr('unavailable'),isTeacher=p=>s?.role==='instructor'&&p?.instructor===s.actor,allowed=()=>(!embedded||api?.writable===true)&&!!api&&!!s&&!busy&&!pending;
 function status(k){lastStatus=k;$('status').textContent=k?tr(k):'';$('status').classList.toggle('error',k==='error')}
 function option(el,val,label){const o=txt('option',label);o.value=val;el.append(o)}
 function button(key,fn){const b=txt('button',tr(key));b.type='button';b.disabled=!allowed();b.onclick=fn;return b;}
@@ -139,7 +139,7 @@ $('refresh').onclick=async()=>{if(busy||pending)return;try{s=await api.snapshot(
 $('logout').onclick=async()=>{if(busy)return;try{await api.logout()}catch{}clear();status('')};$('retry').onclick=submitPending;
 for(const l of A.langs)option($('language'),l,names[l]);$('language').value=language;$('language').onchange=()=>{language=$('language').value;labels()};
 for(const event of ['pointerdown','keydown','focusin'])document.addEventListener(event,()=>activity=Date.now(),{passive:true});
-setInterval(()=>{if(api&&s&&(!api.who()||Date.now()-activity>300000)){clear();status('error')}},1000);
+setInterval(()=>{if(api&&s&&(!api.who()||(!embedded&&Date.now()-activity>300000))){clear();status('error')}},1000);
 window.addEventListener('pagehide',()=>api?.clear());
 // Explicitly marked read-only sample — no synthetic login, network or persistent state.
 function example(role){

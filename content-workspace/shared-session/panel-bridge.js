@@ -1,28 +1,35 @@
-/* Parent-only capability: one active panel, no bearer tokens or writes. */
+/* Parent-only capability: one active panel; tokens never cross the frame boundary. */
 (function(root){'use strict';
-function create({identity,read,logout}){
- let active=null;
+function create({identity,read,logout,write,onBusy=()=>{}}){
+ let active=null,pending=false;
  function revoke(){active=null}
  function bind({section,channel=null,caller,path,snapshot}){
   const actor=identity();
-  if(!actor||!['academy','broadcast'].includes(section)||!caller||snapshot?.actor!==actor||
+  if(pending||!actor||!['academy','broadcast'].includes(section)||!caller||snapshot?.actor!==actor||
    (section==='broadcast'&&(!['P16','P17','P19'].includes(channel)||!snapshot.channels?.includes(channel))))throw Error('panel_denied');
   active={section,channel,caller,path,actor,snapshot};
  }
  function connect(section,caller){
-  const grant=active;
+  const grant=active,writable=typeof write==='function';
   function valid(){try{return !!grant&&active===grant&&grant.section===section&&grant.caller===caller&&identity()===grant.actor&&caller.location.pathname===grant.path}catch{return false}}
   if(!valid())throw Error('panel_denied');
-  return Object.freeze({channel:grant.channel,who:()=>valid()?{actor:grant.actor}:null,
+  return Object.freeze({channel:grant.channel,writable,who:()=>valid()?{actor:grant.actor}:null,
    async snapshot(){if(!valid())throw Error('panel_revoked');const cached=grant.snapshot;grant.snapshot=null;
     const value=cached??await read(section);
     if(!valid()||value?.actor!==grant.actor||(grant.channel&&!value.channels?.includes(grant.channel)))throw Error('panel_revoked');
     return structuredClone(value)},
    async logout(){if(!valid())throw Error('panel_revoked');await logout()},
-   clear(){},async change(){throw Error('read_only')},async verify(){throw Error('read_only')},async login(){throw Error('shared_session_only')}
+   async change(...args){
+    if(!writable||!valid()||pending)throw Error('panel_denied');
+    if(section==='broadcast'&&args[2]?.channel!==grant.channel)throw Object.assign(Error('channel_denied'),{definite:true});
+    pending=true;grant.snapshot=null;onBusy(true);
+    try{const result=await write(section,...structuredClone(args));if(!valid())throw Error('panel_revoked');return structuredClone(result)}
+    finally{pending=false;onBusy(false)}
+   },
+   clear(){},async verify(){throw Error('read_only')},async login(){throw Error('shared_session_only')}
   })
  }
- return Object.freeze({bind,revoke,connect})
+ return Object.freeze({bind,revoke,connect,busy:()=>pending})
 }
 const api=Object.freeze({create});if(typeof module==='object')module.exports=api;else root.EchoesPanelBridge=api;
 })(globalThis);
