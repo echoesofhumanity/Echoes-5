@@ -1,0 +1,15 @@
+# Echoes-5 ortak oturum bağlantısı — son geliştirme paketi
+26 Aralık 2026 · özel kabul v40 · Site kaynak SHA `07c014fc1fb11b4dc9abe75611f1b202081e85c4`
+
+## Doğrulanan kapsam
+- P21 sosyal medya üstverisi ve güvenli sentetik JSON hazırlığı, P22 manuel UTC takvim ve iptal, P23 hikâye hak/rıza, P24 edebiyat ücretli gövde koruması, P25 aylık/yıllık sentetik aday seçimi ve geri çekme. Her alan ayrı bağlı panel yetkisi, geçerli sunucu publisher kapsamı ve taze yetki kontrolü. Kaynak versiyonu, uygun platform, rol dışı kanal, açık teslimat, kişisel veri/yol/token sızıntısı ve geçersiz projeksiyon reddi. Gerçek sosyal paylaşım, dosya teslimi ve ödeme yok.
+- P38 hesap profili, avatar, erişim talebi, ilk editör erişimi, yetkili hesap yönetimi ve kapsam geri alma mevcut P36–P38 sunucu sözleşmesini kullanır; yeni yönetici yetkisi veya yeni hesap verilmez. Mevcut bölümü değiştirmek için Süper Admin scope.set; ikinci bölüm genişletmesi ortak panelden reddedilir; başka identity_admin hesabının devre dışı bırakılması engellenir. Panel, rol değişiminde iptal edilir.
+- Genel içerik yönetimine P23–P25 generic publish ve reader kapısı ortak oturumda kapatıldı; özel reader kullanılmalı. Bu istemci kapısıdır: eski bağımsız RPC ve doğrudan HTTP için sunucu tarafında atomik yayın/rol geçişi kuralının nihai kabulü **açık kapıdır** (SQL bu adımda değiştirilmedi). Gerçek ücretli eser/aday/kimlik kullanılmaz.
+- 101/101 Node testi (91 eski + 10 yeni, taklit taşıyıcıyla); 390 px sentetik tarayıcı önizlemesinde altı panel görünür, P24 tam metin koruması, Arapça RTL, P38 onay kontrolleri görüldü. Fiziksel Android ve gerçek Auth/HTTP/SQL yeni akışları bu kanıta dahil değildir. v40 sadece sahibi için yayınlandı.
+- 38/38 kaynak envanter alanının ortak oturum işletim yüzeyi bağlıdır. 0 kısmi bağlantı, 0 ayrı giriş gerektiren alan (ortak test yüzeyi kapsam sayımı). 38/38 nihai işlevsel kabul değildir. P36–P38 profil dosyaları metadata doğrulaması düzeyinde; dış teslimat tarama ve güvenli sunucu bağlantısı ayrı.
+- Değişiklikler önceki birleşik aday üzerine; bütün TV dosyaları ve Main, final entegrasyon, old test ve önceki yedekler korunur. SQL, gerçek Auth kullanıcısı, canlı yayın veya dış sunucu değiştirilmedi.
+
+## Tek bütünleşik nihai kabul
+1. Önce sunucu seviyesinde rol/scope atomik politikası (başlangıç grant vs Süper Admin atama; doğrudan API/generic P23–P25 publish kapısı, ayrı okuyucu) ve gerçek HTTP rol ayrımı. Yalnız izole sentetik veriler, rollback/temizlik. Mevcut kullanıcı/yetki/nesneleri koru.
+2. 38 alanı mevcut kabul kanıtlarıyla birlikte tek envanterde kapat: olumlu iş akışı, olumsuz çapraz bölüm/self-review, kalıcılık, tekrar/versiyon, izin iptali, 9 dil/RTL, fiziksel cihaz. Onaylı sentetik hesaplarla gerçek giriş; dosyaları sentetik ve sınırlı kullan. Gerçek dosya taraması, medya dağıtımı ve dış bağlantılar için ayrı yol; gerçek para veya kişi yok.
+3. Adayın mevcut Main ve önceki entegrasyonla dosya karşılaştırması, TV ve Admin V3 aynen, gerçek portal güzergâhları, test config kapalı, yedek ve geri dönüş planı. Main değişmeden önce kullanıcının açık aktarım onayı. Çerez/gizlilik ve dış sunucular ayrı güvenli aktivasyon kapısı.

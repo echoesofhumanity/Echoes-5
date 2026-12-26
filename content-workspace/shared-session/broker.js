@@ -84,6 +84,13 @@ async function moduleRequest(section,path,options={}){
   else if(get&&auth&&blob&&object.test(path)){params.blob=true;params.timeout=60000;params.headers={Accept:'*/*'}}
   else if(method==='POST'&&auth&&allowWrites&&object.test(path)&&path.startsWith(storage+actor+'/')&&!blob&&data===undefined&&raw instanceof Blob&&raw.size>0&&raw.size<=10485760&&['image/png','image/jpeg','image/webp','application/pdf','video/mp4'].includes(raw.type)){params.raw=raw;params.timeout=60000;params.headers={'Content-Type':raw.type,'x-upsert':'false','Cache-Control':'no-store'}}
   else throw reject()
+ }else if(section==='editorial'){
+  const rpc=rest+'rpc/eoh_stage_editorial_';
+  if(post&&auth&&path===rpc+'snapshot'&&keys(data,[]))params.data=data;
+  else if(post&&auth&&allowWrites&&path===rpc+'change'&&keys(data,['p_op','p_request','p_data'])&&['entry.save','slot.create','slot.cancel','honour.select','honour.withdraw'].includes(data.p_op)&&re(id).test(data.p_request)&&['P21','P23','P24','P25'].includes(data.p_data?.channel))params.data=data;
+  else if(post&&auth&&path===rpc+'handoff'&&keys(data,['p_entry','p_version'])&&re(id).test(data.p_entry)&&Number.isSafeInteger(data.p_version)&&data.p_version>0)params.data=data;
+  else if(post&&!auth&&path===rpc+'read'&&keys(data,['p_channel','p_language'])&&['P23','P24','P25'].includes(data.p_channel)&&['en','tr','de','fr','es','pt','ru','zh','ar'].includes(data.p_language)){params.data=data;params.bearer=null}
+  else throw reject();
  }else if(section==='citizenship'){
   const storage=base+'citizenship-synthetic/',object=re(storage+actor+'/'+id+'/'+id+'\\.pdf');
   if(post&&auth&&path===rest+'rpc/eoh_stage_citizenship_snapshot'&&keys(data,[]))params.data=data;

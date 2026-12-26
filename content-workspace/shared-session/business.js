@@ -3,7 +3,7 @@
 const uuid=x=>typeof x==='string'&&/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(x);
 const deny=()=>Object.assign(Error('business_access_denied'),{definite:true,confirmedRejected:true});
 function create(broker,commerceFactory,creatorFactory){
- const operational=root.EchoesOperational?.create(broker);
+ const operational=root.EchoesOperational?.create(broker),editorial=root.EchoesEditorialCommon?.create(broker);
  const session={identity:broker.identity,request:broker.businessRequest},commerce=commerceFactory.create({sharedSession:session}),creator=creatorFactory.create({sharedSession:session});
  const corpMethods={home:['membership','homeCards','changeHomeCard','setHomeCardCover'],about:['membership','aboutSnapshots','changeAbout'],institutional:['institutionalMembership','institutionalSnapshots','institutionalHistory','changeInstitutional']};
  const corpClients=Object.fromEntries(Object.keys(corpMethods).map(section=>[section,creatorFactory.create({sharedSession:{identity:broker.identity,request:(path,options)=>broker.editorialRequest(section,path,options)},homeCardsEnabled:section==='home',aboutEnabled:section==='about',institutionalEnabled:section==='institutional'})]));
@@ -17,10 +17,10 @@ function create(broker,commerceFactory,creatorFactory){
  const civic=()=>{if(!root.EchoesCivicContract)throw deny();return root.EchoesCivicContract};
  const civicChannel=s=>/^civic_P3[1-5]$/.test(s)?s.slice(-3):null;
  async function civicState(c){const check=guard(),raw=await broker.rpc('eoh_stage_civic_snapshot');return civic().snapshot(raw,check(),c)}
- async function open(section){const check=guard();if(root.EchoesOperational?.sections.includes(section)){const value=await operational.open(section);check();return value}if(civicChannel(section)){const data=await civicState(civicChannel(section));return {actor:check(),role:'Bölüm yetkisi doğrulandı',data}}if(section==='producer_catalog'){const data=await producerState();return {actor:check(),role:data.author?'Üretici':'Bağımsız inceleyici',data}}if(Object.hasOwn(corpMethods,section)){const m=await corporateMember(section);return {actor:check(),role:m.can_submit?'İçerik yazarı':'Bağımsız onaycı',membership:m}}if(section==='commerce'){const state=await commerce.snapshot();await commerce.library();return {actor:check(),role:state.can_review?'Bağımsız inceleyici':'Alıcı',state}}
+ async function open(section){const check=guard();if(root.EchoesEditorialCommon?.sections.includes(section)){const value=await editorial.open(section);check();return value}if(root.EchoesOperational?.sections.includes(section)){const value=await operational.open(section);check();return value}if(civicChannel(section)){const data=await civicState(civicChannel(section));return {actor:check(),role:'Bölüm yetkisi doğrulandı',data}}if(section==='producer_catalog'){const data=await producerState();return {actor:check(),role:data.author?'Üretici':'Bağımsız inceleyici',data}}if(Object.hasOwn(corpMethods,section)){const m=await corporateMember(section);return {actor:check(),role:m.can_submit?'İçerik yazarı':'Bağımsız onaycı',membership:m}}if(section==='commerce'){const state=await commerce.snapshot();await commerce.library();return {actor:check(),role:state.can_review?'Bağımsız inceleyici':'Alıcı',state}}
  if(section==='creator'){const m=await member();return {actor:check(),role:creatorRole(m)==='creator'?'Üretici':'Editör',membership:m}}throw deny()}
  async function invoke(section,method,args,grant){
- const check=guard();if(root.EchoesOperational?.sections.includes(section)){const value=await operational.invoke(section,method,args,grant);check();return value}
+ const check=guard();if(root.EchoesEditorialCommon?.sections.includes(section)){const value=await editorial.invoke(section,method,args);check();return value}if(root.EchoesOperational?.sections.includes(section)){const value=await operational.invoke(section,method,args,grant);check();return value}
  if(civicChannel(section)){
   const c=civicChannel(section),v=civic(),state=await civicState(c);check();
   if(method==='snapshot'&&args.length===0)return state;
