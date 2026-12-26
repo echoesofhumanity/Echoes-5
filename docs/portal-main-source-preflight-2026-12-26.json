@@ -1,0 +1,2894 @@
+{
+  "date": "2026-12-26",
+  "stage": "Source-only preflight; NOT approval to deploy or claim complete functional acceptance",
+  "refs": {
+    "main": "82bf6342f65b5720b8c38482a56e1e5a9c298310",
+    "integration/candidate-reconciled-20261226": "9d567416e79e987a1ed1853f34c64ab222f357a4",
+    "integration/final-portal-20261221": "4d59f89434178a13907562a29ef152cc1445f673",
+    "test/shared-session-20261225": "4e895e098e2c67b0fe3491cb89fcb9accd726610",
+    "backup/pre-final-main-20261221-82bf634": "82bf6342f65b5720b8c38482a56e1e5a9c298310",
+    "backup/pre-reconcile-final-20261226-4d59f89": "4d59f89434178a13907562a29ef152cc1445f673",
+    "backup/pre-reconcile-test-20261226-4e895e0": "4e895e098e2c67b0fe3491cb89fcb9accd726610",
+    "backup/admin-v3-stable-2026-09-19": "f5f24bd11c6414c8b08ad3b2fb1923c803a7e118"
+  },
+  "ancestry": {
+    "status": "ahead",
+    "ahead": 100,
+    "behind": 0,
+    "merge_base": "82bf6342f65b5720b8c38482a56e1e5a9c298310"
+  },
+  "tree_counts": {
+    "main": 863,
+    "examined_candidate": 1246,
+    "removed": 0,
+    "changed": 116,
+    "added": 383
+  },
+  "changes": {
+    "changed": [
+      {
+        "path": "about.html",
+        "main_blob": "c55883234b36911dfdc0f35ebdf76072146fe622",
+        "candidate_blob": "6aac99d2f347f4431d37ace79044df6fca4f34cd"
+      },
+      {
+        "path": "academy-campus.html",
+        "main_blob": "c7db88f25743b46b3cd5cde21ba86def639aadc1",
+        "candidate_blob": "3eba5cc07e3ae1f5f90abbac5966a8cbbf0ab57f"
+      },
+      {
+        "path": "academy-learning-lab.html",
+        "main_blob": "5007284164bb3866822ab9a3a7640b63752410f4",
+        "candidate_blob": "311367aa1dd445e221aa0b5f1d5be265ff9d06f2"
+      },
+      {
+        "path": "academy-program.html",
+        "main_blob": "2295079b5fa43d21ec18277df0670dd8419d7ff3",
+        "candidate_blob": "acecbe3d259eb01a1c4631cf786a6af47bab63e9"
+      },
+      {
+        "path": "academy.html",
+        "main_blob": "2aa2127c357ade9562ec0c0bfcbee589c334e146",
+        "candidate_blob": "36ee7b41200091ae8caed8516b8928e82e9626aa"
+      },
+      {
+        "path": "assets/css/core.css",
+        "main_blob": "98f34f05ce94539707d92f88b72c8c5408452611",
+        "candidate_blob": "345101e747b8fd8484233389fcf93693a7a48db6"
+      },
+      {
+        "path": "assets/js/i18n.js",
+        "main_blob": "abe9bbbaed66a8ec418c412547401e948fca86aa",
+        "candidate_blob": "0837b27c82f701646cff1433fe862c8b36cc3651"
+      },
+      {
+        "path": "assets/js/layout.js",
+        "main_blob": "de4de350686aa36c019626b8116917ce26781d6b",
+        "candidate_blob": "099bc8d6bc9a806f4e83c315fd1e22f1b83f21f9"
+      },
+      {
+        "path": "assets/js/navigation.js",
+        "main_blob": "f5f3bd5145ce39c5a6cdda9fb28d868227f9a8bf",
+        "candidate_blob": "2ad4b3354b6514e8fde7246f90d68d75348649f7"
+      },
+      {
+        "path": "assets/js/portal-feed.js",
+        "main_blob": "5093d57076a309ab8f84c2194b27b8b6ec3d78c4",
+        "candidate_blob": "a7a0e2d78d3462c420ed0acf74f4091f545f6432"
+      },
+      {
+        "path": "assets/js/symphony.js",
+        "main_blob": "380202306e59e35c07bd4e43605a8fbf97f67600",
+        "candidate_blob": "cf60afc664ac8da677dad5b29821c1ebcb4e4b8a"
+      },
+      {
+        "path": "commerce-v4124/assets/js/producer-publication-policy-v1-synthetic.js",
+        "main_blob": "76386d69ec73004e848b27bfc36943f4b24a16f0",
+        "candidate_blob": "12042a3b2ce152182a247714b6c771ed364b85c2"
+      },
+      {
+        "path": "commerce-v4124/index.html",
+        "main_blob": "68285dd9510c4d41d1fd454da4b0087a187684ea",
+        "candidate_blob": "a23c9484d94865dd4df7aff45a096246c014d0bd"
+      },
+      {
+        "path": "commerce-v4124/legacy/ec-wallet-preview.html",
+        "main_blob": "e58b0d450839c26a3c0341760b3dcfeec308bd2d",
+        "candidate_blob": "0eee9f88263304233c462a2ae9a89e74b652126e"
+      },
+      {
+        "path": "commerce-v4124/marketplace-literary-collection-preview.html",
+        "main_blob": "a514997940807a5dcb89407315cbcb4f56c88db1",
+        "candidate_blob": "499ffe14f74f071a9f4bc7e33264234384efaf56"
+      },
+      {
+        "path": "commerce-v4124/marketplace-merchandise-unified-preview.html",
+        "main_blob": "b8bcfaf5e0ef97c2c26ab10b99b84e5cce4117b5",
+        "candidate_blob": "92dae5aa202f10e66c725defe696b8536dd626d6"
+      },
+      {
+        "path": "commerce-v4124/marketplace-v2-standalone-preview.html",
+        "main_blob": "2f351b8e7a960ef2f8ee10e0611e13da24ff8035",
+        "candidate_blob": "d676827b07f6ce102cdb3d73659b1ffe783cb073"
+      },
+      {
+        "path": "commerce-v4124/producer-gallery-integration-test.html",
+        "main_blob": "f1e6ddecb10f9b9542316c82c9b86c75076a8d32",
+        "candidate_blob": "43809a517f649381e71cc9bedaee0f0782956278"
+      },
+      {
+        "path": "commerce-v4124/producer-storefront-integration-test.html",
+        "main_blob": "46630e069d5c96f5b9b7b86d45608e2f4ed59d6f",
+        "candidate_blob": "b5ddefdde78592deca70461540f0646ddfbaca2a"
+      },
+      {
+        "path": "commerce-v4124/tests/viewport-acceptance.html",
+        "main_blob": "ea51a1f9e3368711fd051bf61fb63593f2b21050",
+        "candidate_blob": "be419dd905b131064801cb96c788d0eab1fed87f"
+      },
+      {
+        "path": "components/footer/footer.html",
+        "main_blob": "aad7cc6369dff19f5b37191d4fc610761544bc33",
+        "candidate_blob": "d733b47c6269b96055cc25c3e6df633b8fd6b78c"
+      },
+      {
+        "path": "components/header/header.html",
+        "main_blob": "068fcf68a9efdb77829d689a5522f9beb3e65849",
+        "candidate_blob": "9b5c33fbacd388557842686b3b0da5731fd150e7"
+      },
+      {
+        "path": "contact.html",
+        "main_blob": "6c9d66af04d9e59c667d68da23dc4f8a76ee902b",
+        "candidate_blob": "66a5d605fcd0bf1033fef0d9821aa79164af6e2d"
+      },
+      {
+        "path": "creator-editor.html",
+        "main_blob": "0856298f71df4303fa30193a951e5df65406033a",
+        "candidate_blob": "6c40ff1cfe52c7045150459a40519cf51495ff31"
+      },
+      {
+        "path": "creator-portal.html",
+        "main_blob": "0aba3f09c0d3b39355049ba8efea3866419162ee",
+        "candidate_blob": "9f8f0017fe73af82c73bc72906536a9a57282c88"
+      },
+      {
+        "path": "ec-checkout-test.html",
+        "main_blob": "f172a8a91e2c59d6a68eac86c712839e5ce2c99b",
+        "candidate_blob": "04af29f718e9376e59cedf4e5ad9e097430e81a5"
+      },
+      {
+        "path": "ec-wallet-preview.html",
+        "main_blob": "090d766eb752ca9801bb9b021ca2a1ad860d53b1",
+        "candidate_blob": "32539adac24a93a3263b00efa30e0b8eac53f0ee"
+      },
+      {
+        "path": "echo-of-month.html",
+        "main_blob": "1dc0e18edb437b1b92a7256e4fa6ff4921ac8abc",
+        "candidate_blob": "e0622a5df14872517b0e3a714412830ae4cd3724"
+      },
+      {
+        "path": "echo-of-year.html",
+        "main_blob": "14eb77a1654015951e64dbbe01960a1929bbf7af",
+        "candidate_blob": "98f5f6d3bb8c3c46151ef531ef81ef08dcc2bdf9"
+      },
+      {
+        "path": "echoes-alert.html",
+        "main_blob": "621ac76d0442b7102723a17fbe5587c5cf0f515d",
+        "candidate_blob": "9d43037fe1d17cd5d3c363058135d00f14c9d6b9"
+      },
+      {
+        "path": "echoes-missing.html",
+        "main_blob": "43bbdbf46447237db0d377ca181d9f41eee82138",
+        "candidate_blob": "6c5b3309dd30f625c8772183ab9e9b5321304365"
+      },
+      {
+        "path": "echoes.html",
+        "main_blob": "a970d7cdaf4b6abd9803166d1a2f94fddfa0dc56",
+        "candidate_blob": "6995a5324d3ed7ecaeac13c0a8b7d79b2df71370"
+      },
+      {
+        "path": "governance-center.html",
+        "main_blob": "d5cc45cf29178b2682a444fb23d5ba584e0d723c",
+        "candidate_blob": "335491d1be87dd4a1f46ec1d43bc1648ec3a3fdd"
+      },
+      {
+        "path": "governance-documents.html",
+        "main_blob": "322af199d919f945ee97ad39a2b487b8ac354b8e",
+        "candidate_blob": "48a091c23143ee91c52f22e2bff8605d2739d563"
+      },
+      {
+        "path": "governance-translation-ct2/pilot.html",
+        "main_blob": "af66c22439242096917cbd583cb04b6fbe71a283",
+        "candidate_blob": "e6c2593d2ecf747bd0fb3352f4a3b0f7ac7649b0"
+      },
+      {
+        "path": "governance-v13b.html",
+        "main_blob": "5c23b01e74130d9a13d8752ec60dc977bd126018",
+        "candidate_blob": "5d7ca621049e64323debfa306681a165be21e78f"
+      },
+      {
+        "path": "governance-v14b.html",
+        "main_blob": "26bf498fb459023300a1843453538ab20835808c",
+        "candidate_blob": "b61bb49c63684b05ce818178d6ef0303f881109f"
+      },
+      {
+        "path": "governance-v14c.html",
+        "main_blob": "7276c8c11b8e0867873eb3ba2aa7c1d613dadc33",
+        "candidate_blob": "70e80382bb976da74b654f303f7c722a0e95f017"
+      },
+      {
+        "path": "governance-v15.html",
+        "main_blob": "06908538eb1ef5fb9e547e83b16a6232cbf62c4b",
+        "candidate_blob": "cc2341b10c25f9788fd60d51c9ad36f4259cef64"
+      },
+      {
+        "path": "governance.html",
+        "main_blob": "0229f3a80abfc23019a374b402630c845286cec7",
+        "candidate_blob": "553d82c38a6bbff86f1282e3ab842c48409cbc77"
+      },
+      {
+        "path": "humanitarian-action.html",
+        "main_blob": "7029c0879dfb276cd99f6a8b1da13044078779be",
+        "candidate_blob": "fa75d327b1e0ca3274bf59ae0f3fa34d0a67e3e7"
+      },
+      {
+        "path": "index.html",
+        "main_blob": "457246b60737de28250827b2e92a0df22eff2bc3",
+        "candidate_blob": "58c3e6e04b70d949e374d25f3ef18e1609c05c08"
+      },
+      {
+        "path": "join.html",
+        "main_blob": "8606083c79252b70d458bd5032250b068c86e914",
+        "candidate_blob": "2cbde7e771fec59ea8c6bc5786e1e446ad464153"
+      },
+      {
+        "path": "locales/ar/components/footer.json",
+        "main_blob": "46ddefc82fcd9cfa61de157eeb02b8863ef2ca39",
+        "candidate_blob": "8a1718eb91f201fe48c0e5468b7ef7dd9dd3f759"
+      },
+      {
+        "path": "locales/ar/components/header.json",
+        "main_blob": "dda5d2b694539360e56206e5a407134d14d796ab",
+        "candidate_blob": "321e65beed32978f618b0ae3a2ed590e3b9aadc1"
+      },
+      {
+        "path": "locales/ar/pages/marketplace.json",
+        "main_blob": "0618213ea5bc21f4a0a6cb12628cc9e2bfb68a70",
+        "candidate_blob": "86b18f7913f8395a73d4220283cd49c4e65d0efd"
+      },
+      {
+        "path": "locales/ar/pages/media.json",
+        "main_blob": "b1a3943116c54e6f1cca2a6852f7ce7f38e47752",
+        "candidate_blob": "cb4abcfdb55747953d7a4bbb159fb7147a2c4713"
+      },
+      {
+        "path": "locales/ar/pages/merchandise.json",
+        "main_blob": "4404408061d196f6b7a97e9e7db4e5bff9fed1e1",
+        "candidate_blob": "f1e64842f3cd85e66e7e031952f6a9f4f2400bd0"
+      },
+      {
+        "path": "locales/de/components/footer.json",
+        "main_blob": "41941c544c4b2c03b40343a51a47953e9271921a",
+        "candidate_blob": "26708b910c32bdfcc73f16bc3b32b57bb8590b29"
+      },
+      {
+        "path": "locales/de/components/header.json",
+        "main_blob": "8686a446bc504a5503c034f8a315cda2ed9771cc",
+        "candidate_blob": "60a325731ce0a2da9648dc9dc217e6c0d78e863b"
+      },
+      {
+        "path": "locales/de/pages/marketplace.json",
+        "main_blob": "00165a2730b8a9990313b5f9343a9b2ba5220a28",
+        "candidate_blob": "e6b51d93479d643d30d0aaf40e51c0a011997b67"
+      },
+      {
+        "path": "locales/de/pages/merchandise.json",
+        "main_blob": "0cb66bade66b549f1902a3fa026c275cd65dcbb3",
+        "candidate_blob": "7a8bd9a904131463ad9f40ff49273ec29c98aeab"
+      },
+      {
+        "path": "locales/en/components/footer.json",
+        "main_blob": "77e20059ce7d0460c35d9c86ff85b8ca054478b0",
+        "candidate_blob": "acf5590becae4815a5a8db0a9f464432425d0c3a"
+      },
+      {
+        "path": "locales/en/components/header.json",
+        "main_blob": "8242757f330fcbb87529d303ff35c16bc6f13211",
+        "candidate_blob": "b9125288cd842736f54fdfa6bac8ac4e734c1a47"
+      },
+      {
+        "path": "locales/en/pages/marketplace.json",
+        "main_blob": "4c42a440e3898ea38500bcd942280b17796b280c",
+        "candidate_blob": "b57499be94a94a57e7993df380e3c564fd73912d"
+      },
+      {
+        "path": "locales/en/pages/merchandise.json",
+        "main_blob": "5da07bc0dd9fb90cb24d0b0c99de15a54a9ae30c",
+        "candidate_blob": "eefb8123f57d471defca1fdc3cd49ed94e07b784"
+      },
+      {
+        "path": "locales/es/components/footer.json",
+        "main_blob": "8d6bab75c8ad50a730241b6b4495de61f69985a2",
+        "candidate_blob": "f565914ec6b9956f76886e1b632230265ef28b6f"
+      },
+      {
+        "path": "locales/es/components/header.json",
+        "main_blob": "e06d7601d785eb69e8b3f81ac0811b885dbe79ff",
+        "candidate_blob": "d286a204c9db55a8b02054848a750c4fa5f0b350"
+      },
+      {
+        "path": "locales/es/pages/marketplace.json",
+        "main_blob": "7df9b92afa91d7772b7250892ac0f5a41262b332",
+        "candidate_blob": "d5514824c91e48c1f7849dd90fc5a5b1bf8ff2b1"
+      },
+      {
+        "path": "locales/es/pages/merchandise.json",
+        "main_blob": "3b1ce3262e28c963b4c43cbd39986ca15d577940",
+        "candidate_blob": "5d23f88b76478463e2965dc7fee76026230ef716"
+      },
+      {
+        "path": "locales/fr/components/footer.json",
+        "main_blob": "3b19ab5daeee88dfc56330f91e8a98b2564656c9",
+        "candidate_blob": "f209ffa5eea1ad3a3dbeefb6e15a559d9c1d436a"
+      },
+      {
+        "path": "locales/fr/components/header.json",
+        "main_blob": "83c055576454b739b318c5c6ee4194a79d08635d",
+        "candidate_blob": "e5bd8f46e5db36f2ba568fefdb84c920099e5693"
+      },
+      {
+        "path": "locales/fr/pages/marketplace.json",
+        "main_blob": "a3e55fc51305685f97bdb5f03538adcb62894fef",
+        "candidate_blob": "186c7e0925d5da165f90ea1ed45d4d427b7d90e6"
+      },
+      {
+        "path": "locales/fr/pages/merchandise.json",
+        "main_blob": "f250bf6f3abb2f6daaa0b796e631c8bb80b55518",
+        "candidate_blob": "eb9565d86c7da2bf833b0df047d09f6bfb5f2bae"
+      },
+      {
+        "path": "locales/pt/components/footer.json",
+        "main_blob": "0abcca778966a2feb4e02da5372388c57b015ed3",
+        "candidate_blob": "32dc9a5bc5feee53cf86edf65387b9941690433f"
+      },
+      {
+        "path": "locales/pt/components/header.json",
+        "main_blob": "a6f845c8932b5433b90e1cb0659a9674a3174c72",
+        "candidate_blob": "4f5ca77fd0a1e779ced8a177a3d9e51d4bb11b51"
+      },
+      {
+        "path": "locales/pt/pages/marketplace.json",
+        "main_blob": "db1634a062f9297ffd74f9ced555d139ab99a910",
+        "candidate_blob": "62b8de70eac6c3b1771cd4f6dd73aea92a74ed53"
+      },
+      {
+        "path": "locales/pt/pages/merchandise.json",
+        "main_blob": "410872a16e1f01a05a7434148678baa2e9fcbc3a",
+        "candidate_blob": "d8496b066070e41b0db1a41f964f830d6a4180be"
+      },
+      {
+        "path": "locales/ru/components/footer.json",
+        "main_blob": "535b2e4db07915ffc7fceae1cf2aef447d6cbfea",
+        "candidate_blob": "358d7c3071f1d6ca309b38734f79071b9bd7f4f4"
+      },
+      {
+        "path": "locales/ru/components/header.json",
+        "main_blob": "8ec6aa62ae3e288376a797a2710050d1e2120d10",
+        "candidate_blob": "2c87920e862130a59509fd6c789b847707090e7b"
+      },
+      {
+        "path": "locales/ru/pages/marketplace.json",
+        "main_blob": "25262c3232919ea027d5ab2fed901d9fecee61fd",
+        "candidate_blob": "89b4246078178b6d8b9d020e9d2c208f3677532e"
+      },
+      {
+        "path": "locales/ru/pages/merchandise.json",
+        "main_blob": "cd71b201fc374a971df1bce2bcb45960fe689705",
+        "candidate_blob": "5cc001f1a9c7f73f6b3b0d5d5ef0a17e5b72ff51"
+      },
+      {
+        "path": "locales/tr/components/footer.json",
+        "main_blob": "8d7d747d819b6f3c5a9edb9e2e687550ba9ef23d",
+        "candidate_blob": "9c1871f0302e3080138e5d932f18ae93f9074a89"
+      },
+      {
+        "path": "locales/tr/components/header.json",
+        "main_blob": "0429a5d16a7a58c1dc13a6bdda1029d1d796b0f6",
+        "candidate_blob": "caf80479b6904029b7e5e4cb7dbbb955eb658532"
+      },
+      {
+        "path": "locales/tr/pages/marketplace.json",
+        "main_blob": "ea58bddd01ab0a7cffe5e7f186f47423faa2c43f",
+        "candidate_blob": "d015cb50816edcbd557dc6349a31b46a01229fd5"
+      },
+      {
+        "path": "locales/tr/pages/merchandise.json",
+        "main_blob": "16d41147c6d9f69c1275d0acc1240b8458525b2d",
+        "candidate_blob": "81a3d4eee10fd097d445ad301431f23b0ef47663"
+      },
+      {
+        "path": "locales/zh/components/footer.json",
+        "main_blob": "00f1db002f9699094a0456a325361e239c2f268d",
+        "candidate_blob": "e2e6e881f3fba47083c178c3168eb79b5a35c29f"
+      },
+      {
+        "path": "locales/zh/components/header.json",
+        "main_blob": "96a36b1b82f06cf6d0ec568f31a9b0b6b2138500",
+        "candidate_blob": "784738b26000273ec6bb1cbb0cec7ed81832059c"
+      },
+      {
+        "path": "locales/zh/pages/marketplace.json",
+        "main_blob": "36e355856339a49b6faea73ff0bd3a634749e725",
+        "candidate_blob": "f0bb86a22d75bdacc649911e4cc9246b55cb83dd"
+      },
+      {
+        "path": "locales/zh/pages/merchandise.json",
+        "main_blob": "9e62a5ab37ab04a89d4b5c4a3b92192bb0404c7e",
+        "candidate_blob": "e9b150139e4392734de932cd97f6644c8b69f7ae"
+      },
+      {
+        "path": "manifesto.html",
+        "main_blob": "544239773ca6187a4122105ada6760f57f77aa5a",
+        "candidate_blob": "afc80aa0deeae403da6a2cc1f34f46afddc79711"
+      },
+      {
+        "path": "marketplace.html",
+        "main_blob": "10b43f88196d76cd1de264295fb1d80b94bad08d",
+        "candidate_blob": "3eeb7114d4cb78db7864f2a758676a41bb742b61"
+      },
+      {
+        "path": "media.html",
+        "main_blob": "4d7eadf5ac08f50d92b6efb4ffa2edd0adee81e4",
+        "candidate_blob": "9552420e0d60ca70c2952efb69cc4fcb3eb49ba4"
+      },
+      {
+        "path": "merchandise.html",
+        "main_blob": "bdd2c1cb219b5255b65e4e75335bd43e7e62745e",
+        "candidate_blob": "f299f630a31d396117be33a6fab73b192403fe65"
+      },
+      {
+        "path": "mission.html",
+        "main_blob": "ee3fe43cb9a1bc5367b4465057212db7a64f9f45",
+        "candidate_blob": "0280b530f1029f96c796b5fcb5f32f945f69a735"
+      },
+      {
+        "path": "nexus.html",
+        "main_blob": "e0050e6c75ae17e262f2afc1ce02de99312dd41a",
+        "candidate_blob": "2cb382421dcfce516b9e3c46ceb0a75c9d4f5881"
+      },
+      {
+        "path": "partners.html",
+        "main_blob": "42fa1e91ad50a47245de0c2267d79dbb4e0f6b13",
+        "candidate_blob": "9cb933eb805ee11e56f7502ab63dfb142bc3c375"
+      },
+      {
+        "path": "producer-role-policy-v1-synthetic-test.html",
+        "main_blob": "0a1ce2a15139df825663836da56de7c055d2c4d5",
+        "candidate_blob": "0e660ffff6d574adfbe9549130f33ead90b5eb1e"
+      },
+      {
+        "path": "projects.html",
+        "main_blob": "000c970f08c74e22da5603d8500d658180dac9cd",
+        "candidate_blob": "2961f48bf82071450a241e9f4fb6c81a8409c093"
+      },
+      {
+        "path": "radio-earth-test.html",
+        "main_blob": "c70daa0175dd48a716a636759e74c901c9013b0a",
+        "candidate_blob": "b6a92816791a31a5ed36ea8f6842d7d211381cc1"
+      },
+      {
+        "path": "radio.html",
+        "main_blob": "5fe582eeb82cd0d778960fd7b6197b1db1d71138",
+        "candidate_blob": "61775ac9b6a346a94b349a1f2e47d6d507fbbecf"
+      },
+      {
+        "path": "sections/contact/section-02.html",
+        "main_blob": "49d206a7e5b80b2d9e8446de04679d6f25181b6c",
+        "candidate_blob": "6e0d50c7e7a6a727e8a90db5f0d4e66866a92d72"
+      },
+      {
+        "path": "sections/marketplace/collections.html",
+        "main_blob": "d6309b3fd23a973a9da281ab1e5c999dad22bebb",
+        "candidate_blob": "1bdd43d4aaf85399d21fba95cd6c24ac25d121a6"
+      },
+      {
+        "path": "sections/marketplace/cta.html",
+        "main_blob": "2e3ca238a9c30beb0bb43ec0ea6dc968b6aa2bdf",
+        "candidate_blob": "03c422483dcbe4b2bd4f0987aa27392fd03738e5"
+      },
+      {
+        "path": "sections/marketplace/economy.html",
+        "main_blob": "61c0571a1a30aaeb7d1ba6f75d246a3a2d1b3a10",
+        "candidate_blob": "4b6bf2f6221a36c4887bf4f21fe678fb4dfc6798"
+      },
+      {
+        "path": "sections/marketplace/featured.html",
+        "main_blob": "d326f227a0ce4db60e1a5ed5f01787dedbc7bb60",
+        "candidate_blob": "a90efcbfd015a92a1f49ba609e049b4ce52da6be"
+      },
+      {
+        "path": "sections/marketplace/hero.html",
+        "main_blob": "f49bbfca583a4038abb370d77259287510722e5c",
+        "candidate_blob": "4026d263fbe620a365b6c7c91bb79eb29d8b1381"
+      },
+      {
+        "path": "sections/marketplace/products.html",
+        "main_blob": "8c32b07421e72e8e45f23b135d78ec8d88c64f4e",
+        "candidate_blob": "284d1ce910f73ac501c1eefdeb3c65c987474d43"
+      },
+      {
+        "path": "sections/marketplace/search.html",
+        "main_blob": "bf55487e3a0c2a63d84c19341c2577bd790dfdc5",
+        "candidate_blob": "9ed9a39541bc2e4c2a0e6c2ed18550a96a585702"
+      },
+      {
+        "path": "sections/marketplace/section-01.html",
+        "main_blob": "87021881c92544b0023a59db3f65f0694befba2c",
+        "candidate_blob": "96ba86e2405b92c7a9a88f825a405e7d4e7878ac"
+      },
+      {
+        "path": "sections/marketplace/section-02.html",
+        "main_blob": "4a8098d20bc3a2f0b0a36178d6c63bedf291851d",
+        "candidate_blob": "ab2625ae6193f1d2192e561d3e1cf196d79c0198"
+      },
+      {
+        "path": "sections/marketplace/section-03.html",
+        "main_blob": "f5bd13b996e470f0ed3300269d5d44ff06223300",
+        "candidate_blob": "2449aa656ddb8bddf0f525aaaeb03ab816f2778d"
+      },
+      {
+        "path": "sections/marketplace/storefronts.html",
+        "main_blob": "edb5ce26f9a674c00ecc41ee04e8471b094d26a6",
+        "candidate_blob": "3597e6b47d57d0142da098eb2d61fc0f60cd357b"
+      },
+      {
+        "path": "sections/marketplace/stores.html",
+        "main_blob": "83139e986d6ad6918a7d4ae5c1fb6c7bd11d8c4d",
+        "candidate_blob": "f0d2a61903b3f573b0e8fa5e4b631f0186e498a0"
+      },
+      {
+        "path": "sections/media/hero.html",
+        "main_blob": "20f28385cd632343e2748845b88bc93375df0719",
+        "candidate_blob": "74b061966a9554ebe746c36a48d647265c61688a"
+      },
+      {
+        "path": "sections/media/section-01.html",
+        "main_blob": "d854661784a2fe9d6a74d828057c270fe4b4591f",
+        "candidate_blob": "65207e88ffbc8e3137751515cc468b63a630b52e"
+      },
+      {
+        "path": "sections/media/section-02.html",
+        "main_blob": "102628aa37549b5497179b3b07e2feacb961b629",
+        "candidate_blob": "166390aab3ee9e5bd72ed65f6f178cf26b0dfb86"
+      },
+      {
+        "path": "sections/merchandise/cta.html",
+        "main_blob": "05b91f30b033067461d4607f1737f598b68b4aac",
+        "candidate_blob": "900ce01b21ce77fbd9c3988e481b97b726f3acc8"
+      },
+      {
+        "path": "sections/merchandise/hero.html",
+        "main_blob": "28d8a928f12ea522bcf2ebf73b5544e00174edfc",
+        "candidate_blob": "7469091452413cfc7f78d4d1a0d1b3a5b571e9c5"
+      },
+      {
+        "path": "sections/merchandise/section-01.html",
+        "main_blob": "1bdfea2a343c3ef0e4aed73b217c568ab346f85f",
+        "candidate_blob": "0686fcf80c03659e3313e63ddf05f7a28188e30e"
+      },
+      {
+        "path": "sections/merchandise/section-02.html",
+        "main_blob": "23a44f8031fecaf55a0f8d14bf4aa768c2121183",
+        "candidate_blob": "1d7bc6c955833b97bb9bc3526e67d7778c9fe71f"
+      },
+      {
+        "path": "social-media.html",
+        "main_blob": "82eb3fe7f01ab5346e6a28997d1ded3a87e54b86",
+        "candidate_blob": "81517ee301ee4ab591790205ad0069b0a04d9fae"
+      },
+      {
+        "path": "storefront.html",
+        "main_blob": "c4f221fc7d0edd42129fe2b530467cdb4f9f514b",
+        "candidate_blob": "5f1d12f3bda00a5e5c6a0b12960f34cd7767bf21"
+      },
+      {
+        "path": "stories.html",
+        "main_blob": "c7f0cd7771a6e300956efd7f959d847667902e98",
+        "candidate_blob": "cf8a984eb3fef7c80103e2ce0daeaa0cca21c881"
+      },
+      {
+        "path": "vision.html",
+        "main_blob": "1d6cf34ddb78c2d37761bddbe402b0afa91830a6",
+        "candidate_blob": "198bedb477e1661747a7ec0921350a89cdae7f86"
+      },
+      {
+        "path": "volunteers.html",
+        "main_blob": "95aecef215589c2a523dab6be4bea858682b3f73",
+        "candidate_blob": "2df6c10dfb10c6f0493774a94741015792a4e0eb"
+      }
+    ],
+    "added": [
+      {
+        "path": "academy/catalog/academy-draft-reading-view.js",
+        "candidate_blob": "6436701f08b6829b04ac7530e924aed1e0fa4d23"
+      },
+      {
+        "path": "academy/catalog/academy-draft-readings.js",
+        "candidate_blob": "9b9d43fe7c3c7aebeb041623e080121de7ba8774"
+      },
+      {
+        "path": "academy/catalog/conscious-parenting-draft-readings.json",
+        "candidate_blob": "8b960fd3ba034c30177881787595a152c2a3cef4"
+      },
+      {
+        "path": "assets/js/contact-draft.js",
+        "candidate_blob": "7c07840e7afe60cfd13dd7597b97bca7b7ed67db"
+      },
+      {
+        "path": "assets/js/privacy-preferences.js",
+        "candidate_blob": "48b1a28b233e35580d7b498b95d76243652fe1db"
+      },
+      {
+        "path": "assets/js/public-content-http.js",
+        "candidate_blob": "d6826b814071c649418db7a42cd3ccc881c9137d"
+      },
+      {
+        "path": "assets/js/shared-commerce-navigation.js",
+        "candidate_blob": "b12e3b604f192ce967613dcd52cfbd0199e78b96"
+      },
+      {
+        "path": "commerce-v4124/tests/mixed-commerce-lifecycle.test.cjs",
+        "candidate_blob": "76557a4e5a587cc8c7d32eff296e1935d639fd0a"
+      },
+      {
+        "path": "commerce-v4124/tests/producer-digital-placement-boundary.test.cjs",
+        "candidate_blob": "00d0fa92977cdf6e5fac24f2e0f91eb88d489d6d"
+      },
+      {
+        "path": "content-workspace/about/anonymous-acceptance.html",
+        "candidate_blob": "ff0cf35a4e62359724f5c240dd945814c24accec"
+      },
+      {
+        "path": "content-workspace/about/anonymous-acceptance.js",
+        "candidate_blob": "12ce903c8970490ccbd551e52f55fba811416809"
+      },
+      {
+        "path": "content-workspace/about/baseline.json",
+        "candidate_blob": "63934c3b93bff725fa6aae85b5ce41365859f7ad"
+      },
+      {
+        "path": "content-workspace/about/contract.js",
+        "candidate_blob": "037ea3e0168f24451c32bd2fdab79f23e9e9328f"
+      },
+      {
+        "path": "content-workspace/about/editor.html",
+        "candidate_blob": "95fa709e00f206f41d1be685304f125b0d9accc8"
+      },
+      {
+        "path": "content-workspace/about/editor.js",
+        "candidate_blob": "59cac607b36ebba7edb28c288c0f1af37b4c0022"
+      },
+      {
+        "path": "content-workspace/about/fields.json",
+        "candidate_blob": "80688cdbb4afa5329c88409545fa72194927ba55"
+      },
+      {
+        "path": "content-workspace/about/i18n.js",
+        "candidate_blob": "380cfccf98ea27eab57fd34290095348fe1b4dc0"
+      },
+      {
+        "path": "content-workspace/about/reader.js",
+        "candidate_blob": "337455f89054bfc82caca39f5b8e6fd7269fc5fb"
+      },
+      {
+        "path": "content-workspace/about/writer.js",
+        "candidate_blob": "7f0b9ee175edec419425e50c2bc23b8f44c4ab03"
+      },
+      {
+        "path": "content-workspace/academy/anonymous-acceptance.html",
+        "candidate_blob": "0352ebf1dcfaa6f618b225f955d5f5fa6897e2fc"
+      },
+      {
+        "path": "content-workspace/academy/anonymous-acceptance.js",
+        "candidate_blob": "d397d1c676019ec99f5024c621fdc604447a60dd"
+      },
+      {
+        "path": "content-workspace/academy/client.js",
+        "candidate_blob": "8f8a03fef419339e84535ddf4ae7a9bbf0ff3ecc"
+      },
+      {
+        "path": "content-workspace/academy/config.js",
+        "candidate_blob": "80174ff39404a2b0fe415cc481919f474067774f"
+      },
+      {
+        "path": "content-workspace/academy/i18n.js",
+        "candidate_blob": "107735b35c0879ea7aa8e0b3461bc242e9cdb8e3"
+      },
+      {
+        "path": "content-workspace/academy/index.html",
+        "candidate_blob": "33b0a193762be558febd049b1fdf0f3d4c23214a"
+      },
+      {
+        "path": "content-workspace/academy/shared.html",
+        "candidate_blob": "1c72ca6a49281f137b908c8a5f1380cd7279704a"
+      },
+      {
+        "path": "content-workspace/academy/style.css",
+        "candidate_blob": "c16b3de38c3ce6ba9d34869b1d1f8c8c5c7e9450"
+      },
+      {
+        "path": "content-workspace/academy/ui.js",
+        "candidate_blob": "93693203c9c726080aea747e9e5ec3a759990275"
+      },
+      {
+        "path": "content-workspace/broadcast/anonymous-acceptance.html",
+        "candidate_blob": "edc861a580c1eb1e98d186bae68c6aea57cb20dd"
+      },
+      {
+        "path": "content-workspace/broadcast/anonymous-acceptance.js",
+        "candidate_blob": "9a9569b1491085530dc60f58fe2692d81b43d48a"
+      },
+      {
+        "path": "content-workspace/broadcast/client.js",
+        "candidate_blob": "3594f2540dc9bc7a3106965197feeebb6bdda1b3"
+      },
+      {
+        "path": "content-workspace/broadcast/config.js",
+        "candidate_blob": "a3be75c91c606e122e9bd6c967de34b2adcb21d2"
+      },
+      {
+        "path": "content-workspace/broadcast/i18n.js",
+        "candidate_blob": "bd0802cabb76b23de15811e920f12b62e96e3df6"
+      },
+      {
+        "path": "content-workspace/broadcast/index.html",
+        "candidate_blob": "20b1ee0c476e8e723ddac1be31df69c11fd97877"
+      },
+      {
+        "path": "content-workspace/broadcast/options.js",
+        "candidate_blob": "9b37711a62d1d7052f97eaa024609325275bd017"
+      },
+      {
+        "path": "content-workspace/broadcast/planner.js",
+        "candidate_blob": "861f780531818b3162dfbe6949b221d421e7ec63"
+      },
+      {
+        "path": "content-workspace/broadcast/shared.html",
+        "candidate_blob": "e6bab86b63869c08959eb641ed152a065ca8546a"
+      },
+      {
+        "path": "content-workspace/broadcast/style.css",
+        "candidate_blob": "c16b3de38c3ce6ba9d34869b1d1f8c8c5c7e9450"
+      },
+      {
+        "path": "content-workspace/broadcast/ui.js",
+        "candidate_blob": "ba752ea5fe7da76e6393c968381d25a4bac3e915"
+      },
+      {
+        "path": "content-workspace/cards.js",
+        "candidate_blob": "5d104d728badd6cce8a2127d198f1a6f585a7efe"
+      },
+      {
+        "path": "content-workspace/citizenship/anonymous-acceptance.html",
+        "candidate_blob": "f733f2610a54c2f1edd92ec5d23b40c4ee99a81d"
+      },
+      {
+        "path": "content-workspace/citizenship/anonymous-acceptance.js",
+        "candidate_blob": "74304206fea6558ceb5dbad925a37191a4943f6f"
+      },
+      {
+        "path": "content-workspace/citizenship/contract.js",
+        "candidate_blob": "a2a80005cc97bbad6fa27afcf0ccdf82f8a893df"
+      },
+      {
+        "path": "content-workspace/citizenship/i18n.js",
+        "candidate_blob": "39df59d4a1fdc46e707f208912c634d984a77fa3"
+      },
+      {
+        "path": "content-workspace/citizenship/index.html",
+        "candidate_blob": "d1bb55f9458a3ce0e04a265840dae52923e62831"
+      },
+      {
+        "path": "content-workspace/citizenship/server-client.js",
+        "candidate_blob": "d8ac26286242523135d30c61f6d788b0555ca849"
+      },
+      {
+        "path": "content-workspace/citizenship/server-config.js",
+        "candidate_blob": "f4632dfd4bb7bd3c6233c78e6219fa5841112185"
+      },
+      {
+        "path": "content-workspace/citizenship/server-editor.html",
+        "candidate_blob": "78c0d222df3249912d846e3ff976b5a21e672148"
+      },
+      {
+        "path": "content-workspace/citizenship/server-l10n.js",
+        "candidate_blob": "37ecebe314cac7ff8b6c4767f8e776eb00289da5"
+      },
+      {
+        "path": "content-workspace/citizenship/server-ui.js",
+        "candidate_blob": "6c519e39b6abbf7a8af378f27d1671a00d758871"
+      },
+      {
+        "path": "content-workspace/citizenship/shared.html",
+        "candidate_blob": "fe46d1a6c0e89c3e084ec44a25975f36969b8eac"
+      },
+      {
+        "path": "content-workspace/citizenship/style.css",
+        "candidate_blob": "d50d227f9d82bd9bec41f42ca9e98907afd9f2d2"
+      },
+      {
+        "path": "content-workspace/citizenship/ui.js",
+        "candidate_blob": "e0a5bfe5a4baefea2930c7a2b9e419d1d8d401ed"
+      },
+      {
+        "path": "content-workspace/civic/anonymous-acceptance.html",
+        "candidate_blob": "c8f53a707c9218bd3dc23c73ccbd0992b3e77ad8"
+      },
+      {
+        "path": "content-workspace/civic/anonymous-acceptance.js",
+        "candidate_blob": "5f13cd38884fc52983e67a16b39602a32d9f0854"
+      },
+      {
+        "path": "content-workspace/civic/client.js",
+        "candidate_blob": "72d5b77db4805bfafbcf262d7a63188ac9d5750b"
+      },
+      {
+        "path": "content-workspace/civic/config.js",
+        "candidate_blob": "a65dc66b7f6ad11ed21dfe8b58638957d946303c"
+      },
+      {
+        "path": "content-workspace/civic/i18n.js",
+        "candidate_blob": "5be7407fab5f1095615a0084671819efeebb0859"
+      },
+      {
+        "path": "content-workspace/civic/index.html",
+        "candidate_blob": "ee595f9189aca2d89c1319a9389823644e63a320"
+      },
+      {
+        "path": "content-workspace/civic/model.js",
+        "candidate_blob": "5b969a54630aaf1ffea28efe1e39d55a74dc1089"
+      },
+      {
+        "path": "content-workspace/civic/shared-contract.js",
+        "candidate_blob": "58f391e34d44e768a88fd9420e07e3e9c8482fb7"
+      },
+      {
+        "path": "content-workspace/civic/shared.html",
+        "candidate_blob": "14d7c047f038a4c555ccca0252c7131ed96bd44c"
+      },
+      {
+        "path": "content-workspace/civic/style.css",
+        "candidate_blob": "ae5960962a591ca5e5939e8dadcb29006f43b0d3"
+      },
+      {
+        "path": "content-workspace/civic/ui.js",
+        "candidate_blob": "cceef02992adda663116788752d07cdecb090e8d"
+      },
+      {
+        "path": "content-workspace/config.js",
+        "candidate_blob": "462a75219c0401cf007d97130c9652a9ba6a63ab"
+      },
+      {
+        "path": "content-workspace/cover.js",
+        "candidate_blob": "add6b73aa7ba327b4c03bd738dd1cfcc75864d4a"
+      },
+      {
+        "path": "content-workspace/delegation/client.js",
+        "candidate_blob": "249fe30c088c119a06238aac3ad77d8f0d8e63c5"
+      },
+      {
+        "path": "content-workspace/delegation/shared.html",
+        "candidate_blob": "984684b7130696c6096f512e95f14bea31129e15"
+      },
+      {
+        "path": "content-workspace/delegation/style.css",
+        "candidate_blob": "1dfe836a4cb9c34d89b3b75155bb267b02aa115c"
+      },
+      {
+        "path": "content-workspace/delegation/ui.js",
+        "candidate_blob": "94593ca5c498e51f6ea26c01d9b0483d9c61cb1a"
+      },
+      {
+        "path": "content-workspace/editorial/anonymous-acceptance.html",
+        "candidate_blob": "1320ee7feed726d568c77d00a3fc9cd5bfcf2e20"
+      },
+      {
+        "path": "content-workspace/editorial/anonymous-acceptance.js",
+        "candidate_blob": "f30a8e2e122fc20d80f0468555eab4698b70dd14"
+      },
+      {
+        "path": "content-workspace/editorial/client.js",
+        "candidate_blob": "cff7fed952cd0ad828a776030d6db4171fb805a1"
+      },
+      {
+        "path": "content-workspace/editorial/config.js",
+        "candidate_blob": "7d979b472234a77448dd0a773e78e41d96d7f6f1"
+      },
+      {
+        "path": "content-workspace/editorial/i18n.js",
+        "candidate_blob": "9451cbc6e223a01b3fae399565441bdc0212cd57"
+      },
+      {
+        "path": "content-workspace/editorial/index.html",
+        "candidate_blob": "10aa10c4ffe19390d6cb32b331f6b678994d300b"
+      },
+      {
+        "path": "content-workspace/editorial/model.js",
+        "candidate_blob": "7e1df19eaa8508b7177734e90da6e20b67d6b6f4"
+      },
+      {
+        "path": "content-workspace/editorial/server-ui.js",
+        "candidate_blob": "8890264eab2881da2f7b0cbcd45e08bf876935b6"
+      },
+      {
+        "path": "content-workspace/editorial/server.html",
+        "candidate_blob": "15eb956cd8666f86ff22b9625c789c1fc22f50da"
+      },
+      {
+        "path": "content-workspace/editorial/shared.html",
+        "candidate_blob": "1fe2375ea627e5fcbba57ab92b3a8c375304e2b7"
+      },
+      {
+        "path": "content-workspace/editorial/style.css",
+        "candidate_blob": "ae5960962a591ca5e5939e8dadcb29006f43b0d3"
+      },
+      {
+        "path": "content-workspace/editorial/ui.js",
+        "candidate_blob": "704654ee88e0b1dfdff86ebf2040ac0807d0e94c"
+      },
+      {
+        "path": "content-workspace/i18n.js",
+        "candidate_blob": "b98848f2a89e1917ef07afd72550f255e86fc2fa"
+      },
+      {
+        "path": "content-workspace/identity/shared.html",
+        "candidate_blob": "6127cc9ca567deb37844d73c79608fb0168b6fe6"
+      },
+      {
+        "path": "content-workspace/index.html",
+        "candidate_blob": "2fd7f747b8d2e61d8eed021377a19d554e915ead"
+      },
+      {
+        "path": "content-workspace/institutional/anonymous-acceptance.html",
+        "candidate_blob": "cc425e338a44f7856703234e2ed9d365c4a862bf"
+      },
+      {
+        "path": "content-workspace/institutional/anonymous-acceptance.js",
+        "candidate_blob": "2b295e802add35c8141a61f21c7074ac010ddb55"
+      },
+      {
+        "path": "content-workspace/institutional/baseline.json",
+        "candidate_blob": "fa2359b1fae661d335050186f6b2319fd73bc549"
+      },
+      {
+        "path": "content-workspace/institutional/contract.js",
+        "candidate_blob": "ee8fcc25944dc55b66c2924a0758086a39b16e8a"
+      },
+      {
+        "path": "content-workspace/institutional/editor.html",
+        "candidate_blob": "57b77bc180f710e0c5d09a72acf2224e4c5d2283"
+      },
+      {
+        "path": "content-workspace/institutional/editor.js",
+        "candidate_blob": "1d87c5298551f00f3c917ae4bf477a00f0986d86"
+      },
+      {
+        "path": "content-workspace/institutional/i18n.js",
+        "candidate_blob": "c3df589894f9496697ef65031f520817492c7097"
+      },
+      {
+        "path": "content-workspace/institutional/manifest.json",
+        "candidate_blob": "8297a1b1a9b06199fb68d815d809a4b3699c8222"
+      },
+      {
+        "path": "content-workspace/institutional/public-provider.js",
+        "candidate_blob": "cc250fd3cf792230283d588e1f6364b2f6f7f750"
+      },
+      {
+        "path": "content-workspace/institutional/reader.js",
+        "candidate_blob": "00a0b595f6a75fdaae0e286fab2cfb758b187b8b"
+      },
+      {
+        "path": "content-workspace/institutional/server-i18n.js",
+        "candidate_blob": "e7e35e0b74a93b5f6b7d2184c84f59a6daf52de7"
+      },
+      {
+        "path": "content-workspace/institutional/viewport-acceptance.html",
+        "candidate_blob": "204862e4ce45a271304b3ffffa497aba7e1ee93e"
+      },
+      {
+        "path": "content-workspace/institutional/writer.js",
+        "candidate_blob": "a656f15a1d6da5657069fdfe47faf3c2d4922ec2"
+      },
+      {
+        "path": "content-workspace/module_delegation/client.js",
+        "candidate_blob": "8ce6e592a33b6882c385811aa554631a1fd306a3"
+      },
+      {
+        "path": "content-workspace/module_delegation/shared.html",
+        "candidate_blob": "533e21daa3a02a42cae66029d3d24bcf3cf8ca66"
+      },
+      {
+        "path": "content-workspace/module_delegation/style.css",
+        "candidate_blob": "1212af6a257eeaacaea6f6bafb3bbd5b67089631"
+      },
+      {
+        "path": "content-workspace/module_delegation/ui.js",
+        "candidate_blob": "52434c3b049316fe004afc61ecfe659e42a8f203"
+      },
+      {
+        "path": "content-workspace/producer_catalog/contract.js",
+        "candidate_blob": "5715b3c2f42884bc09de651e4155cbaef96b4bfe"
+      },
+      {
+        "path": "content-workspace/producer_catalog/i18n.js",
+        "candidate_blob": "66b7eb3086c654dc05abbe4f9c354709b36d6305"
+      },
+      {
+        "path": "content-workspace/producer_catalog/shared.html",
+        "candidate_blob": "ffbfa04813c53ab05a9163c05b4b64f3ca5613b1"
+      },
+      {
+        "path": "content-workspace/producer_catalog/style.css",
+        "candidate_blob": "82e423cd7c006fe167fc91d6d4869eca972cb049"
+      },
+      {
+        "path": "content-workspace/producer_catalog/ui.js",
+        "candidate_blob": "3e2559e5afc29e26b67e762f20c15059b3980cce"
+      },
+      {
+        "path": "content-workspace/projects/anonymous-acceptance.html",
+        "candidate_blob": "4d45d1ebd504c076237cb5ec46e856ef97534fd6"
+      },
+      {
+        "path": "content-workspace/projects/anonymous-acceptance.js",
+        "candidate_blob": "b2efda7c92a73490ab61b0de3b5726b2b47a4646"
+      },
+      {
+        "path": "content-workspace/projects/browser-acceptance.html",
+        "candidate_blob": "52865d0964656608d317818c504b694d5c5605d3"
+      },
+      {
+        "path": "content-workspace/projects/browser-acceptance.js",
+        "candidate_blob": "4ba7fb9b8d09c3cd31afe020120b6e7f6e3778a8"
+      },
+      {
+        "path": "content-workspace/projects/config.js",
+        "candidate_blob": "4e969f749d20cc6d602a1c4d6b82d29c20c093b9"
+      },
+      {
+        "path": "content-workspace/projects/contract.js",
+        "candidate_blob": "1c4f000e293c0fb3230b88146a44d3e7d6f02ae2"
+      },
+      {
+        "path": "content-workspace/projects/editor.html",
+        "candidate_blob": "fd5e42a1c326401e833a2bb978e0f02aa3e14c76"
+      },
+      {
+        "path": "content-workspace/projects/editor.js",
+        "candidate_blob": "6e229154d017adf336703d96dc98a1dfbcf22c3c"
+      },
+      {
+        "path": "content-workspace/projects/i18n.js",
+        "candidate_blob": "57b5df329ba2d97582129a56e998bd0a4c4d5bd6"
+      },
+      {
+        "path": "content-workspace/projects/presentation.js",
+        "candidate_blob": "0974f5757f68418203d8484e9b665cae7df96f3b"
+      },
+      {
+        "path": "content-workspace/projects/projects.css",
+        "candidate_blob": "b566b5c7310ffea7159557d3931344a3c93e897a"
+      },
+      {
+        "path": "content-workspace/projects/public-provider.js",
+        "candidate_blob": "bb1e80c125c19bb73520d8c102358f1082d38402"
+      },
+      {
+        "path": "content-workspace/projects/reader.js",
+        "candidate_blob": "9e2f5c9d3c6c00e45145423f6287b57284d467d1"
+      },
+      {
+        "path": "content-workspace/projects/server-client.js",
+        "candidate_blob": "7e7ad7f75c1d5bf5db668dcff9bf03c603e7fada"
+      },
+      {
+        "path": "content-workspace/projects/server-editor.html",
+        "candidate_blob": "d6a5aa74ba530c7ca5151d84f823d8b5b1a3c5e0"
+      },
+      {
+        "path": "content-workspace/projects/server-editor.js",
+        "candidate_blob": "f644f0c4342229fae322157d126a220021e07d88"
+      },
+      {
+        "path": "content-workspace/projects/server-i18n.js",
+        "candidate_blob": "ed3ce12b05dbe3f9aebf6a8381936984b8fc70a3"
+      },
+      {
+        "path": "content-workspace/projects/shared.html",
+        "candidate_blob": "3799c0469654172526c093b78e474a9b14c4a13c"
+      },
+      {
+        "path": "content-workspace/protection/anonymous-acceptance.html",
+        "candidate_blob": "c59177970c1ba4242ba3210f569039698a6d2890"
+      },
+      {
+        "path": "content-workspace/protection/anonymous-acceptance.js",
+        "candidate_blob": "cfc19e1438a1348e1aa00db8c336e5b1fc3b992d"
+      },
+      {
+        "path": "content-workspace/protection/client.js",
+        "candidate_blob": "bade7798263f5ae8596037ea0ecfb84aa4479727"
+      },
+      {
+        "path": "content-workspace/protection/config.js",
+        "candidate_blob": "e82c897f20d473506bb6565b117e67ddacab4336"
+      },
+      {
+        "path": "content-workspace/protection/i18n.js",
+        "candidate_blob": "7cf84c75e049e0aaa21880da6e8664be83f95af3"
+      },
+      {
+        "path": "content-workspace/protection/index.html",
+        "candidate_blob": "63f524748e859880c1f27823c2eb1c92994157ff"
+      },
+      {
+        "path": "content-workspace/protection/shared.html",
+        "candidate_blob": "771a89a9b1a7afc2fa780edebd4b5a32dda2c0e8"
+      },
+      {
+        "path": "content-workspace/protection/style.css",
+        "candidate_blob": "d50d227f9d82bd9bec41f42ca9e98907afd9f2d2"
+      },
+      {
+        "path": "content-workspace/protection/ui.js",
+        "candidate_blob": "e17b3584f1d528d90b3dff2b022a0859349c7b4b"
+      },
+      {
+        "path": "content-workspace/public-reader.js",
+        "candidate_blob": "91c4d4f05230a7c2ed4a40321c5613da8ee8b4fb"
+      },
+      {
+        "path": "content-workspace/reader-setup.js",
+        "candidate_blob": "0cfe3b2fec0d02020f79d7076ccdef64449b57ed"
+      },
+      {
+        "path": "content-workspace/reader.html",
+        "candidate_blob": "acdcc5fc6c493c8834c04da41f27457de9386ff4"
+      },
+      {
+        "path": "content-workspace/section_admin/client.js",
+        "candidate_blob": "a228d8b9bffaf905124703c5739e488d833211b5"
+      },
+      {
+        "path": "content-workspace/section_admin/shared.html",
+        "candidate_blob": "a82bba6740226d90f0b1aaa21ac7e50ed6116b19"
+      },
+      {
+        "path": "content-workspace/section_admin/ui.js",
+        "candidate_blob": "d32b706efc1ca5d33e6ae8beb3acae6275fc1265"
+      },
+      {
+        "path": "content-workspace/section_catalog/shared.html",
+        "candidate_blob": "cdf49940da56e2b413565b79aea0c8471b4cc93e"
+      },
+      {
+        "path": "content-workspace/section_catalog/ui.js",
+        "candidate_blob": "424f3641b6f5e3050086af91c0d18e44fefa529a"
+      },
+      {
+        "path": "content-workspace/server-workspace.js",
+        "candidate_blob": "9ab1e39e90f482953cbfbab8552c36c1d825edf3"
+      },
+      {
+        "path": "content-workspace/shared-session/acceptance-extra.test.cjs",
+        "candidate_blob": "56fda7d6aa44d1ce390187a0e9ca82c0af97839b"
+      },
+      {
+        "path": "content-workspace/shared-session/broker.js",
+        "candidate_blob": "a1ec11fcc2108afbff180bfb66debd9d36a8c308"
+      },
+      {
+        "path": "content-workspace/shared-session/broker.test.cjs",
+        "candidate_blob": "92c18ab3393b15239d982b39ec9b6e56e2011f99"
+      },
+      {
+        "path": "content-workspace/shared-session/business-acceptance.test.cjs",
+        "candidate_blob": "a729bdc3465c6aa609146db2e02c73acea4fa393"
+      },
+      {
+        "path": "content-workspace/shared-session/business.js",
+        "candidate_blob": "8f2c036a7503631eea913e760dd04efec16f9403"
+      },
+      {
+        "path": "content-workspace/shared-session/civic-acceptance.test.cjs",
+        "candidate_blob": "1ca027868d58c89cd99b88771e6a281eb022e45a"
+      },
+      {
+        "path": "content-workspace/shared-session/cms-acceptance.test.cjs",
+        "candidate_blob": "305cd7c988e063e192f364029edf846b58b1bddf"
+      },
+      {
+        "path": "content-workspace/shared-session/delegation-acceptance.test.cjs",
+        "candidate_blob": "683e514da7891ba0d6a92666efd423abd8508bc0"
+      },
+      {
+        "path": "content-workspace/shared-session/editorial-common-acceptance.test.cjs",
+        "candidate_blob": "a4c5d4d04e3484b0a77d8713e12f54b73519f914"
+      },
+      {
+        "path": "content-workspace/shared-session/editorial.js",
+        "candidate_blob": "e22cd03c7ba4e4084672a15553a434a3718e5f4f"
+      },
+      {
+        "path": "content-workspace/shared-session/identity-common-acceptance.test.cjs",
+        "candidate_blob": "c46301657101072744130e86c6966e527311969d"
+      },
+      {
+        "path": "content-workspace/shared-session/index.html",
+        "candidate_blob": "77d7e59662e54daf1689abc19e700489c7ef1a91"
+      },
+      {
+        "path": "content-workspace/shared-session/module-delegation-acceptance.test.cjs",
+        "candidate_blob": "67fd5ffa40dc1e640762cee85a5df5d33e464f4b"
+      },
+      {
+        "path": "content-workspace/shared-session/no-code-acceptance.test.cjs",
+        "candidate_blob": "a51befb3b9c6b2b883e6e81811ddca1da06596c7"
+      },
+      {
+        "path": "content-workspace/shared-session/operational-acceptance.test.cjs",
+        "candidate_blob": "5a140cd7b0c8ac0be0dc878cf50fe9f023b94d93"
+      },
+      {
+        "path": "content-workspace/shared-session/operational.js",
+        "candidate_blob": "170f10cd1f548838edd7e57b2281a507653e63b6"
+      },
+      {
+        "path": "content-workspace/shared-session/panel-bridge.js",
+        "candidate_blob": "73bba39f878f1ce4e6d88516937cea7d0c1403ae"
+      },
+      {
+        "path": "content-workspace/shared-session/panel-bridge.test.cjs",
+        "candidate_blob": "01f1d586912d062715f60fc6b999499bee6d60e2"
+      },
+      {
+        "path": "content-workspace/shared-session/panel-client.js",
+        "candidate_blob": "03048bd3bc68422fbe2253cb8baa55154df7e8f1"
+      },
+      {
+        "path": "content-workspace/shared-session/panel-route-acceptance.test.cjs",
+        "candidate_blob": "d40a2eb0c27e8532981989147f8b349e44026fb0"
+      },
+      {
+        "path": "content-workspace/shared-session/producer-catalog-acceptance.test.cjs",
+        "candidate_blob": "66b28454eea8cf249f3beaeb0789f5e2d56adf31"
+      },
+      {
+        "path": "content-workspace/shared-session/producer-locale-acceptance.test.cjs",
+        "candidate_blob": "d6f1cb1d6a1d071b2c16751490a4f4d9b30de133"
+      },
+      {
+        "path": "content-workspace/shared-session/protection-common-acceptance.test.cjs",
+        "candidate_blob": "c773d90109ae53fe4f0bb8609844930a3581a35b"
+      },
+      {
+        "path": "content-workspace/shared-session/section-scopes.test.cjs",
+        "candidate_blob": "732cabaee03326185042e487327272daff47e21f"
+      },
+      {
+        "path": "content-workspace/shared-session/sections.js",
+        "candidate_blob": "72a015846fa93f845cfd1a14526a0133e99417c1"
+      },
+      {
+        "path": "content-workspace/shared-session/style.css",
+        "candidate_blob": "687a7d6d2cda982dd5110dc6b77cf7b2ed477d99"
+      },
+      {
+        "path": "content-workspace/shared-session/ui.js",
+        "candidate_blob": "6eeeeaab99dcde9430f1ae6a419bab2425e05d2d"
+      },
+      {
+        "path": "content-workspace/shared-session/volunteers-acceptance.test.cjs",
+        "candidate_blob": "918d7f43ee0c6b80f5b56844694d67cbf591d2be"
+      },
+      {
+        "path": "content-workspace/shared-session/write-acceptance.test.cjs",
+        "candidate_blob": "2e2ead89165299d9f0c67001ca02ccb49ba0edad"
+      },
+      {
+        "path": "content-workspace/shared/anonymous-acceptance.html",
+        "candidate_blob": "ab536c5c6e394bd16e278a0bc05928f9ab3f652e"
+      },
+      {
+        "path": "content-workspace/shared/anonymous-acceptance.js",
+        "candidate_blob": "e4a8e0bb9ccdb5b8e72b86922d2ea667897e4c1f"
+      },
+      {
+        "path": "content-workspace/shared/contract.js",
+        "candidate_blob": "b06a4ec061e773b40208dfb3aaece1069de82315"
+      },
+      {
+        "path": "content-workspace/shared/i18n.js",
+        "candidate_blob": "ed4b8cfc71ef420931ff5c929423ac3d42de7100"
+      },
+      {
+        "path": "content-workspace/shared/index.html",
+        "candidate_blob": "a6746069ce29b5c7cb2c655419df6dfb26bc8685"
+      },
+      {
+        "path": "content-workspace/shared/registry.js",
+        "candidate_blob": "7b96644fbcbfdf8906c6ff443db25fbd34366fb8"
+      },
+      {
+        "path": "content-workspace/shared/server-client.js",
+        "candidate_blob": "ddc261a176371f0f30e4c8b6eb5e26e29f69f31a"
+      },
+      {
+        "path": "content-workspace/shared/server-config.js",
+        "candidate_blob": "15e90b59138c7fd5743b048fa8ef9bc49890f14a"
+      },
+      {
+        "path": "content-workspace/shared/server-ui.js",
+        "candidate_blob": "b34190c65b0196c109a5f591ce89a8026980b100"
+      },
+      {
+        "path": "content-workspace/shared/server.html",
+        "candidate_blob": "be7b3a812054b8844472e0c1bd27c92e211fd91e"
+      },
+      {
+        "path": "content-workspace/shared/shared.html",
+        "candidate_blob": "21cbd8944c3ffaafbabec1ef6ab52d76317a2278"
+      },
+      {
+        "path": "content-workspace/shared/style.css",
+        "candidate_blob": "d50d227f9d82bd9bec41f42ca9e98907afd9f2d2"
+      },
+      {
+        "path": "content-workspace/shared/ui.js",
+        "candidate_blob": "21cec089141d1c353726000e3b3f65ff54fbfd5d"
+      },
+      {
+        "path": "content-workspace/viewport-acceptance.html",
+        "candidate_blob": "4013b4e854d15a85d7d2a466bc91f836c5de58f3"
+      },
+      {
+        "path": "content-workspace/volunteers/anonymous-acceptance.html",
+        "candidate_blob": "4992820228188e2c8db5f0599b0c3c836012e285"
+      },
+      {
+        "path": "content-workspace/volunteers/anonymous-acceptance.js",
+        "candidate_blob": "02a4a0f2aa7a91f0d9170d9f9b7ed0ca5fab54d2"
+      },
+      {
+        "path": "content-workspace/volunteers/contract.js",
+        "candidate_blob": "309885c01207d7b25da309a3ea835cd28fe231af"
+      },
+      {
+        "path": "content-workspace/volunteers/i18n.js",
+        "candidate_blob": "15fb5bff9db5ec0c604d98b9d262eec5eda31049"
+      },
+      {
+        "path": "content-workspace/volunteers/index.html",
+        "candidate_blob": "5c988ab7e95fd1fc5d7426f603cb075b564af11e"
+      },
+      {
+        "path": "content-workspace/volunteers/server-client.js",
+        "candidate_blob": "caa26ec07b452d1f6f64aa3037c326c7b6a99fc8"
+      },
+      {
+        "path": "content-workspace/volunteers/server-config.js",
+        "candidate_blob": "65d700d767b969306ff2cb156a60a696e9535309"
+      },
+      {
+        "path": "content-workspace/volunteers/server-editor.html",
+        "candidate_blob": "0efa126afd7855b43102f1a3c534bde40360af05"
+      },
+      {
+        "path": "content-workspace/volunteers/server-l10n.js",
+        "candidate_blob": "d4ef3c5722618e72abd879517114752705874712"
+      },
+      {
+        "path": "content-workspace/volunteers/server-ui.js",
+        "candidate_blob": "3200a96861e678b20f0657018f0dcfcfba67e5bc"
+      },
+      {
+        "path": "content-workspace/volunteers/shared.html",
+        "candidate_blob": "b560806ac26f8c8aeded7b5d597d1931f347f066"
+      },
+      {
+        "path": "content-workspace/volunteers/style.css",
+        "candidate_blob": "d50d227f9d82bd9bec41f42ca9e98907afd9f2d2"
+      },
+      {
+        "path": "content-workspace/volunteers/ui.js",
+        "candidate_blob": "a6e0a8ca1b25c10c9b1be2111e299cfa674f50b7"
+      },
+      {
+        "path": "content-workspace/workspace.js",
+        "candidate_blob": "0cf13004e7bf8157275d656a6d582bfc96d8dd19"
+      },
+      {
+        "path": "docs/about-content-acceptance-2026-12-19.md",
+        "candidate_blob": "0a6d7ce70629bf3a198c2b4d95ae7a3f8153ef79"
+      },
+      {
+        "path": "docs/about-content-workflow-2026-12-15.md",
+        "candidate_blob": "72c1d86d35461154051c8fd2d565f52d2bab5a5c"
+      },
+      {
+        "path": "docs/academy-acceptance-2026-12-21.md",
+        "candidate_blob": "866293cdcb59c654d090834184e6d649e6513fa6"
+      },
+      {
+        "path": "docs/academy-reading-integration-2026-12-14.md",
+        "candidate_blob": "f46071ecbcaa4257c27a4a85abf2b19eb2b42c04"
+      },
+      {
+        "path": "docs/academy-server-acceptance-2026-12-21.md",
+        "candidate_blob": "39cf03d7e95c93ef9c6c382292945941b7233472"
+      },
+      {
+        "path": "docs/broadcast-server-acceptance-2026-12-21.md",
+        "candidate_blob": "d411e434e22ecb770af8e97ba2b5eb73883142af"
+      },
+      {
+        "path": "docs/broadcast-source-acceptance-2026-12-21.md",
+        "candidate_blob": "3106d607eeef529051be21bdc179d9cd2ced064e"
+      },
+      {
+        "path": "docs/citizenship-acceptance-2026-12-20.md",
+        "candidate_blob": "e241a0b74b2db74f2117f551725ccd8f3487c18a"
+      },
+      {
+        "path": "docs/citizenship-server-acceptance-2026-12-20.md",
+        "candidate_blob": "26cd047c5b8838718164606bb226610b697b7e5d"
+      },
+      {
+        "path": "docs/commerce-acceptance-status-2026-12-15.md",
+        "candidate_blob": "6b46123cf7f12eb9ccfe323a36c12b60affae4ba"
+      },
+      {
+        "path": "docs/commerce-final-single-session-checklist-2026-12-15.md",
+        "candidate_blob": "c37e98524de7afb06a24afc9af559a160bbf5b3a"
+      },
+      {
+        "path": "docs/commerce-mixed-acceptance-2026-12-14.md",
+        "candidate_blob": "d9193376d965134d4ae26b49c5f9c7dae75f68c1"
+      },
+      {
+        "path": "docs/commerce-package-f-revalidation-2026-12-21.md",
+        "candidate_blob": "5214e74e31e4e873ca93eee74b9024afe9eced43"
+      },
+      {
+        "path": "docs/commerce-real-browser-acceptance-2026-12-14.md",
+        "candidate_blob": "95ad964912e65da87ba30037bf04a7645c70fe31"
+      },
+      {
+        "path": "docs/commerce-server-ui-localization-2026-12-14.md",
+        "candidate_blob": "dde234c3aa8cbb4e76775f865fdcf4c61c01ce2c"
+      },
+      {
+        "path": "docs/commerce-staging-installation-2026-12-14.md",
+        "candidate_blob": "02ee0b6d72278ecaf7ee0914ff0e63128e3df4d1"
+      },
+      {
+        "path": "docs/commerce-staging-installation-boundary-2026-12-14.md",
+        "candidate_blob": "bd28ccf8610c6f810ab3e00edad84e1e4304a792"
+      },
+      {
+        "path": "docs/commerce-viewport-acceptance-2026-12-14.json",
+        "candidate_blob": "0faae37931ed18fecd88ad7d24314e7dfb115ba9"
+      },
+      {
+        "path": "docs/commerce-viewport-acceptance-2026-12-14.md",
+        "candidate_blob": "65bd3332d22e91566b96a4a5bdd74074f921ad25"
+      },
+      {
+        "path": "docs/content-connection-assessment-2026-12-06.md",
+        "candidate_blob": "561aa0ffdc210295b260c9f86d0e3581c6bfdca8"
+      },
+      {
+        "path": "docs/content-workspace-contract.md",
+        "candidate_blob": "7671c9e596e2ad5ec04379f54a51331f5fa412b8"
+      },
+      {
+        "path": "docs/creator-account-integration-readiness-2026-12-14.md",
+        "candidate_blob": "9792ff5e131172e271493aa8f89f18cc84f7ceba"
+      },
+      {
+        "path": "docs/creator-editor-real-browser-acceptance-2026-12-13.md",
+        "candidate_blob": "8bf168ed9e3edcd056869dd43832f41e50a7ff59"
+      },
+      {
+        "path": "docs/creator-editor-staging-boundary-2026-12-13.md",
+        "candidate_blob": "a2331533d05c66af397b3ce8c77eb4b6aa5f9699"
+      },
+      {
+        "path": "docs/creator-file-transfer-implementation-2026-12-13.md",
+        "candidate_blob": "e40957012bb966af0133a7598acd98b0b5125d8c"
+      },
+      {
+        "path": "docs/creator-private-bucket-2026-12-13.md",
+        "candidate_blob": "4fbc3868c09fc99695be5792a55a5b2897396cae"
+      },
+      {
+        "path": "docs/creator-real-file-acceptance-2026-12-14.md",
+        "candidate_blob": "9fbfc385957e9668bd5fe1ee818fd02ac7dbf8c8"
+      },
+      {
+        "path": "docs/creator-staging-installation-2026-12-13.md",
+        "candidate_blob": "5a2a7e84fcbd0c47fc637ba2158dbde0c479beb8"
+      },
+      {
+        "path": "docs/creator-synthetic-account-binding-2026-12-13.md",
+        "candidate_blob": "e7048b01ae4fb46b0e8343131eceb5d557c99aaf"
+      },
+      {
+        "path": "docs/durable-private-acceptance-hosting-2026-12-13.md",
+        "candidate_blob": "c393941cd6d269bdd72964fb2c83a69aec899874"
+      },
+      {
+        "path": "docs/editorial-server-acceptance-2026-12-21.md",
+        "candidate_blob": "86d1de26701d901e492aee3b691bf28fe3ba7aba"
+      },
+      {
+        "path": "docs/editorial-source-acceptance-2026-12-21.md",
+        "candidate_blob": "121f680031f6596908eb1b444f8d1cb41d96af04"
+      },
+      {
+        "path": "docs/home-card-cover-installation-and-browser-2026-12-15.md",
+        "candidate_blob": "2b6b8d2177830cb515bbaa38192d8ff38b048b2e"
+      },
+      {
+        "path": "docs/home-card-nine-language-ui-2026-12-15.md",
+        "candidate_blob": "64e7b4dc437ec066c42610447b22eedcfc929df3"
+      },
+      {
+        "path": "docs/home-card-reader-and-cover-2026-12-15.md",
+        "candidate_blob": "a67c164ce345de973c9ffe548dc90216d283e186"
+      },
+      {
+        "path": "docs/home-card-staging-installation-2026-12-15.md",
+        "candidate_blob": "50b6dbde40b406720c91ed08180d5afe43896569"
+      },
+      {
+        "path": "docs/institutional-content-acceptance-2026-12-19.md",
+        "candidate_blob": "06ee03d8613e9012ec91b4391b2f0ec7b717d40e"
+      },
+      {
+        "path": "docs/institutional-content-preparation-2026-12-19.md",
+        "candidate_blob": "a79427e8ac8e62fb22fc601396c537bedb0629b3"
+      },
+      {
+        "path": "docs/menu-and-populated-reader-acceptance-2026-12-13.md",
+        "candidate_blob": "18bbb08d067cb1cbcc25b3b7f82cc62981d47c30"
+      },
+      {
+        "path": "docs/portal-common-session-final-gate-2026-12-26.json",
+        "candidate_blob": "af8045f7a3f56f78178a6a19f59be67e0a0ca925"
+      },
+      {
+        "path": "docs/portal-completion-inventory.json",
+        "candidate_blob": "96d58a0be65402e04912b74cc0fbaed1a534c94d"
+      },
+      {
+        "path": "docs/portal-completion-inventory.md",
+        "candidate_blob": "ad72108d51b5f1172cda074f439f9fd0745a85c5"
+      },
+      {
+        "path": "docs/portal-completion-progress.json",
+        "candidate_blob": "295615e49877a91a85f1ffdbba3570096857be58"
+      },
+      {
+        "path": "docs/portal-final-reconciliation-gate-2026-12-26.json",
+        "candidate_blob": "8b2c0032716d99833d6a1d517cae8144f03b8729"
+      },
+      {
+        "path": "docs/portal-final-reconciliation-gate-2026-12-26.md",
+        "candidate_blob": "f90421d2605aeec0661c659a5b743b232d93de0d"
+      },
+      {
+        "path": "docs/portal-no-code-content-inventory-2026-12-15.json",
+        "candidate_blob": "ef0324c4cf83ed331fdcdd9cc47fb4ddc6bfd876"
+      },
+      {
+        "path": "docs/portal-no-code-content-inventory-2026-12-15.md",
+        "candidate_blob": "4622cd897ee1ff6b59331d72312bb045c6a077f6"
+      },
+      {
+        "path": "docs/projects-content-acceptance-2026-12-19.md",
+        "candidate_blob": "6fecd4ca0fe22f7392ba835865bab149474e815a"
+      },
+      {
+        "path": "docs/projects-server-acceptance-2026-12-20.md",
+        "candidate_blob": "7482fe96870f08a406637db9ea8e596093ed7635"
+      },
+      {
+        "path": "docs/projects-server-handoff-2026-12-19.md",
+        "candidate_blob": "01abc207f18cad2c8be2e5d96b8a47f58884194e"
+      },
+      {
+        "path": "docs/protection-acceptance-2026-12-20.md",
+        "candidate_blob": "97d6457365c29944d25213fc0a113d7e88bd7513"
+      },
+      {
+        "path": "docs/protection-server-acceptance-2026-12-21.md",
+        "candidate_blob": "afa19a0ab78d716e670cd18bcc67c1292e3827db"
+      },
+      {
+        "path": "docs/public-content-and-contact-contract.md",
+        "candidate_blob": "1b79153cdbdc3949b2a6b3fa45e3a03a18a5634f"
+      },
+      {
+        "path": "docs/publication-preflight-and-data-preservation.md",
+        "candidate_blob": "8c967de1f4e1bb79ca090ec24d3d3792f4c64f5d"
+      },
+      {
+        "path": "docs/resume-checkpoint-2026-12-14.md",
+        "candidate_blob": "a06b8f8479a935007dcc0f0652f415a1f4e7cf78"
+      },
+      {
+        "path": "docs/shared-admin-acceptance-2026-12-20.md",
+        "candidate_blob": "e90c105e6dbb218516ab533e743c9e88d0c4590d"
+      },
+      {
+        "path": "docs/shared-admin-server-acceptance-2026-12-20.md",
+        "candidate_blob": "af993eae905e122310058b355fcf82225cf75086"
+      },
+      {
+        "path": "docs/shared-session-delegation-acceptance-2026-12-25.md",
+        "candidate_blob": "8aeb75e8b599349e0e6a0217a82ad2925363c8a8"
+      },
+      {
+        "path": "docs/shared-session-module-delegation-acceptance-2026-12-25.md",
+        "candidate_blob": "900f25f92541faba90c569bcfeeac4895e31fe9c"
+      },
+      {
+        "path": "docs/sql/content-publication-readonly-inspection.sql",
+        "candidate_blob": "bf97b96c468b7fed64c6aa885479c43217320dfd"
+      },
+      {
+        "path": "docs/sql/eoh-stage-module-delegation-2026-12-25.sql",
+        "candidate_blob": "ee27c512391341a3892bacc2750f6cc14d915195"
+      },
+      {
+        "path": "docs/sql/eoh-stage-synthetic-delegation-2026-12-25.sql",
+        "candidate_blob": "282675f5b6b589a6af32e0b52cabc0c255b09011"
+      },
+      {
+        "path": "docs/sql/stage-legacy-ec-wallet-privilege-boundary-2026-12-26-acceptance.sql",
+        "candidate_blob": "edc11a5d73029dde5fed8fb26d810e8c11c5de61"
+      },
+      {
+        "path": "docs/sql/stage-legacy-ec-wallet-privilege-boundary-2026-12-26-rollback.sql",
+        "candidate_blob": "bd4a94fd2e3c20148ed28d33200bed1b701712fe"
+      },
+      {
+        "path": "docs/sql/stage-legacy-ec-wallet-privilege-boundary-2026-12-26.sql",
+        "candidate_blob": "b408d6c0799165b5014f6dc79cf844c232453990"
+      },
+      {
+        "path": "docs/sql/stage-specialized-editorial-initial-scope-2026-12-26-acceptance.sql",
+        "candidate_blob": "7eb9157ae2b9c18f6cf3641c7a624be17d54d4ce"
+      },
+      {
+        "path": "docs/sql/stage-specialized-editorial-initial-scope-2026-12-26-rollback.sql",
+        "candidate_blob": "642cdbbda759cde4db5051c74f43b7fd82fc7900"
+      },
+      {
+        "path": "docs/sql/stage-specialized-editorial-initial-scope-2026-12-26.sql",
+        "candidate_blob": "fec56fd1ccd8f2360c7c0f09bab3bfe7ae5fce87"
+      },
+      {
+        "path": "docs/sql/stage_section_scope.sql",
+        "candidate_blob": "46d3a13dd36547d7660be6c9983900c244e57324"
+      },
+      {
+        "path": "docs/sql/stage_section_scope_acceptance.sql",
+        "candidate_blob": "a6a0f4dab728fbe3053ce5abeb1603d751d04359"
+      },
+      {
+        "path": "docs/sql/staging-about-snapshots-acceptance-proposal.sql",
+        "candidate_blob": "50b6ba1283ca2778fadb116e60e971aad0742a56"
+      },
+      {
+        "path": "docs/sql/staging-about-snapshots-proposal.sql",
+        "candidate_blob": "59b6b4a8cf6845dbeab337be6c72c7427f5db10f"
+      },
+      {
+        "path": "docs/sql/staging-academy-acceptance.sql",
+        "candidate_blob": "30ba4d2859919eb6c158ad03aca1e469949f0f12"
+      },
+      {
+        "path": "docs/sql/staging-academy-migration.sql",
+        "candidate_blob": "a05292f7e63ff358b34a613f1a4412834f272829"
+      },
+      {
+        "path": "docs/sql/staging-broadcast-acceptance.sql",
+        "candidate_blob": "c62fc366b77271e236937f7a1e35429395b3bb61"
+      },
+      {
+        "path": "docs/sql/staging-broadcast-migration.sql",
+        "candidate_blob": "330818a420774a17523e8681f59be0e5029c4cc1"
+      },
+      {
+        "path": "docs/sql/staging-citizenship-acceptance.sql",
+        "candidate_blob": "53c7268e3f64e6cb90ef2223a05a7389669eb643"
+      },
+      {
+        "path": "docs/sql/staging-citizenship-migration.sql",
+        "candidate_blob": "55cd5cbb8c4df889d4347f725df5eeeb74d6e5dd"
+      },
+      {
+        "path": "docs/sql/staging-civic-p31-p35-isolation.sql",
+        "candidate_blob": "c33477f21db793806310463663f3161f60a8d289"
+      },
+      {
+        "path": "docs/sql/staging-commerce-acceptance.sql",
+        "candidate_blob": "031a70fcff1dfa732c32df3a15e49091a3cecda8"
+      },
+      {
+        "path": "docs/sql/staging-commerce-fixtures.sql",
+        "candidate_blob": "919887137a3d53cf8531532718a03085f97e16a8"
+      },
+      {
+        "path": "docs/sql/staging-commerce-proxy-only-storage.sql",
+        "candidate_blob": "ed9f1cd46b05d4b40ca4f3ca4b6b0b6251eeb898"
+      },
+      {
+        "path": "docs/sql/staging-commerce-review-projection.sql",
+        "candidate_blob": "cd5b36efc9bc066deffb731b2ff7c096c611f458"
+      },
+      {
+        "path": "docs/sql/staging-commerce-storage-acceptance.sql",
+        "candidate_blob": "869456d1202a864aceee61f4d983db4e3d0a52b2"
+      },
+      {
+        "path": "docs/sql/staging-commerce-storage-access.sql",
+        "candidate_blob": "97c559a5dd130e4f3190478abc695f30a0921b61"
+      },
+      {
+        "path": "docs/sql/staging-commerce-workflow.sql",
+        "candidate_blob": "b0237bd7d4a4e20e57be454ed5096ad9b77e3529"
+      },
+      {
+        "path": "docs/sql/staging-content-acceptance-proposal.sql",
+        "candidate_blob": "4b9d1c20ed173ed6f84b34263d22483dbf52d1a7"
+      },
+      {
+        "path": "docs/sql/staging-content-archive-fixtures-proposal.sql",
+        "candidate_blob": "7d929f03b9de51887ed159d336bfc97f1a1c9daf"
+      },
+      {
+        "path": "docs/sql/staging-content-http-fixtures-proposal.sql",
+        "candidate_blob": "b412c49f6e5dfc085c0235477b1411834e2286cd"
+      },
+      {
+        "path": "docs/sql/staging-content-schema-proposal.sql",
+        "candidate_blob": "81e920cea1f7c76f536cb273f081085d1e6ffc07"
+      },
+      {
+        "path": "docs/sql/staging-creator-acceptance.sql",
+        "candidate_blob": "fadde63835978aa8156646d655bb29ae392c379d"
+      },
+      {
+        "path": "docs/sql/staging-creator-storage-access.sql",
+        "candidate_blob": "887cf26fa9085d1c96752f2cec427c83909b682a"
+      },
+      {
+        "path": "docs/sql/staging-creator-workflow.sql",
+        "candidate_blob": "743f8c80d5c4924b276a4b4c94b3c4332b4d4638"
+      },
+      {
+        "path": "docs/sql/staging-editorial-acceptance.sql",
+        "candidate_blob": "8146b335b8557019cbcef2eddee0fa8f1d5edd60"
+      },
+      {
+        "path": "docs/sql/staging-editorial-migration.sql",
+        "candidate_blob": "fab5e80cefe4d0025c126f04720d7190e4ee5464"
+      },
+      {
+        "path": "docs/sql/staging-home-card-covers-acceptance.sql",
+        "candidate_blob": "ff9bd45049330839be67ed8e701b6e3f561397aa"
+      },
+      {
+        "path": "docs/sql/staging-home-card-covers.sql",
+        "candidate_blob": "0f4ba42c1d290aabe9a752a28d6fbc68621cf585"
+      },
+      {
+        "path": "docs/sql/staging-home-cards-acceptance-proposal.sql",
+        "candidate_blob": "3a7624a8b1aa8c15fee6d8888f7820ed397884e8"
+      },
+      {
+        "path": "docs/sql/staging-home-cards-proposal.sql",
+        "candidate_blob": "feb2fd30016e8d7fe1c607a90842a6b3b192c105"
+      },
+      {
+        "path": "docs/sql/staging-institutional-snapshots-acceptance.sql",
+        "candidate_blob": "7d1a657e8ab4690954a6eb750b810ed06bb490d2"
+      },
+      {
+        "path": "docs/sql/staging-institutional-snapshots-migration.sql",
+        "candidate_blob": "3fb58e47795a907f5c65bb5e65e0945edc683bff"
+      },
+      {
+        "path": "docs/sql/staging-projects-acceptance.sql",
+        "candidate_blob": "d564652aa7c8780fd56d56d784ef416313d73e2c"
+      },
+      {
+        "path": "docs/sql/staging-projects-migration.sql",
+        "candidate_blob": "c0ede8425c4fa5dcfae7f20a92e9b9f1b9b02087"
+      },
+      {
+        "path": "docs/sql/staging-protection-acceptance.sql",
+        "candidate_blob": "78408817b91014c61a8caa31ec822a95eb65a593"
+      },
+      {
+        "path": "docs/sql/staging-protection-migration.sql",
+        "candidate_blob": "9ec0e54ef34a698b68a603b91abae291173f7541"
+      },
+      {
+        "path": "docs/sql/staging-shared-admin-acceptance.sql",
+        "candidate_blob": "33bf718bcdb93cfd63f5fa7a679cb64466085987"
+      },
+      {
+        "path": "docs/sql/staging-shared-admin-migration.sql",
+        "candidate_blob": "7018afe0fb45513d9079b48fdc8b66c5aa1e7714"
+      },
+      {
+        "path": "docs/sql/staging-volunteers-acceptance.sql",
+        "candidate_blob": "11c992089a8a35cb0c3a8f99480a8b5e41475975"
+      },
+      {
+        "path": "docs/sql/staging-volunteers-migration.sql",
+        "candidate_blob": "d58bed9641d70c2f597d8a1a04947f37a8b744bb"
+      },
+      {
+        "path": "docs/stage-civic-common-session-2026-12-26.md",
+        "candidate_blob": "2e06176725d65ecec1af5fa5e8c0767ee881c0a9"
+      },
+      {
+        "path": "docs/stage-final-common-session-2026-12-26.md",
+        "candidate_blob": "069c4277fc81667760733ace2c0a074230a89e35"
+      },
+      {
+        "path": "docs/stage-mobile-login-and-wallet-security-gate-2026-12-26.md",
+        "candidate_blob": "678eabd257cd80fe77bbdd73e0829710fbfa79bc"
+      },
+      {
+        "path": "docs/stage-no-code-final-control-2026-12-26.md",
+        "candidate_blob": "c13cbdfbacea98e279ea83426ab544470c375769"
+      },
+      {
+        "path": "docs/stage-operational-common-session-2026-12-26.md",
+        "candidate_blob": "fd10b44276bca828c5be83dc03683f6ebe3d70a2"
+      },
+      {
+        "path": "docs/stage-producer-catalog-profile-2026-12-26.md",
+        "candidate_blob": "d7506f4c8a1b4b9129cb3f379f001c1c59eb247e"
+      },
+      {
+        "path": "docs/stage-producer-locale-mobile-2026-12-26.md",
+        "candidate_blob": "633822f063d8e8ad307bdfc38e4b8b7bd45f1ddd"
+      },
+      {
+        "path": "docs/stage-section-scope-acceptance.md",
+        "candidate_blob": "31544f4397df871c96b7c25ea528ddc6891ff11d"
+      },
+      {
+        "path": "docs/stage-server-security-final-gate-2026-12-26.md",
+        "candidate_blob": "3d984b3ea8a96498beabf424e6c0aaac3cefdbfe"
+      },
+      {
+        "path": "docs/stage-shared-session-route-2026-12-26.md",
+        "candidate_blob": "a388d27eabf2d8d64179b4787d93837ec4da00d4"
+      },
+      {
+        "path": "docs/staging-browser-acceptance-2026-12-13.md",
+        "candidate_blob": "076aadd6e2a4b36ecb6d705617291c4ef361938b"
+      },
+      {
+        "path": "docs/staging-content-acceptance-2026-12-13.md",
+        "candidate_blob": "fac8f455d6afd53103d2d0d74d9b2f8db0dbd5fc"
+      },
+      {
+        "path": "docs/staging-content-installation-package.md",
+        "candidate_blob": "1defcb6fe227f1e8d957f2dc72a8bdabde0954a3"
+      },
+      {
+        "path": "docs/staging-resume-and-content-metadata-2026-12-06.md",
+        "candidate_blob": "b4d9d4904ccf05d16d8213726b240e6602b89829"
+      },
+      {
+        "path": "docs/volunteers-clusters-acceptance-2026-12-20.md",
+        "candidate_blob": "fd7d66239fde0b1bf951ea2fa95c7102f93dc157"
+      },
+      {
+        "path": "docs/volunteers-server-acceptance-2026-12-20.md",
+        "candidate_blob": "791818aa76e4e4d15a999980edc62a8da009fdb9"
+      },
+      {
+        "path": "locales/de/pages/radio.json",
+        "candidate_blob": "4276ffb1e8bc2939b30ec79909d7662ec33f576b"
+      },
+      {
+        "path": "locales/fr/pages/radio.json",
+        "candidate_blob": "15c9d911c7fa36d1b855dd15f2b977be78a7c816"
+      },
+      {
+        "path": "locales/pt/pages/radio.json",
+        "candidate_blob": "d7cee7942c83adba236fd91fd61aa525ad1bf413"
+      },
+      {
+        "path": "scripts/prepare-public-metadata.py",
+        "candidate_blob": "66921837185116ad5afd0fc24b02982f7e9429fd"
+      },
+      {
+        "path": "staging-commerce/app.js",
+        "candidate_blob": "3edbca0ab069a0d01fae3cd1f3cc6f60ccc57045"
+      },
+      {
+        "path": "staging-commerce/client.js",
+        "candidate_blob": "38b71ca479d6156e7e7e70a61990cef0c769597b"
+      },
+      {
+        "path": "staging-commerce/config.js",
+        "candidate_blob": "80f332dae67bfc99c0d0beb2f278d77a66560a2b"
+      },
+      {
+        "path": "staging-commerce/i18n.js",
+        "candidate_blob": "6863ee50d2a0d7787436b85784a4bbd3f7484c23"
+      },
+      {
+        "path": "staging-commerce/index.html",
+        "candidate_blob": "c7168246f50c1cb6127983118d3363f35ede87e7"
+      },
+      {
+        "path": "staging-commerce/shared.html",
+        "candidate_blob": "063c05f77bb5e52706786898b5f0a3e84b627e0e"
+      },
+      {
+        "path": "staging-commerce/viewport-acceptance.html",
+        "candidate_blob": "999dca58e7a9e807e796fe74d12cb4c367f80a46"
+      },
+      {
+        "path": "staging-creator/app.js",
+        "candidate_blob": "2ae89d6f43eafc8699f91f88e208a3ca7acac762"
+      },
+      {
+        "path": "staging-creator/client.js",
+        "candidate_blob": "9ec1312d9f225d6a8e31d44bc114736f5303ea89"
+      },
+      {
+        "path": "staging-creator/config.js",
+        "candidate_blob": "1d31ecca974a1143765f8c05de2c2c44940a6ae0"
+      },
+      {
+        "path": "staging-creator/creator.html",
+        "candidate_blob": "40afe2f13274818fafd6345745b601b111aad9d6"
+      },
+      {
+        "path": "staging-creator/editor.html",
+        "candidate_blob": "2b9924a8b36f9bf06a81d6a2f7ac409f11bdc955"
+      },
+      {
+        "path": "staging-creator/shared.html",
+        "candidate_blob": "9f6023a202c38988bda8711066da6fc2a38447c7"
+      },
+      {
+        "path": "staging-creator/style.css",
+        "candidate_blob": "b58d5687ae8d86a1d35720bf629640a882a3f003"
+      },
+      {
+        "path": "supabase/functions/eoh-stage-commerce-download/handler.mjs",
+        "candidate_blob": "38ec5c502b33cef4a475812b97fa13560c0b9a08"
+      },
+      {
+        "path": "supabase/functions/eoh-stage-commerce-download/index.ts",
+        "candidate_blob": "8c3547263fcab90eedb4b2b5d4966af1f0608b78"
+      },
+      {
+        "path": "supabase/migrations/20261226075146_isolated_producer_catalog_profile_workflow.sql",
+        "candidate_blob": "9a4c325d8e8997a0dd1603c21ac48c11a7f229ab"
+      },
+      {
+        "path": "supabase/tests/producer_catalog_profile_rollback.sql",
+        "candidate_blob": "e2c34b4e237b620f48cf25bc059347acab2ef541"
+      },
+      {
+        "path": "tests/about-client.test.cjs",
+        "candidate_blob": "7b3abbbdeec7ab8315c8faf15671397c01cc4428"
+      },
+      {
+        "path": "tests/about-content.test.cjs",
+        "candidate_blob": "432c441e37fa53e026b91dccea758bc3cb601bec"
+      },
+      {
+        "path": "tests/about-workspace-i18n.test.cjs",
+        "candidate_blob": "4c82a1546b0857e8a08f0919bbf78dce9124760a"
+      },
+      {
+        "path": "tests/academy-client.test.cjs",
+        "candidate_blob": "7c6f87de5fbc2a3e2b8439ecd1f927bcba7b5ce8"
+      },
+      {
+        "path": "tests/academy-draft-readings.test.cjs",
+        "candidate_blob": "138e4f138d95fadceff4aba2d3653bea505419db"
+      },
+      {
+        "path": "tests/broadcast-browser.cjs",
+        "candidate_blob": "81691e82f5dd4eec96275e6604e7a73fad1eb82f"
+      },
+      {
+        "path": "tests/broadcast-planner.test.cjs",
+        "candidate_blob": "93ca70e6587a91068247487f311f1fb1358d0acd"
+      },
+      {
+        "path": "tests/citizenship-server.test.cjs",
+        "candidate_blob": "3e6efaf32759cc3f9cbdcfcc4122efea3e26a416"
+      },
+      {
+        "path": "tests/citizenship.test.cjs",
+        "candidate_blob": "b6ece52825c37cd93f3bc7b250101a5670dfdd8d"
+      },
+      {
+        "path": "tests/content-cards.test.cjs",
+        "candidate_blob": "8d03406e614c24052d85a123fbe270fb134a77d8"
+      },
+      {
+        "path": "tests/content-workspace-i18n.test.cjs",
+        "candidate_blob": "f6e4ed2c553e6ef715941910cdd10d7f969adfde"
+      },
+      {
+        "path": "tests/editorial.test.cjs",
+        "candidate_blob": "315354c4b1712ccf78f89833f66294d0d68ddd2b"
+      },
+      {
+        "path": "tests/home-card-client.test.cjs",
+        "candidate_blob": "f097b59168c6515f142295f1ccf73cc95973a52c"
+      },
+      {
+        "path": "tests/home-card-reader.test.cjs",
+        "candidate_blob": "dc85170f9e9523d8f2dce7d4916d4fde323dd8ab"
+      },
+      {
+        "path": "tests/institutional-client.test.cjs",
+        "candidate_blob": "990bc6b4a81bf76f53d5178f4b71709e5904f4b3"
+      },
+      {
+        "path": "tests/institutional-content.test.cjs",
+        "candidate_blob": "c407b069f0016dfad3246798669c27c7678e5e4e"
+      },
+      {
+        "path": "tests/layout-resilience.test.cjs",
+        "candidate_blob": "41e7da107580319362545c4cff2461edbd5e8f7d"
+      },
+      {
+        "path": "tests/navigation-keyboard.test.cjs",
+        "candidate_blob": "11f0068e6ea65f366b92f262168a27b5773206f4"
+      },
+      {
+        "path": "tests/projects-contract.test.cjs",
+        "candidate_blob": "ee250299681d4c717d369c2ab69abe441c1f8e14"
+      },
+      {
+        "path": "tests/projects-server.test.cjs",
+        "candidate_blob": "d37fe9442cb40742918ce04890ff6ebfa5f5f43f"
+      },
+      {
+        "path": "tests/protection-client.test.cjs",
+        "candidate_blob": "0fd7f56d1b781e898f2ed734d8a180c9a4b8fba5"
+      },
+      {
+        "path": "tests/public-content-feed.test.cjs",
+        "candidate_blob": "180d8987dec758ec91f7304ed219292f614b05c8"
+      },
+      {
+        "path": "tests/public-content-http.test.cjs",
+        "candidate_blob": "d3acca0e5e5bf68b83904cacb02b5d5c758b17fb"
+      },
+      {
+        "path": "tests/publication-preflight.test.cjs",
+        "candidate_blob": "6d23ef4fea7bb0f200b07d6b826288326788dedb"
+      },
+      {
+        "path": "tests/shared-admin-server.test.cjs",
+        "candidate_blob": "3c2987d8410888796f7a81a4fcb4c809e2630bbc"
+      },
+      {
+        "path": "tests/shared-admin.test.cjs",
+        "candidate_blob": "9e665e721040a3be97ea59e704d2f4f7ee1420e2"
+      },
+      {
+        "path": "tests/shared-commerce-navigation.test.cjs",
+        "candidate_blob": "e7c7f8f328bfa7a82406699742a6e5a8c65e9cc7"
+      },
+      {
+        "path": "tests/staging-commerce-client.test.cjs",
+        "candidate_blob": "bb1a894d0d618005a4220fd4e458f80160ba375c"
+      },
+      {
+        "path": "tests/staging-commerce-download.test.mjs",
+        "candidate_blob": "473828ca10dc6a1f5e785e3a4c5b13537f53d48f"
+      },
+      {
+        "path": "tests/staging-commerce-i18n.test.cjs",
+        "candidate_blob": "4ba6ff5085d2d49e2266d806b9613d0491c3eff4"
+      },
+      {
+        "path": "tests/staging-commerce-language-state.test.cjs",
+        "candidate_blob": "ecd2032c8459ee67ad0e7e645ebd44d238f08809"
+      },
+      {
+        "path": "tests/staging-creator-client.test.cjs",
+        "candidate_blob": "4dbe8b191767bafa3baa0a2efe6e164745f607b3"
+      },
+      {
+        "path": "tests/staging-creator-files.test.cjs",
+        "candidate_blob": "1a0a317fc634f768070f00c27d8d688fb3dbfa71"
+      },
+      {
+        "path": "tests/visitor-readiness.test.cjs",
+        "candidate_blob": "377b8b226d458d480d0e4f5cd42c91ba28af947f"
+      },
+      {
+        "path": "tests/volunteers-server.test.cjs",
+        "candidate_blob": "5fe7319f4e5baacbba14f849c0ae4fdebb9c92d5"
+      },
+      {
+        "path": "tests/volunteers.test.cjs",
+        "candidate_blob": "61f966a09947a6f7fd33a43021be4d32445401cc"
+      }
+    ],
+    "removed": []
+  },
+  "protection": {
+    "tv36": [
+      {
+        "path": "assets/js/tv-player.js",
+        "blob": "6c3a13a2fbe1042e7cda23c713e87e32939b951b",
+        "main_identical": true,
+        "final_integration_identical": true
+      },
+      {
+        "path": "assets/media/tv/echoes-tv-test.mp4",
+        "blob": "01aec6bdb836592831b1227bd39a9074c0c655a3",
+        "main_identical": true,
+        "final_integration_identical": true
+      },
+      {
+        "path": "assets/vendor/hls-1.6.13.min.js",
+        "blob": "f8b17b04f10484a9415cc5092411cd35a39ccf15",
+        "main_identical": true,
+        "final_integration_identical": true
+      },
+      {
+        "path": "assets/vendor/hls-LICENSE",
+        "blob": "5123bda03fe34fd3859bdf6bbc7f6640eb14bf03",
+        "main_identical": true,
+        "final_integration_identical": true
+      },
+      {
+        "path": "docs/Echoes-TV-Content-Workspace.md",
+        "blob": "a32206ea85a9aef0845696d041b4de6280683149",
+        "main_identical": true,
+        "final_integration_identical": true
+      },
+      {
+        "path": "docs/Echoes-TV-Player-Readiness.md",
+        "blob": "5861d8f5bee5525f3e9a853752e4a19674335466",
+        "main_identical": true,
+        "final_integration_identical": true
+      },
+      {
+        "path": "tests/tv-player-state.cjs",
+        "blob": "8052e20a3e98e339de0d4e5656aac9d6ae85d0fd",
+        "main_identical": true,
+        "final_integration_identical": true
+      },
+      {
+        "path": "tests/tv-player.cjs",
+        "blob": "42fc6f8a6d45d78719a0edfd5675a1114daa419b",
+        "main_identical": true,
+        "final_integration_identical": true
+      },
+      {
+        "path": "tv-control/catalog-panel.js",
+        "blob": "39127199834b6bbdf0fef0c84776f3b8067be444",
+        "main_identical": true,
+        "final_integration_identical": true
+      },
+      {
+        "path": "tv-control/content-workspace.css",
+        "blob": "e8811126763062974cfdfec0f6e5029ffb49c82f",
+        "main_identical": true,
+        "final_integration_identical": true
+      },
+      {
+        "path": "tv-control/content-workspace.mjs",
+        "blob": "ec0a9a9781d17f7dd4b8818153ec01731b266639",
+        "main_identical": true,
+        "final_integration_identical": true
+      },
+      {
+        "path": "tv-control/draft-storage.mjs",
+        "blob": "277475188687edf84d8704cfe918b3e19765ffb1",
+        "main_identical": true,
+        "final_integration_identical": true
+      },
+      {
+        "path": "tv-control/editorial-model.mjs",
+        "blob": "93da177a432ed44592acbfde0084a72c592f99f5",
+        "main_identical": true,
+        "final_integration_identical": true
+      },
+      {
+        "path": "tv-control/index.html",
+        "blob": "6e575b28cc7d6821489681bfbd15c27498615cf8",
+        "main_identical": true,
+        "final_integration_identical": true
+      },
+      {
+        "path": "tv-control/live-model.mjs",
+        "blob": "5e250f4e27944a2606767fba0d31374efc5ed91f",
+        "main_identical": true,
+        "final_integration_identical": true
+      },
+      {
+        "path": "tv-control/promotion-model.mjs",
+        "blob": "c043b7a5265152f70ada4cc1849c39fbb82ad741",
+        "main_identical": true,
+        "final_integration_identical": true
+      },
+      {
+        "path": "tv-control/schedule-model.mjs",
+        "blob": "46239891f7adbc1d8635724231800e820c832c99",
+        "main_identical": true,
+        "final_integration_identical": true
+      },
+      {
+        "path": "tv-control/tests/content-workspace.cjs",
+        "blob": "a2d15cb94453a7109dca748493fa323cc7fa8799",
+        "main_identical": true,
+        "final_integration_identical": true
+      },
+      {
+        "path": "tv-server/api.py",
+        "blob": "ef4025b81f728bf15178b92feaa1270b8b39abf5",
+        "main_identical": true,
+        "final_integration_identical": true
+      },
+      {
+        "path": "tv-server/archive_public.py",
+        "blob": "fa2abc7badc90ec95e5e58a4e23667dbc46dd60f",
+        "main_identical": true,
+        "final_integration_identical": true
+      },
+      {
+        "path": "tv-server/broadcast_info.py",
+        "blob": "c0d5c4a5e6285519cc2ff367271e0c9293f9e94b",
+        "main_identical": true,
+        "final_integration_identical": true
+      },
+      {
+        "path": "tv-server/campaign_playout.py",
+        "blob": "f5c79cca7f8df1c6eee1d3ec730ea033b3427cff",
+        "main_identical": true,
+        "final_integration_identical": true
+      },
+      {
+        "path": "tv-server/catalog.py",
+        "blob": "159b70c3f12caa30c2dbc081e30c8a0142e6e93c",
+        "main_identical": true,
+        "final_integration_identical": true
+      },
+      {
+        "path": "tv-server/control.py",
+        "blob": "06da1322bfce5dacfaa3a92b4d9405563b64aceb",
+        "main_identical": true,
+        "final_integration_identical": true
+      },
+      {
+        "path": "tv-server/editorial.py",
+        "blob": "16a702b52150b06d4a58061a84d67077a4438bec",
+        "main_identical": true,
+        "final_integration_identical": true
+      },
+      {
+        "path": "tv-server/live_switch.py",
+        "blob": "cd5abb495f2e3977403bd2a6f4e4f0b3995e2e2a",
+        "main_identical": true,
+        "final_integration_identical": true
+      },
+      {
+        "path": "tv-server/media_probe.py",
+        "blob": "027a40a94680cf993eba190589b9b496242dcff6",
+        "main_identical": true,
+        "final_integration_identical": true
+      },
+      {
+        "path": "tv-server/mediamtx.yml",
+        "blob": "68c84132d9c4dbbd5bcd6dc1c5232a80e5918798",
+        "main_identical": true,
+        "final_integration_identical": true
+      },
+      {
+        "path": "tv-server/normalize.py",
+        "blob": "e620ca555c864be2332bba71b3d4e233fa743a56",
+        "main_identical": true,
+        "final_integration_identical": true
+      },
+      {
+        "path": "tv-server/playout.py",
+        "blob": "cbc58e6d2dc3bfddd8415130d9028dd5672e57e3",
+        "main_identical": true,
+        "final_integration_identical": true
+      },
+      {
+        "path": "tv-server/runtime.py",
+        "blob": "a436bbbcc4cdc3c457a3ba3f0d8488c082dacf87",
+        "main_identical": true,
+        "final_integration_identical": true
+      },
+      {
+        "path": "tv-server/scheduler.py",
+        "blob": "b7375042894032dc3ed133af6917a0cc50f41431",
+        "main_identical": true,
+        "final_integration_identical": true
+      },
+      {
+        "path": "tv-server/store.py",
+        "blob": "934e6192a1b15ac57d119b85a5d5f93b1890e467",
+        "main_identical": true,
+        "final_integration_identical": true
+      },
+      {
+        "path": "tv-server/test_acceptance.py",
+        "blob": "cf7fcd9dbd58af729ed3da0172699f9e44ec2466",
+        "main_identical": true,
+        "final_integration_identical": true
+      },
+      {
+        "path": "tv-server/viewers.py",
+        "blob": "55bdb19ee243051193ef922b2492038f1b4f6949",
+        "main_identical": true,
+        "final_integration_identical": true
+      },
+      {
+        "path": "tv.html",
+        "blob": "691280d317c5a7d91d54a3e6a6ebe63649fdb6a7",
+        "main_identical": true,
+        "final_integration_identical": true
+      }
+    ],
+    "admin_v3": [
+      {
+        "path": "admin-v3/admin.js",
+        "blob": "14f8812f99fec8e6372ae8d34a1edc15bdb600c3",
+        "main_identical": true
+      },
+      {
+        "path": "admin-v3/admins/admins.js",
+        "blob": "8b0593c212a1766dcb2627b5bcbe8bf0edf78d88",
+        "main_identical": true
+      },
+      {
+        "path": "admin-v3/categories/categories.js",
+        "blob": "280105714490cdce963d0db85ec9e3554bfabac0",
+        "main_identical": true
+      },
+      {
+        "path": "admin-v3/content/content.js",
+        "blob": "9808245b2ebb924ccd4b030cc59adfd4ed69999e",
+        "main_identical": true
+      },
+      {
+        "path": "admin-v3/content/library.js",
+        "blob": "cb0e0073392707a720ae83a2b2b65725319705b4",
+        "main_identical": true
+      },
+      {
+        "path": "admin-v3/core/auth.js",
+        "blob": "8bc1d05318295ab95d493498ea412bbb94bc0765",
+        "main_identical": true
+      },
+      {
+        "path": "admin-v3/core/navigation.js",
+        "blob": "14a1caa1777e1af2ffb404724e74d434c095c25e",
+        "main_identical": true
+      },
+      {
+        "path": "admin-v3/core/permissions.js",
+        "blob": "2cf51e654987fd6ddf946cb9467f1b1fba3c5b86",
+        "main_identical": true
+      },
+      {
+        "path": "admin-v3/core/roles.js",
+        "blob": "11fbc10c180add5b790883f642c7a59ab6566244",
+        "main_identical": true
+      },
+      {
+        "path": "admin-v3/dashboard/dashboard.js",
+        "blob": "1ea4dd08d6a512cc2cceba839af62652eab2c260",
+        "main_identical": true
+      },
+      {
+        "path": "admin-v3/index.html",
+        "blob": "b4bac9dab8297de31d4e9ee65ab0bf5008e4192d",
+        "main_identical": true
+      },
+      {
+        "path": "admin-v3/login.html",
+        "blob": "db03b01620bd008a599fbf3774358f76ed33496c",
+        "main_identical": true
+      },
+      {
+        "path": "admin-v3/media/media.js",
+        "blob": "56298d965dbbfa5c375c8f6374d4c92fbc6e5bcd",
+        "main_identical": true
+      },
+      {
+        "path": "admin-v3/settings/settings.js",
+        "blob": "b16e2e76fd6c1eaf298591babf36427de52a45c8",
+        "main_identical": true
+      }
+    ]
+  },
+  "reference_checks": {
+    "inventory": 38,
+    "source_refs": 80,
+    "distinct_paths": 59,
+    "missing_source_refs": 0,
+    "historical_evidence_missing": 0,
+    "changed_inventory_html_read": 36,
+    "static_links": 255,
+    "missing_static_links": []
+  },
+  "config": {
+    "private_staging_configs": [
+      {
+        "path": "content-workspace/academy/config.js",
+        "closed_by_disabled_flag_or_empty_key": true
+      },
+      {
+        "path": "content-workspace/broadcast/config.js",
+        "closed_by_disabled_flag_or_empty_key": true
+      },
+      {
+        "path": "content-workspace/citizenship/server-config.js",
+        "closed_by_disabled_flag_or_empty_key": true
+      },
+      {
+        "path": "content-workspace/civic/config.js",
+        "closed_by_disabled_flag_or_empty_key": true
+      },
+      {
+        "path": "content-workspace/config.js",
+        "closed_by_disabled_flag_or_empty_key": true
+      },
+      {
+        "path": "content-workspace/editorial/config.js",
+        "closed_by_disabled_flag_or_empty_key": true
+      },
+      {
+        "path": "content-workspace/projects/config.js",
+        "closed_by_disabled_flag_or_empty_key": true
+      },
+      {
+        "path": "content-workspace/protection/config.js",
+        "closed_by_disabled_flag_or_empty_key": true
+      },
+      {
+        "path": "content-workspace/shared/server-config.js",
+        "closed_by_disabled_flag_or_empty_key": true
+      },
+      {
+        "path": "content-workspace/volunteers/server-config.js",
+        "closed_by_disabled_flag_or_empty_key": true
+      },
+      {
+        "path": "staging-commerce/config.js",
+        "closed_by_disabled_flag_or_empty_key": true
+      },
+      {
+        "path": "staging-creator/config.js",
+        "closed_by_disabled_flag_or_empty_key": true
+      }
+    ],
+    "site_version": 40,
+    "site_source": "07c014fc1fb11b4dc9abe75611f1b202081e85c4",
+    "owner_only": true,
+    "github_pages_enabled": true,
+    "pages_branch_unverified": true
+  },
+  "tests": {
+    "node_mock": 101,
+    "offline_tv": 16,
+    "prior_real_anonymous_http": 62,
+    "prior_mobile_login": "Accepted on physical Android",
+    "module_openings_and_mutations": "pending"
+  },
+  "sections": [
+    {
+      "id": "P01",
+      "section": "Ana sayfa ve ortak kartlar",
+      "source_refs_present": true,
+      "common_session": "connected",
+      "mobile_login_evidence": "conditional card visible after successful server read",
+      "remaining_gate": "Authenticated writer + independent reviewer save/cover/publish/withdraw and reader in common session.",
+      "server_special_security_accepted": false,
+      "final_functional_acceptance": false
+    },
+    {
+      "id": "P02",
+      "section": "Hakkımızda",
+      "source_refs_present": true,
+      "common_session": "connected",
+      "mobile_login_evidence": "conditional card visible after successful server read",
+      "remaining_gate": "Actual scoped writer/reviewer and image/reader acceptance.",
+      "server_special_security_accepted": false,
+      "final_functional_acceptance": false
+    },
+    {
+      "id": "P03",
+      "section": "Vizyon, Misyon, Manifesto",
+      "source_refs_present": true,
+      "common_session": "connected",
+      "mobile_login_evidence": "conditional card visible after successful server read",
+      "remaining_gate": "Scoped independent approval, page/language/history/withdraw; preserve reader.",
+      "server_special_security_accepted": false,
+      "final_functional_acceptance": false
+    },
+    {
+      "id": "P04",
+      "section": "Projeler",
+      "source_refs_present": true,
+      "common_session": "connected",
+      "mobile_login_evidence": "conditional card visible after successful server read",
+      "remaining_gate": "Integrated synthetic Auth/HTTP, persistent workflow and physical mobile acceptance.",
+      "server_special_security_accepted": false,
+      "final_functional_acceptance": false
+    },
+    {
+      "id": "P05",
+      "section": "Gönüllüler ve salkımlar",
+      "source_refs_present": true,
+      "common_session": "connected",
+      "mobile_login_evidence": "card present or within module; server read not proven by login screenshot",
+      "remaining_gate": "Actual synthetic applicant/coordinator/scope and file lifecycle.",
+      "server_special_security_accepted": false,
+      "final_functional_acceptance": false
+    },
+    {
+      "id": "P06",
+      "section": "Dijital vatandaşlık / Join",
+      "source_refs_present": true,
+      "common_session": "connected",
+      "mobile_login_evidence": "conditional card visible after successful server read",
+      "remaining_gate": "Integrated synthetic Auth/HTTP, persistent workflow and physical mobile acceptance.",
+      "server_special_security_accepted": false,
+      "final_functional_acceptance": false
+    },
+    {
+      "id": "P07",
+      "section": "Humanitarian Action / Response",
+      "source_refs_present": true,
+      "common_session": "connected",
+      "mobile_login_evidence": "conditional card visible after successful server read",
+      "remaining_gate": "Integrated synthetic Auth/HTTP, persistent workflow and physical mobile acceptance.",
+      "server_special_security_accepted": false,
+      "final_functional_acceptance": false
+    },
+    {
+      "id": "P08",
+      "section": "Echoes Alert",
+      "source_refs_present": true,
+      "common_session": "connected",
+      "mobile_login_evidence": "conditional card visible after successful server read",
+      "remaining_gate": "Integrated synthetic Auth/HTTP, persistent workflow and physical mobile acceptance.",
+      "server_special_security_accepted": false,
+      "final_functional_acceptance": false
+    },
+    {
+      "id": "P09",
+      "section": "Echoes Missing",
+      "source_refs_present": true,
+      "common_session": "connected",
+      "mobile_login_evidence": "conditional card visible after successful server read",
+      "remaining_gate": "Integrated synthetic Auth/HTTP, persistent workflow and physical mobile acceptance.",
+      "server_special_security_accepted": false,
+      "final_functional_acceptance": false
+    },
+    {
+      "id": "P10",
+      "section": "Academy program kataloğu / kampüs",
+      "source_refs_present": true,
+      "common_session": "connected",
+      "mobile_login_evidence": "conditional upload/profile/catalog role or scope visible; not all related module routes",
+      "remaining_gate": "Authorized catalogue and course publication, reader route.",
+      "server_special_security_accepted": false,
+      "final_functional_acceptance": false
+    },
+    {
+      "id": "P11",
+      "section": "Academy yazılı ders ve kitapçık",
+      "source_refs_present": true,
+      "common_session": "connected",
+      "mobile_login_evidence": "conditional upload/profile/catalog role or scope visible; not all related module routes",
+      "remaining_gate": "Authorized written upload, reader and protected delivery gate.",
+      "server_special_security_accepted": false,
+      "final_functional_acceptance": false
+    },
+    {
+      "id": "P12",
+      "section": "Academy video, ses ve altyazı",
+      "source_refs_present": true,
+      "common_session": "connected",
+      "mobile_login_evidence": "conditional upload/profile/catalog role or scope visible; not all related module routes",
+      "remaining_gate": "Authorized media upload, caption, playback gate.",
+      "server_special_security_accepted": false,
+      "final_functional_acceptance": false
+    },
+    {
+      "id": "P13",
+      "section": "Learning Lab, ödev, sınav, ilerleme",
+      "source_refs_present": true,
+      "common_session": "connected",
+      "mobile_login_evidence": "card present or within module; server read not proven by login screenshot",
+      "remaining_gate": "Learner/instructor scope, submission and evaluation, protected attachments.",
+      "server_special_security_accepted": false,
+      "final_functional_acceptance": false
+    },
+    {
+      "id": "P14",
+      "section": "Academy canlı ders ve kayıtlar",
+      "source_refs_present": true,
+      "common_session": "connected",
+      "mobile_login_evidence": "card present or within module; server read not proven by login screenshot",
+      "remaining_gate": "Plan and consent record, live provider and actual recordings remain separately disabled.",
+      "server_special_security_accepted": false,
+      "final_functional_acceptance": false
+    },
+    {
+      "id": "P15",
+      "section": "Academy sertifika ve sonuç belgeleri",
+      "source_refs_present": true,
+      "common_session": "connected",
+      "mobile_login_evidence": "card present or within module; server read not proven by login screenshot",
+      "remaining_gate": "Record and eligibility, production certificate approval remains deferred.",
+      "server_special_security_accepted": false,
+      "final_functional_acceptance": false
+    },
+    {
+      "id": "P16",
+      "section": "Media / Global Media Network / haber ve basın",
+      "source_refs_present": true,
+      "common_session": "connected",
+      "mobile_login_evidence": "conditional upload/profile/catalog role or scope visible; not all related module routes",
+      "remaining_gate": "Scoped editorial approval and authorized media; public viewer mapping.",
+      "server_special_security_accepted": false,
+      "final_functional_acceptance": false
+    },
+    {
+      "id": "P17",
+      "section": "Echoes TV içerik yükleme",
+      "source_refs_present": true,
+      "common_session": "connected",
+      "mobile_login_evidence": "conditional upload/profile/catalog role or scope visible; not all related module routes",
+      "remaining_gate": "Preserve original TV upload and server code; common staging editorial acceptance, live connection separate.",
+      "server_special_security_accepted": false,
+      "final_functional_acceptance": false
+    },
+    {
+      "id": "P18",
+      "section": "TV yayın akışı, canlı geçiş, VOD ve tanıtımlar",
+      "source_refs_present": true,
+      "common_session": "connected",
+      "mobile_login_evidence": "card present or within module; server read not proven by login screenshot",
+      "remaining_gate": "Preserve existing TV player/control/server; offline scheduling and live/fallback handling. Real Oracle playout deferred.",
+      "server_special_security_accepted": false,
+      "final_functional_acceptance": false
+    },
+    {
+      "id": "P19",
+      "section": "Echoes Radio müzik, şiir, program dosyaları",
+      "source_refs_present": true,
+      "common_session": "connected",
+      "mobile_login_evidence": "conditional upload/profile/catalog role or scope visible; not all related module routes",
+      "remaining_gate": "Scoped audio metadata and media upload; actual streaming and inspection deferred.",
+      "server_special_security_accepted": false,
+      "final_functional_acceptance": false
+    },
+    {
+      "id": "P20",
+      "section": "Radio program akışı / Poetry Hour / canlı",
+      "source_refs_present": true,
+      "common_session": "connected",
+      "mobile_login_evidence": "card present or within module; server read not proven by login screenshot",
+      "remaining_gate": "Authorized schedule, Poetry Hour, live controls remain disabled until server acceptance.",
+      "server_special_security_accepted": false,
+      "final_functional_acceptance": false
+    },
+    {
+      "id": "P21",
+      "section": "Sosyal Medya içerik alımı",
+      "source_refs_present": true,
+      "common_session": "connected",
+      "mobile_login_evidence": "conditional card visible after successful server read",
+      "remaining_gate": "Integrated synthetic Auth/HTTP, persistent workflow and physical mobile acceptance.",
+      "server_special_security_accepted": false,
+      "final_functional_acceptance": false
+    },
+    {
+      "id": "P22",
+      "section": "Sosyal Medya platforma yayın / takvim",
+      "source_refs_present": true,
+      "common_session": "connected",
+      "mobile_login_evidence": "conditional card visible after successful server read",
+      "remaining_gate": "Integrated synthetic Auth/HTTP, persistent workflow and physical mobile acceptance.",
+      "server_special_security_accepted": false,
+      "final_functional_acceptance": false
+    },
+    {
+      "id": "P23",
+      "section": "Stories / topluluk hikâyeleri",
+      "source_refs_present": true,
+      "common_session": "connected",
+      "mobile_login_evidence": "conditional card visible after successful server read",
+      "remaining_gate": "Integrated synthetic Auth/HTTP, persistent workflow and physical mobile acceptance. Server-side generic publication bypass must be closed and dedicated reader verified.",
+      "server_special_security_accepted": true,
+      "final_functional_acceptance": false
+    },
+    {
+      "id": "P24",
+      "section": "Echoes / kitap, şiir, edebiyat",
+      "source_refs_present": true,
+      "common_session": "connected",
+      "mobile_login_evidence": "conditional card visible after successful server read",
+      "remaining_gate": "Integrated synthetic Auth/HTTP, persistent workflow and physical mobile acceptance. Server-side generic publication bypass must be closed and dedicated reader verified.",
+      "server_special_security_accepted": true,
+      "final_functional_acceptance": false
+    },
+    {
+      "id": "P25",
+      "section": "Ayın / Yılın Echo'su",
+      "source_refs_present": true,
+      "common_session": "connected",
+      "mobile_login_evidence": "conditional card visible after successful server read",
+      "remaining_gate": "Integrated synthetic Auth/HTTP, persistent workflow and physical mobile acceptance. Server-side generic publication bypass must be closed and dedicated reader verified.",
+      "server_special_security_accepted": true,
+      "final_functional_acceptance": false
+    },
+    {
+      "id": "P26",
+      "section": "Echoes Market ürünler / dijital eserler",
+      "source_refs_present": true,
+      "common_session": "connected",
+      "mobile_login_evidence": "conditional upload/profile/catalog role or scope visible; not all related module routes",
+      "remaining_gate": "Actual draft/review; digital sale prohibited until verified master entitlement.",
+      "server_special_security_accepted": false,
+      "final_functional_acceptance": false
+    },
+    {
+      "id": "P27",
+      "section": "Echoes Collection fiziksel ürün / tasarım",
+      "source_refs_present": true,
+      "common_session": "connected",
+      "mobile_login_evidence": "conditional upload/profile/catalog role or scope visible; not all related module routes",
+      "remaining_gate": "Actual physical catalogue approval/publish/withdraw and stock boundary.",
+      "server_special_security_accepted": false,
+      "final_functional_acceptance": false
+    },
+    {
+      "id": "P28",
+      "section": "Üretici vitrini / profil / hikâye",
+      "source_refs_present": true,
+      "common_session": "connected",
+      "mobile_login_evidence": "conditional card visible after successful server read",
+      "remaining_gate": "Android reviewer connection accepted; actual author profile/gallery and independent approval still required.",
+      "server_special_security_accepted": false,
+      "final_functional_acceptance": false
+    },
+    {
+      "id": "P29",
+      "section": "EC bakiye / sipariş / iade belgeleri",
+      "source_refs_present": true,
+      "common_session": "connected",
+      "mobile_login_evidence": "card present or within module; server read not proven by login screenshot",
+      "remaining_gate": "Buyer order/refund + independent scoped reviewer and retry; no real payment.",
+      "server_special_security_accepted": false,
+      "final_functional_acceptance": false
+    },
+    {
+      "id": "P30",
+      "section": "Dijital Kütüphanem",
+      "source_refs_present": true,
+      "common_session": "connected",
+      "mobile_login_evidence": "card present or within module; server read not proven by login screenshot",
+      "remaining_gate": "Actual authorized library/entitlement, file expiry and download boundary.",
+      "server_special_security_accepted": false,
+      "final_functional_acceptance": false
+    },
+    {
+      "id": "P31",
+      "section": "Partners / sponsorlar",
+      "source_refs_present": true,
+      "common_session": "connected",
+      "mobile_login_evidence": "conditional card visible after successful server read",
+      "remaining_gate": "Authorized source publication plus consent/proof, anonymous projection.",
+      "server_special_security_accepted": false,
+      "final_functional_acceptance": false
+    },
+    {
+      "id": "P32",
+      "section": "Yönetim / kurul / salkım belgeleri",
+      "source_refs_present": true,
+      "common_session": "connected",
+      "mobile_login_evidence": "conditional card visible after successful server read",
+      "remaining_gate": "Real synthetic member/reviewer scope, independent approval. No binding board decisions.",
+      "server_special_security_accepted": false,
+      "final_functional_acceptance": false
+    },
+    {
+      "id": "P33",
+      "section": "Toplantı odası / tercüme / kayıt",
+      "source_refs_present": true,
+      "common_session": "connected",
+      "mobile_login_evidence": "conditional card visible after successful server read",
+      "remaining_gate": "Real synthetic meeting plan, consent, expiry. No actual recording/meeting service.",
+      "server_special_security_accepted": false,
+      "final_functional_acceptance": false
+    },
+    {
+      "id": "P34",
+      "section": "İletişim",
+      "source_refs_present": true,
+      "common_session": "connected",
+      "mobile_login_evidence": "conditional card visible after successful server read",
+      "remaining_gate": "Real synthetic inbox sender/agent, no external message.",
+      "server_special_security_accepted": false,
+      "final_functional_acceptance": false
+    },
+    {
+      "id": "P35",
+      "section": "Nexus / Echoes Hub",
+      "source_refs_present": true,
+      "common_session": "connected",
+      "mobile_login_evidence": "conditional card visible after successful server read",
+      "remaining_gate": "Authorized notice/resource, consent and scoped public projection.",
+      "server_special_security_accepted": false,
+      "final_functional_acceptance": false
+    },
+    {
+      "id": "P36",
+      "section": "Ortak Admin V3 medya kütüphanesi",
+      "source_refs_present": true,
+      "common_session": "connected",
+      "mobile_login_evidence": "conditional upload/profile/catalog role or scope visible; not all related module routes",
+      "remaining_gate": "Actual private reserve/upload/verify/retry; trusted scan and large file delivery separate.",
+      "server_special_security_accepted": false,
+      "final_functional_acceptance": false
+    },
+    {
+      "id": "P37",
+      "section": "Admin içerik, kategori, dil ve sayfa yönetimi",
+      "source_refs_present": true,
+      "common_session": "connected",
+      "mobile_login_evidence": "conditional upload/profile/catalog role or scope visible; not all related module routes",
+      "remaining_gate": "Category/editor/publisher scope, publication/withdrawal and wrong scope denial.",
+      "server_special_security_accepted": false,
+      "final_functional_acceptance": false
+    },
+    {
+      "id": "P38",
+      "section": "Hesap / profil görselleri ve ortak dosya politikası",
+      "source_refs_present": true,
+      "common_session": "connected",
+      "mobile_login_evidence": "conditional card visible after successful server read",
+      "remaining_gate": "Integrated synthetic Auth/HTTP, persistent workflow and physical mobile acceptance. Atomic first-scope vs Super Admin assignment server policy; actual synthetic avatar and role revocation.",
+      "server_special_security_accepted": true,
+      "final_functional_acceptance": false
+    }
+  ]
+}
