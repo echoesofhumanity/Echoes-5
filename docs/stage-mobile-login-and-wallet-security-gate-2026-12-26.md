@@ -1,0 +1,22 @@
+# Echoes-5 — mobil ortak oturum ve eski EC güvenlik kapısı
+26 Aralık 2026 — yalnız owner-only v40 test portalı ve izole staging, Main/canlı dağıtım yok.
+
+## Fiziksel Android kabulü
+Kullanıcının 18:07–18:08 İstanbul saatiyle sunduğu altı ekran görüntüsü, ortak oturum açıldıktan sonra mobil çalışma alanının üst bölümden en alt bölüme kaydırılabildiğini ve “Giriş başarılı; çalışma alanını seçin” durumunu gösteriyor. Türkçe iki sütunlu 32 çalışma kartı ve 12 içerik/dosya yükleme kartı okunabilir; gerçek oturum ve mobil menü görüntülenmesi kabul edildi. Görseller, kişisel kimlikler, cihaz bilgileri, parolalar ve oturum değerleri herkese açık repoya yüklenmedi. Bu kanıt ayrı modül içi izinlerin, yazma/yayın/onay zincirinin, bütün 38 işlevin, diğer rollerde gerçek Auth girişinin veya tüm fiziksel cihaz/dil varyantlarının kabulü değildir.
+
+## Yedi güvenlik uyarısı
+- 1 mutable search_path: değişmez EC defterini koruyan trigger fonksiyonunda boş search_path açıkça ayarlandı.
+- 5 public SECURITY DEFINER uyarısı: eski ec_wallet API işlemlerinin asıl gövdeleri aynen kapalı ec_wallet şemasına taşındı; beş public imza, parametre adı, dönüş tipi, STABLE niteliği/varsayılanı ve önceki authenticated/service_role yetkileri korunarak SECURITY INVOKER yönlendiricileri oluşturuldu. Anon yetkisi yok; özel şemada mevcut kullanım yetkisi dışında yeni tablo veya şema yetkisi verilmedi.
+- Migration: 20261226151140 / stage_legacy_ec_wallet_privilege_boundary. Başlangıçtaki fonksiyon özetleri ve sonraki yetkiler migration içi koşullarla korunur.
+- PostgreSQL kabulü eski yapı, geçici yeni yapı ve kalıcı yeni yapı üzerinde başarıyla çalıştı: LEGACY_WALLET_OWNER_ISOLATION_AND_LEDGER_ROLLBACK_OK. İki mevcut sentetik staging hesabı altında yalnız geri alınan geçici cüzdan/katalog/sipariş satırları kullanıldı. Anon erişimi, doğrudan ledger erişimi, yabancı hesap iptali/görünürlüğü, yetersiz bakiye, değişen idempotent isteğin reddi, satın alma, stok ve iptal/iade, değişmez ledger, satıcı ödemesi durum tutarlılığı doğrulandı. Gerçek Auth belirteci veya gerçek para yok.
+- Önce/sonra mevcut cüzdan, ledger, sipariş, ürün, satıcı, satıcı ödeme satırlarının özetleri; diğer fonksiyonlar, tablo izinleri/RLS ve politikalar birebir aynı. 6 Auth hesabı ve 4 dosya korundu.
+- 10/10 gerçek oturumsuz HTTP kontrolü: 5 public RPC 401, 5 ec_wallet özel şeması 406. Sadece yayımlanabilir staging anahtarı kullanıldı; anahtar/oturum değeri depoya alınmadı. Geçici önizleme ekranda çalıştırıldı ve dağıtılmadan kaldırıldı.
+- Danışman: 7 WARN → 1 WARN, 33 INFO değişmedi. 33 INFO tablo, açık RLS ve politika yokluğu nedeniyle varsayılan ret durumunda; anon/authenticated için SELECT/INSERT/UPDATE/DELETE tablo erişimi yok (0/33). Bunu geçmek için geniş RLS politikası eklenmedi.
+- Kalan WARN: sızmış parola kontrolü. Mevcut plan Free, özellik Pro ve üstü. Ücretli hizmet etkinleştirilmedi. Canlı kullanıcı kabulü öncesi parola politikasını ve mevcut ücretsiz korumaları gözden geçir; kalıcı risk kararı kullanıcıya ait. [Supabase parola güvenliği](https://supabase.com/docs/guides/auth/password-security#password-strength-and-leaked-password-protection). [Search path](https://supabase.com/docs/guides/database/database-linter?lint=0011_function_search_path_mutable); [SECURITY DEFINER](https://supabase.com/docs/guides/database/database-linter?lint=0029_authenticated_security_definer_function_executable).
+
+## Geri dönüş ve kaynak koruması
+İlk geçici düzeltmenin işlem bazında ROLLBACK'i doğrulandı. Ayrı acil geri dönüş betiğinin DROP içeren prova yürütmesi onaylanmadı; betik arşivlenmiştir fakat bağımsız yürütme doğrulanmamıştır. Yeni kurulum tekrar yetki denetiminden geçirildi, veriler aynı ve 1 WARN devam ediyor. Geri dönüş betiği otomatik çalıştırılmaz; önceden açık onay ve yeni bağımlılıklarla veri tutarlılığı incelemesi gerekir.
+Main 82bf6342f65b5720b8c38482a56e1e5a9c298310, aday ebeveyn 1711cfbb4f9bbe0b72129192c44031b267a0534b; Main'deki 863 blobdan hiçbirinin yolu kaybolmadı, 116 ortak dosya farkı var. Bu henüz nihai fark/onay listesi değildir. Özel Site v40 kaynağı ve dağıtımı, eski entegrasyon ve yedekler değiştirilmedi. Adaya yalnız bu güvenlik migration'ı, kabul/geri dönüş SQL'i ve bu not eklendi.
+
+## Sıradaki kabul
+Gerçek oturumda temsilî yetkili bölüm açılışı, korunan bölüm davranışı ve üretici akışı; test hesabının rolü ekran çıktısıyla doğrulanmalı. Tüm 38 işlev için birleştirilmiş kanıt ve Main aktarım onayı ayrı. Çerez politikası, dış sunucu, gerçek ödeme ve gerçek dosya teslimi kapalı ve ayrı değerlendirmeye tabidir.
