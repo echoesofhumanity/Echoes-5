@@ -1,0 +1,723 @@
+{
+  "date": "2026-12-26",
+  "scope": "Isolated candidate only; protected refs no change; no live activation.",
+  "baseline": {
+    "main": "82bf6342f65b5720b8c38482a56e1e5a9c298310",
+    "integration": "4d59f89434178a13907562a29ef152cc1445f673",
+    "test": "4e895e098e2c67b0fe3491cb89fcb9accd726610"
+  },
+  "source_reconciliation": {
+    "inventory_areas": 38,
+    "source_references": 80,
+    "restored_tv_files": [
+      {
+        "path": "assets/js/tv-player.js",
+        "git_blob": "6c3a13a2fbe1042e7cda23c713e87e32939b951b"
+      },
+      {
+        "path": "assets/media/tv/echoes-tv-test.mp4",
+        "git_blob": "01aec6bdb836592831b1227bd39a9074c0c655a3"
+      },
+      {
+        "path": "assets/vendor/hls-1.6.13.min.js",
+        "git_blob": "f8b17b04f10484a9415cc5092411cd35a39ccf15"
+      },
+      {
+        "path": "assets/vendor/hls-LICENSE",
+        "git_blob": "5123bda03fe34fd3859bdf6bbc7f6640eb14bf03"
+      },
+      {
+        "path": "docs/Echoes-TV-Content-Workspace.md",
+        "git_blob": "a32206ea85a9aef0845696d041b4de6280683149"
+      },
+      {
+        "path": "docs/Echoes-TV-Player-Readiness.md",
+        "git_blob": "5861d8f5bee5525f3e9a853752e4a19674335466"
+      },
+      {
+        "path": "tests/tv-player-state.cjs",
+        "git_blob": "8052e20a3e98e339de0d4e5656aac9d6ae85d0fd"
+      },
+      {
+        "path": "tests/tv-player.cjs",
+        "git_blob": "42fc6f8a6d45d78719a0edfd5675a1114daa419b"
+      },
+      {
+        "path": "tv-control/catalog-panel.js",
+        "git_blob": "39127199834b6bbdf0fef0c84776f3b8067be444"
+      },
+      {
+        "path": "tv-control/content-workspace.css",
+        "git_blob": "e8811126763062974cfdfec0f6e5029ffb49c82f"
+      },
+      {
+        "path": "tv-control/content-workspace.mjs",
+        "git_blob": "ec0a9a9781d17f7dd4b8818153ec01731b266639"
+      },
+      {
+        "path": "tv-control/draft-storage.mjs",
+        "git_blob": "277475188687edf84d8704cfe918b3e19765ffb1"
+      },
+      {
+        "path": "tv-control/editorial-model.mjs",
+        "git_blob": "93da177a432ed44592acbfde0084a72c592f99f5"
+      },
+      {
+        "path": "tv-control/index.html",
+        "git_blob": "6e575b28cc7d6821489681bfbd15c27498615cf8"
+      },
+      {
+        "path": "tv-control/live-model.mjs",
+        "git_blob": "5e250f4e27944a2606767fba0d31374efc5ed91f"
+      },
+      {
+        "path": "tv-control/promotion-model.mjs",
+        "git_blob": "c043b7a5265152f70ada4cc1849c39fbb82ad741"
+      },
+      {
+        "path": "tv-control/schedule-model.mjs",
+        "git_blob": "46239891f7adbc1d8635724231800e820c832c99"
+      },
+      {
+        "path": "tv-control/tests/content-workspace.cjs",
+        "git_blob": "a2d15cb94453a7109dca748493fa323cc7fa8799"
+      },
+      {
+        "path": "tv-server/api.py",
+        "git_blob": "ef4025b81f728bf15178b92feaa1270b8b39abf5"
+      },
+      {
+        "path": "tv-server/archive_public.py",
+        "git_blob": "fa2abc7badc90ec95e5e58a4e23667dbc46dd60f"
+      },
+      {
+        "path": "tv-server/broadcast_info.py",
+        "git_blob": "c0d5c4a5e6285519cc2ff367271e0c9293f9e94b"
+      },
+      {
+        "path": "tv-server/campaign_playout.py",
+        "git_blob": "f5c79cca7f8df1c6eee1d3ec730ea033b3427cff"
+      },
+      {
+        "path": "tv-server/catalog.py",
+        "git_blob": "159b70c3f12caa30c2dbc081e30c8a0142e6e93c"
+      },
+      {
+        "path": "tv-server/control.py",
+        "git_blob": "06da1322bfce5dacfaa3a92b4d9405563b64aceb"
+      },
+      {
+        "path": "tv-server/editorial.py",
+        "git_blob": "16a702b52150b06d4a58061a84d67077a4438bec"
+      },
+      {
+        "path": "tv-server/live_switch.py",
+        "git_blob": "cd5abb495f2e3977403bd2a6f4e4f0b3995e2e2a"
+      },
+      {
+        "path": "tv-server/media_probe.py",
+        "git_blob": "027a40a94680cf993eba190589b9b496242dcff6"
+      },
+      {
+        "path": "tv-server/mediamtx.yml",
+        "git_blob": "68c84132d9c4dbbd5bcd6dc1c5232a80e5918798"
+      },
+      {
+        "path": "tv-server/normalize.py",
+        "git_blob": "e620ca555c864be2332bba71b3d4e233fa743a56"
+      },
+      {
+        "path": "tv-server/playout.py",
+        "git_blob": "cbc58e6d2dc3bfddd8415130d9028dd5672e57e3"
+      },
+      {
+        "path": "tv-server/runtime.py",
+        "git_blob": "a436bbbcc4cdc3c457a3ba3f0d8488c082dacf87"
+      },
+      {
+        "path": "tv-server/scheduler.py",
+        "git_blob": "b7375042894032dc3ed133af6917a0cc50f41431"
+      },
+      {
+        "path": "tv-server/store.py",
+        "git_blob": "934e6192a1b15ac57d119b85a5d5f93b1890e467"
+      },
+      {
+        "path": "tv-server/test_acceptance.py",
+        "git_blob": "cf7fcd9dbd58af729ed3da0172699f9e44ec2466"
+      },
+      {
+        "path": "tv-server/viewers.py",
+        "git_blob": "55bdb19ee243051193ef922b2492038f1b4f6949"
+      },
+      {
+        "path": "tv.html",
+        "git_blob": "691280d317c5a7d91d54a3e6a6ebe63649fdb6a7"
+      }
+    ],
+    "preserve_existing_tv_exactly": true
+  },
+  "backups": {
+    "main": "backup/pre-final-main-20261221-82bf634",
+    "integration": "backup/pre-reconcile-final-20261226-4d59f89",
+    "test": "backup/pre-reconcile-test-20261226-4e895e0"
+  },
+  "checks": {
+    "common_session_node": {
+      "pass": 80,
+      "total": 80,
+      "mode": "synthetic mocks"
+    },
+    "tv_server_python": {
+      "pass": 16,
+      "total": 16,
+      "mode": "offline temporary storage, original sources verified by Git blob SHA"
+    },
+    "physical_android": "producer reviewer common connection only, not all-area",
+    "candidate_source": "all 80 referenced sources present; candidate must remain disabled for public activation"
+  },
+  "counts": {
+    "connected_staging": 27,
+    "partial": 6,
+    "separate_operational_panel": 5,
+    "final_acceptance": 0
+  },
+  "sections": [
+    {
+      "id": "P01",
+      "section": "Ana sayfa ve ortak kartlar",
+      "source_paths": [
+        "index.html",
+        "components/header/header.html"
+      ],
+      "source_present_in_candidate": true,
+      "common_session": "connected_staging",
+      "panel": "home",
+      "historical_evidence": "docs/stage-no-code-final-control-2026-12-26.md",
+      "remaining_gate": "Authenticated writer + independent reviewer save/cover/publish/withdraw and reader in common session.",
+      "final_acceptance": false
+    },
+    {
+      "id": "P02",
+      "section": "Hakkımızda",
+      "source_paths": [
+        "about.html"
+      ],
+      "source_present_in_candidate": true,
+      "common_session": "connected_staging",
+      "panel": "about",
+      "historical_evidence": "docs/stage-no-code-final-control-2026-12-26.md",
+      "remaining_gate": "Actual scoped writer/reviewer and image/reader acceptance.",
+      "final_acceptance": false
+    },
+    {
+      "id": "P03",
+      "section": "Vizyon, Misyon, Manifesto",
+      "source_paths": [
+        "vision.html",
+        "mission.html",
+        "manifesto.html"
+      ],
+      "source_present_in_candidate": true,
+      "common_session": "connected_staging",
+      "panel": "institutional",
+      "historical_evidence": "docs/stage-no-code-final-control-2026-12-26.md",
+      "remaining_gate": "Scoped independent approval, page/language/history/withdraw; preserve reader.",
+      "final_acceptance": false
+    },
+    {
+      "id": "P04",
+      "section": "Projeler",
+      "source_paths": [
+        "projects.html"
+      ],
+      "source_present_in_candidate": true,
+      "common_session": "separate_operational_panel",
+      "panel": "projects/server-editor.html",
+      "historical_evidence": "docs/projects-server-acceptance-2026-12-20.md",
+      "remaining_gate": "Connect existing persistent Projects owner/reviewer client, with private file reserve/confirm and public reader scoped; no new schema.",
+      "final_acceptance": false
+    },
+    {
+      "id": "P05",
+      "section": "Gönüllüler ve salkımlar",
+      "source_paths": [
+        "volunteers.html"
+      ],
+      "source_present_in_candidate": true,
+      "common_session": "connected_staging",
+      "panel": "volunteers",
+      "historical_evidence": "docs/stage-no-code-final-control-2026-12-26.md",
+      "remaining_gate": "Actual synthetic applicant/coordinator/scope and file lifecycle.",
+      "final_acceptance": false
+    },
+    {
+      "id": "P06",
+      "section": "Dijital vatandaşlık / Join",
+      "source_paths": [
+        "join.html"
+      ],
+      "source_present_in_candidate": true,
+      "common_session": "separate_operational_panel",
+      "panel": "citizenship/server-editor.html",
+      "historical_evidence": "docs/citizenship-server-acceptance-2026-12-20.md",
+      "remaining_gate": "Connect existing private applicant/reviewer, scope and upload boundary; no citizenship/volunteer role escalation.",
+      "final_acceptance": false
+    },
+    {
+      "id": "P07",
+      "section": "Humanitarian Action / Response",
+      "source_paths": [
+        "humanitarian-action.html"
+      ],
+      "source_present_in_candidate": true,
+      "common_session": "separate_operational_panel",
+      "panel": "protection/index.html",
+      "historical_evidence": "docs/protection-server-acceptance-2026-12-21.md",
+      "remaining_gate": "Connect existing distinct P07 protected scope, no public personal data, actual emergency dispatch disabled.",
+      "final_acceptance": false
+    },
+    {
+      "id": "P08",
+      "section": "Echoes Alert",
+      "source_paths": [
+        "echoes-alert.html"
+      ],
+      "source_present_in_candidate": true,
+      "common_session": "separate_operational_panel",
+      "panel": "protection/index.html",
+      "historical_evidence": "docs/protection-server-acceptance-2026-12-21.md",
+      "remaining_gate": "Connect existing distinct P08 protected scope, redacted public notices only; no emergency dispatch.",
+      "final_acceptance": false
+    },
+    {
+      "id": "P09",
+      "section": "Echoes Missing",
+      "source_paths": [
+        "echoes-missing.html"
+      ],
+      "source_present_in_candidate": true,
+      "common_session": "separate_operational_panel",
+      "panel": "protection/index.html",
+      "historical_evidence": "docs/protection-server-acceptance-2026-12-21.md",
+      "remaining_gate": "Connect existing distinct P09 protected scope, redacted public notices only; no real victims or dispatch.",
+      "final_acceptance": false
+    },
+    {
+      "id": "P10",
+      "section": "Academy program kataloğu / kampüs",
+      "source_paths": [
+        "academy.html",
+        "academy-campus.html",
+        "academy-program.html"
+      ],
+      "source_present_in_candidate": true,
+      "common_session": "connected_staging",
+      "panel": "academy/cms_P10",
+      "historical_evidence": "docs/stage-no-code-final-control-2026-12-26.md",
+      "remaining_gate": "Authorized catalogue and course publication, reader route.",
+      "final_acceptance": false
+    },
+    {
+      "id": "P11",
+      "section": "Academy yazılı ders ve kitapçık",
+      "source_paths": [
+        "academy/catalog/academy-catalog-reader.js",
+        "creator-portal.html"
+      ],
+      "source_present_in_candidate": true,
+      "common_session": "connected_staging",
+      "panel": "academy/cms_P11",
+      "historical_evidence": "docs/stage-no-code-final-control-2026-12-26.md",
+      "remaining_gate": "Authorized written upload, reader and protected delivery gate.",
+      "final_acceptance": false
+    },
+    {
+      "id": "P12",
+      "section": "Academy video, ses ve altyazı",
+      "source_paths": [
+        "academy-learning-lab.html",
+        "academy/catalog/academy-media-bridge.js"
+      ],
+      "source_present_in_candidate": true,
+      "common_session": "connected_staging",
+      "panel": "academy/cms_P12",
+      "historical_evidence": "docs/stage-no-code-final-control-2026-12-26.md",
+      "remaining_gate": "Authorized media upload, caption, playback gate.",
+      "final_acceptance": false
+    },
+    {
+      "id": "P13",
+      "section": "Learning Lab, ödev, sınav, ilerleme",
+      "source_paths": [
+        "academy-learning-lab.html",
+        "academy/classroom/classroom-permission-gate.js"
+      ],
+      "source_present_in_candidate": true,
+      "common_session": "connected_staging",
+      "panel": "academy",
+      "historical_evidence": "docs/academy-server-acceptance-2026-12-21.md",
+      "remaining_gate": "Learner/instructor scope, submission and evaluation, protected attachments.",
+      "final_acceptance": false
+    },
+    {
+      "id": "P14",
+      "section": "Academy canlı ders ve kayıtlar",
+      "source_paths": [
+        "academy/classroom/live-classroom-boundary.js",
+        "academy-learning-lab.html"
+      ],
+      "source_present_in_candidate": true,
+      "common_session": "connected_staging",
+      "panel": "academy",
+      "historical_evidence": "docs/academy-server-acceptance-2026-12-21.md",
+      "remaining_gate": "Plan and consent record, live provider and actual recordings remain separately disabled.",
+      "final_acceptance": false
+    },
+    {
+      "id": "P15",
+      "section": "Academy sertifika ve sonuç belgeleri",
+      "source_paths": [
+        "academy-learning-lab.html"
+      ],
+      "source_present_in_candidate": true,
+      "common_session": "connected_staging",
+      "panel": "academy",
+      "historical_evidence": "docs/academy-server-acceptance-2026-12-21.md",
+      "remaining_gate": "Record and eligibility, production certificate approval remains deferred.",
+      "final_acceptance": false
+    },
+    {
+      "id": "P16",
+      "section": "Media / Global Media Network / haber ve basın",
+      "source_paths": [
+        "media.html",
+        "sections/media/section-04.html",
+        "creator-portal.html"
+      ],
+      "source_present_in_candidate": true,
+      "common_session": "connected_staging",
+      "panel": "broadcast P16/cms_P16",
+      "historical_evidence": "docs/stage-no-code-final-control-2026-12-26.md",
+      "remaining_gate": "Scoped editorial approval and authorized media; public viewer mapping.",
+      "final_acceptance": false
+    },
+    {
+      "id": "P17",
+      "section": "Echoes TV içerik yükleme",
+      "source_paths": [
+        "tv-control/index.html",
+        "tv-server/api.py",
+        "tv-server/control.py"
+      ],
+      "source_present_in_candidate": true,
+      "common_session": "connected_staging",
+      "panel": "broadcast P17/cms_P17",
+      "historical_evidence": "docs/stage-no-code-final-control-2026-12-26.md",
+      "remaining_gate": "Preserve original TV upload and server code; common staging editorial acceptance, live connection separate.",
+      "final_acceptance": false
+    },
+    {
+      "id": "P18",
+      "section": "TV yayın akışı, canlı geçiş, VOD ve tanıtımlar",
+      "source_paths": [
+        "tv.html",
+        "tv-control/index.html",
+        "tv-control/catalog-panel.js",
+        "tv-server/control.py"
+      ],
+      "source_present_in_candidate": true,
+      "common_session": "connected_staging",
+      "panel": "broadcast P17",
+      "historical_evidence": "docs/broadcast-server-acceptance-2026-12-21.md",
+      "remaining_gate": "Preserve existing TV player/control/server; offline scheduling and live/fallback handling. Real Oracle playout deferred.",
+      "final_acceptance": false
+    },
+    {
+      "id": "P19",
+      "section": "Echoes Radio müzik, şiir, program dosyaları",
+      "source_paths": [
+        "radio.html",
+        "assets/js/radio.js",
+        "creator-portal.html"
+      ],
+      "source_present_in_candidate": true,
+      "common_session": "connected_staging",
+      "panel": "broadcast P19/cms_P19",
+      "historical_evidence": "docs/stage-no-code-final-control-2026-12-26.md",
+      "remaining_gate": "Scoped audio metadata and media upload; actual streaming and inspection deferred.",
+      "final_acceptance": false
+    },
+    {
+      "id": "P20",
+      "section": "Radio program akışı / Poetry Hour / canlı",
+      "source_paths": [
+        "radio.html",
+        "assets/js/radio.js"
+      ],
+      "source_present_in_candidate": true,
+      "common_session": "connected_staging",
+      "panel": "broadcast P19",
+      "historical_evidence": "docs/broadcast-server-acceptance-2026-12-21.md",
+      "remaining_gate": "Authorized schedule, Poetry Hour, live controls remain disabled until server acceptance.",
+      "final_acceptance": false
+    },
+    {
+      "id": "P21",
+      "section": "Sosyal Medya içerik alımı",
+      "source_paths": [
+        "creator-portal.html",
+        "creator-editor.html",
+        "social-media.html"
+      ],
+      "source_present_in_candidate": true,
+      "common_session": "partial",
+      "panel": "cms_P21 + editorial/server.html",
+      "historical_evidence": "docs/editorial-server-acceptance-2026-12-21.md",
+      "remaining_gate": "CMS intake connected; connect specialized editorial metadata/review and safe platform handoff to common session.",
+      "final_acceptance": false
+    },
+    {
+      "id": "P22",
+      "section": "Sosyal Medya platforma yayın / takvim",
+      "source_paths": [
+        "social-media.html",
+        "sections/social-media/section-02.html",
+        "sections/social-media/section-03.html"
+      ],
+      "source_present_in_candidate": true,
+      "common_session": "partial",
+      "panel": "editorial/server.html",
+      "historical_evidence": "docs/editorial-server-acceptance-2026-12-21.md",
+      "remaining_gate": "Connect specialized scheduling/approval; real platform credentials and delivery disabled.",
+      "final_acceptance": false
+    },
+    {
+      "id": "P23",
+      "section": "Stories / topluluk hikâyeleri",
+      "source_paths": [
+        "stories.html",
+        "creator-portal.html",
+        "creator-editor.html"
+      ],
+      "source_present_in_candidate": true,
+      "common_session": "partial",
+      "panel": "cms_P23 + editorial/server.html",
+      "historical_evidence": "docs/editorial-server-acceptance-2026-12-21.md",
+      "remaining_gate": "Connect specialized consent/review public projection; no identifiable stories in generic flow.",
+      "final_acceptance": false
+    },
+    {
+      "id": "P24",
+      "section": "Echoes / kitap, şiir, edebiyat",
+      "source_paths": [
+        "echoes.html",
+        "living-blueprint-book.html",
+        "creator-portal.html"
+      ],
+      "source_present_in_candidate": true,
+      "common_session": "partial",
+      "panel": "cms_P24 + editorial/server.html",
+      "historical_evidence": "docs/editorial-server-acceptance-2026-12-21.md",
+      "remaining_gate": "Connect specialized literary publication (paid content redacted); authorized delivery separate.",
+      "final_acceptance": false
+    },
+    {
+      "id": "P25",
+      "section": "Ayın / Yılın Echo'su",
+      "source_paths": [
+        "echo-of-month.html",
+        "echo-of-year.html"
+      ],
+      "source_present_in_candidate": true,
+      "common_session": "partial",
+      "panel": "cms_P25 + editorial/server.html",
+      "historical_evidence": "docs/editorial-server-acceptance-2026-12-21.md",
+      "remaining_gate": "Connect specialized protected nomination and selection; no real nominees in staging.",
+      "final_acceptance": false
+    },
+    {
+      "id": "P26",
+      "section": "Echoes Market ürünler / dijital eserler",
+      "source_paths": [
+        "marketplace.html",
+        "commerce-v4124/index.html",
+        "producer-product-portal-v1.html"
+      ],
+      "source_present_in_candidate": true,
+      "common_session": "connected_staging",
+      "panel": "producer_catalog/market",
+      "historical_evidence": "docs/stage-producer-catalog-profile-2026-12-26.md",
+      "remaining_gate": "Actual draft/review; digital sale prohibited until verified master entitlement.",
+      "final_acceptance": false
+    },
+    {
+      "id": "P27",
+      "section": "Echoes Collection fiziksel ürün / tasarım",
+      "source_paths": [
+        "merchandise.html",
+        "commerce-v4124/index.html",
+        "producer-product-portal-v1.html"
+      ],
+      "source_present_in_candidate": true,
+      "common_session": "connected_staging",
+      "panel": "producer_catalog/collection",
+      "historical_evidence": "docs/stage-producer-catalog-profile-2026-12-26.md",
+      "remaining_gate": "Actual physical catalogue approval/publish/withdraw and stock boundary.",
+      "final_acceptance": false
+    },
+    {
+      "id": "P28",
+      "section": "Üretici vitrini / profil / hikâye",
+      "source_paths": [
+        "producer-storefront-v1-synthetic-preview.html",
+        "producer-unified-flow-v1-synthetic-test.html",
+        "storefront.html"
+      ],
+      "source_present_in_candidate": true,
+      "common_session": "connected_staging",
+      "panel": "producer_catalog",
+      "historical_evidence": "docs/stage-producer-catalog-profile-2026-12-26.md",
+      "remaining_gate": "Android reviewer connection accepted; actual author profile/gallery and independent approval still required.",
+      "final_acceptance": false
+    },
+    {
+      "id": "P29",
+      "section": "EC bakiye / sipariş / iade belgeleri",
+      "source_paths": [
+        "ec-wallet-preview.html",
+        "commerce-v4124/index.html"
+      ],
+      "source_present_in_candidate": true,
+      "common_session": "connected_staging",
+      "panel": "commerce",
+      "historical_evidence": "docs/stage-section-scope-acceptance.md",
+      "remaining_gate": "Buyer order/refund + independent scoped reviewer and retry; no real payment.",
+      "final_acceptance": false
+    },
+    {
+      "id": "P30",
+      "section": "Dijital Kütüphanem",
+      "source_paths": [
+        "commerce-v4124/index.html"
+      ],
+      "source_present_in_candidate": true,
+      "common_session": "connected_staging",
+      "panel": "commerce library",
+      "historical_evidence": "docs/commerce-package-f-revalidation-2026-12-21.md",
+      "remaining_gate": "Actual authorized library/entitlement, file expiry and download boundary.",
+      "final_acceptance": false
+    },
+    {
+      "id": "P31",
+      "section": "Partners / sponsorlar",
+      "source_paths": [
+        "partners.html"
+      ],
+      "source_present_in_candidate": true,
+      "common_session": "connected_staging",
+      "panel": "civic_P31/cms_P31",
+      "historical_evidence": "docs/stage-civic-common-session-2026-12-26.md",
+      "remaining_gate": "Authorized source publication plus consent/proof, anonymous projection.",
+      "final_acceptance": false
+    },
+    {
+      "id": "P32",
+      "section": "Yönetim / kurul / salkım belgeleri",
+      "source_paths": [
+        "governance.html",
+        "governance-documents.html",
+        "governance-center.html"
+      ],
+      "source_present_in_candidate": true,
+      "common_session": "connected_staging",
+      "panel": "civic_P32",
+      "historical_evidence": "docs/stage-civic-common-session-2026-12-26.md",
+      "remaining_gate": "Real synthetic member/reviewer scope, independent approval. No binding board decisions.",
+      "final_acceptance": false
+    },
+    {
+      "id": "P33",
+      "section": "Toplantı odası / tercüme / kayıt",
+      "source_paths": [
+        "governance-center.html",
+        "governance-center-jaas-v12.html"
+      ],
+      "source_present_in_candidate": true,
+      "common_session": "connected_staging",
+      "panel": "civic_P33",
+      "historical_evidence": "docs/stage-civic-common-session-2026-12-26.md",
+      "remaining_gate": "Real synthetic meeting plan, consent, expiry. No actual recording/meeting service.",
+      "final_acceptance": false
+    },
+    {
+      "id": "P34",
+      "section": "İletişim",
+      "source_paths": [
+        "contact.html"
+      ],
+      "source_present_in_candidate": true,
+      "common_session": "connected_staging",
+      "panel": "civic_P34",
+      "historical_evidence": "docs/stage-civic-common-session-2026-12-26.md",
+      "remaining_gate": "Real synthetic inbox sender/agent, no external message.",
+      "final_acceptance": false
+    },
+    {
+      "id": "P35",
+      "section": "Nexus / Echoes Hub",
+      "source_paths": [
+        "nexus.html"
+      ],
+      "source_present_in_candidate": true,
+      "common_session": "connected_staging",
+      "panel": "civic_P35/cms_P35",
+      "historical_evidence": "docs/stage-civic-common-session-2026-12-26.md",
+      "remaining_gate": "Authorized notice/resource, consent and scoped public projection.",
+      "final_acceptance": false
+    },
+    {
+      "id": "P36",
+      "section": "Ortak Admin V3 medya kütüphanesi",
+      "source_paths": [
+        "admin-v3/index.html",
+        "admin-v3/media/media.js"
+      ],
+      "source_present_in_candidate": true,
+      "common_session": "connected_staging",
+      "panel": "shared",
+      "historical_evidence": "docs/stage-no-code-final-control-2026-12-26.md",
+      "remaining_gate": "Actual private reserve/upload/verify/retry; trusted scan and large file delivery separate.",
+      "final_acceptance": false
+    },
+    {
+      "id": "P37",
+      "section": "Admin içerik, kategori, dil ve sayfa yönetimi",
+      "source_paths": [
+        "admin-v3/content/content.js",
+        "admin-v3/content/library.js",
+        "admin-v3/categories/categories.js"
+      ],
+      "source_present_in_candidate": true,
+      "common_session": "connected_staging",
+      "panel": "shared",
+      "historical_evidence": "docs/stage-no-code-final-control-2026-12-26.md",
+      "remaining_gate": "Category/editor/publisher scope, publication/withdrawal and wrong scope denial.",
+      "final_acceptance": false
+    },
+    {
+      "id": "P38",
+      "section": "Hesap / profil görselleri ve ortak dosya politikası",
+      "source_paths": [
+        "creator-portal.html",
+        "creator-editor.html"
+      ],
+      "source_present_in_candidate": true,
+      "common_session": "partial",
+      "panel": "shared profile; identity_admin standalone",
+      "historical_evidence": "docs/shared-admin-server-acceptance-2026-12-20.md",
+      "remaining_gate": "Common profile supported; identity_admin path deliberately blocked; reconcile role assignment/revocation with Super Admin, no duplicate broad grant.",
+      "final_acceptance": false
+    }
+  ]
+}
