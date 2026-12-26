@@ -10,5 +10,10 @@ Private acceptance Site v37 deployed (source 26b06fb2b131a8a391f079e79471213e682
 - 73/73 Node tests successful, including 4 additional aliases, wrong-section/frame/origin/path denial, revocation and embedded client tests. JS syntax and diff checks passed.
 - Main and final integration branch untouched. Owner-only access retained.
 
-## Acceptance still pending
-Owner must reopen shared workspace from a refreshed page, sign in, open producer catalogue, and confirm the record list appears with a verified shared session on Android. No real account, real database write or actual device end-to-end approval was performed by this repair.
+## Real Android acceptance — PASS (26 December 2026, 14:23 Türkiye time)
+- Owner supplied a phone screenshot after the V37 refresh/sign-in: parent identifies the independent reviewer; embedded producer catalogue shows "Ortak oturum ve bölüm yetkileri doğrulandı.", enabled Refresh and visible Records with "Henüz kayıt yok." The authenticated reviewer entry, read-only initial list and repaired shared-session connection are accepted on the physical Android device. V36 owner's prior screenshot also verified Turkish/Arabic RTL presentation.
+- No producer-author write, upload, independent approval, publication or file-delivery acceptance is implied by this screenshot. The empty list is expected for the reviewer's current synthetic scope; do not broaden privileges or create real records merely to populate it.
+
+## Next acceptance gate
+- Complete authorized synthetic author/reviewer and actual upload/approval where needed, then reconcile the 38-area evidence and remaining P31–P35 operational/common-session gaps. Do not repeat the V37 Android reviewer connection test unless regression requires it.
+- Main, final integration, live production and database remain unchanged. External delivery, cookie policy and protected external routes are separate gates.
