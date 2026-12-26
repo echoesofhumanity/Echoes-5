@@ -5,7 +5,7 @@ function create({identity,read,logout,write,publicRead,upload,resumeUpload,busin
  function revoke(){active=null}
  function bind({section,channel=null,caller,path,snapshot}){
   const actor=identity();
-  if(pending||!actor||!['academy','broadcast','shared','commerce','creator','volunteers','delegation','module_delegation','section_admin','section_catalog','home','about','institutional'].includes(section)||!caller||snapshot?.actor!==actor||
+  if(pending||!actor||!['academy','broadcast','shared','commerce','creator','volunteers','delegation','module_delegation','section_admin','section_catalog','home','about','institutional','producer_catalog'].includes(section)||!caller||snapshot?.actor!==actor||
    (section==='broadcast'&&(!['P16','P17','P19'].includes(channel)||!snapshot.channels?.includes(channel)))||(section==='shared'&&channel&&(!snapshot.scopes?.includes(channel)||!['editor','publisher'].includes(snapshot.role))))throw Error('panel_denied');
   active={section,channel,caller,path,actor,snapshot};
  }
@@ -13,13 +13,13 @@ function create({identity,read,logout,write,publicRead,upload,resumeUpload,busin
   const grant=active,writable=typeof write==='function';
   function valid(){try{return !!grant&&active===grant&&grant.section===section&&grant.caller===caller&&identity()===grant.actor&&caller.location.pathname===grant.path}catch{return false}}
   if(!valid())throw Error('panel_denied');
-  if(['commerce','creator','home','about','institutional'].includes(section)){
+  if(['commerce','creator','home','about','institutional','producer_catalog'].includes(section)){
    if(!business)throw Error('panel_denied');
-   const methods=({commerce:['snapshot','library','mutate','download'],creator:['membership','list','mutate','files','downloadFile','validateFile','reserveFile','uploadAndConfirm'],home:['membership','homeCards','changeHomeCard','setHomeCardCover'],about:['membership','aboutSnapshots','changeAbout'],institutional:['institutionalMembership','institutionalSnapshots','institutionalHistory','changeInstitutional']})[section];
+   const methods=({commerce:['snapshot','library','mutate','download','storefront'],producer_catalog:['snapshot','detail','history','change'],creator:['membership','list','mutate','files','downloadFile','validateFile','reserveFile','uploadAndConfirm'],home:['membership','homeCards','changeHomeCard','setHomeCardCover'],about:['membership','aboutSnapshots','changeAbout'],institutional:['institutionalMembership','institutionalSnapshots','institutionalHistory','changeInstitutional']})[section];
    const api={identity:()=>valid()?{id:grant.actor}:null,logout:async()=>{if(!valid())throw Error('panel_revoked');await logout()}};
    for(const name of methods)api[name]=async(...args)=>{
     if(!valid()||pending)throw Error('panel_denied');
-    const locked=['mutate','reserveFile','uploadAndConfirm','download','downloadFile','changeHomeCard','setHomeCardCover','changeAbout','changeInstitutional'].includes(name);
+    const locked=['mutate','reserveFile','uploadAndConfirm','download','downloadFile','changeHomeCard','setHomeCardCover','changeAbout','changeInstitutional','change'].includes(name);
     if(locked){pending=true;onBusy(true)}
     try{const result=await business.invoke(section,name,structuredClone(args));if(!valid())throw Error('panel_revoked');return structuredClone(result)}
     finally{if(locked){pending=false;onBusy(false)}}

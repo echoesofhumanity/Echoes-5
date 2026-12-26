@@ -11,10 +11,23 @@ function create(broker,commerceFactory,creatorFactory){
  async function member(){const check=guard(),m=await creator.membership();check();if(!m||typeof m.active!=='boolean'||typeof m.can_submit!=='boolean'||(!m.active&&!m.can_submit))throw deny();return m}
  function creatorRole(m){return m.can_submit?'creator':'editor'}
  async function rows(m){const actor=guard(),r=await creator.list();if(!Array.isArray(r)||r.length>50||r.some(x=>!uuid(x.id)||!uuid(x.creator_id)||x.synthetic_only!==true||!Number.isInteger(x.version)||x.version<1||typeof x.title!=='string'||typeof x.body!=='string'||!['submitted','in_review','revision_requested','approved','rejected','published','archived'].includes(x.status)))throw deny();const me=actor();return creatorRole(m)==='creator'?r.filter(x=>x.creator_id===me):r.filter(x=>x.creator_id!==me)}
- async function open(section){const check=guard();if(Object.hasOwn(corpMethods,section)){const m=await corporateMember(section);return {actor:check(),role:m.can_submit?'İçerik yazarı':'Bağımsız onaycı',membership:m}}if(section==='commerce'){const state=await commerce.snapshot();await commerce.library();return {actor:check(),role:state.can_review?'Bağımsız inceleyici':'Alıcı',state}}
+ const producer=()=>{if(!root.EchoesProducerCatalog)throw deny();return root.EchoesProducerCatalog};
+ async function producerState(){const check=guard(),s=await broker.rpc('eoh_stage_producer_snapshot');return producer().safeSnapshot(s,check())}
+ async function open(section){const check=guard();if(section==='producer_catalog'){const data=await producerState();return {actor:check(),role:data.author?'Üretici':'Bağımsız inceleyici',data}}if(Object.hasOwn(corpMethods,section)){const m=await corporateMember(section);return {actor:check(),role:m.can_submit?'İçerik yazarı':'Bağımsız onaycı',membership:m}}if(section==='commerce'){const state=await commerce.snapshot();await commerce.library();return {actor:check(),role:state.can_review?'Bağımsız inceleyici':'Alıcı',state}}
  if(section==='creator'){const m=await member();return {actor:check(),role:creatorRole(m)==='creator'?'Üretici':'Editör',membership:m}}throw deny()}
  async function invoke(section,method,args){
  const check=guard();
+ if(section==='producer_catalog'){
+  const v=producer(),state=await producerState();check();
+  if(method==='snapshot'&&args.length===0)return state;
+  if((method==='detail'&&args.length===1)||(method==='history'&&args.length===2)){const row=state.records.find(x=>x.id===args[0]);if(!row)throw deny();const value=await broker.rpc('eoh_stage_producer_'+method,method==='detail'?{p_id:row.id}:{p_id:row.id,p_version:args[1]});check();return method==='detail'?v.safeDetail(value,row):v.safeHistory(value,row,args[1])}
+  if(method==='change'&&args.length===5){const [op,id,version,req,values]=args,row=state.records.find(x=>x.id===id);
+   if(op==='create'){if(!state.author)throw deny()}else if(!row){if(op!=='return'||!state.review.length)throw deny()}else if(['save','submit','revise','archive'].includes(op)?!row.own:row.own||!state.review.includes(row.section))throw deny();
+   let payload;try{payload=v.request(...args);if(op==='save')v.data(row.section,values.data)}catch(e){e.definite=true;e.confirmedRejected=true;throw e}
+   const result=await broker.mutate('eoh_stage_producer_change',payload);check();return v.receipt(result,id,version)
+  }
+  throw deny();
+ }
  if(Object.hasOwn(corpMethods,section)){
   if(!corpMethods[section].includes(method))throw deny();
   const m=await corporateMember(section);check();
@@ -26,6 +39,7 @@ function create(broker,commerceFactory,creatorFactory){
   let result;
   if(method==='snapshot'&&args.length===0)result=await commerce.snapshot();
   else if(method==='library'&&args.length===0)result=await commerce.library();
+  else if(method==='storefront'&&args.length===1){const pid=args[0],v=producer();if(!v.uuid(pid)||!(await commerce.snapshot()).products.some(p=>p.product_id===pid))throw deny();result=v.storefront(await broker.rpc('eoh_stage_producer_storefront',{p_product:pid}),pid)}
   else if(method==='mutate'&&args.length===2)result=await commerce.mutate(...args);
   else if(method==='download'&&args.length===1){const item=args[0];const actual=(await commerce.library()).find(x=>x.line_id===item?.line_id);if(!actual||actual.download_enabled!==true)throw deny();result=await commerce.download(actual)}
   else throw deny();check();return result
