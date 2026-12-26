@@ -2,16 +2,20 @@
 (function(root){'use strict';
 function create({identity,read,logout,write,publicRead,upload,resumeUpload,business,onBusy=()=>{}}){
  let active=null,pending=false;
+ // Static hosts may redirect /page.html to /page or /index.html to /.
+ // Only exact aliases of the server-approved path are permitted.
+ function pathMatches(actual,expected){if(typeof actual!=='string'||typeof expected!=='string')return false;if(actual===expected)return true;if(!expected.endsWith('.html'))return false;if(actual===expected.slice(0,-5))return true;return expected.endsWith('/index.html')&&actual===expected.slice(0,-10)}
+
  function revoke(){active=null}
- function bind({section,channel=null,caller,path,snapshot}){
+ function bind({section,channel=null,caller,path,origin=null,snapshot}){
   const actor=identity();
   if(pending||!actor||!['academy','broadcast','shared','commerce','creator','volunteers','delegation','module_delegation','section_admin','section_catalog','home','about','institutional','producer_catalog'].includes(section)||!caller||snapshot?.actor!==actor||
    (section==='broadcast'&&(!['P16','P17','P19'].includes(channel)||!snapshot.channels?.includes(channel)))||(section==='shared'&&channel&&(!snapshot.scopes?.includes(channel)||!['editor','publisher'].includes(snapshot.role))))throw Error('panel_denied');
-  active={section,channel,caller,path,actor,snapshot};
+  active={section,channel,caller,path,origin,actor,snapshot};
  }
  function connect(section,caller){
   const grant=active,writable=typeof write==='function';
-  function valid(){try{return !!grant&&active===grant&&grant.section===section&&grant.caller===caller&&identity()===grant.actor&&caller.location.pathname===grant.path}catch{return false}}
+  function valid(){try{return !!grant&&active===grant&&grant.section===section&&grant.caller===caller&&identity()===grant.actor&&pathMatches(caller.location.pathname,grant.path)&&(!grant.origin||caller.location.origin===grant.origin)}catch{return false}}
   if(!valid())throw Error('panel_denied');
   if(['commerce','creator','home','about','institutional','producer_catalog'].includes(section)){
    if(!business)throw Error('panel_denied');
@@ -63,7 +67,11 @@ function create({identity,read,logout,write,publicRead,upload,resumeUpload,busin
    clear(){},async verify(){throw Error('read_only')},async login(){throw Error('shared_session_only')}
   })
  }
- return Object.freeze({bind,revoke,connect,busy:()=>pending})
+ // Let the host choose the section; the embedded script need not infer it
+ // from a URL rewritten by the hosting service. connect still performs every
+ // active-grant, frame identity, actor, origin and exact-path check.
+ function connectBound(caller){const grant=active;if(!grant||grant.caller!==caller)throw Error('panel_denied');return connect(grant.section,caller)}
+ return Object.freeze({bind,revoke,connect,connectBound,busy:()=>pending})
 }
 const api=Object.freeze({create});if(typeof module==='object')module.exports=api;else root.EchoesPanelBridge=api;
 })(globalThis);

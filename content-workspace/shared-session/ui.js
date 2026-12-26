@@ -16,7 +16,7 @@ try{
  sections=EchoesSharedSections.create(broker,EchoesAcademy,EchoesBroadcast,{allowWrites:true,cms:EchoesSharedServer,volunteers:EchoesVolunteerServer,delegation:EchoesDelegation,moduleDelegation:EchoesModuleDelegation,sectionScopes:EchoesSectionScopes});
  business=EchoesSharedBusiness.create(broker,EchoesStagingCommerce,EchoesStagingCreator);
  bridge=EchoesPanelBridge.create({identity:broker.identity,read:sections.read,write:sections.write,publicRead:sections.publicRead,upload:sections.upload,resumeUpload:sections.resumeUpload,business,logout:broker.logout,onBusy:flag=>{for(const id of Object.keys(choices))$(id).disabled=flag;$('closePanel').disabled=flag;for(const b of $('relatedUploads').querySelectorAll('button'))b.disabled=flag}});
- Object.defineProperty(window,'EchoesSharedPanel',{value:Object.freeze({connect:bridge.connect})});
+ Object.defineProperty(window,'EchoesSharedPanel',{value:Object.freeze({connect:bridge.connect,connectBound:bridge.connectBound})});
  broker.onClear(reset);
 }catch{$('login').hidden=true;status('Test bağlantısı devre dışı');return}
 $('login').onsubmit=async e=>{e.preventDefault();if(busy)return;busy=true;$('signIn').disabled=true;const password=$('password').value;$('password').value='';
@@ -31,7 +31,7 @@ async function openPanel(id){
   const frame=document.createElement('iframe');frame.title=c.name+' çalışma paneli';frame.setAttribute('sandbox','allow-scripts allow-same-origin allow-forms'+(c.path?' allow-downloads':''));
   const url=new URL(c.path||'../'+c.section+'/shared.html',location.href);
   $('frameHost').append(frame);
-  bridge.bind({section:c.section,channel:c.channel,caller:frame.contentWindow,path:url.pathname,snapshot});
+  bridge.bind({section:c.section,channel:c.channel,caller:frame.contentWindow,path:url.pathname,origin:url.origin,snapshot});
   frame.src=url.href;$('panelTitle').textContent=c.name;$('panel').hidden=false;$(id).setAttribute('aria-current','true');
   status(c.name+' · '+(c.channel||c.section==='delegation'||c.section==='module_delegation'?'yetki doğrulandı':snapshot.role));
   const related=c.section==='academy'?['P10','P11','P12']:c.section==='broadcast'?[c.channel]:[];for(const ch of related.filter(x=>allowedUploads.includes(x))){const b=document.createElement('button');b.type='button';b.textContent='İçerik yönetimi · '+channelNames[ch];b.className='secondary';b.onclick=()=>openPanel('cms_'+ch);$('relatedUploads').append(b)}
