@@ -13,10 +13,20 @@ function create(broker,commerceFactory,creatorFactory){
  async function rows(m){const actor=guard(),r=await creator.list();if(!Array.isArray(r)||r.length>50||r.some(x=>!uuid(x.id)||!uuid(x.creator_id)||x.synthetic_only!==true||!Number.isInteger(x.version)||x.version<1||typeof x.title!=='string'||typeof x.body!=='string'||!['submitted','in_review','revision_requested','approved','rejected','published','archived'].includes(x.status)))throw deny();const me=actor();return creatorRole(m)==='creator'?r.filter(x=>x.creator_id===me):r.filter(x=>x.creator_id!==me)}
  const producer=()=>{if(!root.EchoesProducerCatalog)throw deny();return root.EchoesProducerCatalog};
  async function producerState(){const check=guard(),s=await broker.rpc('eoh_stage_producer_snapshot');return producer().safeSnapshot(s,check())}
- async function open(section){const check=guard();if(section==='producer_catalog'){const data=await producerState();return {actor:check(),role:data.author?'Üretici':'Bağımsız inceleyici',data}}if(Object.hasOwn(corpMethods,section)){const m=await corporateMember(section);return {actor:check(),role:m.can_submit?'İçerik yazarı':'Bağımsız onaycı',membership:m}}if(section==='commerce'){const state=await commerce.snapshot();await commerce.library();return {actor:check(),role:state.can_review?'Bağımsız inceleyici':'Alıcı',state}}
+ const civic=()=>{if(!root.EchoesCivicContract)throw deny();return root.EchoesCivicContract};
+ const civicChannel=s=>/^civic_P3[1-5]$/.test(s)?s.slice(-3):null;
+ async function civicState(c){const check=guard(),raw=await broker.rpc('eoh_stage_civic_snapshot');return civic().snapshot(raw,check(),c)}
+ async function open(section){const check=guard();if(civicChannel(section)){const data=await civicState(civicChannel(section));return {actor:check(),role:'Bölüm yetkisi doğrulandı',data}}if(section==='producer_catalog'){const data=await producerState();return {actor:check(),role:data.author?'Üretici':'Bağımsız inceleyici',data}}if(Object.hasOwn(corpMethods,section)){const m=await corporateMember(section);return {actor:check(),role:m.can_submit?'İçerik yazarı':'Bağımsız onaycı',membership:m}}if(section==='commerce'){const state=await commerce.snapshot();await commerce.library();return {actor:check(),role:state.can_review?'Bağımsız inceleyici':'Alıcı',state}}
  if(section==='creator'){const m=await member();return {actor:check(),role:creatorRole(m)==='creator'?'Üretici':'Editör',membership:m}}throw deny()}
  async function invoke(section,method,args){
  const check=guard();
+ if(civicChannel(section)){
+  const c=civicChannel(section),v=civic(),state=await civicState(c);check();
+  if(method==='snapshot'&&args.length===0)return state;
+  if(method==='change'&&args.length===3){const [op,req,d]=args,payload=v.request(state,c,op,req,d);const result=await broker.mutate('eoh_stage_civic_change',payload);check();return v.receipt(result,op,d)}
+  if(method==='read'&&args.length===2&&args[0]===c&&['P31','P35'].includes(c)){const result=await broker.civicPublicRead({p_channel:c,p_language:args[1]});check();return v.publicRead(result,c,args[1])}
+  throw deny()
+ }
  if(section==='producer_catalog'){
   const v=producer(),state=await producerState();check();
   if(method==='snapshot'&&args.length===0)return state;
