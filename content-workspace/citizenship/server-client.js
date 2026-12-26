@@ -24,13 +24,13 @@ function safeSnapshot(s,me){
  ok(arr(s.events,300,r=>exact(r,['id','actor','subject','record_id','op','version','happened_at'])&&id(r.id)&&id(r.actor)&&(r.subject===null||id(r.subject))&&(admin||r.subject===me)&&id(r.record_id)&&Object.hasOwn(rules,r.op)&&ver(r.version)&&Number.isFinite(Date.parse(r.happened_at))));
  return s;
 }
-function create({enabled=false,publishableKey,fetch:transport=root.fetch,crypto:crypt=root.crypto}={}){
- ok(enabled===true&&/^sb_publishable_[\w-]{10,}$/.test(publishableKey||''),'disabled');let token=null,expiry=0,identity=null,epoch=0;
+function create({enabled=false,publishableKey,fetch:transport=root.fetch,crypto:crypt=root.crypto,sharedSession=null}={}){
+ if(!sharedSession)ok(enabled===true&&/^sb_publishable_[\w-]{10,}$/.test(publishableKey||''),'disabled');let token=null,expiry=0,identity=null,epoch=0;
  function clear(){token=null;expiry=0;identity=null;epoch++}
- function active(){if(!token||Date.now()>=expiry){clear();throw Error('session_required')}return epoch}
- const check=e=>ok(e===epoch,'session_changed');
+ function active(){if(sharedSession){ok(identity&&sharedSession.identity()===identity.id,'session_required');return epoch}if(!token||Date.now()>=expiry){clear();throw Error('session_required')}return epoch}
+ const check=e=>ok(e===epoch&&(!sharedSession||identity&&sharedSession.identity()===identity.id),'session_changed');
  async function request(path,{method='GET',data,raw,headers={},auth=true,blob=false,timeout=12000}={}){
-  const e=auth?active():epoch,controller=new AbortController(),timer=setTimeout(()=>controller.abort(),timeout);
+  const e=auth?active():epoch;if(sharedSession){ok(auth,'shared_session_only');const r=await sharedSession.request(path,{method,data,raw,blob,auth});check(e);return r}const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),timeout);
   try{const response=await transport(origin+path,{method,headers:{apikey:publishableKey,Accept:blob?'*/*':'application/json',...(data!==undefined?{'Content-Type':'application/json'}:{}),...(auth?{Authorization:'Bearer '+token}:{}),...headers},body:data!==undefined?JSON.stringify(data):raw,credentials:'omit',cache:'no-store',redirect:'error',referrerPolicy:'no-referrer',signal:controller.signal});check(e);
    if(!response.ok){let detail;try{detail=await response.json()}catch{}check(e);const err=Error(response.status===401||response.status===403?'denied':'request_rejected');err.status=response.status;err.missing=response.status===404||String(detail?.statusCode)==='404';err.definite=response.status>=400&&response.status<500&&![408,429].includes(response.status);if(auth&&response.status===401&&!err.missing)clear();throw err}
    const r=response.status===204?null:blob?await response.blob():await response.json();check(e);return r;
@@ -38,9 +38,10 @@ function create({enabled=false,publishableKey,fetch:transport=root.fetch,crypto:
  }
  const snapPath='/rest/v1/rpc/eoh_stage_citizenship_snapshot',changePath='/rest/v1/rpc/eoh_stage_citizenship_change';
  async function snapshot(){ok(identity,'session_required');try{const s=safeSnapshot(await request(snapPath,{method:'POST',data:{}}),identity.id);ok(s.role===identity.role,'session_changed');return s}catch(e){if([401,403].includes(e.status)||['invalid_response','session_changed'].includes(e.message)||e instanceof TypeError)clear();throw e}}
- async function login(email,password){clear();const e=epoch;try{const a=await request('/auth/v1/token?grant_type=password',{method:'POST',auth:false,data:{email,password}});check(e);ok(typeof a.access_token==='string'&&a.access_token.length>20&&Number.isFinite(a.expires_in)&&a.expires_in>0);token=a.access_token;expiry=Date.now()+a.expires_in*1000;const me=await request('/auth/v1/user');ok(id(me.id));const s=safeSnapshot(await request(snapPath,{method:'POST',data:{}}),me.id);identity={id:me.id,role:s.role};return s}catch(e){clear();throw e}}
- async function logout(){const old=token;clear();if(old)await request('/auth/v1/logout?scope=local',{method:'POST',auth:false,headers:{Authorization:'Bearer '+old}})}
- function who(){return identity&&Date.now()<expiry?{...identity}:null}
+ async function login(email,password){ok(!sharedSession,'shared_session_only');clear();const e=epoch;try{const a=await request('/auth/v1/token?grant_type=password',{method:'POST',auth:false,data:{email,password}});check(e);ok(typeof a.access_token==='string'&&a.access_token.length>20&&Number.isFinite(a.expires_in)&&a.expires_in>0);token=a.access_token;expiry=Date.now()+a.expires_in*1000;const me=await request('/auth/v1/user');ok(id(me.id));const s=safeSnapshot(await request(snapPath,{method:'POST',data:{}}),me.id);identity={id:me.id,role:s.role};return s}catch(e){clear();throw e}}
+ async function logout(){if(sharedSession){clear();return}const old=token;clear();if(old)await request('/auth/v1/logout?scope=local',{method:'POST',auth:false,headers:{Authorization:'Bearer '+old}})}
+ async function attach(){ok(sharedSession,'shared_session_only');const me=sharedSession.identity();ok(id(me),'session_required');identity={id:me};try{const s=safeSnapshot(await request(snapPath,{method:'POST',data:{}}),me);identity={id:me,role:s.role};return s}catch(e){clear();throw e}}
+ function who(){return identity&&(sharedSession?sharedSession.identity()===identity.id:Date.now()<expiry)?{...identity}:null}
  async function change(op,target,version,requestId,data={}){
   ok(identity&&Object.hasOwn(rules,op)&&id(requestId),'invalid_request');
   const create=['application.create','notice.create'].includes(op),reserve=op==='doc.reserve';
@@ -66,7 +67,7 @@ function create({enabled=false,publishableKey,fetch:transport=root.fetch,crypto:
   }
   check(e);return change('doc.confirm',d.id,1,confirmId,{sha256:hash});
  }
- return Object.freeze({login,logout,who,snapshot,change,inspect,uploadPdf,verificationDownload,clear})
+ return Object.freeze({login,logout,who,attach,snapshot,change,inspect,uploadPdf,verificationDownload,clear})
 }
 root.EchoesCitizenshipServer=Object.freeze({create,safeSnapshot});if(typeof module==='object'&&module.exports)module.exports=root.EchoesCitizenshipServer;
 })(typeof window==='undefined'?globalThis:window);

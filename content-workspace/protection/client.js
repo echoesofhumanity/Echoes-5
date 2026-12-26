@@ -20,22 +20,24 @@ function safeOpen(c,s,target){
  return c
 }
 function safePublic(x,channel){ok(arr(x,60,p=>exact(p,['synthetic','code','channel','region','urgency','expires_at'])&&p.synthetic===true&&id(p.code)&&p.channel===channel&&regions.includes(p.region)&&urgencies.includes(p.urgency)&&dt(p.expires_at)&&p.expires_at!==null));return x}
-function create({enabled=false,publishableKey,fetch:fetcher=root.fetch,crypto:crypt=root.crypto}={}){
- ok(enabled&&/^sb_publishable_[\w-]{10,}$/.test(publishableKey||''),'disabled');let token=null,session=null,expires=0,epoch=0;
+function create({enabled=false,publishableKey,fetch:fetcher=root.fetch,crypto:crypt=root.crypto,sharedSession=null,scope=null}={}){
+ if(!sharedSession)ok(enabled&&/^sb_publishable_[\w-]{10,}$/.test(publishableKey||''),'disabled');let token=null,session=null,expires=0,epoch=0;
  function clear(){token=null;session=null;expires=0;epoch++}
- function active(){if(!token||Date.now()>=expires){clear();throw Error('session_required')}return epoch}
+ function active(){if(sharedSession){ok(session&&sharedSession.identity()===session.actor,'session_required');return epoch}if(!token||Date.now()>=expires){clear();throw Error('session_required')}return epoch}
  async function request(path,{method='POST',data,raw,headers={},auth=true,timeout=12000}={}){
- const e=auth?active():epoch,ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),timeout);try{
+ const e=auth?active():epoch;if(sharedSession){ok(session&&sharedSession.identity()===session.actor,'session_required');const r=await sharedSession.request(path,{method,data,raw,auth});ok(e===epoch&&sharedSession.identity()===session.actor,'session_changed');return r}const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),timeout);try{
  const r=await fetcher(origin+path,{method,headers:{apikey:publishableKey,Accept:'application/json',...(auth?{Authorization:'Bearer '+token}:{}),...(data!==undefined?{'Content-Type':'application/json'}:{}),...headers},body:data!==undefined?JSON.stringify(data):raw,credentials:'omit',cache:'no-store',redirect:'error',referrerPolicy:'no-referrer',signal:ctrl.signal});
  ok(e===epoch,'session_changed');if(!r.ok){const error=Error([401,403].includes(r.status)?'denied':'request_rejected');error.status=r.status;error.definite=r.status>=400&&r.status<500&&![408,429].includes(r.status);if(auth&&r.status===401)clear();throw error}
  const x=r.status===204?null:await r.json();ok(e===epoch,'session_changed');return x
  }finally{clearTimeout(timer)}
  }
- async function snapshot(){ok(session,'session_required');try{const s=safeSnapshot(await request(rpc+'snapshot',{data:{}}),session.actor);session=s;return s}catch(e){if([401,403].includes(e.status)||e.message==='invalid_response')clear();throw e}}
- async function login(email,password){clear();const e=epoch;try{const t=await request('/auth/v1/token?grant_type=password',{auth:false,data:{email,password}});ok(e===epoch&&typeof t.access_token==='string'&&t.access_token.length>20&&Number.isFinite(t.expires_in)&&t.expires_in>0);token=t.access_token;expires=Date.now()+t.expires_in*1000;const me=await request('/auth/v1/user',{method:'GET'});ok(id(me.id));session={actor:me.id};return await snapshot()}catch(e){clear();throw e}}
- async function logout(){const old=token;clear();if(old)await request('/auth/v1/logout?scope=local',{auth:false,headers:{Authorization:'Bearer '+old}})}
+ function scoped(s){if(!sharedSession)return s;ok(ch(scope)&&s.scopes.includes(scope),'membership_required');return {...s,scopes:[scope],cases:s.cases.filter(c=>c.channel===scope),workers:s.workers.filter(w=>w.scopes.includes(scope)).map(w=>({actor:w.actor,scopes:[scope]})),proposals:s.proposals.filter(p=>p.channel===scope)}}
+ async function snapshot(){ok(session,'session_required');try{const s=scoped(safeSnapshot(await request(rpc+'snapshot',{data:{}}),session.actor));session=s;return s}catch(e){if([401,403].includes(e.status)||e.message==='invalid_response')clear();throw e}}
+ async function login(email,password){ok(!sharedSession,'shared_session_only');clear();const e=epoch;try{const t=await request('/auth/v1/token?grant_type=password',{auth:false,data:{email,password}});ok(e===epoch&&typeof t.access_token==='string'&&t.access_token.length>20&&Number.isFinite(t.expires_in)&&t.expires_in>0);token=t.access_token;expires=Date.now()+t.expires_in*1000;const me=await request('/auth/v1/user',{method:'GET'});ok(id(me.id));session={actor:me.id};return await snapshot()}catch(e){clear();throw e}}
+ async function logout(){if(sharedSession){clear();return}const old=token;clear();if(old)await request('/auth/v1/logout?scope=local',{auth:false,headers:{Authorization:'Bearer '+old}})}
+ async function attach(){ok(sharedSession&&ch(scope),'shared_session_only');const me=sharedSession.identity();ok(id(me),'session_required');session={actor:me};try{return await snapshot()}catch(e){clear();throw e}}
  async function open(target){ok(session&&session.role!=='publisher'&&id(target)&&session.cases.some(x=>x.id===target),'denied');return safeOpen(await request(rpc+'open',{data:{p_id:target}}),session,target)}
- async function read(channel){ok(['P08','P09'].includes(channel),'channel');return safePublic(await request(rpc+'read',{auth:false,data:{p_channel:channel}}),channel)}
+ async function read(channel){ok(['P08','P09'].includes(channel)&&(!sharedSession||channel===scope),'channel');return safePublic(await request(rpc+'read',{auth:false,data:{p_channel:channel}}),channel)}
  async function change(op,target,expected,requestId,data={}){
  ok(session&&Object.hasOwn(rules,op)&&exact(data,rules[op])&&id(requestId),'invalid_request');
  ok(op==='case.create'?target===null&&expected===null:id(target)&&ver(expected),'invalid_request');
@@ -52,7 +54,7 @@ function create({enabled=false,publishableKey,fetch:fetcher=root.fetch,crypto:cr
  if(f.state==='confirmed')return {id:f.id,state:f.state,version:f.version};ok(f.state==='reserved'&&e===epoch,'state');
  await request('/storage/v1/object/'+bucket+'/'+f.path,{raw:file,headers:{'Content-Type':f.mime,'x-upsert':'false','Cache-Control':'no-store'},timeout:60000});ok(e===epoch,'session_changed');return change('file.confirm',f.id,f.version,cid,{sha256:f.sha256})
  }
- return Object.freeze({login,logout,clear,snapshot,open,read,change,upload,fileInfo,who:()=>session&&Date.now()<expires?{actor:session.actor,role:session.role}:null})
+ return Object.freeze({login,logout,clear,attach,snapshot,open,read,change,upload,fileInfo,who:()=>session&&(sharedSession?sharedSession.identity()===session.actor:Date.now()<expires)?{actor:session.actor,role:session.role}:null})
 }
 const api=Object.freeze({create,safeSnapshot,safeOpen,safePublic,rules,channels,langs,regions,urgencies});if(typeof module==='object')module.exports=api;else root.EchoesProtection=api;
 })(globalThis);

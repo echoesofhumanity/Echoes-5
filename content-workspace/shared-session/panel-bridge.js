@@ -2,6 +2,7 @@
 (function(root){'use strict';
 function create({identity,read,logout,write,publicRead,upload,resumeUpload,business,onBusy=()=>{}}){
  let active=null,pending=false;
+ const operational=['projects','citizenship','protection_P07','protection_P08','protection_P09'],protectedSection=s=>/^protection_P0[789]$/.test(s);
  const civic=['civic_P31','civic_P32','civic_P33','civic_P34','civic_P35'];
  // Static hosts may redirect /page.html to /page or /index.html to /.
  // Only exact aliases of the server-approved path are permitted.
@@ -10,23 +11,24 @@ function create({identity,read,logout,write,publicRead,upload,resumeUpload,busin
  function revoke(){active=null}
  function bind({section,channel=null,caller,path,origin=null,snapshot}){
   const actor=identity();
-  if(pending||!actor||!['academy','broadcast','shared','commerce','creator','volunteers','delegation','module_delegation','section_admin','section_catalog','home','about','institutional','producer_catalog',...civic].includes(section)||!caller||snapshot?.actor!==actor||
+  if(pending||!actor||!['academy','broadcast','shared','commerce','creator','volunteers','delegation','module_delegation','section_admin','section_catalog','home','about','institutional','producer_catalog',...civic,...operational].includes(section)||!caller||snapshot?.actor!==actor||
    (section==='broadcast'&&(!['P16','P17','P19'].includes(channel)||!snapshot.channels?.includes(channel)))||(section==='shared'&&channel&&(!snapshot.scopes?.includes(channel)||!['editor','publisher'].includes(snapshot.role))))throw Error('panel_denied');
-  active={section,channel,caller,path,origin,actor,snapshot};
+  active={section,channel,caller,path,origin,actor,snapshot,lastActive:Date.now()};
  }
  function connect(section,caller){
   const grant=active,writable=typeof write==='function';
-  function valid(){try{return !!grant&&active===grant&&grant.section===section&&grant.caller===caller&&identity()===grant.actor&&pathMatches(caller.location.pathname,grant.path)&&(!grant.origin||caller.location.origin===grant.origin)}catch{return false}}
+  function valid(){try{return !!grant&&active===grant&&(!protectedSection(section)||Date.now()-grant.lastActive<300000)&&grant.section===section&&grant.caller===caller&&identity()===grant.actor&&pathMatches(caller.location.pathname,grant.path)&&(!grant.origin||caller.location.origin===grant.origin)}catch{return false}}
   if(!valid())throw Error('panel_denied');
-  if(['commerce','creator','home','about','institutional','producer_catalog',...civic].includes(section)){
+  if(['commerce','creator','home','about','institutional','producer_catalog',...civic,...operational].includes(section)){
    if(!business)throw Error('panel_denied');
-   const methods=civic.includes(section)?['snapshot','change','read']:({commerce:['snapshot','library','mutate','download','storefront'],producer_catalog:['snapshot','detail','history','change'],creator:['membership','list','mutate','files','downloadFile','validateFile','reserveFile','uploadAndConfirm'],home:['membership','homeCards','changeHomeCard','setHomeCardCover'],about:['membership','aboutSnapshots','changeAbout'],institutional:['institutionalMembership','institutionalSnapshots','institutionalHistory','changeInstitutional']})[section];
-   const api={...(civic.includes(section)?{channel:section.slice(-3)}:{}),identity:()=>valid()?{id:grant.actor}:null,logout:async()=>{if(!valid())throw Error('panel_revoked');await logout()}};
+   const methods=civic.includes(section)?['snapshot','change','read']:protectedSection(section)?['snapshot','open','read','change','upload']:({projects:['membership','list','history','files','publicList','change','upload','download'],citizenship:['snapshot','change','uploadPdf','verificationDownload'],commerce:['snapshot','library','mutate','download','storefront'],producer_catalog:['snapshot','detail','history','change'],creator:['membership','list','mutate','files','downloadFile','validateFile','reserveFile','uploadAndConfirm'],home:['membership','homeCards','changeHomeCard','setHomeCardCover'],about:['membership','aboutSnapshots','changeAbout'],institutional:['institutionalMembership','institutionalSnapshots','institutionalHistory','changeInstitutional']})[section];
+   const api={...(civic.includes(section)||protectedSection(section)?{channel:section.slice(-3)}:{}),identity:()=>valid()?{id:grant.actor}:null,logout:async()=>{if(!valid())throw Error('panel_revoked');await logout()}};
    for(const name of methods)api[name]=async(...args)=>{
-    if(!valid()||pending)throw Error('panel_denied');
-    const locked=['mutate','reserveFile','uploadAndConfirm','download','downloadFile','changeHomeCard','setHomeCardCover','changeAbout','changeInstitutional','change'].includes(name);
+    if(!valid()||pending)throw Error('panel_denied');grant.lastActive=Date.now();
+    const locked=['mutate','reserveFile','uploadAndConfirm','download','downloadFile','changeHomeCard','setHomeCardCover','changeAbout','changeInstitutional','change','upload','uploadPdf','verificationDownload'].includes(name);
     if(locked){pending=true;onBusy(true)}
-    try{const result=await business.invoke(section,name,structuredClone(args));if(!valid())throw Error('panel_revoked');return structuredClone(result)}
+    try{const result=await business.invoke(section,name,structuredClone(args),grant.snapshot);if(!valid())throw Error('panel_revoked');return structuredClone(result)}
+    catch(e){if(e.code==='module_revoked'&&active===grant)revoke();throw e}
     finally{if(locked){pending=false;onBusy(false)}}
    };
    return Object.freeze(api)

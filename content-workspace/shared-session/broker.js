@@ -8,7 +8,7 @@ function active(){if(!token||now()>=expiry){clear();throw Error('session_require
 async function call(path,{method='POST',data,bearer=null,raw,headers={},timeout=12000,blob=false}={}){
  const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),timeout);
  try{const r=await transport(origin+path,{method,headers:{apikey:key,Accept:'application/json',...(bearer?{Authorization:'Bearer '+bearer}:{}),...(data!==undefined?{'Content-Type':'application/json'}:{}),...headers},body:data===undefined?raw:JSON.stringify(data),credentials:'omit',cache:'no-store',redirect:'error',referrerPolicy:'no-referrer',signal:ctrl.signal});
- if(!r.ok){const e=Error('request_rejected');e.status=r.status;e.definite=r.status>=400&&r.status<500&&![408,429].includes(r.status);e.confirmedRejected=e.definite;if(r.status===404)e.objectMissing=true;else if(path.startsWith('/storage/v1/object/eoh-stage-creator-synthetic/')&&method==='GET'){try{const detail=await r.json();e.objectMissing=String(detail?.statusCode)==='404'}catch{}}throw e}return r.status===204?null:blob?await r.blob():await r.json()}finally{clearTimeout(timer)}
+ if(!r.ok){const e=Error('request_rejected');e.status=r.status;e.definite=r.status>=400&&r.status<500&&![408,429].includes(r.status);e.confirmedRejected=e.definite;if(r.status===404)e.objectMissing=true;else if(/^\/storage\/v1\/object\/eoh-stage-(creator|projects|citizenship)-synthetic\//.test(path)&&method==='GET'){try{const detail=await r.json();e.objectMissing=String(detail?.statusCode)==='404'}catch{}}e.missing=e.objectMissing===true;throw e}return r.status===204?null:blob?await r.blob():await r.json()}finally{clearTimeout(timer)}
 }
 async function login(email,password){clear();const g=generation;try{const started=now();const t=await call('/auth/v1/token?grant_type=password',{data:{email,password}});if(g!==generation||typeof t?.access_token!=='string'||t.access_token.length<20||t.access_token.length>20000||!Number.isFinite(t.expires_in)||t.expires_in<=0)throw Error('invalid_session');const u=await call('/auth/v1/user',{method:'GET',bearer:t.access_token});if(g!==generation||now()>=started+t.expires_in*1000||! /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(u?.id||''))throw Error('invalid_identity');token=t.access_token;actor=u.id;expiry=started+t.expires_in*1000;return actor}catch(e){if(g===generation)clear();throw e}}
 async function authorized(name,data){const g=active();try{const x=await call('/rest/v1/rpc/'+name,{data,bearer:token});if(g!==generation||now()>=expiry)throw Error('session_changed');return x}catch(e){if(g===generation&&e.status===401)clear();throw e}}
@@ -62,7 +62,47 @@ async function editorialRequest(section,path,options={}){
  }else throw deny();
  try{const result=await call(path,params);if(g!==generation||now()>=expiry)throw Error('session_changed');return result}catch(e){if(g===generation&&e.status===401)clear();throw e}
 }
+/* Parent-only operational transport; only known staging projections, RPCs and private object paths. */
+async function moduleRequest(section,path,options={}){
+ const g=active(),method=options.method||'GET',data=options.data,raw=options.raw,blob=options.blob===true,auth=options.auth!==false;
+ const reject=()=>Object.assign(Error('module_path_denied'),{definite:true,confirmedRejected:true});
+ const id='[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}',rest='/rest/v1/',base='/storage/v1/object/eoh-stage-';
+ const re=s=>new RegExp('^'+s+'$','i'),get=method==='GET'&&data===undefined&&raw===undefined,post=method==='POST'&&!blob&&!raw&&data&&typeof data==='object'&&!Array.isArray(data)&&JSON.stringify(data).length<=250000;
+ const keys=(x,k)=>Object.keys(x).length===k.length&&k.every(y=>Object.hasOwn(x,y));
+ let params={method,bearer:token};
+ if(section==='projects'){
+  const storage=base+'projects-synthetic/',object=re(storage+id+'/'+id+'/'+id);
+  const privateGet=path===rest+'eoh_stage_projects_members?select=role&user_id=eq.'+actor+'&active=eq.true&synthetic_only=eq.true&limit=2'||
+   re(rest+'eoh_stage_projects\\?select=project_id&project_id=eq\\.'+id+'&limit=1').test(path)||
+   re(rest+'eoh_stage_projects_revisions\\?select=id,project_id,revision,version,state,content,note&order=updated_at\\.desc,id\\.asc&limit=50&offset=[0-9]{1,6}').test(path)||
+   re(rest+'eoh_stage_projects_events\\?select=action,revision_id,resulting_version,created_at&project_id=eq\\.'+id+'&order=created_at\\.desc,event_id\\.desc&limit=20&offset=[0-9]{1,6}').test(path)||
+   re(rest+'eoh_stage_projects_files\\?select=id,project_id,revision_id,owner_id,meta,path,state,expires_at&project_id=eq\\.'+id+'&order=created_at\\.desc&limit=100').test(path);
+  const pub=re(rest+'eoh_stage_public_projects\\?select=project_id,revision,state,category,phase,language,title,summary,team,result&language=eq\\.(en|tr|ru|de|es|fr|pt|zh|ar)&order=project_id\\.asc&limit=101');
+  if(get&&auth&&!blob&&privateGet){}
+  else if(get&&!auth&&!blob&&pub.test(path)){params.bearer=null}
+  else if(post&&auth&&allowWrites&&path===rest+'rpc/eoh_stage_projects_change'&&keys(data,['p_action','p_project','p_id','p_expected','p_request','p_data']))params.data=data;
+  else if(get&&auth&&blob&&object.test(path)){params.blob=true;params.timeout=60000;params.headers={Accept:'*/*'}}
+  else if(method==='POST'&&auth&&allowWrites&&object.test(path)&&path.startsWith(storage+actor+'/')&&!blob&&data===undefined&&raw instanceof Blob&&raw.size>0&&raw.size<=10485760&&['image/png','image/jpeg','image/webp','application/pdf','video/mp4'].includes(raw.type)){params.raw=raw;params.timeout=60000;params.headers={'Content-Type':raw.type,'x-upsert':'false','Cache-Control':'no-store'}}
+  else throw reject()
+ }else if(section==='citizenship'){
+  const storage=base+'citizenship-synthetic/',object=re(storage+actor+'/'+id+'/'+id+'\\.pdf');
+  if(post&&auth&&path===rest+'rpc/eoh_stage_citizenship_snapshot'&&keys(data,[]))params.data=data;
+  else if(post&&auth&&allowWrites&&path===rest+'rpc/eoh_stage_citizenship_change'&&keys(data,['p_op','p_id','p_expected','p_request','p_data']))params.data=data;
+  else if(get&&auth&&blob&&object.test(path)){params.blob=true;params.timeout=60000;params.headers={Accept:'*/*'}}
+  else if(method==='POST'&&auth&&allowWrites&&object.test(path)&&!blob&&data===undefined&&raw instanceof Blob&&raw.type==='application/pdf'&&raw.size>=8&&raw.size<=524288){params.raw=raw;params.timeout=60000;params.headers={'Content-Type':'application/pdf','x-upsert':'false','Cache-Control':'no-store'}}
+  else throw reject()
+ }else if(section==='protection'){
+  const storage=base+'protection-synthetic/',object=re(storage+actor+'/'+id+'/'+id+'\\.(png|jpg|pdf)');
+  if(post&&auth&&path===rest+'rpc/eoh_stage_protection_snapshot'&&keys(data,[]))params.data=data;
+  else if(post&&auth&&path===rest+'rpc/eoh_stage_protection_open'&&keys(data,['p_id'])&&re(id).test(data.p_id))params.data=data;
+  else if(post&&auth&&allowWrites&&path===rest+'rpc/eoh_stage_protection_change'&&keys(data,['p_op','p_id','p_expected','p_request','p_data']))params.data=data;
+  else if(post&&!auth&&path===rest+'rpc/eoh_stage_protection_read'&&keys(data,['p_channel'])&&['P08','P09'].includes(data.p_channel)){params.data=data;params.bearer=null}
+  else if(method==='POST'&&auth&&allowWrites&&object.test(path)&&!blob&&data===undefined&&raw instanceof Blob&&raw.size>=8&&raw.size<=524288&&({'image/png':'png','image/jpeg':'jpg','application/pdf':'pdf'})[raw.type]===path.split('.').at(-1)){params.raw=raw;params.timeout=60000;params.headers={'Content-Type':raw.type,'x-upsert':'false','Cache-Control':'no-store'}}
+  else throw reject()
+ }else throw reject();
+ try{const result=await call(path,params);if(g!==generation||now()>=expiry)throw Error('session_changed');return result}catch(e){if(g===generation&&e.status===401&&!e.missing)clear();throw e}
+}
 async function logout(){const old=token;clear();if(old)await call('/auth/v1/logout?scope=local',{bearer:old})}
-return Object.freeze({login,rpc,mutate,civicPublicRead,cmsPublicRead,cmsStore,businessRequest,editorialRequest,logout,clear,identity:()=>{try{active();return actor}catch{return null}},onClear(fn){listeners.add(fn);return()=>listeners.delete(fn)}})}
+return Object.freeze({login,rpc,mutate,civicPublicRead,cmsPublicRead,cmsStore,businessRequest,editorialRequest,moduleRequest,logout,clear,identity:()=>{try{active();return actor}catch{return null}},onClear(fn){listeners.add(fn);return()=>listeners.delete(fn)}})}
 const api=Object.freeze({create});if(typeof module==='object')module.exports=api;else root.EchoesSharedSession=api;
 })(globalThis);

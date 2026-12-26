@@ -1,7 +1,7 @@
 (function(){'use strict';
 const C=window.EchoesProjects,I=window.EchoesProjectI18n,S=window.EchoesProjectsServerI18n,P=window.EchoesProjectPresentation,$=id=>document.getElementById(id),uid=()=>crypto.randomUUID(),clone=x=>JSON.parse(JSON.stringify(x));
-let client=null,reader=null;const cfg=window.EchoesProjectsConfig;
-try{if(cfg?.enabled===true)client=window.EchoesProjectsServer.create(cfg);if(cfg?.readerEnabled===true)reader=window.EchoesProjectsServer.createPublic(cfg);}catch{}
+let client=null,reader=null;const embedded=document.documentElement.dataset.shared==='true',cfg=window.EchoesProjectsConfig,api=embedded?window.EchoesEmbeddedSession:null;
+try{if(embedded){if(api){client={membership:api.membership,identity:()=>api.identity()?session:null,list:api.list,history:api.history,files:api.files,change:api.change,upload:api.upload,download:api.download};reader={list:api.publicList}}}else{if(cfg?.enabled===true)client=window.EchoesProjectsServer.create(cfg);if(cfg?.readerEnabled===true)reader=window.EchoesProjectsServer.createPublic(cfg)}}catch{}
 let ui='tr',lang='tr',publicLang='tr',session=null,rows=[],selected=null,project=null,draft=null,dirty=false,busy=false,pending=null,notice=client?'':'notEnabled',history=[],files=[],publicRows=[],publicGen=0,sessionGen=0,urls=[],offset=0,more=false;
 const empty=()=>({title:'',summary:'',team:[],result:''});
 const m=k=>S[ui][k]||I.messages[ui][k]||k;
@@ -19,7 +19,7 @@ function render(){
  $('identity').textContent=session?m(session.role==='owner'?'roleOwner':'roleReviewer'):'';
  $('status').textContent=(notice?m(notice):'')+(dirty?' · '+m('unsaved'):'');
  for(const [id,v] of [['ui',ui],['language',lang],['public-language',publicLang]])options($(id),C.languages,v,k=>I.names[k]);
- $('login-form').hidden=!client||!!session;$('login').disabled=busy;$('logout').hidden=!session;$('refresh').hidden=!session;$('refresh').disabled=locked()||dirty;$('retry').hidden=!pending;$('retry').disabled=busy;
+ $('login-form').hidden=embedded||!client||!!session;$('login').disabled=busy;$('logout').hidden=embedded||!session;$('refresh').hidden=!session;$('refresh').disabled=locked()||dirty;$('retry').hidden=!pending;$('retry').disabled=busy;
  $('management').hidden=!session;$('new').hidden=session?.role!=='owner';$('new').disabled=locked();$('records').disabled=locked();
  options($('records'),['',...rows.map(r=>r.id)],selected||'',k=>{if(!k)return m('select');const r=rows.find(x=>x.id===k);return (r.content.translations[lang]||Object.values(r.content.translations)[0]).title+' · '+m(r.state)+' · v'+r.revision;});
  const r=current();$('record-info').textContent=r?m(r.state)+' · v'+r.revision+' / '+r.version+(r.note?' · '+r.note:''):'';
@@ -40,8 +40,8 @@ function run(action){if(!session||locked())return;try{capture();const r=current(
  const request=uid(),pid=project,id=r?.id||null,version=r?.version||0;begin(()=>client.change(action,pid,id,version,request,data),async result=>{await refresh(result.id);});
  }catch{notice='failed';render();}}
 function fileRelease(f){const r=current(),request=uid();begin(()=>client.change('release',r.project_id,r.id,r.version,request,{file_id:f.id}),async()=>{await details();});}
- $('login-form').onsubmit=async e=>{e.preventDefault();if(!client||busy||session)return;const g=++sessionGen,email=$('email').value,password=$('password').value;$('password').value='';busy=true;render();try{session=await client.login(email,password);if(g!==sessionGen)return;await refresh();notice='serverSaved';}catch{session=null;notice='failed';}finally{if(g===sessionGen){busy=false;render();}}};
- $('logout').onclick=async()=>{sessionGen++;session=null;pending=null;busy=false;rows=[];select(null);$('email').value='';$('password').value='';notice='';render();try{await client.logout();}catch{}};
+ $('login-form').onsubmit=async e=>{e.preventDefault();if(embedded||!client||busy||session)return;const g=++sessionGen,email=$('email').value,password=$('password').value;$('password').value='';busy=true;render();try{session=await client.login(email,password);if(g!==sessionGen)return;await refresh();notice='serverSaved';}catch{session=null;notice='failed';}finally{if(g===sessionGen){busy=false;render();}}};
+ $('logout').onclick=async()=>{if(embedded)return;sessionGen++;session=null;pending=null;busy=false;rows=[];select(null);$('email').value='';$('password').value='';notice='';render();try{await client.logout();}catch{}};
  $('refresh').onclick=async()=>{if(locked()||dirty)return;const g=sessionGen;busy=true;render();try{await refresh();notice='serverSaved';}catch{notice='failed';}finally{if(g===sessionGen){busy=false;render();}}};
  $('retry').onclick=executePending;
  $('ui').onchange=()=>{capture();ui=$('ui').value;render();};$('language').onchange=()=>{capture();lang=$('language').value;render();};$('public-language').onchange=()=>{capture();publicLang=$('public-language').value;publicRefresh();};
@@ -51,5 +51,7 @@ function fileRelease(f){const r=current(),request=uid();begin(()=>client.change(
  $('remove-lang').onclick=()=>{if(!editable())return;delete draft.translations[lang];dirty=true;render();};
  for(const k of ['title','summary','team','result','category','phase'])$(k).oninput=()=>{capture();dirty=true;$('status').textContent=m('unsaved');};
  for(const kind of ['cover','document','video'])$(kind).onchange=async()=>{const file=$(kind).files[0];$(kind).value='';const r=current();if(!file||!editable()||r?.state!=='draft')return;capture();const g=sessionGen;busy=true;render();try{const a=await C.inspectFile(file,kind,uid());if(g!==sessionGen)return;const candidate=clone(draft);candidate.attachments=candidate.attachments.filter(x=>kind!=='cover'||x.kind!=='cover');candidate.attachments.push(a);C.validateContent(candidate);const reserveId=uid(),confirmId=uid();busy=false;begin(()=>client.upload(r,file,a,reserveId,confirmId),async f=>{draft.attachments=candidate.attachments;dirty=true;await details();},'fileConfirmed');}catch{if(g===sessionGen){busy=false;notice='failed';render();}}};
- render();if(reader)publicRefresh();
+ async function initShared(){busy=true;render();try{session=await client.membership();await refresh();notice='serverSaved'}catch{session=null;rows=[];select(null);notice='failed'}finally{busy=false;render();if(session&&reader)publicRefresh()}}
+ function revokeShared(){if(embedded&&session&&!client.identity()){sessionGen++;session=null;pending=null;busy=false;rows=[];publicRows=[];select(null);notice='failed';render()}}
+ render();if(embedded&&client){initShared();setInterval(revokeShared,1000)}else if(reader)publicRefresh();
 })();

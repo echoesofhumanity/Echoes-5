@@ -1,8 +1,8 @@
 'use strict';
 (()=>{
 const $=id=>document.getElementById(id),names={tr:'Türkçe',en:'English',de:'Deutsch',fr:'Français',es:'Español',pt:'Português',ru:'Русский',zh:'简体中文',ar:'العربية'},interests=['culture','education','media','community'];
-let locale='tr',client=null,view=null,working=false,pending=null;
-try{client=EchoesCitizenshipServer.create(EchoesCitizenshipServerConfig)}catch{}
+let locale='tr',client=null,view=null,working=false,pending=null;const embedded=document.documentElement.dataset.shared==='true',api=embedded?window.EchoesEmbeddedSession:null;
+try{if(embedded){if(api)client={who:()=>api.identity()?{id:api.identity().id,role:view?.role}:null,snapshot:api.snapshot,change:api.change,uploadPdf:api.uploadPdf,verificationDownload:api.verificationDownload}}else client=EchoesCitizenshipServer.create(EchoesCitizenshipServerConfig)}catch{}
 const t=k=>CitizenServerL10n[locale][k]||CitizenL10n[locale][k]||k;
 const el=(tag,txt,cls)=>{const n=document.createElement(tag);if(txt!==undefined)n.textContent=txt;if(cls)n.className=cls;return n};
 const append=(p,...n)=>{p.append(...n);return p};
@@ -23,7 +23,7 @@ function applicationForm(p,a){const alias=field(p,'alias','input',a?.alias||'',6
 function render(){
  document.documentElement.lang=locale;document.documentElement.dir=locale==='ar'?'rtl':'ltr';document.querySelectorAll('[data-ui]').forEach(n=>n.textContent=t(n.dataset.ui));
  $('locale').replaceChildren(...Object.entries(names).map(([l,s])=>new Option(s,l)));$('locale').value=locale;
- const signed=!!(view&&client?.who());$('login').hidden=signed;$('session').hidden=!signed;$('workspace').hidden=!signed;$('retry').hidden=!pending;$('login').querySelector('button').disabled=!client;$('workspace').replaceChildren();
+ const signed=!!(view&&client?.who());$('login').hidden=embedded||signed;$('logout').hidden=embedded;$('session').hidden=!signed;$('workspace').hidden=!signed;$('retry').hidden=!pending;$('login').querySelector('button').disabled=!client;$('workspace').replaceChildren();
  if(!signed){if(!client)status('disabled',true);return}
  const s=view,me=s.actor,admin=s.role==='reviewer';$('role').textContent=t(s.role);
  if(!admin){
@@ -41,7 +41,7 @@ function render(){
    if(p.state==='active'){const alias=field(c,'alias','input',p.alias,60),language=field(c,'language','select',p.language);append(c,el('h3',t('interests')));const cs=interests.map(k=>[k,check(c,k,p.interests.includes(k))]);button(c,'save',()=>send('profile.save',me,p.version,{alias:alias.value,language:language.value,interests:cs.filter(([,x])=>x.checked).map(([k])=>k)}));button(c,p.directory?'hidden':'visible',()=>confirmSend('profile.directory',me,p.version,{visible:!p.directory}),true);
     const dir=section('directory');empty(dir,s.directory);for(const x of s.directory)append(dir,el('p',x.alias+' · '+names[x.language]));
     const notices=section('notices');empty(notices,s.notices);for(const n of s.notices){const row=append(notices,append(el('article',undefined,'record'),el('h3',n.title),el('p',n.body),el('small',names[n.language])))}
-    const a=el('a',t('volunteer'));a.href='../volunteers/server-editor.html';append(c,el('p'),a);
+    if(!embedded){const a=el('a',t('volunteer'));a.href='../volunteers/server-editor.html';append(c,el('p'),a)}
    }
   }
  }else{
@@ -52,7 +52,7 @@ function render(){
  const hist=section('audit');empty(hist,s.events);for(const e of s.events.slice().reverse()){const k=e.op.split('.')[1],label=({create:'start',save:'save',submit:'submit',approve:'approved',reject:'rejected',return:'returned',withdraw:'withdraw',directory:'directory',suspend:'suspend',reactivate:'reactivate',publish:'publish',reserve:'add',confirm:'verify',release:'release'})[k];append(hist,el('p',t(label)+' · v'+e.version,'event'))}
 }
 $('locale').onchange=()=>{locale=$('locale').value;render();if(pending)status('pending',true)};
-$('login').onsubmit=async e=>{e.preventDefault();if(working||!client)return;working=true;const email=$('email').value,password=$('password').value;$('email').value='';$('password').value='';try{view=await client.login(email,password);pending=null;render();status('success')}catch{view=null;render();status('error',true)}finally{working=false}};
-$('refresh').onclick=refresh;$('retry').onclick=executePending;$('logout').onclick=async()=>{if(working)return;working=true;view=null;pending=null;try{await client.logout();render();status('success')}catch{render();status('error',true)}finally{working=false}};
-render();
+$('login').onsubmit=async e=>{e.preventDefault();if(embedded||working||!client)return;working=true;const email=$('email').value,password=$('password').value;$('email').value='';$('password').value='';try{view=await client.login(email,password);pending=null;render();status('success')}catch{view=null;render();status('error',true)}finally{working=false}};
+$('refresh').onclick=refresh;$('retry').onclick=executePending;$('logout').onclick=async()=>{if(embedded||working)return;working=true;view=null;pending=null;try{await client.logout();render();status('success')}catch{render();status('error',true)}finally{working=false}};
+render();if(embedded&&client){refresh();setInterval(()=>{if(view&&!client.who()){closed();status('signinRequired',true)}},1000)}
 })();
