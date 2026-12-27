@@ -5,7 +5,7 @@ let epoch=0;const unsubscribe=broker.onClear(()=>{epoch++});
 function validator(section){const v=section==='academy'?academy:section==='broadcast'?broadcast:['shared','identity'].includes(section)?cms:section==='volunteers'?volunteers:section==='delegation'?delegation:section==='module_delegation'?moduleDelegation:section==='section_admin'?sectionScopes?.admin:section==='section_catalog'?sectionScopes?.manager:null;if(!v)throw Error('invalid_section');return v}
 function guard(){const actor=broker.identity(),g=epoch;if(!actor)throw Error('session_required');return ()=>{if(g!==epoch||broker.identity()!==actor)throw Error('session_changed');return actor}}
 async function read(section){const check=guard(),v=validator(section);const result=await broker.rpc('eoh_stage_'+(section==='identity'?'shared':section)+'_snapshot');const snapshot=v.safeSnapshot(result,check());if(section==='shared'&&snapshot.role==='identity_admin')throw Error('identity_management_deferred');if(section==='identity'){return {...snapshot,categories:[],items:[],media:snapshot.media.filter(m=>m.purpose==='avatar'),events:snapshot.events.filter(e=>e.op.startsWith('role.')||e.op==='identity.disable'||e.op==='profile.save'||snapshot.media.some(m=>m.purpose==='avatar'&&m.id===e.target))}}return snapshot}
-const protectedEditorial=['P23','P24','P25'],roleChannels=['P10','P11','P12','P16','P17','P19','P21','P23','P24','P25','P31','P35'],deny=()=>Object.assign(Error('operation_denied'),{definite:true,confirmedRejected:true});
+const protectedPublication=['P23','P24','P25','P31','P35'],roleChannels=['P10','P11','P12','P16','P17','P19','P21','P23','P24','P25','P31','P35'],deny=()=>Object.assign(Error('operation_denied'),{definite:true,confirmedRejected:true});
 const text=(x,n)=>typeof x==='string'&&x.trim().length>0&&x.length<=n;
 
 async function write(section,...args){
@@ -34,7 +34,7 @@ async function write(section,...args){
   const snapshot=await read(section);check();
   const roleOps={publisher:['category.create','category.archive','content.approve','content.return','content.reject','content.publish','content.withdraw'],editor:['media.confirm','media.release','media.withdraw','content.create','content.save','content.submit','content.revise','content.archive'],member:[]};
   if(op!=='profile.save'&&!(roleOps[snapshot.role]||[]).includes(op)&&!(op.startsWith('media.')&&snapshot.media.some(m=>m.id===target&&m.purpose==='avatar')))throw Object.assign(Error('role_denied'),{definite:true});
-  if(op==='content.publish'&&snapshot.items.some(x=>x.id===target&&protectedEditorial.includes(x.channel)))throw deny();
+  if(op==='content.publish'&&snapshot.items.some(x=>x.id===target&&protectedPublication.includes(x.channel)))throw deny();
   if(values.channel&&!snapshot.scopes.includes(values.channel))throw Object.assign(Error('channel_denied'),{definite:true});
   if(target&&!([...snapshot.categories,...snapshot.items,...snapshot.media].some(x=>x.id===target)))throw Object.assign(Error('target_denied'),{definite:true});
   let payload;try{payload=v.changeRequest(op,target,expected,requestId,values)}catch(e){e.definite=true;throw e}
@@ -80,7 +80,7 @@ async function write(section,...args){
  return section==='academy'?v.changeReceipt(result,frozenArgs[0],frozenArgs[1]):v.changeReceipt(result,frozenArgs[0],frozenArgs[2]);
 }
 async function publicRead(channel,language){
- const check=guard(),s=await read('shared');if(protectedEditorial.includes(channel)||!s.scopes.includes(channel))throw Error('channel_denied');
+ const check=guard(),s=await read('shared');if(protectedPublication.includes(channel)||!s.scopes.includes(channel))throw Error('channel_denied');
  cms.safeRead([],channel,language);const result=await broker.cmsPublicRead({p_channel:channel,p_language:language});check();return cms.safeRead(result,channel,language)
 }
 async function upload(file,title,channel,purpose,rights,reserveId,confirmId){
