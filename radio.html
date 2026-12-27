@@ -212,14 +212,14 @@
     </section>
 
     <section class="page-section" id="on-air">
-      <p class="section-label" data-i18n="radio.onair">ON AIR</p>
+      <p class="section-label" id="radio-status-heading">Radio status</p>
       <h2 data-i18n="radio.shared">The Shared Frequency of Humanity</h2>
       <p data-i18n="radio.shared_desc">Music, voices, stories and conversations from across the Echoes community — gathered into one continuous global listening space.</p>
       <div class="card-grid">
         <article class="cinematic-card radio-console">
           <div class="radio-art" aria-label="Slowly rotating Earth"><div class="radio-earth-stage" id="radio-earth-stage" aria-hidden="true"></div><img class="radio-earth-image" src="assets/icons/echoes-radio-earth-cinematic.png" alt="" width="896" height="345"></div>
-          <button id="radio-play-toggle" type="button" aria-pressed="false" disabled>Listen Live</button>
-          <span class="radio-indicator" aria-label="Local player status">ON AIR · READY</span>
+          <button id="radio-play-toggle" type="button" aria-pressed="false" aria-label="Listen" disabled>Listen</button>
+          <span class="radio-indicator" role="status" aria-live="polite">Connection not verified</span>
           <h3>Echoes Radio</h3>
           <p class="radio-description" data-i18n="radio.description">One world. One human family. Listen to the shared frequency of humanity.</p>
           <div class="radio-live-now" aria-live="polite" aria-atomic="true"><span class="radio-live-now-label" data-i18n="radio.nowplaying">NOW PLAYING</span><strong id="radio-live-now-title">Awaiting broadcast information</strong></div>
@@ -293,8 +293,8 @@
   <script src="assets/js/layout.js?v=publication-preflight-v1"></script>
   <script src="assets/js/navigation.js"></script>
   <script src="assets/js/radio-stream.js"></script>
-  <script src="assets/js/radio-player.js"></script>
-  <script src="assets/js/radio.js?v=player-status-8c39fa5"></script>
+  <script src="assets/js/radio-player.js?v=20261228-verified-status"></script>
+  <script src="assets/js/radio.js?v=20261228-verified-status"></script>
 
 <script type="module">
 
