@@ -2,6 +2,8 @@
 (() => {
   'use strict';
   if (window.EchoesPrivacy) return;
+  const noticeURL = new URL('../../privacy.html', document.currentScript.src);
+  const noticeLabels = {"en":"Privacy notice","tr":"Gizlilik açıklaması","de":"Datenschutzhinweis","fr":"Avis de confidentialité","es":"Aviso de privacidad","pt":"Aviso de privacidade","ru":"Уведомление о конфиденциальности","zh":"隐私说明","ar":"إشعار الخصوصية"};
   const KEY = 'echoes.privacy.v1', VERSION = 1, AGE = 180 * 86400000;
   const copy = {
     en: ['Privacy choices','We keep your language and requested shopping functions. Optional external visuals load only with your permission. No analytics or advertising is enabled by this control.','Necessary only','Allow external visuals','Settings','External visuals','Save choices','Close','Your choice is stored on this browser for 180 days. Declining does not delete your cart, orders or wallet. Live radio starts when you press Play; this setting controls the decorative external globe, not the broadcast.','Privacy settings'],
@@ -43,7 +45,7 @@
     const lang = (document.documentElement.lang || 'en').split('-')[0], t = copy[lang] || copy.en;
     if (!host) {
       const style = document.createElement('style');
-      style.textContent = '[data-privacy-settings]{font:inherit;color:inherit;background:transparent;border:0;padding:8px;cursor:pointer;min-height:44px}[data-privacy-settings]:focus-visible{outline:2px solid #a9f5eb;outline-offset:3px}#echoes-privacy{font:15px/1.5 system-ui,sans-serif;color:#e8f6f6}#echoes-privacy button{font:inherit;color:inherit;background:#143b49;border:1px solid #70c9cb;border-radius:10px;padding:10px 14px;cursor:pointer;min-height:44px}#echoes-privacy button:focus-visible{outline:3px solid #a9f5eb;outline-offset:3px}#echoes-privacy-banner{position:fixed;inset:auto 12px 12px;z-index:20000;background:#091e2b;border:1px solid #497d87;border-radius:16px;padding:18px;box-shadow:0 10px 45px #0008;max-height:65vh;overflow:auto}#echoes-privacy-banner p{margin:8px 0 14px}#echoes-privacy .privacy-actions{display:flex;flex-wrap:wrap;gap:10px}#echoes-privacy-dialog{background:#091e2b;color:#e8f6f6;border:1px solid #70c9cb;border-radius:18px;max-width:560px;width:calc(100% - 48px);max-height:80vh;overflow:auto;padding:22px}#echoes-privacy-dialog::backdrop{background:#0009}#echoes-privacy-open{position:fixed;inset:auto auto 10px 10px;z-index:9998;font-size:14px!important}body:has(.dock) #echoes-privacy-open{bottom:calc(128px + env(safe-area-inset-bottom, 0px))}#echoes-privacy [hidden]{display:none!important}';
+      style.textContent = '[data-privacy-settings]{font:inherit;color:inherit;background:transparent;border:0;padding:8px;cursor:pointer;min-height:44px}[data-privacy-settings]:focus-visible{outline:2px solid #a9f5eb;outline-offset:3px}#echoes-privacy{font:15px/1.5 system-ui,sans-serif;color:#e8f6f6}#echoes-privacy button{font:inherit;color:inherit;background:#143b49;border:1px solid #70c9cb;border-radius:10px;padding:10px 14px;cursor:pointer;min-height:44px}#echoes-privacy button:focus-visible{outline:3px solid #a9f5eb;outline-offset:3px}#echoes-privacy-banner{position:fixed;inset:auto 12px 12px;z-index:20000;background:#091e2b;border:1px solid #497d87;border-radius:16px;padding:18px;box-shadow:0 10px 45px #0008;max-height:65vh;overflow:auto}#echoes-privacy-banner p{margin:8px 0 14px}#echoes-privacy .privacy-actions{display:flex;flex-wrap:wrap;gap:10px}#echoes-privacy-dialog{background:#091e2b;color:#e8f6f6;border:1px solid #70c9cb;border-radius:18px;max-width:560px;width:calc(100% - 48px);max-height:80vh;overflow:auto;padding:22px}#echoes-privacy-dialog::backdrop{background:#0009}#echoes-privacy-open{position:fixed;inset:auto auto 10px 10px;z-index:9998;font-size:14px!important}body:has(.dock) #echoes-privacy-open{bottom:calc(128px + env(safe-area-inset-bottom, 0px))}#echoes-privacy [hidden]{display:none!important}#echoes-privacy .privacy-notice{display:inline-block;color:#a9f5eb;padding:8px 0;line-height:1.5}';
       document.head.append(style);
       host = document.createElement('div'); host.id = 'echoes-privacy'; document.body.append(host);
     }
@@ -53,12 +55,13 @@
     host.replaceChildren(); host.dir = lang === 'ar' ? 'rtl' : 'ltr';
     const node = (tag, text, parent) => { const e = document.createElement(tag); if (text) e.textContent = text; if (parent) parent.append(e); return e; };
     const button = (label, parent, action) => { const b = node('button', label, parent); b.type = 'button'; b.addEventListener('click', action); return b; };
+    const notice = parent => { const a = node('a', noticeLabels[lang] || noticeLabels.en, parent); const url = new URL(noticeURL.href); url.searchParams.set('lang', copy[lang] ? lang : 'en'); a.href = url.href; a.className = 'privacy-notice'; return a; };
     const banner = node('section', '', host); banner.id = 'echoes-privacy-banner'; banner.hidden = valid(choice); banner.setAttribute('aria-label', t[0]);
     node('strong', t[0], banner); node('p', t[1], banner);
     const actions = node('div', '', banner); actions.className = 'privacy-actions';
-    button(t[2], actions, () => save(false)); button(t[3], actions, () => save(true)); button(t[4], actions, () => window.EchoesPrivacy.open());
+    button(t[2], actions, () => save(false)); button(t[3], actions, () => save(true)); button(t[4], actions, () => window.EchoesPrivacy.open()); notice(banner);
     const open = button(t[9], host, () => window.EchoesPrivacy.open()); open.id = 'echoes-privacy-open'; open.hidden = !valid(choice);
-    const dialog = node('dialog', '', host); dialog.id = 'echoes-privacy-dialog'; dialog.setAttribute('aria-labelledby','echoes-privacy-heading'); node('h2',t[0],dialog).id='echoes-privacy-heading'; node('p',t[1],dialog); node('p',t[8],dialog);
+    const dialog = node('dialog', '', host); dialog.id = 'echoes-privacy-dialog'; dialog.setAttribute('aria-labelledby','echoes-privacy-heading'); node('h2',t[0],dialog).id='echoes-privacy-heading'; node('p',t[1],dialog); node('p',t[8],dialog); notice(dialog);
     const label = node('label','',dialog), check = node('input','',label); check.type='checkbox'; check.checked=allowed(); label.append(document.createTextNode(' '+t[5]));
     const controls=node('div','',dialog); controls.className='privacy-actions'; button(t[6],controls,()=>save(check.checked)); button(t[7],controls,()=>dialog.close());
     if (wasOpen) dialog.showModal();
