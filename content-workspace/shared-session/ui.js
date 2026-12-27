@@ -31,7 +31,7 @@ async function openPanel(id){
   const snapshot=await (c.path?business.open(c.section):sections.read(c.section));
   if(g!==generation)return;
   if(c.channel&&!(c.section==='shared'?snapshot.scopes:snapshot.channels).includes(c.channel))throw Error('denied');
-  const frame=document.createElement('iframe');frame.title=c.name+' çalışma paneli';frame.setAttribute('sandbox','allow-scripts allow-same-origin allow-forms'+(c.path?' allow-downloads':'')+(['projects','citizenship','identity'].includes(c.section)?' allow-modals':''));
+  const frame=document.createElement('iframe');frame.title=c.name+' çalışma paneli';frame.setAttribute('sandbox','allow-scripts allow-same-origin allow-forms'+(c.path?' allow-downloads':'')+(['projects','citizenship','identity','institutional'].includes(c.section)?' allow-modals':''));
   const url=new URL(c.path||'../'+c.section+'/shared.html',location.href);
   $('frameHost').append(frame);
   bridge.bind({section:c.section,channel:c.channel,caller:frame.contentWindow,path:url.pathname,origin:url.origin,snapshot});
