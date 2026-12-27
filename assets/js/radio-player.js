@@ -48,8 +48,13 @@
   const play = async () => {
     if (!endpoint?.publicStreamUrl) return false;
 
+    if (state === "buffering") return false;
+    const retry = state === "error";
+    state = "buffering";
     try {
-      await ensureAudio().play();
+      const player = ensureAudio();
+      if (retry) player.load();
+      await player.play();
       return true;
     } catch {
       state = "error";
