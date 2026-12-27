@@ -1,0 +1,8 @@
+# Launch editor UX closure — 27 Dec 2026
+Isolated candidate and owner-private Site v45 only. No production/Main edits. Five matching source blobs in GitHub candidate and deployed Site, source b67548572fc9e38867b61fbb00d75edff0a5d39e. Site v45 successful, access custom one permitted user; Main comparison identical to baseline.
+- P01: home card approval label corrected from commerce return-approval wording in all nine languages.
+- P02/P03: same authorized save action now reachable after the form fields as well as existing server panel; same disabled/locked state and request handler, status also shown at bottom. No alternate server request pathway.
+- P02: saved draft ID/version preserved for subsequent edits, server-confirmed unchanged local snapshot marks ready, edits occurring during request retained dirty; loading existing draft does not falsely report unsaved edits.
+- Shared CMS (including P11): required review note explicitly labelled in 9 languages, field maximum 300 and empty/whitespace rejected before sending approval/return/rejection request.
+- Added four focused automated checks: all 9 labels; simulated About footer/access/binding/async-edit handling; institutional footer mirrored handler and lock source checks; review-note translations and guard source checks. Complete Node suite 119/119 pass; JS syntax checked. These are mock/VM/static checks, not new real Auth/mobile screenshots. No fresh phone flow requested, no real content creation.
+- Prior cleanup/direct security and source evidence in docs/stage-cleanup-access-source-preflight-2026-12-27.md. Exact Pages source is still unresolved; no Main integration until final approval. Cookie/privacy and external service readiness separate.
