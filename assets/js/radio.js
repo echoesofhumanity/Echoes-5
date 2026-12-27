@@ -1,9 +1,13 @@
 (() => {
   const DATA_URL = "data/radio/schedule.json";
+  const words = {"en":["Radio status","Listen","Pause","Connecting…","Retry","Unavailable","Connection not verified","On air · playing","Connecting to the radio","Paused","Stream unavailable — retry","Broadcast information unavailable"],"tr":["Radyo durumu","Dinle","Duraklat","Bağlanıyor…","Yeniden dene","Kullanılamıyor","Yayın bağlantısı henüz doğrulanmadı","Yayında · dinleniyor","Radyoya bağlanılıyor","Duraklatıldı","Yayın bağlantısı kullanılamıyor — yeniden dene","Yayın bilgisi kullanılamıyor"],"de":["Radiostatus","Anhören","Pause","Verbindung…","Erneut versuchen","Nicht verfügbar","Verbindung noch nicht bestätigt","Auf Sendung · Wiedergabe","Verbindung zum Radio","Pausiert","Stream nicht verfügbar — erneut versuchen","Sendungsinformationen nicht verfügbar"],"fr":["État de la radio","Écouter","Pause","Connexion…","Réessayer","Indisponible","Connexion non vérifiée","À l’antenne · lecture","Connexion à la radio","En pause","Flux indisponible — réessayer","Informations de diffusion indisponibles"],"es":["Estado de la radio","Escuchar","Pausa","Conectando…","Reintentar","No disponible","Conexión aún no verificada","En emisión · reproduciendo","Conectando con la radio","En pausa","Emisión no disponible — reintentar","Información de emisión no disponible"],"pt":["Estado da rádio","Ouvir","Pausa","A ligar…","Tentar novamente","Indisponível","Ligação ainda não verificada","No ar · em reprodução","A ligar à rádio","Em pausa","Emissão indisponível — tentar novamente","Informação da emissão indisponível"],"ru":["Состояние радио","Слушать","Пауза","Подключение…","Повторить","Недоступно","Подключение пока не подтверждено","В эфире · воспроизведение","Подключение к радио","Пауза","Поток недоступен — повторить","Информация о вещании недоступна"],"zh":["广播状态","收听","暂停","连接中…","重试","不可用","连接尚未验证","正在播出 · 播放中","正在连接广播","已暂停","广播流不可用 — 请重试","广播信息不可用"],"ar":["حالة الراديو","استمع","إيقاف مؤقت","جارٍ الاتصال…","إعادة المحاولة","غير متاح","لم يتم التحقق من الاتصال بعد","على الهواء · قيد التشغيل","جارٍ الاتصال بالراديو","متوقف مؤقتًا","البث غير متاح — أعد المحاولة","معلومات البث غير متاحة"]};
+  const language = () => words[(document.documentElement.lang || "en").split("-")[0]] || words.en;
+  let metadataUnavailable = true;
+  const showMetadataStatus = () => { if (metadataUnavailable) setText("#radio-live-now-title", language()[11]); };
 
   const setText = (selector, value) => {
     const element = document.querySelector(selector);
-    if (element && value) element.textContent = value;
+    if (element && value && element.textContent !== value) element.textContent = value;
   };
 
   const hasValidTime = (value) => {
@@ -97,7 +101,7 @@
   };
 
   // Display verified Icecast metadata without changing scheduled-program logic.
-  const initializeNowMetadata = () => {
+  const initializeNowMetadata = (schedule) => {
     const nowElement = document.querySelector("#radio-now");
     const liveNowElement = document.querySelector("#radio-live-now-title");
     if (!nowElement && !liveNowElement) return;
@@ -113,9 +117,13 @@
         if (typeof data.title !== "string" || !data.title.trim()) {
           throw new Error("Now metadata title unavailable");
         }
+        metadataUnavailable = false;
         if (nowElement) nowElement.textContent = data.title.trim();
         if (liveNowElement) liveNowElement.textContent = data.title.trim();
       } catch (error) {
+        metadataUnavailable = true;
+        renderRadioSchedule(schedule);
+        showMetadataStatus();
         console.warn("Echoes Radio now metadata unavailable.", error);
       }
     };
@@ -153,11 +161,18 @@
       control.setAttribute("aria-disabled", String(!playerConfigured));
       control.setAttribute("aria-pressed", String(playing));
       control.setAttribute("aria-busy", String(buffering));
-      control.textContent = playing ? "Pause Live" : buffering ? "Connecting…" : "Listen Live";
-      if (indicator) indicator.textContent = playing ? "ON AIR · LIVE" : buffering ? "ON AIR · CONNECTING" : state === "paused" ? "ON AIR · PAUSED" : "ON AIR · READY";
+      const t = language(), error = state === "error";
+      const label = !playerConfigured ? t[5] : playing ? t[2] : buffering ? t[3] : error ? t[4] : t[1];
+      const status = !playerConfigured ? t[5] : playing ? t[7] : buffering ? t[8] : state === "paused" ? t[9] : error ? t[10] : t[6];
+      if (control.textContent !== label) control.textContent = label;
+      control.setAttribute("aria-label", label);
+      if (indicator && indicator.textContent !== status) indicator.textContent = status;
+      setText("#radio-status-heading", t[0]);
+      showMetadataStatus();
     };
 
     sync();
+    window.setInterval(sync, 500);
     if (!playerConfigured) return;
 
     control.addEventListener("click", async () => {
@@ -166,14 +181,14 @@
       if (player.getState?.().state === "playing") {
         player.pause();
       } else {
-        await player.play();
+        const playback = player.play();
+        sync();
+        await playback;
       }
       sync();
     });
 
-    // Audio playback can change without a button click (network interruption,
-    // buffering, browser media controls). Keep the visible control truthful.
-    window.setInterval(sync, 500);
+    // The timer above reflects media changes and language changes even when unconfigured.
     window.addEventListener("pagehide", () => {
       window.EchoesRadioPlayer?.pause?.();
     }, { once: true });
@@ -231,7 +246,7 @@
     ]);
 
     renderRadioSchedule(scheduleResult);
-    initializeNowMetadata();
+    initializeNowMetadata(scheduleResult);
     const playerConfigured = configurePlayer(streamEndpoint);
     syncListenerControl(playerConfigured);
     initializeListenerStats();
