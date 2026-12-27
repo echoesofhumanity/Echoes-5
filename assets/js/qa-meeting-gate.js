@@ -1,0 +1,5 @@
+/* External meeting pilots are QA only. UX/transport guard, NOT authentication. */
+(()=>{'use strict';const qa=['localhost','127.0.0.1','[::1]'].includes(location.hostname)||location.origin==='https://echoes-creator-staging-acceptance.lively-scarf-5252.chatgpt.site';window.EchoesMeetingQAMode=qa;if(qa)return;
+// Install before the parser reaches any old external script or iframe.
+const policy=document.createElement('meta');policy.httpEquiv='Content-Security-Policy';policy.content="default-src 'self'; script-src 'self' 'unsafe-inline'; connect-src 'self'; frame-src 'self'; img-src 'self' data: blob:; media-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; object-src 'none'; form-action 'none'; base-uri 'self'";document.head.append(policy);document.documentElement.style.display='none';const target=new URL('../../meeting-launch.html',document.currentScript.src);const language=new URLSearchParams(location.search).get('lang');if(['en','tr','de','fr','es','pt','ru','zh','ar'].includes(language))target.searchParams.set('lang',language);location.replace(target.href);
+})();
