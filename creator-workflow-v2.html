@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Echoes Creator — İçerik akışı</title>
+<style>
+:root{color-scheme:dark;font:16px/1.55 system-ui,sans-serif;background:#081925;color:#ecf8f7}*{box-sizing:border-box}body{margin:0}main{max-width:850px;margin:auto;padding:20px}h1{line-height:1.15;font-size:clamp(25px,6vw,38px)}h2{font-size:1.25rem}section,article{background:#102a38;border:1px solid #39616a;border-radius:18px;padding:18px;margin:16px 0}label{display:block;margin-top:12px}input:not([type=checkbox]),textarea,select{width:100%;background:#0a202d;color:#fff;padding:12px;border:1px solid #60858e;border-radius:10px;font:inherit}textarea{min-height:100px;resize:vertical}button,a{color:#75e8d7}button{font:inherit;font-weight:650;background:#133645;border:1px solid #5fa8aa;border-radius:10px;padding:12px 15px;min-height:44px;cursor:pointer}button.primary{background:#65dfcc;color:#08232b}button:disabled{opacity:.55;cursor:not-allowed}button:focus-visible,a:focus-visible{outline:2px solid #b8fff2;outline-offset:3px}.muted{color:#b0ccd2}.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.body{white-space:pre-wrap;overflow-wrap:anywhere} [hidden]{display:none!important} #status{min-height:2em} 
+</style></head><body><main>
+<a href="creator-portal.html">Creator Portal’a dön</a><h1>İçerik başvuruları ve yayın</h1>
+<p id="status" role="status" aria-live="polite">Yetkiler kontrol ediliyor…</p>
+<p class="muted">Bu akış yazılı hikâye ve makaleler içindir. Dosya, radyo, TV ve harici sosyal medya yayını bu aşamada açık değildir.</p>
+<section id="submission" hidden><h2>Yeni yazılı içerik</h2><p><a href="privacy.html" target="_blank" rel="noopener">Gizlilik ve veri kullanımı açıklamasını oku</a></p>
+<form id="create">
+<label for="title">Başlık</label><input id="title" maxlength="180" required>
+<label for="kind">Tür</label><select id="kind"><option value="story">Hikâye</option><option value="article">Makale</option></select>
+<label for="language">İçerik dili</label><select id="language"><option value="tr">Türkçe</option><option value="en">English</option><option value="ru">Русский</option><option value="de">Deutsch</option><option value="es">Español</option><option value="fr">Français</option><option value="pt">Português</option><option value="zh-CN">简体中文</option><option value="ar">العربية</option></select>
+<label for="summary">Kısa açıklama</label><textarea id="summary" maxlength="4000"></textarea>
+<label for="body">Eser metni</label><textarea id="body" minlength="10" maxlength="40000" required></textarea>
+<label><input id="rights" type="checkbox" required> Eserin haklarına veya gerekli yazılı izinlere sahibim.</label>
+<label><input id="consent" type="checkbox" required> Açıklamayı okudum; bağımsız editör incelemesinden sonra bu metnin herkese açık Echoes sayfasında yayımlanmasını istiyorum.</label>
+<p class="muted">Hassas kişisel veri, çocuklara ait kimlik bilgisi veya izinsiz eser göndermeyin.</p>
+<button class="primary" type="submit">Başvuruyu gönder</button>
+</form></section>
+<section><h2>Başvurular</h2><button id="reload" type="button" disabled>Yenile</button><div id="items"></div></section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.min.js"></script><script src="assets/js/supabase-config.js"></script>
+<script>
+'use strict';
+const db=window.db,$=id=>document.getElementById(id),status=$('status'),items=$('items'),form=$('create');
+const names={submitted:'Başvuru alındı',in_review:'İncelemede',revision_requested:'Düzeltme bekliyor',approved:'Onaylandı',rejected:'Reddedildi',published:'Yayımlandı',archived:'Arşivlendi'};
+let generation=0,identity=null,caps=null,busy=false,pending=null;
+const button=(parent,label,callback)=>{const b=document.createElement('button');b.type='button';b.textContent=label;b.addEventListener('click',callback);parent.append(b);return b;};
+const line=(parent,tag,text,cls)=>{const e=document.createElement(tag);e.textContent=text;if(cls)e.className=cls;parent.append(e);return e;};
+const say=text=>status.textContent=text;
+const markerKey='echoes.creator.v2.pending';
+function marker(){try{return JSON.parse(sessionStorage.getItem(markerKey)||'null')}catch(_){return null}}
+function putMarker(data){try{sessionStorage.setItem(markerKey,JSON.stringify(data));return true}catch(_){return false}}
+function clearMarker(){try{sessionStorage.removeItem(markerKey)}catch(_){}}
+function reset(){generation++;identity=null;caps=null;pending=null;busy=false;$('submission').hidden=true;$('reload').disabled=true;items.replaceChildren();form.reset();}
+async function rpc(name,args){const {data,error}=await db.rpc(name,args);if(error)throw Error('Sunucu işlemi doğrulanamadı.');return data;}
+async function init(){reset();const gen=generation;if(!db){say('Bağlantı kullanılamıyor.');return;}
+try{const {data,error}=await db.auth.getUser();if(gen!==generation)return;if(error||!data?.user){say('Önce Creator Portal üzerinden mevcut hesabınla giriş yap.');return;}
+identity=data.user.id;const result=await rpc('creator_capabilities_v2',{});if(gen!==generation)return;
+if(result?.contract!==2)throw Error();caps=result;$('reload').disabled=false;
+$('submission').hidden=!(caps.submit===true&&typeof caps.notice_revision==='string'&&caps.notice_revision.length>0);
+say(caps.submit||caps.review||caps.publish||caps.withdraw?'Sunucu yetkileri doğrulandı.':'Şu anda yeni başvuru veya yayın yetkisi açık değil.');
+await load(gen);}catch(_){if(gen===generation){say('Gerçek içerik akışı henüz kullanıma açık değil. Hiçbir veri gönderilmedi.');$('submission').hidden=true;}}}
+async function load(gen=generation){if(!identity||!caps||gen!==generation)return;items.replaceChildren();
+try{let query=db.from('creator_submissions').select('id,title,summary,status,creator_user_id').order('created_at',{ascending:false}).limit(50);
+if(!caps.review&&!caps.publish&&!caps.withdraw)query=query.eq('creator_user_id',identity);
+const {data,error}=await query;if(error)throw Error();if(gen!==generation)return;
+for(const item of data){const card=document.createElement('article');items.append(card);line(card,'h2',item.title);line(card,'p',names[item.status]||item.status,'muted');
+if(item.summary)line(card,'p',item.summary);
+button(card,'İçeriği ve işlemleri aç',async()=>{if(gen!==generation)return;try{const w=await rpc('creator_read_workflow_v2',{p_id:item.id});if(gen!==generation)return;
+if(!w){line(card,'p','Eski kayıt; yalnız önceki portal üzerinden görüntülenebilir.','muted');return;}render(card,item,w,gen);}
+catch(_){if(gen===generation)say('İçerik doğrulanamadı.');}});}
+if(!data.length)line(items,'p','Henüz kayıt yok.');
+const m=marker();if(m?.actor===identity){const {data:found,error:readError}=await db.from('creator_submissions').select('id').eq('id',m.id).eq('creator_user_id',identity).maybeSingle();if(gen!==generation)return;
+if(!readError&&found){clearMarker();say('Önceki başvuru sunucuda bulundu. Yeni kopya oluşturulmadı.');}
+else if(!pending)say('Önceki gönderimin sonucu belirsiz. Aynı içeriği tekrar göndermeden destek üzerinden başvuru numarasını doğrulayın: '+m.id);}}
+catch(_){if(gen===generation)say('Liste yüklenemedi.');}}
+function render(card,item,w,gen){card.replaceChildren();line(card,'h2',item.title);line(card,'p',(names[w.status]||w.status)+' · v'+w.version,'muted');line(card,'p',w.body,'body');
+const own=item.creator_user_id===identity;
+if(own&&w.status==='revision_requested'&&caps.submit){const box=document.createElement('textarea');box.value=w.body;box.maxLength=40000;box.setAttribute('aria-label','Düzeltilmiş içerik');card.append(box);
+const attest=document.createElement('input');attest.type='checkbox';const label=document.createElement('label');label.append(attest,document.createTextNode('Haklara sahibim ve değişen metnin yayımlanmasını istiyorum; güncel gizlilik açıklamasını okudum.'));card.append(label);button(card,'Düzeltmeyi gönder',()=>{if(!attest.checked||box.value.trim().length<10){say('Metni ve beyanı kontrol edin.');return;}change('revise',item.id,w.version,{body:box.value.trim(),rights:true,public_consent:true,notice_revision:caps.notice_revision},gen);});}
+if(own)return;
+const actions=[];
+if(caps.review){if(w.status==='submitted')actions.push(['start_review','İncelemeye al']);if(w.status==='in_review')actions.push(['return','Düzeltme iste'],['approve','Onayla'],['reject','Reddet']);if(['submitted','in_review','revision_requested','approved'].includes(w.status))actions.push(['note','Not kaydet']);}
+if(caps.publish&&w.status==='approved')actions.push(['publish','Herkese açık yayımla']);
+// Withdrawal remains possible for the publisher while publication is suspended.
+if(caps.withdraw&&w.status==='published')actions.push(['withdraw','Yayından çek']);
+if(!actions.length)return;
+const note=document.createElement('textarea');note.maxLength=4000;note.placeholder='Editör gerekçesi / notu';note.setAttribute('aria-label','Editör notu');card.append(note);const row=document.createElement('div');row.className='actions';card.append(row);
+for(const [a,label] of actions)button(row,label,()=>{const message=note.value.trim();if(['return','reject','note','withdraw'].includes(a)&&!message){say('Gerekçe zorunludur.');return;}if(a==='publish'&&!confirm('İncelenmiş yazılı metin herkese açık yayımlanacak. Onaylıyor musunuz?'))return;if(a==='withdraw'&&!confirm('İçerik yayından çekilecek. Onaylıyor musunuz?'))return;change(a,item.id,w.version,{message},gen);});}
+async function change(action,id,version,data,gen=generation){if(busy||gen!==generation||!identity||!caps)return;
+const signature=JSON.stringify([action,id,version,data]);if(pending&&pending.signature!==signature){say('Önce belirsiz kalan önceki işlemi aynı verilerle yeniden doğrulayın.');return;}
+const req=pending?.req||crypto.randomUUID();pending={signature,req};busy=true;const buttons=Array.from(document.querySelectorAll('button'));buttons.forEach(b=>b.disabled=true);
+try{const {data:auth,error}=await db.auth.getUser();if(gen!==generation||error||auth?.user?.id!==identity)throw Error();
+const result=await rpc('creator_mutate_v2',{p_action:action,p_id:id,p_expected:version,p_request:req,p_data:data});
+if(gen!==generation)return;if(result?.id!==id||result?.version!==version+1)throw Error();pending=null;if(action==='submit'){clearMarker();form.reset();}say((names[result.status]||result.status)+' · v'+result.version+' — sunucu doğruladı.');await load(gen);
+}catch(_){if(gen===generation)say('Sonuç doğrulanamadı. Aynı işlem ve aynı verilerle tekrar deneyin; yeni kopya oluşturmayın.');}finally{if(gen===generation){busy=false;buttons.forEach(b=>b.disabled=false);}}}
+form.addEventListener('submit',e=>{e.preventDefault();if(!caps?.submit||!identity||busy)return;const old=marker();if(old?.actor===identity&&!pending){say('Önceki gönderim belirsiz. Listeyi yenileyip doğrulayın; yeni kayıt açılmadı.');return;}
+const id=old?.actor===identity?old.id:crypto.randomUUID();if(!putMarker({actor:identity,id})){say('Güvenli gönderim için sekme saklama alanı gerekli.');return;}
+change('submit',id,0,{title:$('title').value.trim(),summary:$('summary').value.trim(),body:$('body').value.trim(),kind:$('kind').value,language:$('language').value,rights:$('rights').checked,public_consent:$('consent').checked,notice_revision:caps.notice_revision});});
+$('reload').addEventListener('click',()=>load());
+if(db)db.auth.onAuthStateChange((event)=>{if(['SIGNED_OUT','SIGNED_IN','USER_UPDATED'].includes(event))setTimeout(init,0);});
+init();
+</script></body></html>
