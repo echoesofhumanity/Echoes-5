@@ -1,0 +1,6164 @@
+{
+  "source_commit": "1d033eca0a6d7052bf968fd84a6aa06cffbc8578",
+  "scope": "Public information only. No deployment performed. Source originals untouched.",
+  "html": [
+    {
+      "path": "about.html",
+      "kind": "keep",
+      "action": "preserve"
+    },
+    {
+      "path": "academy-campus.html",
+      "kind": "keep",
+      "action": "preserve"
+    },
+    {
+      "path": "academy-learning-lab.html",
+      "kind": "academy",
+      "action": "static-closed-page",
+      "target": "academy-campus.html"
+    },
+    {
+      "path": "academy-program.html",
+      "kind": "keep",
+      "action": "preserve"
+    },
+    {
+      "path": "academy.html",
+      "kind": "keep",
+      "action": "public-link-adjustment"
+    },
+    {
+      "path": "admin-v2/index.html",
+      "kind": "keep",
+      "action": "preserve"
+    },
+    {
+      "path": "admin-v2/login.html",
+      "kind": "keep",
+      "action": "preserve"
+    },
+    {
+      "path": "admin-v3/index.html",
+      "kind": "keep",
+      "action": "preserve"
+    },
+    {
+      "path": "admin-v3/login.html",
+      "kind": "keep",
+      "action": "preserve"
+    },
+    {
+      "path": "admin/index.html",
+      "kind": "keep",
+      "action": "preserve"
+    },
+    {
+      "path": "books/insanligin-yasayan-tasarisi-tr.html",
+      "kind": "keep",
+      "action": "preserve"
+    },
+    {
+      "path": "books/the-living-blueprint-en.html",
+      "kind": "keep",
+      "action": "preserve"
+    },
+    {
+      "path": "commerce-launch.html",
+      "kind": "keep",
+      "action": "preserve"
+    },
+    {
+      "path": "commerce-v4124/index.html",
+      "kind": "commerce",
+      "action": "static-closed-page",
+      "target": "commerce-launch.html"
+    },
+    {
+      "path": "commerce-v4124/legacy/ec-wallet-preview.html",
+      "kind": "commerce",
+      "action": "static-closed-page",
+      "target": "commerce-launch.html"
+    },
+    {
+      "path": "commerce-v4124/legacy/marketplace.html",
+      "kind": "commerce",
+      "action": "static-closed-page",
+      "target": "commerce-launch.html"
+    },
+    {
+      "path": "commerce-v4124/legacy/merchandise.html",
+      "kind": "commerce",
+      "action": "static-closed-page",
+      "target": "commerce-launch.html"
+    },
+    {
+      "path": "commerce-v4124/marketplace-literary-collection-preview.html",
+      "kind": "commerce",
+      "action": "static-closed-page",
+      "target": "commerce-launch.html"
+    },
+    {
+      "path": "commerce-v4124/marketplace-merchandise-unified-preview.html",
+      "kind": "commerce",
+      "action": "static-closed-page",
+      "target": "commerce-launch.html"
+    },
+    {
+      "path": "commerce-v4124/marketplace-v2-standalone-preview.html",
+      "kind": "commerce",
+      "action": "static-closed-page",
+      "target": "commerce-launch.html"
+    },
+    {
+      "path": "commerce-v4124/producer-gallery-integration-test.html",
+      "kind": "commerce",
+      "action": "static-closed-page",
+      "target": "commerce-launch.html"
+    },
+    {
+      "path": "commerce-v4124/producer-storefront-integration-test.html",
+      "kind": "commerce",
+      "action": "static-closed-page",
+      "target": "commerce-launch.html"
+    },
+    {
+      "path": "commerce-v4124/synthetic-demo.html",
+      "kind": "commerce",
+      "action": "static-closed-page",
+      "target": "commerce-launch.html"
+    },
+    {
+      "path": "commerce-v4124/tests/viewport-acceptance.html",
+      "kind": "commerce",
+      "action": "static-closed-page",
+      "target": "commerce-launch.html"
+    },
+    {
+      "path": "components/footer/footer.html",
+      "kind": "keep",
+      "action": "preserve"
+    },
+    {
+      "path": "components/header/header.html",
+      "kind": "keep",
+      "action": "preserve"
+    },
+    {
+      "path": "contact.html",
+      "kind": "keep",
+      "action": "preserve"
+    },
+    {
+      "path": "content-workspace/about/anonymous-acceptance.html",
+      "kind": "workspace",
+      "action": "static-closed-page",
+      "target": "index.html"
+    },
+    {
+      "path": "content-workspace/about/editor.html",
+      "kind": "workspace",
+      "action": "static-closed-page",
+      "target": "index.html"
+    },
+    {
+      "path": "content-workspace/academy/anonymous-acceptance.html",
+      "kind": "workspace",
+      "action": "static-closed-page",
+      "target": "academy.html"
+    },
+    {
+      "path": "content-workspace/academy/index.html",
+      "kind": "workspace",
+      "action": "static-closed-page",
+      "target": "academy.html"
+    },
+    {
+      "path": "content-workspace/academy/shared.html",
+      "kind": "workspace",
+      "action": "static-closed-page",
+      "target": "academy.html"
+    },
+    {
+      "path": "content-workspace/broadcast/anonymous-acceptance.html",
+      "kind": "workspace",
+      "action": "static-closed-page",
+      "target": "index.html"
+    },
+    {
+      "path": "content-workspace/broadcast/index.html",
+      "kind": "workspace",
+      "action": "static-closed-page",
+      "target": "index.html"
+    },
+    {
+      "path": "content-workspace/broadcast/shared.html",
+      "kind": "workspace",
+      "action": "static-closed-page",
+      "target": "index.html"
+    },
+    {
+      "path": "content-workspace/citizenship/anonymous-acceptance.html",
+      "kind": "workspace",
+      "action": "static-closed-page",
+      "target": "index.html"
+    },
+    {
+      "path": "content-workspace/citizenship/index.html",
+      "kind": "workspace",
+      "action": "static-closed-page",
+      "target": "index.html"
+    },
+    {
+      "path": "content-workspace/citizenship/server-editor.html",
+      "kind": "workspace",
+      "action": "static-closed-page",
+      "target": "index.html"
+    },
+    {
+      "path": "content-workspace/citizenship/shared.html",
+      "kind": "workspace",
+      "action": "static-closed-page",
+      "target": "index.html"
+    },
+    {
+      "path": "content-workspace/civic/anonymous-acceptance.html",
+      "kind": "workspace",
+      "action": "static-closed-page",
+      "target": "index.html"
+    },
+    {
+      "path": "content-workspace/civic/index.html",
+      "kind": "workspace",
+      "action": "static-closed-page",
+      "target": "index.html"
+    },
+    {
+      "path": "content-workspace/civic/shared.html",
+      "kind": "workspace",
+      "action": "static-closed-page",
+      "target": "index.html"
+    },
+    {
+      "path": "content-workspace/delegation/shared.html",
+      "kind": "workspace",
+      "action": "static-closed-page",
+      "target": "index.html"
+    },
+    {
+      "path": "content-workspace/editorial/anonymous-acceptance.html",
+      "kind": "workspace",
+      "action": "static-closed-page",
+      "target": "index.html"
+    },
+    {
+      "path": "content-workspace/editorial/index.html",
+      "kind": "workspace",
+      "action": "static-closed-page",
+      "target": "index.html"
+    },
+    {
+      "path": "content-workspace/editorial/server.html",
+      "kind": "workspace",
+      "action": "static-closed-page",
+      "target": "index.html"
+    },
+    {
+      "path": "content-workspace/editorial/shared.html",
+      "kind": "workspace",
+      "action": "static-closed-page",
+      "target": "index.html"
+    },
+    {
+      "path": "content-workspace/identity/shared.html",
+      "kind": "workspace",
+      "action": "static-closed-page",
+      "target": "index.html"
+    },
+    {
+      "path": "content-workspace/index.html",
+      "kind": "workspace",
+      "action": "static-closed-page",
+      "target": "index.html"
+    },
+    {
+      "path": "content-workspace/institutional/anonymous-acceptance.html",
+      "kind": "workspace",
+      "action": "static-closed-page",
+      "target": "index.html"
+    },
+    {
+      "path": "content-workspace/institutional/editor.html",
+      "kind": "workspace",
+      "action": "static-closed-page",
+      "target": "index.html"
+    },
+    {
+      "path": "content-workspace/institutional/viewport-acceptance.html",
+      "kind": "workspace",
+      "action": "static-closed-page",
+      "target": "index.html"
+    },
+    {
+      "path": "content-workspace/module_delegation/shared.html",
+      "kind": "workspace",
+      "action": "static-closed-page",
+      "target": "index.html"
+    },
+    {
+      "path": "content-workspace/producer_catalog/shared.html",
+      "kind": "workspace",
+      "action": "static-closed-page",
+      "target": "index.html"
+    },
+    {
+      "path": "content-workspace/projects/anonymous-acceptance.html",
+      "kind": "workspace",
+      "action": "static-closed-page",
+      "target": "index.html"
+    },
+    {
+      "path": "content-workspace/projects/browser-acceptance.html",
+      "kind": "workspace",
+      "action": "static-closed-page",
+      "target": "index.html"
+    },
+    {
+      "path": "content-workspace/projects/editor.html",
+      "kind": "workspace",
+      "action": "static-closed-page",
+      "target": "index.html"
+    },
+    {
+      "path": "content-workspace/projects/server-editor.html",
+      "kind": "workspace",
+      "action": "static-closed-page",
+      "target": "index.html"
+    },
+    {
+      "path": "content-workspace/projects/shared.html",
+      "kind": "workspace",
+      "action": "static-closed-page",
+      "target": "index.html"
+    },
+    {
+      "path": "content-workspace/protection/anonymous-acceptance.html",
+      "kind": "workspace",
+      "action": "static-closed-page",
+      "target": "index.html"
+    },
+    {
+      "path": "content-workspace/protection/index.html",
+      "kind": "workspace",
+      "action": "static-closed-page",
+      "target": "index.html"
+    },
+    {
+      "path": "content-workspace/protection/shared.html",
+      "kind": "workspace",
+      "action": "static-closed-page",
+      "target": "index.html"
+    },
+    {
+      "path": "content-workspace/reader.html",
+      "kind": "workspace",
+      "action": "static-closed-page",
+      "target": "index.html"
+    },
+    {
+      "path": "content-workspace/section_admin/shared.html",
+      "kind": "workspace",
+      "action": "static-closed-page",
+      "target": "index.html"
+    },
+    {
+      "path": "content-workspace/section_catalog/shared.html",
+      "kind": "workspace",
+      "action": "static-closed-page",
+      "target": "index.html"
+    },
+    {
+      "path": "content-workspace/shared-session/index.html",
+      "kind": "workspace",
+      "action": "static-closed-page",
+      "target": "index.html"
+    },
+    {
+      "path": "content-workspace/shared/anonymous-acceptance.html",
+      "kind": "workspace",
+      "action": "static-closed-page",
+      "target": "index.html"
+    },
+    {
+      "path": "content-workspace/shared/index.html",
+      "kind": "workspace",
+      "action": "static-closed-page",
+      "target": "index.html"
+    },
+    {
+      "path": "content-workspace/shared/server.html",
+      "kind": "workspace",
+      "action": "static-closed-page",
+      "target": "index.html"
+    },
+    {
+      "path": "content-workspace/shared/shared.html",
+      "kind": "workspace",
+      "action": "static-closed-page",
+      "target": "index.html"
+    },
+    {
+      "path": "content-workspace/viewport-acceptance.html",
+      "kind": "workspace",
+      "action": "static-closed-page",
+      "target": "index.html"
+    },
+    {
+      "path": "content-workspace/volunteers/anonymous-acceptance.html",
+      "kind": "workspace",
+      "action": "static-closed-page",
+      "target": "index.html"
+    },
+    {
+      "path": "content-workspace/volunteers/index.html",
+      "kind": "workspace",
+      "action": "static-closed-page",
+      "target": "index.html"
+    },
+    {
+      "path": "content-workspace/volunteers/server-editor.html",
+      "kind": "workspace",
+      "action": "static-closed-page",
+      "target": "index.html"
+    },
+    {
+      "path": "content-workspace/volunteers/shared.html",
+      "kind": "workspace",
+      "action": "static-closed-page",
+      "target": "index.html"
+    },
+    {
+      "path": "creator-editor.html",
+      "kind": "keep",
+      "action": "preserve"
+    },
+    {
+      "path": "creator-portal.html",
+      "kind": "keep",
+      "action": "preserve"
+    },
+    {
+      "path": "creator-workflow-v2.html",
+      "kind": "keep",
+      "action": "preserve"
+    },
+    {
+      "path": "ec-checkout-test.html",
+      "kind": "commerce",
+      "action": "static-closed-page",
+      "target": "commerce-launch.html"
+    },
+    {
+      "path": "ec-wallet-preview.html",
+      "kind": "commerce",
+      "action": "static-closed-page",
+      "target": "commerce-launch.html"
+    },
+    {
+      "path": "echo-of-month.html",
+      "kind": "keep",
+      "action": "preserve"
+    },
+    {
+      "path": "echo-of-year.html",
+      "kind": "keep",
+      "action": "preserve"
+    },
+    {
+      "path": "echoes-alert.html",
+      "kind": "keep",
+      "action": "preserve"
+    },
+    {
+      "path": "echoes-missing.html",
+      "kind": "keep",
+      "action": "preserve"
+    },
+    {
+      "path": "echoes-response-demo/alert.html",
+      "kind": "response",
+      "action": "static-closed-page",
+      "target": "echoes-alert.html"
+    },
+    {
+      "path": "echoes-response-demo/coordinator.html",
+      "kind": "response",
+      "action": "static-closed-page",
+      "target": "humanitarian-action.html"
+    },
+    {
+      "path": "echoes-response-demo/missing.html",
+      "kind": "response",
+      "action": "static-closed-page",
+      "target": "echoes-missing.html"
+    },
+    {
+      "path": "echoes.html",
+      "kind": "keep",
+      "action": "preserve"
+    },
+    {
+      "path": "governance-argos-phone-captions.html",
+      "kind": "governance",
+      "action": "static-closed-page",
+      "target": "meeting-launch.html"
+    },
+    {
+      "path": "governance-browser-stt-pilot.html",
+      "kind": "governance",
+      "action": "static-closed-page",
+      "target": "meeting-launch.html"
+    },
+    {
+      "path": "governance-browser-translation-pilot.html",
+      "kind": "governance",
+      "action": "static-closed-page",
+      "target": "meeting-launch.html"
+    },
+    {
+      "path": "governance-center-caption-overlay-v4.html",
+      "kind": "governance",
+      "action": "static-closed-page",
+      "target": "meeting-launch.html"
+    },
+    {
+      "path": "governance-center-demo.html",
+      "kind": "governance",
+      "action": "static-closed-page",
+      "target": "meeting-launch.html"
+    },
+    {
+      "path": "governance-center-immersive-v5.html",
+      "kind": "governance",
+      "action": "static-closed-page",
+      "target": "meeting-launch.html"
+    },
+    {
+      "path": "governance-center-jaas-v10.html",
+      "kind": "governance",
+      "action": "static-closed-page",
+      "target": "meeting-launch.html"
+    },
+    {
+      "path": "governance-center-jaas-v11b.html",
+      "kind": "governance",
+      "action": "static-closed-page",
+      "target": "meeting-launch.html"
+    },
+    {
+      "path": "governance-center-jaas-v12-ct2-pilot.html",
+      "kind": "governance",
+      "action": "static-closed-page",
+      "target": "meeting-launch.html"
+    },
+    {
+      "path": "governance-center-jaas-v12.html",
+      "kind": "governance",
+      "action": "static-closed-page",
+      "target": "meeting-launch.html"
+    },
+    {
+      "path": "governance-center-jaas-v7.html",
+      "kind": "governance",
+      "action": "static-closed-page",
+      "target": "meeting-launch.html"
+    },
+    {
+      "path": "governance-center-jaas-v8.html",
+      "kind": "governance",
+      "action": "static-closed-page",
+      "target": "meeting-launch.html"
+    },
+    {
+      "path": "governance-center-multilingual-v3.html",
+      "kind": "governance",
+      "action": "static-closed-page",
+      "target": "meeting-launch.html"
+    },
+    {
+      "path": "governance-center-video-v2.html",
+      "kind": "governance",
+      "action": "static-closed-page",
+      "target": "meeting-launch.html"
+    },
+    {
+      "path": "governance-center.html",
+      "kind": "governance",
+      "action": "static-closed-page",
+      "target": "meeting-launch.html"
+    },
+    {
+      "path": "governance-documents.html",
+      "kind": "keep",
+      "action": "public-link-adjustment"
+    },
+    {
+      "path": "governance-translation-ct2/meeting.html",
+      "kind": "governance",
+      "action": "static-closed-page",
+      "target": "meeting-launch.html"
+    },
+    {
+      "path": "governance-translation-ct2/pilot.html",
+      "kind": "governance",
+      "action": "static-closed-page",
+      "target": "meeting-launch.html"
+    },
+    {
+      "path": "governance-translation-pilot.html",
+      "kind": "governance",
+      "action": "static-closed-page",
+      "target": "meeting-launch.html"
+    },
+    {
+      "path": "governance-tts-five-language-pilot.html",
+      "kind": "governance",
+      "action": "static-closed-page",
+      "target": "meeting-launch.html"
+    },
+    {
+      "path": "governance-v13b.html",
+      "kind": "governance",
+      "action": "static-closed-page",
+      "target": "meeting-launch.html"
+    },
+    {
+      "path": "governance-v14b.html",
+      "kind": "governance",
+      "action": "static-closed-page",
+      "target": "meeting-launch.html"
+    },
+    {
+      "path": "governance-v14c.html",
+      "kind": "governance",
+      "action": "static-closed-page",
+      "target": "meeting-launch.html"
+    },
+    {
+      "path": "governance-v15.html",
+      "kind": "governance",
+      "action": "static-closed-page",
+      "target": "meeting-launch.html"
+    },
+    {
+      "path": "governance.html",
+      "kind": "keep",
+      "action": "preserve"
+    },
+    {
+      "path": "humanitarian-action.html",
+      "kind": "keep",
+      "action": "preserve"
+    },
+    {
+      "path": "index.html",
+      "kind": "keep",
+      "action": "preserve"
+    },
+    {
+      "path": "join.html",
+      "kind": "keep",
+      "action": "preserve"
+    },
+    {
+      "path": "literature/culture-arts.html",
+      "kind": "keep",
+      "action": "preserve"
+    },
+    {
+      "path": "literature/shorter-than-the-others.html",
+      "kind": "keep",
+      "action": "preserve"
+    },
+    {
+      "path": "living-blueprint-book.html",
+      "kind": "keep",
+      "action": "preserve"
+    },
+    {
+      "path": "manifesto.html",
+      "kind": "keep",
+      "action": "preserve"
+    },
+    {
+      "path": "marketplace-v2-standalone-preview.html",
+      "kind": "commerce",
+      "action": "static-closed-page",
+      "target": "commerce-launch.html"
+    },
+    {
+      "path": "marketplace.html",
+      "kind": "keep",
+      "action": "public-link-adjustment"
+    },
+    {
+      "path": "media.html",
+      "kind": "keep",
+      "action": "public-link-adjustment"
+    },
+    {
+      "path": "meeting-launch.html",
+      "kind": "keep",
+      "action": "preserve"
+    },
+    {
+      "path": "merchandise.html",
+      "kind": "keep",
+      "action": "public-link-adjustment"
+    },
+    {
+      "path": "mission.html",
+      "kind": "keep",
+      "action": "preserve"
+    },
+    {
+      "path": "nexus.html",
+      "kind": "keep",
+      "action": "preserve"
+    },
+    {
+      "path": "partners.html",
+      "kind": "keep",
+      "action": "preserve"
+    },
+    {
+      "path": "privacy.html",
+      "kind": "keep",
+      "action": "preserve"
+    },
+    {
+      "path": "producer-end-to-end-v1-synthetic.html",
+      "kind": "commerce",
+      "action": "static-closed-page",
+      "target": "commerce-launch.html"
+    },
+    {
+      "path": "producer-image-policy-integration-v1-synthetic-test.html",
+      "kind": "commerce",
+      "action": "static-closed-page",
+      "target": "commerce-launch.html"
+    },
+    {
+      "path": "producer-image-upload-v1-isolated-preview.html",
+      "kind": "commerce",
+      "action": "static-closed-page",
+      "target": "commerce-launch.html"
+    },
+    {
+      "path": "producer-product-image-link-v1-synthetic-test.html",
+      "kind": "commerce",
+      "action": "static-closed-page",
+      "target": "commerce-launch.html"
+    },
+    {
+      "path": "producer-product-portal-v1.html",
+      "kind": "commerce",
+      "action": "static-closed-page",
+      "target": "commerce-launch.html"
+    },
+    {
+      "path": "producer-role-policy-v1-synthetic-test.html",
+      "kind": "commerce",
+      "action": "static-closed-page",
+      "target": "commerce-launch.html"
+    },
+    {
+      "path": "producer-storefront-handoff-v1-synthetic.html",
+      "kind": "commerce",
+      "action": "static-closed-page",
+      "target": "commerce-launch.html"
+    },
+    {
+      "path": "producer-storefront-v1-synthetic-preview.html",
+      "kind": "commerce",
+      "action": "static-closed-page",
+      "target": "commerce-launch.html"
+    },
+    {
+      "path": "producer-unified-flow-v1-synthetic-test.html",
+      "kind": "commerce",
+      "action": "static-closed-page",
+      "target": "commerce-launch.html"
+    },
+    {
+      "path": "projects.html",
+      "kind": "keep",
+      "action": "preserve"
+    },
+    {
+      "path": "radio-earth-test.html",
+      "kind": "radio",
+      "action": "static-closed-page",
+      "target": "radio.html"
+    },
+    {
+      "path": "radio.html",
+      "kind": "keep",
+      "action": "preserve"
+    },
+    {
+      "path": "sections/about/cta.html",
+      "kind": "keep",
+      "action": "preserve"
+    },
+    {
+      "path": "sections/about/hero.html",
+      "kind": "keep",
+      "action": "preserve"
+    },
+    {
+      "path": "sections/about/section-01.html",
+      "kind": "keep",
+      "action": "preserve"
+    },
+    {
+      "path": "sections/about/section-02.html",
+      "kind": "keep",
+      "action": "preserve"
+    },
+    {
+      "path": "sections/about/section-03.html",
+      "kind": "keep",
+      "action": "preserve"
+    },
+    {
+      "path": "sections/academy/cta.html",
+      "kind": "keep",
+      "action": "preserve"
+    },
+    {
+      "path": "sections/academy/hero.html",
+      "kind": "keep",
+      "action": "preserve"
+    },
+    {
+      "path": "sections/academy/section-01.html",
+      "kind": "keep",
+      "action": "preserve"
+    },
+    {
+      "path": "sections/academy/section-02.html",
+      "kind": "keep",
+      "action": "preserve"
+    },
+    {
+      "path": "sections/academy/section-03.html",
+      "kind": "keep",
+      "action": "preserve"
+    },
+    {
+      "path": "sections/contact/cta.html",
+      "kind": "keep",
+      "action": "preserve"
+    },
+    {
+      "path": "sections/contact/hero.html",
+      "kind": "keep",
+      "action": "preserve"
+    },
+    {
+      "path": "sections/contact/section-01.html",
+      "kind": "keep",
+      "action": "preserve"
+    },
+    {
+      "path": "sections/contact/section-02.html",
+      "kind": "keep",
+      "action": "preserve"
+    },
+    {
+      "path": "sections/contact/section-03.html",
+      "kind": "keep",
+      "action": "preserve"
+    },
+    {
+      "path": "sections/echo-of-month/cta.html",
+      "kind": "keep",
+      "action": "preserve"
+    },
+    {
+      "path": "sections/echo-of-month/hero.html",
+      "kind": "keep",
+      "action": "preserve"
+    },
+    {
+      "path": "sections/echo-of-month/section-01.html",
+      "kind": "keep",
+      "action": "preserve"
+    },
+    {
+      "path": "sections/echo-of-month/section-02.html",
+      "kind": "keep",
+      "action": "preserve"
+    },
+    {
+      "path": "sections/echo-of-month/section-03.html",
+      "kind": "keep",
+      "action": "preserve"
+    },
+    {
+      "path": "sections/echo-of-year/cta.html",
+      "kind": "keep",
+      "action": "preserve"
+    },
+    {
+      "path": "sections/echo-of-year/hero.html",
+      "kind": "keep",
+      "action": "preserve"
+    },
+    {
+      "path": "sections/echo-of-year/section-01.html",
+      "kind": "keep",
+      "action": "preserve"
+    },
+    {
+      "path": "sections/echo-of-year/section-02.html",
+      "kind": "keep",
+      "action": "preserve"
+    },
+    {
+      "path": "sections/echo-of-year/section-03.html",
+      "kind": "keep",
+      "action": "preserve"
+    },
+    {
+      "path": "sections/echoes/cta.html",
+      "kind": "keep",
+      "action": "preserve"
+    },
+    {
+      "path": "sections/echoes/hero.html",
+      "kind": "keep",
+      "action": "preserve"
+    },
+    {
+      "path": "sections/echoes/section-01.html",
+      "kind": "keep",
+      "action": "preserve"
+    },
+    {
+      "path": "sections/echoes/section-02.html",
+      "kind": "keep",
+      "action": "preserve"
+    },
+    {
+      "path": "sections/echoes/section-03.html",
+      "kind": "keep",
+      "action": "preserve"
+    },
+    {
+      "path": "sections/governance/cta.html",
+      "kind": "keep",
+      "action": "preserve"
+    },
+    {
+      "path": "sections/governance/hero.html",
+      "kind": "keep",
+      "action": "public-link-adjustment"
+    },
+    {
+      "path": "sections/governance/section-01.html",
+      "kind": "keep",
+      "action": "preserve"
+    },
+    {
+      "path": "sections/governance/section-02.html",
+      "kind": "keep",
+      "action": "preserve"
+    },
+    {
+      "path": "sections/governance/section-03.html",
+      "kind": "keep",
+      "action": "preserve"
+    },
+    {
+      "path": "sections/home/cta.html",
+      "kind": "keep",
+      "action": "preserve"
+    },
+    {
+      "path": "sections/home/hero.html",
+      "kind": "keep",
+      "action": "preserve"
+    },
+    {
+      "path": "sections/home/section-01.html",
+      "kind": "keep",
+      "action": "preserve"
+    },
+    {
+      "path": "sections/home/section-02.html",
+      "kind": "keep",
+      "action": "preserve"
+    },
+    {
+      "path": "sections/home/section-03.html",
+      "kind": "keep",
+      "action": "preserve"
+    },
+    {
+      "path": "sections/humanitarian-action/cta.html",
+      "kind": "keep",
+      "action": "preserve"
+    },
+    {
+      "path": "sections/humanitarian-action/hero.html",
+      "kind": "keep",
+      "action": "preserve"
+    },
+    {
+      "path": "sections/humanitarian-action/section-01.html",
+      "kind": "keep",
+      "action": "preserve"
+    },
+    {
+      "path": "sections/humanitarian-action/section-02.html",
+      "kind": "keep",
+      "action": "preserve"
+    },
+    {
+      "path": "sections/humanitarian-action/section-03.html",
+      "kind": "keep",
+      "action": "preserve"
+    },
+    {
+      "path": "sections/join/cta.html",
+      "kind": "keep",
+      "action": "preserve"
+    },
+    {
+      "path": "sections/join/hero.html",
+      "kind": "keep",
+      "action": "preserve"
+    },
+    {
+      "path": "sections/join/section-01.html",
+      "kind": "keep",
+      "action": "preserve"
+    },
+    {
+      "path": "sections/join/section-02.html",
+      "kind": "keep",
+      "action": "preserve"
+    },
+    {
+      "path": "sections/join/section-03.html",
+      "kind": "keep",
+      "action": "preserve"
+    },
+    {
+      "path": "sections/manifesto/cta.html",
+      "kind": "keep",
+      "action": "preserve"
+    },
+    {
+      "path": "sections/manifesto/hero.html",
+      "kind": "keep",
+      "action": "preserve"
+    },
+    {
+      "path": "sections/manifesto/section-01.html",
+      "kind": "keep",
+      "action": "preserve"
+    },
+    {
+      "path": "sections/manifesto/section-02.html",
+      "kind": "keep",
+      "action": "preserve"
+    },
+    {
+      "path": "sections/manifesto/section-03.html",
+      "kind": "keep",
+      "action": "preserve"
+    },
+    {
+      "path": "sections/marketplace/collections.html",
+      "kind": "keep",
+      "action": "preserve"
+    },
+    {
+      "path": "sections/marketplace/cta.html",
+      "kind": "keep",
+      "action": "preserve"
+    },
+    {
+      "path": "sections/marketplace/economy.html",
+      "kind": "keep",
+      "action": "preserve"
+    },
+    {
+      "path": "sections/marketplace/featured.html",
+      "kind": "keep",
+      "action": "preserve"
+    },
+    {
+      "path": "sections/marketplace/hero.html",
+      "kind": "keep",
+      "action": "preserve"
+    },
+    {
+      "path": "sections/marketplace/library.html",
+      "kind": "keep",
+      "action": "preserve"
+    },
+    {
+      "path": "sections/marketplace/products.html",
+      "kind": "keep",
+      "action": "preserve"
+    },
+    {
+      "path": "sections/marketplace/search.html",
+      "kind": "keep",
+      "action": "preserve"
+    },
+    {
+      "path": "sections/marketplace/section-01.html",
+      "kind": "keep",
+      "action": "preserve"
+    },
+    {
+      "path": "sections/marketplace/section-02.html",
+      "kind": "keep",
+      "action": "preserve"
+    },
+    {
+      "path": "sections/marketplace/section-03.html",
+      "kind": "keep",
+      "action": "preserve"
+    },
+    {
+      "path": "sections/marketplace/storefronts.html",
+      "kind": "keep",
+      "action": "preserve"
+    },
+    {
+      "path": "sections/marketplace/stores.html",
+      "kind": "keep",
+      "action": "preserve"
+    },
+    {
+      "path": "sections/media/cta.html",
+      "kind": "keep",
+      "action": "preserve"
+    },
+    {
+      "path": "sections/media/hero.html",
+      "kind": "keep",
+      "action": "preserve"
+    },
+    {
+      "path": "sections/media/section-01.html",
+      "kind": "keep",
+      "action": "preserve"
+    },
+    {
+      "path": "sections/media/section-02.html",
+      "kind": "keep",
+      "action": "preserve"
+    },
+    {
+      "path": "sections/media/section-03.html",
+      "kind": "keep",
+      "action": "preserve"
+    },
+    {
+      "path": "sections/media/section-04.html",
+      "kind": "keep",
+      "action": "preserve"
+    },
+    {
+      "path": "sections/merchandise/cta.html",
+      "kind": "keep",
+      "action": "preserve"
+    },
+    {
+      "path": "sections/merchandise/hero.html",
+      "kind": "keep",
+      "action": "preserve"
+    },
+    {
+      "path": "sections/merchandise/products.html",
+      "kind": "keep",
+      "action": "preserve"
+    },
+    {
+      "path": "sections/merchandise/section-01.html",
+      "kind": "keep",
+      "action": "preserve"
+    },
+    {
+      "path": "sections/merchandise/section-02.html",
+      "kind": "keep",
+      "action": "preserve"
+    },
+    {
+      "path": "sections/merchandise/section-03.html",
+      "kind": "keep",
+      "action": "preserve"
+    },
+    {
+      "path": "sections/mission/cta.html",
+      "kind": "keep",
+      "action": "preserve"
+    },
+    {
+      "path": "sections/mission/hero.html",
+      "kind": "keep",
+      "action": "preserve"
+    },
+    {
+      "path": "sections/mission/section-01.html",
+      "kind": "keep",
+      "action": "preserve"
+    },
+    {
+      "path": "sections/mission/section-02.html",
+      "kind": "keep",
+      "action": "preserve"
+    },
+    {
+      "path": "sections/mission/section-03.html",
+      "kind": "keep",
+      "action": "preserve"
+    },
+    {
+      "path": "sections/nexus/cta.html",
+      "kind": "keep",
+      "action": "preserve"
+    },
+    {
+      "path": "sections/nexus/hero.html",
+      "kind": "keep",
+      "action": "preserve"
+    },
+    {
+      "path": "sections/nexus/section-01.html",
+      "kind": "keep",
+      "action": "preserve"
+    },
+    {
+      "path": "sections/nexus/section-02.html",
+      "kind": "keep",
+      "action": "preserve"
+    },
+    {
+      "path": "sections/nexus/section-03.html",
+      "kind": "keep",
+      "action": "preserve"
+    },
+    {
+      "path": "sections/partners/cta.html",
+      "kind": "keep",
+      "action": "preserve"
+    },
+    {
+      "path": "sections/partners/hero.html",
+      "kind": "keep",
+      "action": "preserve"
+    },
+    {
+      "path": "sections/partners/partnership-action.html",
+      "kind": "keep",
+      "action": "preserve"
+    },
+    {
+      "path": "sections/partners/section-01.html",
+      "kind": "keep",
+      "action": "preserve"
+    },
+    {
+      "path": "sections/partners/section-02.html",
+      "kind": "keep",
+      "action": "preserve"
+    },
+    {
+      "path": "sections/partners/section-03.html",
+      "kind": "keep",
+      "action": "preserve"
+    },
+    {
+      "path": "sections/projects/cta.html",
+      "kind": "keep",
+      "action": "preserve"
+    },
+    {
+      "path": "sections/projects/hero.html",
+      "kind": "keep",
+      "action": "preserve"
+    },
+    {
+      "path": "sections/projects/section-01.html",
+      "kind": "keep",
+      "action": "preserve"
+    },
+    {
+      "path": "sections/projects/section-02.html",
+      "kind": "keep",
+      "action": "preserve"
+    },
+    {
+      "path": "sections/projects/section-03.html",
+      "kind": "keep",
+      "action": "preserve"
+    },
+    {
+      "path": "sections/social-media/cta.html",
+      "kind": "keep",
+      "action": "preserve"
+    },
+    {
+      "path": "sections/social-media/hero.html",
+      "kind": "keep",
+      "action": "preserve"
+    },
+    {
+      "path": "sections/social-media/section-01.html",
+      "kind": "keep",
+      "action": "preserve"
+    },
+    {
+      "path": "sections/social-media/section-02.html",
+      "kind": "keep",
+      "action": "preserve"
+    },
+    {
+      "path": "sections/social-media/section-03.html",
+      "kind": "keep",
+      "action": "preserve"
+    },
+    {
+      "path": "sections/stories/cta.html",
+      "kind": "keep",
+      "action": "preserve"
+    },
+    {
+      "path": "sections/stories/hero.html",
+      "kind": "keep",
+      "action": "preserve"
+    },
+    {
+      "path": "sections/stories/section-01.html",
+      "kind": "keep",
+      "action": "preserve"
+    },
+    {
+      "path": "sections/stories/section-02.html",
+      "kind": "keep",
+      "action": "preserve"
+    },
+    {
+      "path": "sections/stories/section-03.html",
+      "kind": "keep",
+      "action": "preserve"
+    },
+    {
+      "path": "sections/vision/cta.html",
+      "kind": "keep",
+      "action": "preserve"
+    },
+    {
+      "path": "sections/vision/hero.html",
+      "kind": "keep",
+      "action": "preserve"
+    },
+    {
+      "path": "sections/vision/section-01.html",
+      "kind": "keep",
+      "action": "preserve"
+    },
+    {
+      "path": "sections/vision/section-02.html",
+      "kind": "keep",
+      "action": "preserve"
+    },
+    {
+      "path": "sections/vision/section-03.html",
+      "kind": "keep",
+      "action": "preserve"
+    },
+    {
+      "path": "sections/volunteers/cta.html",
+      "kind": "keep",
+      "action": "preserve"
+    },
+    {
+      "path": "sections/volunteers/hero.html",
+      "kind": "keep",
+      "action": "preserve"
+    },
+    {
+      "path": "sections/volunteers/section-01.html",
+      "kind": "keep",
+      "action": "preserve"
+    },
+    {
+      "path": "sections/volunteers/section-02.html",
+      "kind": "keep",
+      "action": "preserve"
+    },
+    {
+      "path": "sections/volunteers/section-03.html",
+      "kind": "keep",
+      "action": "preserve"
+    },
+    {
+      "path": "social-media.html",
+      "kind": "keep",
+      "action": "preserve"
+    },
+    {
+      "path": "staging-commerce/index.html",
+      "kind": "workspace",
+      "action": "static-closed-page",
+      "target": "commerce-launch.html"
+    },
+    {
+      "path": "staging-commerce/shared.html",
+      "kind": "workspace",
+      "action": "static-closed-page",
+      "target": "commerce-launch.html"
+    },
+    {
+      "path": "staging-commerce/viewport-acceptance.html",
+      "kind": "workspace",
+      "action": "static-closed-page",
+      "target": "commerce-launch.html"
+    },
+    {
+      "path": "staging-creator/creator.html",
+      "kind": "workspace",
+      "action": "static-closed-page",
+      "target": "index.html"
+    },
+    {
+      "path": "staging-creator/editor.html",
+      "kind": "workspace",
+      "action": "static-closed-page",
+      "target": "index.html"
+    },
+    {
+      "path": "staging-creator/shared.html",
+      "kind": "workspace",
+      "action": "static-closed-page",
+      "target": "index.html"
+    },
+    {
+      "path": "storefront.html",
+      "kind": "keep",
+      "action": "preserve"
+    },
+    {
+      "path": "stories.html",
+      "kind": "keep",
+      "action": "preserve"
+    },
+    {
+      "path": "tv-control/index.html",
+      "kind": "keep",
+      "action": "preserve"
+    },
+    {
+      "path": "tv.html",
+      "kind": "keep",
+      "action": "preserve"
+    },
+    {
+      "path": "vision.html",
+      "kind": "keep",
+      "action": "preserve"
+    },
+    {
+      "path": "volunteers.html",
+      "kind": "keep",
+      "action": "preserve"
+    }
+  ],
+  "excluded_non_html": [
+    ".github/workflows/academy-classroom-demo.yml",
+    ".github/workflows/academy-classroom-tests.yml",
+    ".github/workflows/academy-media-catalog.yml",
+    ".github/workflows/academy-offline-lab.yml",
+    ".github/workflows/academy-synthetic-contract.yml",
+    ".github/workflows/governance-argos-all-source-languages-test.yml",
+    ".github/workflows/governance-argos-bridge-contract-test.yml",
+    ".github/workflows/governance-argos-concurrency-benchmark.yml",
+    ".github/workflows/governance-argos-fanout-benchmark.yml",
+    ".github/workflows/governance-argos-latency-benchmark.yml",
+    ".github/workflows/governance-argos-manual-quality-test.yml",
+    ".github/workflows/governance-argos-phone-caption-test.yml",
+    ".github/workflows/governance-argos-real-bridge-integration.yml",
+    ".github/workflows/governance-argos-translation-test.yml",
+    ".github/workflows/governance-ct2-benchmark.yml",
+    ".github/workflows/marketplace-synthetic-tests.yml",
+    ".github/workflows/marketplace-v2-postgres-smoke.yml",
+    ".github/workflows/marketplace-v2-staging-http-gate.yml",
+    ".github/workflows/marketplace-v2-staging-positive-identity.yml",
+    ".github/workflows/marketplace-v2-unsplit-reference.yml",
+    ".github/workflows/merchandise-synthetic-cart-browser.yml",
+    "academy-tests/README.md",
+    "academy-tests/check-classroom-demo.cjs",
+    "academy-tests/check-classroom-permission-gate.cjs",
+    "academy-tests/check-existing-lab-bridge.cjs",
+    "academy-tests/check-existing-lab-event-projection.cjs",
+    "academy-tests/check-existing-lab-projection-wiring.cjs",
+    "academy-tests/check-existing-lab-readiness-contract.cjs",
+    "academy-tests/check-instructional-content.cjs",
+    "academy-tests/check-live-boundary.cjs",
+    "academy-tests/check-lms-prototype.cjs",
+    "academy-tests/check-media-catalog.cjs",
+    "academy-tests/check-offline-service.cjs",
+    "academy-tests/check-room-state-compatibility.cjs",
+    "academy-tests/check-room-transition-policy.cjs",
+    "academy-tests/check-session-lifecycle-policy.cjs",
+    "academy-tests/check-synthetic-classroom.cjs",
+    "academy-tests/check-synthetic-contract.cjs",
+    "academy-tests/check-synthetic-http-contract.cjs",
+    "academy-tests/check-synthetic-service.cjs",
+    "academy-tests/fixtures/instructional-content-synthetic-v1.json",
+    "academy-tests/fixtures/lms-synthetic-v1.json",
+    "academy-tests/live-boundary-contract.test.js",
+    "academy-tests/lms-prototype.cjs",
+    "academy-tests/prototype/offline-lms-service.cjs",
+    "academy-tests/synthetic-classroom.cjs",
+    "academy-tests/synthetic-http-contract.cjs",
+    "academy-tests/synthetic-lms-service.cjs",
+    "academy/classroom/academy-content-readiness.test.js",
+    "academy/classroom/classroom-media-contract.test.js",
+    "academy/classroom/classroom-operations-readiness.test.js",
+    "academy/classroom/classroom-safeguarding-contract.test.js",
+    "academy/classroom/existing-lab-event-contract.test.js",
+    "academy/classroom/live-classroom-boundary.test.js",
+    "commerce-v4124/assets/data/marketplace-catalog.json",
+    "commerce-v4124/assets/data/marketplace-digital-first-two-prelaunch.json",
+    "commerce-v4124/assets/js/commerce-mutation-lock.js",
+    "commerce-v4124/assets/js/ec-demo-payment.js",
+    "commerce-v4124/assets/js/ec-topup.js",
+    "commerce-v4124/assets/js/fulfillment-acceptance.cjs",
+    "commerce-v4124/assets/js/gallery-handoff.js",
+    "commerce-v4124/assets/js/gallery-replacement.js",
+    "commerce-v4124/assets/js/marketplace-address-book.js",
+    "commerce-v4124/assets/js/marketplace-allocation.js",
+    "commerce-v4124/assets/js/marketplace-cart.js",
+    "commerce-v4124/assets/js/marketplace-catalog.js",
+    "commerce-v4124/assets/js/marketplace-delivery.js",
+    "commerce-v4124/assets/js/marketplace-digital-gate.js",
+    "commerce-v4124/assets/js/marketplace-exchange-finance.cjs",
+    "commerce-v4124/assets/js/marketplace-exchange-finance.js",
+    "commerce-v4124/assets/js/marketplace-exchange.js",
+    "commerce-v4124/assets/js/marketplace-fulfillment.js",
+    "commerce-v4124/assets/js/marketplace-producer-dispatch.js",
+    "commerce-v4124/assets/js/marketplace-return-settlement.cjs",
+    "commerce-v4124/assets/js/marketplace-return-settlement.js",
+    "commerce-v4124/assets/js/marketplace-selection.js",
+    "commerce-v4124/assets/js/marketplace-settlement.js",
+    "commerce-v4124/assets/js/marketplace-shipping-docs.js",
+    "commerce-v4124/assets/js/marketplace-stock-lifecycle.js",
+    "commerce-v4124/assets/js/marketplace-synthetic-stock-v1.js",
+    "commerce-v4124/assets/js/marketplace-unified-demo-cart.js",
+    "commerce-v4124/assets/js/producer-publication-policy-v1-synthetic.js",
+    "commerce-v4124/assets/js/publication-commerce.js",
+    "commerce-v4124/assets/js/synthetic-publication-registry.js",
+    "commerce-v4124/tests/commerce-mutation-lock.test.cjs",
+    "commerce-v4124/tests/ec-demo-payment.test.cjs",
+    "commerce-v4124/tests/fulfillment-acceptance.test.cjs",
+    "commerce-v4124/tests/gallery-replacement.test.cjs",
+    "commerce-v4124/tests/marketplace-allocation.test.cjs",
+    "commerce-v4124/tests/marketplace-digital-gate.test.cjs",
+    "commerce-v4124/tests/marketplace-exchange-finance.test.cjs",
+    "commerce-v4124/tests/marketplace-return-settlement.test.cjs",
+    "commerce-v4124/tests/marketplace-settlement.test.cjs",
+    "commerce-v4124/tests/marketplace-stock-lifecycle.test.cjs",
+    "commerce-v4124/tests/marketplace-synthetic-stock-v1.test.cjs",
+    "commerce-v4124/tests/mixed-commerce-lifecycle.test.cjs",
+    "commerce-v4124/tests/producer-digital-placement-boundary.test.cjs",
+    "content-workspace/about/anonymous-acceptance.js",
+    "content-workspace/about/editor.js",
+    "content-workspace/about/i18n.js",
+    "content-workspace/about/writer.js",
+    "content-workspace/academy/anonymous-acceptance.js",
+    "content-workspace/academy/client.js",
+    "content-workspace/academy/config.js",
+    "content-workspace/academy/i18n.js",
+    "content-workspace/academy/style.css",
+    "content-workspace/academy/ui.js",
+    "content-workspace/broadcast/anonymous-acceptance.js",
+    "content-workspace/broadcast/client.js",
+    "content-workspace/broadcast/config.js",
+    "content-workspace/broadcast/i18n.js",
+    "content-workspace/broadcast/options.js",
+    "content-workspace/broadcast/planner.js",
+    "content-workspace/broadcast/style.css",
+    "content-workspace/broadcast/ui.js",
+    "content-workspace/citizenship/anonymous-acceptance.js",
+    "content-workspace/citizenship/contract.js",
+    "content-workspace/citizenship/i18n.js",
+    "content-workspace/citizenship/server-client.js",
+    "content-workspace/citizenship/server-config.js",
+    "content-workspace/citizenship/server-l10n.js",
+    "content-workspace/citizenship/server-ui.js",
+    "content-workspace/citizenship/style.css",
+    "content-workspace/citizenship/ui.js",
+    "content-workspace/civic/anonymous-acceptance.js",
+    "content-workspace/civic/client.js",
+    "content-workspace/civic/config.js",
+    "content-workspace/civic/i18n.js",
+    "content-workspace/civic/model.js",
+    "content-workspace/civic/shared-contract.js",
+    "content-workspace/civic/style.css",
+    "content-workspace/civic/ui.js",
+    "content-workspace/cover.js",
+    "content-workspace/delegation/client.js",
+    "content-workspace/delegation/style.css",
+    "content-workspace/delegation/ui.js",
+    "content-workspace/editorial/anonymous-acceptance.js",
+    "content-workspace/editorial/client.js",
+    "content-workspace/editorial/config.js",
+    "content-workspace/editorial/i18n.js",
+    "content-workspace/editorial/model.js",
+    "content-workspace/editorial/server-ui.js",
+    "content-workspace/editorial/style.css",
+    "content-workspace/editorial/ui.js",
+    "content-workspace/i18n.js",
+    "content-workspace/institutional/anonymous-acceptance.js",
+    "content-workspace/institutional/editor.js",
+    "content-workspace/institutional/i18n.js",
+    "content-workspace/institutional/server-i18n.js",
+    "content-workspace/institutional/writer.js",
+    "content-workspace/module_delegation/client.js",
+    "content-workspace/module_delegation/style.css",
+    "content-workspace/module_delegation/ui.js",
+    "content-workspace/producer_catalog/contract.js",
+    "content-workspace/producer_catalog/i18n.js",
+    "content-workspace/producer_catalog/style.css",
+    "content-workspace/producer_catalog/ui.js",
+    "content-workspace/projects/anonymous-acceptance.js",
+    "content-workspace/projects/browser-acceptance.js",
+    "content-workspace/projects/editor.js",
+    "content-workspace/projects/server-editor.js",
+    "content-workspace/projects/server-i18n.js",
+    "content-workspace/protection/anonymous-acceptance.js",
+    "content-workspace/protection/client.js",
+    "content-workspace/protection/config.js",
+    "content-workspace/protection/i18n.js",
+    "content-workspace/protection/style.css",
+    "content-workspace/protection/ui.js",
+    "content-workspace/reader-setup.js",
+    "content-workspace/section_admin/client.js",
+    "content-workspace/section_admin/ui.js",
+    "content-workspace/section_catalog/ui.js",
+    "content-workspace/server-workspace.js",
+    "content-workspace/shared-session/acceptance-extra.test.cjs",
+    "content-workspace/shared-session/broker.js",
+    "content-workspace/shared-session/broker.test.cjs",
+    "content-workspace/shared-session/business-acceptance.test.cjs",
+    "content-workspace/shared-session/business.js",
+    "content-workspace/shared-session/civic-acceptance.test.cjs",
+    "content-workspace/shared-session/cms-acceptance.test.cjs",
+    "content-workspace/shared-session/corporate-baseline-acceptance.test.cjs",
+    "content-workspace/shared-session/delegation-acceptance.test.cjs",
+    "content-workspace/shared-session/editorial-common-acceptance.test.cjs",
+    "content-workspace/shared-session/editorial.js",
+    "content-workspace/shared-session/identity-common-acceptance.test.cjs",
+    "content-workspace/shared-session/launch-ux-acceptance.test.cjs",
+    "content-workspace/shared-session/module-delegation-acceptance.test.cjs",
+    "content-workspace/shared-session/no-code-acceptance.test.cjs",
+    "content-workspace/shared-session/operational-acceptance.test.cjs",
+    "content-workspace/shared-session/operational.js",
+    "content-workspace/shared-session/panel-bridge.js",
+    "content-workspace/shared-session/panel-bridge.test.cjs",
+    "content-workspace/shared-session/panel-client.js",
+    "content-workspace/shared-session/panel-route-acceptance.test.cjs",
+    "content-workspace/shared-session/producer-catalog-acceptance.test.cjs",
+    "content-workspace/shared-session/producer-locale-acceptance.test.cjs",
+    "content-workspace/shared-session/protection-common-acceptance.test.cjs",
+    "content-workspace/shared-session/section-admin-ui.test.cjs",
+    "content-workspace/shared-session/section-catalog-ui.test.cjs",
+    "content-workspace/shared-session/section-scopes.test.cjs",
+    "content-workspace/shared-session/sections.js",
+    "content-workspace/shared-session/style.css",
+    "content-workspace/shared-session/ui.js",
+    "content-workspace/shared-session/volunteers-acceptance.test.cjs",
+    "content-workspace/shared-session/write-acceptance.test.cjs",
+    "content-workspace/shared/anonymous-acceptance.js",
+    "content-workspace/shared/contract.js",
+    "content-workspace/shared/i18n.js",
+    "content-workspace/shared/registry.js",
+    "content-workspace/shared/server-client.js",
+    "content-workspace/shared/server-config.js",
+    "content-workspace/shared/server-ui.js",
+    "content-workspace/shared/style.css",
+    "content-workspace/shared/ui.js",
+    "content-workspace/volunteers/anonymous-acceptance.js",
+    "content-workspace/volunteers/contract.js",
+    "content-workspace/volunteers/i18n.js",
+    "content-workspace/volunteers/server-client.js",
+    "content-workspace/volunteers/server-config.js",
+    "content-workspace/volunteers/server-l10n.js",
+    "content-workspace/volunteers/server-ui.js",
+    "content-workspace/volunteers/style.css",
+    "content-workspace/volunteers/ui.js",
+    "content-workspace/workspace.js",
+    "docs/ECHOES-RADIO-MASTER-ROADMAP.md",
+    "docs/ECHOES-RADIO-POLICY-ARCHITECTURE-LOCKED.md",
+    "docs/Echoes-TV-Content-Workspace.md",
+    "docs/Echoes-TV-Master-Architecture.md",
+    "docs/Echoes-TV-Player-Readiness.md",
+    "docs/about-content-acceptance-2026-12-19.md",
+    "docs/about-content-workflow-2026-12-15.md",
+    "docs/academy-acceptance-2026-12-21.md",
+    "docs/academy-campus-nine-language-baseline-v1.md",
+    "docs/academy-campus-program-preview-stable-baseline-v1.md",
+    "docs/academy-isolated-lms-api-security-contract-v1.md",
+    "docs/academy-isolated-lms-architecture-v1.md",
+    "docs/academy-isolated-lms-data-contract-v1.md",
+    "docs/academy-isolated-lms-prototype-v1.md",
+    "docs/academy-learning-environment-design-contract-v1.md",
+    "docs/academy-live-classroom-contract-v1.md",
+    "docs/academy-live-classroom-gap-register-v1.md",
+    "docs/academy-lms-test-coverage-matrix-v1.md",
+    "docs/academy-reading-integration-2026-12-14.md",
+    "docs/academy-real-campus-live-class-options-v1.md",
+    "docs/academy-server-acceptance-2026-12-21.md",
+    "docs/academy-server-independent-readiness.md",
+    "docs/academy-synthetic-contract-ci-acceptance-v1.md",
+    "docs/academy-synthetic-instructional-content-ci-acceptance-v1.md",
+    "docs/academy-synthetic-lms-service-ci-acceptance-v1.md",
+    "docs/academy-synthetic-negative-tests-acceptance-v1.md",
+    "docs/academy-test-inventory-and-isolated-staging-plan-v1.md",
+    "docs/academy-zero-cost-interactive-class-contract-v1.md",
+    "docs/academy-zero-cost-mandate-v1.md",
+    "docs/broadcast-server-acceptance-2026-12-21.md",
+    "docs/broadcast-source-acceptance-2026-12-21.md",
+    "docs/citizenship-acceptance-2026-12-20.md",
+    "docs/citizenship-server-acceptance-2026-12-20.md",
+    "docs/commerce-acceptance-status-2026-12-15.md",
+    "docs/commerce-final-single-session-checklist-2026-12-15.md",
+    "docs/commerce-mixed-acceptance-2026-12-14.md",
+    "docs/commerce-package-f-revalidation-2026-12-21.md",
+    "docs/commerce-production-launch-scope-2026-12-28.md",
+    "docs/commerce-real-browser-acceptance-2026-12-14.md",
+    "docs/commerce-server-ui-localization-2026-12-14.md",
+    "docs/commerce-staging-installation-2026-12-14.md",
+    "docs/commerce-staging-installation-boundary-2026-12-14.md",
+    "docs/commerce-v4124-browser-acceptance-2026-12-06.md",
+    "docs/commerce-viewport-acceptance-2026-12-14.json",
+    "docs/commerce-viewport-acceptance-2026-12-14.md",
+    "docs/content-connection-assessment-2026-12-06.md",
+    "docs/content-workspace-contract.md",
+    "docs/creator-account-integration-readiness-2026-12-14.md",
+    "docs/creator-editor-real-browser-acceptance-2026-12-13.md",
+    "docs/creator-editor-staging-boundary-2026-12-13.md",
+    "docs/creator-file-transfer-implementation-2026-12-13.md",
+    "docs/creator-private-bucket-2026-12-13.md",
+    "docs/creator-product-model.md",
+    "docs/creator-real-file-acceptance-2026-12-14.md",
+    "docs/creator-staging-installation-2026-12-13.md",
+    "docs/creator-synthetic-account-binding-2026-12-13.md",
+    "docs/durable-private-acceptance-hosting-2026-12-13.md",
+    "docs/ec-marketplace-staged-integration-contract.md",
+    "docs/ec-marketplace-synthetic-mvp-closeout.md",
+    "docs/ec-marketplace-transparent-cost-policy-draft.md",
+    "docs/ec-wallet-72-hour-launch-gates.md",
+    "docs/ec-wallet-ledger-contract.md",
+    "docs/echoes-action-operational-architecture.md",
+    "docs/echoes-response-coordinator-approval-audit-protocol.md",
+    "docs/echoes-response-coordinator-approval-security-review.md",
+    "docs/echoes-response-coordinator-audit-architecture.md",
+    "docs/echoes-response-independent-audit-checkpoint-trust-architecture.md",
+    "docs/echoes-response-protected-data-architecture.md",
+    "docs/echoes-response-server-authorization-contract.md",
+    "docs/echoes-response-server-integration-readiness.md",
+    "docs/editorial-server-acceptance-2026-12-21.md",
+    "docs/editorial-source-acceptance-2026-12-21.md",
+    "docs/governance-ct2-secure-bridge-readiness-2026-11-14.md",
+    "docs/governance-meeting-v6-capacity-architecture.md",
+    "docs/governance-v13a-task-catalog.md",
+    "docs/home-card-cover-installation-and-browser-2026-12-15.md",
+    "docs/home-card-nine-language-ui-2026-12-15.md",
+    "docs/home-card-reader-and-cover-2026-12-15.md",
+    "docs/home-card-staging-installation-2026-12-15.md",
+    "docs/institutional-content-acceptance-2026-12-19.md",
+    "docs/institutional-content-preparation-2026-12-19.md",
+    "docs/marketplace-merchandise-ec-consolidated-audit-2026-10-17.md",
+    "docs/marketplace-merchandise-production-readiness-gates.md",
+    "docs/marketplace-multi-item-staging-schema-design.md",
+    "docs/marketplace-multi-store-architecture.md",
+    "docs/marketplace-staging-existing-schema-audit.md",
+    "docs/marketplace-staging-security-audit.md",
+    "docs/marketplace-storefront-read-model.md",
+    "docs/marketplace-v2-acceptance-test-matrix.md",
+    "docs/marketplace-v2-allocation-rounding-test-vectors.md",
+    "docs/marketplace-v2-atomic-checkout-contract.md",
+    "docs/marketplace-v2-consolidated-closure-audit-2026-10-18.md",
+    "docs/marketplace-v2-demo-cart-storage-eligibility-audit.md",
+    "docs/marketplace-v2-ec-ledger-debit-reversal-contract.md",
+    "docs/marketplace-v2-final-test-gate-2026-10-19.md",
+    "docs/marketplace-v2-frontend-integration-boundary-audit.md",
+    "docs/marketplace-v2-github-ec-integration-audit.md",
+    "docs/marketplace-v2-global-lock-order-and-seller-concurrency.md",
+    "docs/marketplace-v2-independent-staging-catalog-contract.md",
+    "docs/marketplace-v2-integration-blockers-and-activation-gates.md",
+    "docs/marketplace-v2-isolated-journal-review-gates-2026-10-19.md",
+    "docs/marketplace-v2-isolated-order-inventory-schema-contract-2026-10-19.md",
+    "docs/marketplace-v2-isolated-synthetic-journal-architecture-2026-10-19.md",
+    "docs/marketplace-v2-ledger-constraints-readonly-2026-10-19.md",
+    "docs/marketplace-v2-ledger-integrity-verification-plan.md",
+    "docs/marketplace-v2-ledger-namespace-review.md",
+    "docs/marketplace-v2-ledger-write-isolation-architecture.md",
+    "docs/marketplace-v2-limited-privilege-rpc-contract.md",
+    "docs/marketplace-v2-preinstall-verification-package.md",
+    "docs/marketplace-v2-reporting-compatibility-audit.md",
+    "docs/marketplace-v2-staging-catalog-schema-gap-review.md",
+    "docs/marketplace-v2-staging-checkout-cancellation-source-audit.md",
+    "docs/marketplace-v2-staging-migration-assembly-and-test-plan.md",
+    "docs/marketplace-v2-staging-positive-auth-test.md",
+    "docs/marketplace-v2-staging-readonly-schema-reality-2026-10-19.md",
+    "docs/marketplace-v2-staging-rls-rpc-boundary-audit.md",
+    "docs/marketplace-v2-staging-rollback-and-test-runbook.md",
+    "docs/marketplace-v2-stock-reservation-concurrency-contract.md",
+    "docs/marketplace-v2-synthetic-ledger-reconciliation-contract-2026-10-19.md",
+    "docs/marketplace-v2-unsplit-postgresql-rpc-acceptance-contract-2026-10-19.md",
+    "docs/marketplace-v2-unsplit-rpc-isolated-postgres-test-plan-2026-10-19.md",
+    "docs/marketplace-v2-unsplit-test-only-policy-2026-10-18.md",
+    "docs/marketplace-v2-wallet-locking-audit.md",
+    "docs/menu-and-populated-reader-acceptance-2026-12-13.md",
+    "docs/merchandise-public-catalog-access.md",
+    "docs/portal-common-session-final-gate-2026-12-26.json",
+    "docs/portal-completion-inventory.json",
+    "docs/portal-completion-inventory.md",
+    "docs/portal-completion-progress.json",
+    "docs/portal-final-reconciliation-gate-2026-12-26.json",
+    "docs/portal-final-reconciliation-gate-2026-12-26.md",
+    "docs/portal-launch-closure-plan-2026-12-27.md",
+    "docs/portal-main-source-preflight-2026-12-26.json",
+    "docs/portal-main-source-preflight-2026-12-26.md",
+    "docs/portal-no-code-content-inventory-2026-12-15.json",
+    "docs/portal-no-code-content-inventory-2026-12-15.md",
+    "docs/portal-production-publication-preflight-2026-12-27.md",
+    "docs/production-environment-preflight-2026-12-28.md",
+    "docs/projects-content-acceptance-2026-12-19.md",
+    "docs/projects-server-acceptance-2026-12-20.md",
+    "docs/projects-server-handoff-2026-12-19.md",
+    "docs/protection-acceptance-2026-12-20.md",
+    "docs/protection-server-acceptance-2026-12-21.md",
+    "docs/public-content-and-contact-contract.md",
+    "docs/public-opening-contact-closure-2026-12-28.md",
+    "docs/publication-preflight-and-data-preservation.md",
+    "docs/radio-tv-external-preflight-2026-12-28.md",
+    "docs/resume-checkpoint-2026-12-14.md",
+    "docs/shared-admin-acceptance-2026-12-20.md",
+    "docs/shared-admin-server-acceptance-2026-12-20.md",
+    "docs/shared-session-delegation-acceptance-2026-12-25.md",
+    "docs/shared-session-module-delegation-acceptance-2026-12-25.md",
+    "docs/sql/content-publication-readonly-inspection.sql",
+    "docs/sql/echoes-response-coordinator-roster-review.sql",
+    "docs/sql/echoes-response-staging-schema-draft.sql",
+    "docs/sql/eoh-stage-module-delegation-2026-12-25.sql",
+    "docs/sql/eoh-stage-synthetic-delegation-2026-12-25.sql",
+    "docs/sql/marketplace-staging-multi-item-v2.DRAFT.sql",
+    "docs/sql/marketplace-staging-v2-allocation-reconciliation.DRAFT.sql",
+    "docs/sql/marketplace-staging-v2-allocation-transition-guards.DRAFT.sql",
+    "docs/sql/marketplace-staging-v2-atomic-cancel.DRAFT.sql",
+    "docs/sql/marketplace-staging-v2-atomic-checkout.DRAFT.sql",
+    "docs/sql/marketplace-staging-v2-cart-normalization.DRAFT.sql",
+    "docs/sql/marketplace-staging-v2-consolidated-integrity-guards.DRAFT.sql",
+    "docs/sql/marketplace-staging-v2-independent-catalog.DRAFT.sql",
+    "docs/sql/marketplace-staging-v2-integrity-guards.DRAFT.sql",
+    "docs/sql/marketplace-staging-v2-ledger-event-reconciliation.DRAFT.sql",
+    "docs/sql/marketplace-staging-v2-order-lifecycle-guards.DRAFT.sql",
+    "docs/sql/marketplace-staging-v2-reservation-transition-guards.DRAFT.sql",
+    "docs/sql/marketplace-staging-v2-rpc-access-guards.DRAFT.sql",
+    "docs/sql/marketplace-staging-v2-seller-allocations.DRAFT.sql",
+    "docs/sql/marketplace-staging-v2-unsplit-clearing.DRAFT.sql",
+    "docs/sql/marketplace-v2-isolated-synthetic-wallet-journal.REVIEW.sql",
+    "docs/sql/stage-civic-publication-gate-2026-12-27-PENDING.sql",
+    "docs/sql/stage-civic-publication-gate-2026-12-27-post-apply-test.sql",
+    "docs/sql/stage-civic-publication-gate-2026-12-27-rollback-acceptance.sql",
+    "docs/sql/stage-legacy-ec-wallet-privilege-boundary-2026-12-26-acceptance.sql",
+    "docs/sql/stage-legacy-ec-wallet-privilege-boundary-2026-12-26-rollback.sql",
+    "docs/sql/stage-legacy-ec-wallet-privilege-boundary-2026-12-26.sql",
+    "docs/sql/stage-specialized-editorial-initial-scope-2026-12-26-acceptance.sql",
+    "docs/sql/stage-specialized-editorial-initial-scope-2026-12-26-rollback.sql",
+    "docs/sql/stage-specialized-editorial-initial-scope-2026-12-26.sql",
+    "docs/sql/stage_section_scope.sql",
+    "docs/sql/stage_section_scope_acceptance.sql",
+    "docs/sql/staging-about-snapshots-acceptance-proposal.sql",
+    "docs/sql/staging-about-snapshots-proposal.sql",
+    "docs/sql/staging-academy-acceptance.sql",
+    "docs/sql/staging-academy-migration.sql",
+    "docs/sql/staging-broadcast-acceptance.sql",
+    "docs/sql/staging-broadcast-migration.sql",
+    "docs/sql/staging-citizenship-acceptance.sql",
+    "docs/sql/staging-citizenship-migration.sql",
+    "docs/sql/staging-civic-p31-p35-isolation.sql",
+    "docs/sql/staging-commerce-acceptance.sql",
+    "docs/sql/staging-commerce-fixtures.sql",
+    "docs/sql/staging-commerce-proxy-only-storage.sql",
+    "docs/sql/staging-commerce-review-projection.sql",
+    "docs/sql/staging-commerce-storage-acceptance.sql",
+    "docs/sql/staging-commerce-storage-access.sql",
+    "docs/sql/staging-commerce-workflow.sql",
+    "docs/sql/staging-content-acceptance-proposal.sql",
+    "docs/sql/staging-content-archive-fixtures-proposal.sql",
+    "docs/sql/staging-content-http-fixtures-proposal.sql",
+    "docs/sql/staging-content-schema-proposal.sql",
+    "docs/sql/staging-creator-acceptance.sql",
+    "docs/sql/staging-creator-storage-access.sql",
+    "docs/sql/staging-creator-workflow.sql",
+    "docs/sql/staging-editorial-acceptance.sql",
+    "docs/sql/staging-editorial-migration.sql",
+    "docs/sql/staging-home-card-covers-acceptance.sql",
+    "docs/sql/staging-home-card-covers.sql",
+    "docs/sql/staging-home-cards-acceptance-proposal.sql",
+    "docs/sql/staging-home-cards-proposal.sql",
+    "docs/sql/staging-institutional-snapshots-acceptance.sql",
+    "docs/sql/staging-institutional-snapshots-migration.sql",
+    "docs/sql/staging-projects-acceptance.sql",
+    "docs/sql/staging-projects-migration.sql",
+    "docs/sql/staging-protection-acceptance.sql",
+    "docs/sql/staging-protection-migration.sql",
+    "docs/sql/staging-shared-admin-acceptance.sql",
+    "docs/sql/staging-shared-admin-migration.sql",
+    "docs/sql/staging-volunteers-acceptance.sql",
+    "docs/sql/staging-volunteers-migration.sql",
+    "docs/stage-academy-p11-android-2026-12-27.md",
+    "docs/stage-civic-common-session-2026-12-26.md",
+    "docs/stage-civic-publication-gate-closure-2026-12-27.md",
+    "docs/stage-cleanup-access-source-preflight-2026-12-27.md",
+    "docs/stage-corporate-baseline-fix-2026-12-27.md",
+    "docs/stage-final-common-session-2026-12-26.md",
+    "docs/stage-home-about-android-2026-12-27.md",
+    "docs/stage-institutional-p03-android-2026-12-27.md",
+    "docs/stage-launch-batch-acceptance-2026-12-27.md",
+    "docs/stage-launch-editor-ux-closure-2026-12-27.md",
+    "docs/stage-mobile-login-and-wallet-security-gate-2026-12-26.md",
+    "docs/stage-no-code-final-control-2026-12-26.md",
+    "docs/stage-operational-common-session-2026-12-26.md",
+    "docs/stage-physical-mobile-representative-acceptance-2026-12-26.md",
+    "docs/stage-producer-catalog-profile-2026-12-26.md",
+    "docs/stage-producer-collection-android-2026-12-26.md",
+    "docs/stage-producer-locale-mobile-2026-12-26.md",
+    "docs/stage-projects-p04-android-2026-12-27.md",
+    "docs/stage-section-scope-acceptance.md",
+    "docs/stage-server-security-final-gate-2026-12-26.md",
+    "docs/stage-shared-session-route-2026-12-26.md",
+    "docs/staging-browser-acceptance-2026-12-13.md",
+    "docs/staging-content-acceptance-2026-12-13.md",
+    "docs/staging-content-installation-package.md",
+    "docs/staging-resume-and-content-metadata-2026-12-06.md",
+    "docs/tests/echoes-response-coordinator-audit-event.mjs",
+    "docs/tests/echoes-response-coordinator-audit-event.test.mjs",
+    "docs/tests/echoes-response-coordinator-audit-integrity.mjs",
+    "docs/tests/echoes-response-coordinator-audit-integrity.test.mjs",
+    "docs/tests/echoes-response-coordinator-decision.mjs",
+    "docs/tests/echoes-response-coordinator-transition.mjs",
+    "docs/tests/echoes-response-coordinator-transition.test.mjs",
+    "docs/tests/echoes-response-offline-authorization-integration.test.mjs",
+    "docs/tests/echoes-response-staging-jwt-verifier.mjs",
+    "docs/tests/echoes-response-staging-jwt-verifier.test.mjs",
+    "docs/tests/echoes-response-synthetic-anchored-audit-verifier.mjs",
+    "docs/tests/echoes-response-synthetic-anchored-audit-verifier.test.mjs",
+    "docs/tests/echoes-response-synthetic-signed-checkpoint.mjs",
+    "docs/tests/echoes-response-synthetic-signed-checkpoint.test.mjs",
+    "docs/volunteers-clusters-acceptance-2026-12-20.md",
+    "docs/volunteers-server-acceptance-2026-12-20.md",
+    "governance-argos-latest-captions.json",
+    "governance-argos-local-bridge.py",
+    "governance-argos-local-caption-demo.py",
+    "governance-render-argos/app.py",
+    "governance-render-argos/install_models.py",
+    "governance-render-argos/requirements.txt",
+    "governance-translation-ct2/app.py",
+    "governance-translation-ct2/build.sh",
+    "governance-translation-ct2/requirements.txt",
+    "governance-translation-experiments/benchmark_ct2.py",
+    "scripts/check-marketplace-v2-draft-safety.mjs",
+    "scripts/check-marketplace-v2-unsplit-integration.mjs",
+    "scripts/prepare-public-metadata.py",
+    "staging-commerce/app.js",
+    "staging-commerce/client.js",
+    "staging-commerce/config.js",
+    "staging-commerce/i18n.js",
+    "staging-creator/app.js",
+    "staging-creator/client.js",
+    "staging-creator/config.js",
+    "staging-creator/style.css",
+    "supabase/functions/admin-user-directory/index.ts",
+    "supabase/functions/eoh-stage-commerce-download/handler.mjs",
+    "supabase/functions/eoh-stage-commerce-download/index.ts",
+    "supabase/migrations/20261013000100_create_creator_product_foundation.sql",
+    "supabase/migrations/20261013000200_create_product_variants_foundation.sql",
+    "supabase/migrations/20261013000300_add_product_concept_identity.sql",
+    "supabase/migrations/20261013000400_public_merchandise_catalog_projection.sql",
+    "supabase/migrations/20261013000500_create_marketplace_storefront_foundation.sql",
+    "supabase/migrations/20261013000600_enforce_marketplace_store_product_ownership.sql",
+    "supabase/migrations/20261013000700_public_marketplace_storefront_projection.sql",
+    "supabase/migrations/20261226075146_isolated_producer_catalog_profile_workflow.sql",
+    "supabase/tests/producer_catalog_profile_rollback.sql",
+    "tests/about-client.test.cjs",
+    "tests/about-content.test.cjs",
+    "tests/about-workspace-i18n.test.cjs",
+    "tests/academy-client.test.cjs",
+    "tests/academy-draft-readings.test.cjs",
+    "tests/broadcast-browser.cjs",
+    "tests/broadcast-planner.test.cjs",
+    "tests/citizenship-server.test.cjs",
+    "tests/citizenship.test.cjs",
+    "tests/commerce-entry-routes.test.cjs",
+    "tests/commerce-launch-gate.test.cjs",
+    "tests/contact-public-opening.test.cjs",
+    "tests/content-cards.test.cjs",
+    "tests/content-workspace-i18n.test.cjs",
+    "tests/editorial.test.cjs",
+    "tests/home-card-client.test.cjs",
+    "tests/home-card-reader.test.cjs",
+    "tests/institutional-client.test.cjs",
+    "tests/institutional-content.test.cjs",
+    "tests/layout-resilience.test.cjs",
+    "tests/marketplace-cart.test.js",
+    "tests/marketplace-catalog-cart-integration.test.js",
+    "tests/marketplace-language-switch-contract.test.js",
+    "tests/marketplace-merchandise-consistency.test.js",
+    "tests/marketplace-selection.test.js",
+    "tests/marketplace-single-demo-boundary.test.js",
+    "tests/marketplace-synthetic-order.test.js",
+    "tests/marketplace-v2-bridge.test.mjs",
+    "tests/marketplace-v2-draft-isolation.test.js",
+    "tests/marketplace-v2-foreign-cancel.sql",
+    "tests/marketplace-v2-least-privilege.sql",
+    "tests/marketplace-v2-order-ownership-rls.sql",
+    "tests/marketplace-v2-postgres-cancel-race.sh",
+    "tests/marketplace-v2-postgres-concurrency.sh",
+    "tests/marketplace-v2-postgres-multicart.sql",
+    "tests/marketplace-v2-postgres-smoke.sql",
+    "tests/marketplace-v2-real-auth-boundary.sql",
+    "tests/marketplace-v2-real-jwt-boundary.sql",
+    "tests/marketplace-v2-real-rpc.sql",
+    "tests/marketplace-v2-real-schema.sql",
+    "tests/marketplace-v2-real-security.sql",
+    "tests/marketplace-v2-scoped-rls.sql",
+    "tests/marketplace-v2-unsplit-reference.mjs",
+    "tests/marketplace-v2-unsplit-reference.test.mjs",
+    "tests/merchandise-synthetic-cart-browser.cjs",
+    "tests/navigation-keyboard.test.cjs",
+    "tests/production-public-privacy-gate.test.cjs",
+    "tests/projects-contract.test.cjs",
+    "tests/projects-server.test.cjs",
+    "tests/protection-client.test.cjs",
+    "tests/public-content-feed.test.cjs",
+    "tests/public-content-http.test.cjs",
+    "tests/publication-preflight.test.cjs",
+    "tests/radio-player-status.cjs",
+    "tests/shared-admin-server.test.cjs",
+    "tests/shared-admin.test.cjs",
+    "tests/shared-commerce-navigation.test.cjs",
+    "tests/staging-commerce-client.test.cjs",
+    "tests/staging-commerce-download.test.mjs",
+    "tests/staging-commerce-i18n.test.cjs",
+    "tests/staging-commerce-language-state.test.cjs",
+    "tests/staging-creator-client.test.cjs",
+    "tests/staging-creator-files.test.cjs",
+    "tests/tv-player-state.cjs",
+    "tests/tv-player.cjs",
+    "tests/visitor-readiness.test.cjs",
+    "tests/volunteers-server.test.cjs",
+    "tests/volunteers.test.cjs",
+    "tv-control/tests/content-workspace.cjs",
+    "tv-server/api.py",
+    "tv-server/archive_public.py",
+    "tv-server/broadcast_info.py",
+    "tv-server/campaign_playout.py",
+    "tv-server/catalog.py",
+    "tv-server/control.py",
+    "tv-server/editorial.py",
+    "tv-server/live_switch.py",
+    "tv-server/media_probe.py",
+    "tv-server/mediamtx.yml",
+    "tv-server/normalize.py",
+    "tv-server/playout.py",
+    "tv-server/runtime.py",
+    "tv-server/scheduler.py",
+    "tv-server/store.py",
+    "tv-server/test_acceptance.py",
+    "tv-server/viewers.py"
+  ],
+  "kept_blobs": 564,
+  "release_branch": "release/public-opening-isolated-20261229",
+  "release_commit": "c8749097d644fa39d1053cafefdd07df5cdcbe9b",
+  "release_tree": "b4103d7986b4485e25b62d24b009cbf602b323f6",
+  "release_expected_tree": [
+    {
+      "path": "ECHOES-CINEMATIC-DESIGN.md",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "186a72d1c94489c83d509fd55275ba677b8f3623"
+    },
+    {
+      "path": "Echoes_Academy_Introduction_35s.mp4",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "2718aceaed6177af5527ef6d90dff95b64cb5259"
+    },
+    {
+      "path": "about.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "6aac99d2f347f4431d37ace79044df6fca4f34cd"
+    },
+    {
+      "path": "academy-campus.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "3eba5cc07e3ae1f5f90abbac5966a8cbbf0ab57f"
+    },
+    {
+      "path": "academy-intro.ar.vtt",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "356aae243d150f01044971bd7567370f57d14458"
+    },
+    {
+      "path": "academy-intro.de.vtt",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "9e13f7b48a33c356f046ad3f1e6120e6d1c00cf3"
+    },
+    {
+      "path": "academy-intro.en.vtt",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "d129b7b94ff169efe85ef3deb406f1d8f0362092"
+    },
+    {
+      "path": "academy-intro.es.vtt",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "6e0dce2d4246dae042dd6c6581d39ed93664d668"
+    },
+    {
+      "path": "academy-intro.fr.vtt",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "083f8b5f81bdfd32473b8d4538af13281ac32718"
+    },
+    {
+      "path": "academy-intro.pt.vtt",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "03a17f172e24981aef76a705c7254d9eb15628c8"
+    },
+    {
+      "path": "academy-intro.ru.vtt",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "6d6edf85312aab46e03c2a994d6d49e039180c29"
+    },
+    {
+      "path": "academy-intro.tr.vtt",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "3d1df974bb792fb5cebb183b9b9cca0cfbefa05e"
+    },
+    {
+      "path": "academy-intro.zh.vtt",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "b97d737e11f928423cab9125b0abbc6254fb6fc1"
+    },
+    {
+      "path": "academy-learning-lab.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "520507116cf46314784a8d2d26e38b3656b58f6d"
+    },
+    {
+      "path": "academy-program.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "acecbe3d259eb01a1c4631cf786a6af47bab63e9"
+    },
+    {
+      "path": "academy.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "007c8472947e844a48341e10da695c1510b72ba9"
+    },
+    {
+      "path": "academy/catalog/academy-catalog-reader.js",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "6e3bec96fc48c2d63b7c878da161a6544694fc38"
+    },
+    {
+      "path": "academy/catalog/academy-content-readiness.js",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "e526650b4090171e492d642a32a5621322854aca"
+    },
+    {
+      "path": "academy/catalog/academy-curriculum-inventory.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "1f35aa3b732128a0997fadda4bef1dd59f628736"
+    },
+    {
+      "path": "academy/catalog/academy-draft-reading-view.js",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "6436701f08b6829b04ac7530e924aed1e0fa4d23"
+    },
+    {
+      "path": "academy/catalog/academy-draft-readings.js",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "9b9d43fe7c3c7aebeb041623e080121de7ba8774"
+    },
+    {
+      "path": "academy/catalog/academy-media-bridge.js",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "1550a12877f887ba02a06ddde485e8261611560f"
+    },
+    {
+      "path": "academy/catalog/conscious-parenting-draft-readings.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "8b960fd3ba034c30177881787595a152c2a3cef4"
+    },
+    {
+      "path": "academy/classroom/classroom-demo-engine.js",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "7444e783ce404b5b5a69448bf1ad765d9c9f3010"
+    },
+    {
+      "path": "academy/classroom/classroom-identity-contract.js",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "d37ab65f6209d53db6402dd7ffc2dd481bfc2b55"
+    },
+    {
+      "path": "academy/classroom/classroom-media-contract.js",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "e396c04bca510dfc5e6f43b3165bbd9a040160ee"
+    },
+    {
+      "path": "academy/classroom/classroom-operations-readiness.js",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "e34696850fa225763e1ddc1ff77523bfbe80e50d"
+    },
+    {
+      "path": "academy/classroom/classroom-permission-gate.js",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "2b0c1f15135f61e6b3e35f796af180e56710fdae"
+    },
+    {
+      "path": "academy/classroom/classroom-safeguarding-contract.js",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "83983609a0308bebe017f07e96ee73ba6e8f9adb"
+    },
+    {
+      "path": "academy/classroom/classroom-session-contract.js",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "029893bbfffd08a51ea248e6e8c8b2249b79db09"
+    },
+    {
+      "path": "academy/classroom/existing-lab-bridge.js",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "36d1fe865045bd9df250dca9433e0cc51dbd073e"
+    },
+    {
+      "path": "academy/classroom/existing-lab-event-contract.js",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "0c71a52ced5be0e6a5de1d5853839811ae873e0d"
+    },
+    {
+      "path": "academy/classroom/existing-lab-event-projection.js",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "c5159a31b138b5417006e0f28d4c31a5b7476874"
+    },
+    {
+      "path": "academy/classroom/existing-lab-readiness-contract.js",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "61c914d06aa3b6529d8be1dafaaef5f159f3cb2a"
+    },
+    {
+      "path": "academy/classroom/lesson-session-policy.js",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "4fcdc50e04eff7829ff8203e92727f6252003054"
+    },
+    {
+      "path": "academy/classroom/live-classroom-boundary.js",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "a1d2d1feb42d67e447411287cce068261b590bc7"
+    },
+    {
+      "path": "academy/classroom/room-state-compatibility.js",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "fd90ba975d0e4d29c39ac3c5fd30cd1bae401c62"
+    },
+    {
+      "path": "academy/classroom/room-transition-policy.js",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "e68603229c342493a84b462a885f7d37ed55507f"
+    },
+    {
+      "path": "academy/classroom/session-lifecycle-policy.js",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "ad4a9aee4c0a46e7009f438433275421c9c39e46"
+    },
+    {
+      "path": "academy/curriculum/conscious-parenting-child-safeguarding/lesson-01-blueprint.md",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "f40229bb08ff295a0ac7eeba8805e507aa11a152"
+    },
+    {
+      "path": "academy/curriculum/conscious-parenting-child-safeguarding/lesson-01-narration-en-draft.md",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "672003936b98aa0eed5d6fcdea0c83d5179ff56b"
+    },
+    {
+      "path": "admin-v2/admin.js",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "7e216cf8b85ad88c335a2ab526437a21ca92704a"
+    },
+    {
+      "path": "admin-v2/index.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "2bfc87e2b44fcfe9178195b0f50cfbca93336d2a"
+    },
+    {
+      "path": "admin-v2/js/auth.js",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "9475345c758c89f60a33a8d8616459c719d78539"
+    },
+    {
+      "path": "admin-v2/js/supabase-client.js",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "5972d1a07317f270b6f3b07a9ec67abeb0174532"
+    },
+    {
+      "path": "admin-v2/login.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "afd824ee5a35b3dc4e5494aa087cc4a66f449766"
+    },
+    {
+      "path": "admin-v3/admin.js",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "14f8812f99fec8e6372ae8d34a1edc15bdb600c3"
+    },
+    {
+      "path": "admin-v3/admins/admins.js",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "8b0593c212a1766dcb2627b5bcbe8bf0edf78d88"
+    },
+    {
+      "path": "admin-v3/categories/categories.js",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "280105714490cdce963d0db85ec9e3554bfabac0"
+    },
+    {
+      "path": "admin-v3/content/content.js",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "9808245b2ebb924ccd4b030cc59adfd4ed69999e"
+    },
+    {
+      "path": "admin-v3/content/library.js",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "cb0e0073392707a720ae83a2b2b65725319705b4"
+    },
+    {
+      "path": "admin-v3/core/auth.js",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "8bc1d05318295ab95d493498ea412bbb94bc0765"
+    },
+    {
+      "path": "admin-v3/core/navigation.js",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "14a1caa1777e1af2ffb404724e74d434c095c25e"
+    },
+    {
+      "path": "admin-v3/core/permissions.js",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "2cf51e654987fd6ddf946cb9467f1b1fba3c5b86"
+    },
+    {
+      "path": "admin-v3/core/roles.js",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "11fbc10c180add5b790883f642c7a59ab6566244"
+    },
+    {
+      "path": "admin-v3/dashboard/dashboard.js",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "1ea4dd08d6a512cc2cceba839af62652eab2c260"
+    },
+    {
+      "path": "admin-v3/index.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "b4bac9dab8297de31d4e9ee65ab0bf5008e4192d"
+    },
+    {
+      "path": "admin-v3/login.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "db03b01620bd008a599fbf3774358f76ed33496c"
+    },
+    {
+      "path": "admin-v3/media/media.js",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "56298d965dbbfa5c375c8f6374d4c92fbc6e5bcd"
+    },
+    {
+      "path": "admin-v3/settings/settings.js",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "b16e2e76fd6c1eaf298591babf36427de52a45c8"
+    },
+    {
+      "path": "admin/.gitkeep",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "8b137891791fe96927ad78e64b0aad7bded08bdc"
+    },
+    {
+      "path": "admin/admin-auth.js",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "b48e565b9f383363fb96e8ae703963c833703c35"
+    },
+    {
+      "path": "admin/admin-content.js",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "73f474c6ccfc53fc61525b043af85db686280da0"
+    },
+    {
+      "path": "admin/admin-dashboard.js",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "c4cdc1625c3268a2b4fca507f4206bd78a7b467d"
+    },
+    {
+      "path": "admin/admin-library.js",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "089ef203b3ad2ace5d6f595b0b5a2f0901a46688"
+    },
+    {
+      "path": "admin/admin-settings.js",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "2389c68cdb5b6e5bc7f9a0e0001e4a8cb7b8f5ed"
+    },
+    {
+      "path": "admin/admin-supabase.js",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "5a5d6b50b0017fec8ce2962b6fec6b653780ff12"
+    },
+    {
+      "path": "admin/admin.css",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "68d69026f739217afd3099b526aa14e03dafe122"
+    },
+    {
+      "path": "admin/admin.js",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "dfe32565e5059ecf39ff2eacaa751e6aaf81925f"
+    },
+    {
+      "path": "admin/index.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "46948a004b98175edfe765d096543b4db764a6cf"
+    },
+    {
+      "path": "assets/audio/.gitkeep",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "efee03a68d51bc6701d1dfbe9317c715e884a889"
+    },
+    {
+      "path": "assets/audio/where-humanity-echoes.m4a",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "00ca79d7ad2039a920470f9b3852e6ea34510d2d"
+    },
+    {
+      "path": "assets/css/about.css",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "312e456442a512786b936a342618ff0b700ff2e0"
+    },
+    {
+      "path": "assets/css/academy-access-cinematic.css",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "413f6e3827bec5f3c3872ad44131966504811d9b"
+    },
+    {
+      "path": "assets/css/academy-learning-lab-cinematic.css",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "a427122f396d1dab1d1ce76a4a3ebb568d53c84c"
+    },
+    {
+      "path": "assets/css/academy.css",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "17a44b2e0e251cfddc87ceb30d53fb794b1804c6"
+    },
+    {
+      "path": "assets/css/cinematic-stage.css",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "468925175d4dd33fb43abbfdb8c4a4e8760f09e1"
+    },
+    {
+      "path": "assets/css/core.css",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "345101e747b8fd8484233389fcf93693a7a48db6"
+    },
+    {
+      "path": "assets/css/echoes-universe.css",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "a9e546388f37444246adf8a9536a477b0fbbe9fe"
+    },
+    {
+      "path": "assets/css/header-cinematic.css",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "6d5e831b4438c5ae206bb1b119298299f2a81edc"
+    },
+    {
+      "path": "assets/data/marketplace-catalog.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "8a3084ed652acbd00f3716b7a855a3a4ffd89094"
+    },
+    {
+      "path": "assets/data/merchandise-catalog.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "7539ff3ba4a40a736f90a00bc5567ef24024b6af"
+    },
+    {
+      "path": "assets/icons/echoes-radio-approved-192.png",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "c9fb48f0844895c9dff6cecfc730bebb2c481d6c"
+    },
+    {
+      "path": "assets/icons/echoes-radio-approved-512.png",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "0bb27f20d4233b6575e68b0d07a28b12bbb3b615"
+    },
+    {
+      "path": "assets/icons/echoes-radio-earth-cinematic.png",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "a74f7eec79b64072e343c4a543f265a6cf01c0a3"
+    },
+    {
+      "path": "assets/icons/echoes-radio.svg",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "4faa1fccb86ec8f20e0e20a2213fc864c40aff1d"
+    },
+    {
+      "path": "assets/js/academy-access-cinematic.js",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "a34b86e2489865ea9249bba0cedcf657e83624ed"
+    },
+    {
+      "path": "assets/js/academy-learning-lab-cinematic.js",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "8ed28151f3bf108fdebdbce5e688658604482750"
+    },
+    {
+      "path": "assets/js/contact-draft.js",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "7c07840e7afe60cfd13dd7597b97bca7b7ed67db"
+    },
+    {
+      "path": "assets/js/echoes-universe.js",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "51923ecf17ca8e5be46acc573104c7d8ab53658c"
+    },
+    {
+      "path": "assets/js/governance-i18n.js",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "722481e33bd23ab8e124d6b12042d3bfa97c8dcf"
+    },
+    {
+      "path": "assets/js/governance-locale-engine.js",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "82a8ef2482beac1b07eea3cb9dea123d587bbc1b"
+    },
+    {
+      "path": "assets/js/governance-v14b-seat-translations.js",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "133a41566af86742816dfb1aa2f6916f994ba920"
+    },
+    {
+      "path": "assets/js/governance-v14c-locales.js",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "b6d3aa12628a9ba19c87334e36a9d6bfa99183ab"
+    },
+    {
+      "path": "assets/js/i18n.js",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "0837b27c82f701646cff1433fe862c8b36cc3651"
+    },
+    {
+      "path": "assets/js/layout.js",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "099bc8d6bc9a806f4e83c315fd1e22f1b83f21f9"
+    },
+    {
+      "path": "assets/js/marketplace-cart.js",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "507fb986433da7204d0e036136f83c676736c57b"
+    },
+    {
+      "path": "assets/js/marketplace-catalog.js",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "f120ca0c0488179c9b64eea2b74821e70f61479f"
+    },
+    {
+      "path": "assets/js/marketplace-selection.js",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "6c7ac0dc61f112e1bf108ef6e223646dc9ca39a3"
+    },
+    {
+      "path": "assets/js/marketplace-synthetic-order.js",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "1f150220eb7e226c670134396681d5b638d011ee"
+    },
+    {
+      "path": "assets/js/marketplace-v2-bridge.js",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "08c9d5bbcc5a7f96ec57b31b7f7ef498a6a732a8"
+    },
+    {
+      "path": "assets/js/merchandise-catalog.js",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "957863fbea231ce968604087c90c59574f407036"
+    },
+    {
+      "path": "assets/js/navigation.js",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "2ad4b3354b6514e8fde7246f90d68d75348649f7"
+    },
+    {
+      "path": "assets/js/portal-feed.js",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "a7a0e2d78d3462c420ed0acf74f4091f545f6432"
+    },
+    {
+      "path": "assets/js/privacy-preferences.js",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "70e2138ecac65e8a235825abe8e3b40f3f339703"
+    },
+    {
+      "path": "assets/js/producer-publication-policy-v1-synthetic.js",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "46a830603403c2eef060bd3f10a9684ea7dfd56e"
+    },
+    {
+      "path": "assets/js/public-content-http.js",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "d6826b814071c649418db7a42cd3ccc881c9137d"
+    },
+    {
+      "path": "assets/js/qa-meeting-gate.js",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "af327a27a3346629157063ef78d21cc1cdb2987f"
+    },
+    {
+      "path": "assets/js/radio-player.js",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "6b3fba89d4dda5da6a1144fe560eec8ad2885e66"
+    },
+    {
+      "path": "assets/js/radio-stream.js",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "f994984eeb264e18b5ca9a295b5cdbe8a6170d3e"
+    },
+    {
+      "path": "assets/js/radio.js",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "a6b4c1351259b4ffb59b946031dd1e1901ebe25a"
+    },
+    {
+      "path": "assets/js/shared-commerce-navigation.js",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "cdae5205571e3b04ed9c044719ab97e0eb852295"
+    },
+    {
+      "path": "assets/js/supabase-config.js",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "6bd6bdf83ac1d740258ad5911ba0c905fcda629d"
+    },
+    {
+      "path": "assets/js/symphony.js",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "cf60afc664ac8da677dad5b29821c1ebcb4e4b8a"
+    },
+    {
+      "path": "assets/js/tv-player.js",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "6c3a13a2fbe1042e7cda23c713e87e32939b951b"
+    },
+    {
+      "path": "assets/media/tv/echoes-tv-test.mp4",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "01aec6bdb836592831b1227bd39a9074c0c655a3"
+    },
+    {
+      "path": "assets/vendor/hls-1.6.13.min.js",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "f8b17b04f10484a9415cc5092411cd35a39ccf15"
+    },
+    {
+      "path": "assets/vendor/hls-LICENSE",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "5123bda03fe34fd3859bdf6bbc7f6640eb14bf03"
+    },
+    {
+      "path": "books/insanligin-yasayan-tasarisi-tr.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "cfe45e9f0204a57975e1a4abc916ce3a53ac4051"
+    },
+    {
+      "path": "books/the-living-blueprint-en.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "4586429287615a1cdf03ed0472c9a51b07f7c24f"
+    },
+    {
+      "path": "commerce-launch.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "8ed667abfbab48382a6f3947a4d7beb3754c6140"
+    },
+    {
+      "path": "commerce-v4124/index.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "5e7dc456c72edd41f58a4188fb4fa0a412bbbf0a"
+    },
+    {
+      "path": "commerce-v4124/legacy/ec-wallet-preview.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "0571e799ab8905cf7d472adfe2544e1b885dc591"
+    },
+    {
+      "path": "commerce-v4124/legacy/marketplace.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "0571e799ab8905cf7d472adfe2544e1b885dc591"
+    },
+    {
+      "path": "commerce-v4124/legacy/merchandise.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "0571e799ab8905cf7d472adfe2544e1b885dc591"
+    },
+    {
+      "path": "commerce-v4124/marketplace-literary-collection-preview.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "5e7dc456c72edd41f58a4188fb4fa0a412bbbf0a"
+    },
+    {
+      "path": "commerce-v4124/marketplace-merchandise-unified-preview.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "5e7dc456c72edd41f58a4188fb4fa0a412bbbf0a"
+    },
+    {
+      "path": "commerce-v4124/marketplace-v2-standalone-preview.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "5e7dc456c72edd41f58a4188fb4fa0a412bbbf0a"
+    },
+    {
+      "path": "commerce-v4124/producer-gallery-integration-test.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "5e7dc456c72edd41f58a4188fb4fa0a412bbbf0a"
+    },
+    {
+      "path": "commerce-v4124/producer-storefront-integration-test.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "5e7dc456c72edd41f58a4188fb4fa0a412bbbf0a"
+    },
+    {
+      "path": "commerce-v4124/synthetic-demo.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "5e7dc456c72edd41f58a4188fb4fa0a412bbbf0a"
+    },
+    {
+      "path": "commerce-v4124/tests/viewport-acceptance.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "0571e799ab8905cf7d472adfe2544e1b885dc591"
+    },
+    {
+      "path": "components/footer/footer.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "d733b47c6269b96055cc25c3e6df633b8fd6b78c"
+    },
+    {
+      "path": "components/header/header.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "9b5c33fbacd388557842686b3b0da5731fd150e7"
+    },
+    {
+      "path": "contact.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "878a081ea5ac60c3a1f938aa8459d62bbbc35840"
+    },
+    {
+      "path": "content-workspace/about/anonymous-acceptance.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "62fc573360d5c7ea5c6fefaa13d02ef9269a2294"
+    },
+    {
+      "path": "content-workspace/about/baseline.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "63934c3b93bff725fa6aae85b5ce41365859f7ad"
+    },
+    {
+      "path": "content-workspace/about/contract.js",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "037ea3e0168f24451c32bd2fdab79f23e9e9328f"
+    },
+    {
+      "path": "content-workspace/about/editor.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "62fc573360d5c7ea5c6fefaa13d02ef9269a2294"
+    },
+    {
+      "path": "content-workspace/about/fields.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "80688cdbb4afa5329c88409545fa72194927ba55"
+    },
+    {
+      "path": "content-workspace/about/reader.js",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "337455f89054bfc82caca39f5b8e6fd7269fc5fb"
+    },
+    {
+      "path": "content-workspace/academy/anonymous-acceptance.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "6999b6942e70b996185ab1c466a1959fb03cc0b1"
+    },
+    {
+      "path": "content-workspace/academy/index.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "6999b6942e70b996185ab1c466a1959fb03cc0b1"
+    },
+    {
+      "path": "content-workspace/academy/shared.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "6999b6942e70b996185ab1c466a1959fb03cc0b1"
+    },
+    {
+      "path": "content-workspace/broadcast/anonymous-acceptance.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "62fc573360d5c7ea5c6fefaa13d02ef9269a2294"
+    },
+    {
+      "path": "content-workspace/broadcast/index.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "62fc573360d5c7ea5c6fefaa13d02ef9269a2294"
+    },
+    {
+      "path": "content-workspace/broadcast/shared.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "62fc573360d5c7ea5c6fefaa13d02ef9269a2294"
+    },
+    {
+      "path": "content-workspace/cards.js",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "5d104d728badd6cce8a2127d198f1a6f585a7efe"
+    },
+    {
+      "path": "content-workspace/citizenship/anonymous-acceptance.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "62fc573360d5c7ea5c6fefaa13d02ef9269a2294"
+    },
+    {
+      "path": "content-workspace/citizenship/index.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "62fc573360d5c7ea5c6fefaa13d02ef9269a2294"
+    },
+    {
+      "path": "content-workspace/citizenship/server-editor.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "62fc573360d5c7ea5c6fefaa13d02ef9269a2294"
+    },
+    {
+      "path": "content-workspace/citizenship/shared.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "62fc573360d5c7ea5c6fefaa13d02ef9269a2294"
+    },
+    {
+      "path": "content-workspace/civic/anonymous-acceptance.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "62fc573360d5c7ea5c6fefaa13d02ef9269a2294"
+    },
+    {
+      "path": "content-workspace/civic/index.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "62fc573360d5c7ea5c6fefaa13d02ef9269a2294"
+    },
+    {
+      "path": "content-workspace/civic/shared.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "62fc573360d5c7ea5c6fefaa13d02ef9269a2294"
+    },
+    {
+      "path": "content-workspace/config.js",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "462a75219c0401cf007d97130c9652a9ba6a63ab"
+    },
+    {
+      "path": "content-workspace/delegation/shared.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "62fc573360d5c7ea5c6fefaa13d02ef9269a2294"
+    },
+    {
+      "path": "content-workspace/editorial/anonymous-acceptance.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "62fc573360d5c7ea5c6fefaa13d02ef9269a2294"
+    },
+    {
+      "path": "content-workspace/editorial/index.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "62fc573360d5c7ea5c6fefaa13d02ef9269a2294"
+    },
+    {
+      "path": "content-workspace/editorial/server.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "62fc573360d5c7ea5c6fefaa13d02ef9269a2294"
+    },
+    {
+      "path": "content-workspace/editorial/shared.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "62fc573360d5c7ea5c6fefaa13d02ef9269a2294"
+    },
+    {
+      "path": "content-workspace/identity/shared.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "62fc573360d5c7ea5c6fefaa13d02ef9269a2294"
+    },
+    {
+      "path": "content-workspace/index.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "70c4150a3c7759cd239e1dd9f2bd7766c80d3dc5"
+    },
+    {
+      "path": "content-workspace/institutional/anonymous-acceptance.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "62fc573360d5c7ea5c6fefaa13d02ef9269a2294"
+    },
+    {
+      "path": "content-workspace/institutional/baseline.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "fa2359b1fae661d335050186f6b2319fd73bc549"
+    },
+    {
+      "path": "content-workspace/institutional/contract.js",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "ee8fcc25944dc55b66c2924a0758086a39b16e8a"
+    },
+    {
+      "path": "content-workspace/institutional/editor.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "62fc573360d5c7ea5c6fefaa13d02ef9269a2294"
+    },
+    {
+      "path": "content-workspace/institutional/manifest.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "8297a1b1a9b06199fb68d815d809a4b3699c8222"
+    },
+    {
+      "path": "content-workspace/institutional/public-provider.js",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "cc250fd3cf792230283d588e1f6364b2f6f7f750"
+    },
+    {
+      "path": "content-workspace/institutional/reader.js",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "00a0b595f6a75fdaae0e286fab2cfb758b187b8b"
+    },
+    {
+      "path": "content-workspace/institutional/viewport-acceptance.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "62fc573360d5c7ea5c6fefaa13d02ef9269a2294"
+    },
+    {
+      "path": "content-workspace/module_delegation/shared.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "62fc573360d5c7ea5c6fefaa13d02ef9269a2294"
+    },
+    {
+      "path": "content-workspace/producer_catalog/shared.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "62fc573360d5c7ea5c6fefaa13d02ef9269a2294"
+    },
+    {
+      "path": "content-workspace/projects/anonymous-acceptance.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "62fc573360d5c7ea5c6fefaa13d02ef9269a2294"
+    },
+    {
+      "path": "content-workspace/projects/browser-acceptance.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "62fc573360d5c7ea5c6fefaa13d02ef9269a2294"
+    },
+    {
+      "path": "content-workspace/projects/config.js",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "4e969f749d20cc6d602a1c4d6b82d29c20c093b9"
+    },
+    {
+      "path": "content-workspace/projects/contract.js",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "1c4f000e293c0fb3230b88146a44d3e7d6f02ae2"
+    },
+    {
+      "path": "content-workspace/projects/editor.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "62fc573360d5c7ea5c6fefaa13d02ef9269a2294"
+    },
+    {
+      "path": "content-workspace/projects/i18n.js",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "57b5df329ba2d97582129a56e998bd0a4c4d5bd6"
+    },
+    {
+      "path": "content-workspace/projects/presentation.js",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "0974f5757f68418203d8484e9b665cae7df96f3b"
+    },
+    {
+      "path": "content-workspace/projects/projects.css",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "b566b5c7310ffea7159557d3931344a3c93e897a"
+    },
+    {
+      "path": "content-workspace/projects/public-provider.js",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "bb1e80c125c19bb73520d8c102358f1082d38402"
+    },
+    {
+      "path": "content-workspace/projects/reader.js",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "9e2f5c9d3c6c00e45145423f6287b57284d467d1"
+    },
+    {
+      "path": "content-workspace/projects/server-client.js",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "7e7ad7f75c1d5bf5db668dcff9bf03c603e7fada"
+    },
+    {
+      "path": "content-workspace/projects/server-editor.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "62fc573360d5c7ea5c6fefaa13d02ef9269a2294"
+    },
+    {
+      "path": "content-workspace/projects/shared.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "62fc573360d5c7ea5c6fefaa13d02ef9269a2294"
+    },
+    {
+      "path": "content-workspace/protection/anonymous-acceptance.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "62fc573360d5c7ea5c6fefaa13d02ef9269a2294"
+    },
+    {
+      "path": "content-workspace/protection/index.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "62fc573360d5c7ea5c6fefaa13d02ef9269a2294"
+    },
+    {
+      "path": "content-workspace/protection/shared.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "62fc573360d5c7ea5c6fefaa13d02ef9269a2294"
+    },
+    {
+      "path": "content-workspace/public-reader.js",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "91c4d4f05230a7c2ed4a40321c5613da8ee8b4fb"
+    },
+    {
+      "path": "content-workspace/reader.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "70c4150a3c7759cd239e1dd9f2bd7766c80d3dc5"
+    },
+    {
+      "path": "content-workspace/section_admin/shared.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "62fc573360d5c7ea5c6fefaa13d02ef9269a2294"
+    },
+    {
+      "path": "content-workspace/section_catalog/shared.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "62fc573360d5c7ea5c6fefaa13d02ef9269a2294"
+    },
+    {
+      "path": "content-workspace/shared-session/index.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "62fc573360d5c7ea5c6fefaa13d02ef9269a2294"
+    },
+    {
+      "path": "content-workspace/shared/anonymous-acceptance.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "62fc573360d5c7ea5c6fefaa13d02ef9269a2294"
+    },
+    {
+      "path": "content-workspace/shared/index.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "62fc573360d5c7ea5c6fefaa13d02ef9269a2294"
+    },
+    {
+      "path": "content-workspace/shared/server.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "62fc573360d5c7ea5c6fefaa13d02ef9269a2294"
+    },
+    {
+      "path": "content-workspace/shared/shared.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "62fc573360d5c7ea5c6fefaa13d02ef9269a2294"
+    },
+    {
+      "path": "content-workspace/viewport-acceptance.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "70c4150a3c7759cd239e1dd9f2bd7766c80d3dc5"
+    },
+    {
+      "path": "content-workspace/volunteers/anonymous-acceptance.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "62fc573360d5c7ea5c6fefaa13d02ef9269a2294"
+    },
+    {
+      "path": "content-workspace/volunteers/index.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "62fc573360d5c7ea5c6fefaa13d02ef9269a2294"
+    },
+    {
+      "path": "content-workspace/volunteers/server-editor.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "62fc573360d5c7ea5c6fefaa13d02ef9269a2294"
+    },
+    {
+      "path": "content-workspace/volunteers/shared.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "62fc573360d5c7ea5c6fefaa13d02ef9269a2294"
+    },
+    {
+      "path": "content/.gitkeep",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "8b137891791fe96927ad78e64b0aad7bded08bdc"
+    },
+    {
+      "path": "creator-editor.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "306c0f5bfe9c134055b35712f4625e8bf9393b97"
+    },
+    {
+      "path": "creator-portal.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "ba9ef903bb29f2b07782f94e37a6f8f83bfa941e"
+    },
+    {
+      "path": "creator-workflow-v2.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "d0bc56e58f7a4064a8cc7980ee5e9569243fa81e"
+    },
+    {
+      "path": "data/radio/archive-recording-retention-policy.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "c9676e08299457a749529415a78888d65c26051d"
+    },
+    {
+      "path": "data/radio/audio-asset-policy.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "0336c3d35bd5f884ba3319a4b2f81e6f58f8d00e"
+    },
+    {
+      "path": "data/radio/broadcast-logging-audit-retention-policy.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "6245b9e126a1c55453c9b90b05fbcd5cfdfd79ed"
+    },
+    {
+      "path": "data/radio/emergency-broadcast-policy.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "16d276697ef564eb85adaeb71dc232fabc575a88"
+    },
+    {
+      "path": "data/radio/listener-failure-degraded-experience-policy.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "9c979c56bb585395eed70870bf43c2c318ed269a"
+    },
+    {
+      "path": "data/radio/live-moderation-safety-policy.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "d1d8611713fc8d12b93106b54a9f1b7df451ebe1"
+    },
+    {
+      "path": "data/radio/manual-override-control-policy.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "199a718b363c3b2327eefbeed2156d006ae85359"
+    },
+    {
+      "path": "data/radio/playlist-rotation-policy.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "d0757b8e69b334e5df452f3835cb6ba1e8c0c21e"
+    },
+    {
+      "path": "data/radio/policy-lock.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "b8c83b502e7b58fd858db9495f05ac771f58a667"
+    },
+    {
+      "path": "data/radio/rights-policy.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "f442961b141a977d1c756c2c3b1e8739beb1f71d"
+    },
+    {
+      "path": "data/radio/schedule.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "82c52863b1e4d723e52b197a4fcecce70f8b71bd"
+    },
+    {
+      "path": "data/radio/stream-endpoint.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "c714b84db4194165d9b8aec74b719011a57aee5a"
+    },
+    {
+      "path": "docs/governance-github-final-rules-accessibility-integrity.md",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "4d6f384a20bc060f381bae2563ce91099e5e4d87"
+    },
+    {
+      "path": "docs/governance-meeting-v9-protected-access-contract.md",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "00a67eae694a9c6feee96a46b40dab3c4f6e11a1"
+    },
+    {
+      "path": "docs/governance-v11a-council-role-allocation.md",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "a9ab01f044494b95f4df285362d1eba0b6260251"
+    },
+    {
+      "path": "docs/governance-v14-organization-delegation-architecture.md",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "23c361c326eee265142f43a452688c5c2dffaa25"
+    },
+    {
+      "path": "docs/governance-v16-identity-authorization-audit-contract.md",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "b5697eada93dcbf21ba5461a26f05c0a72349403"
+    },
+    {
+      "path": "ec-checkout-test.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "9d9d4c0d8c7279262ca023aba3f3fb1d7226a555"
+    },
+    {
+      "path": "ec-wallet-preview.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "9d9d4c0d8c7279262ca023aba3f3fb1d7226a555"
+    },
+    {
+      "path": "echo-of-month.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "e0622a5df14872517b0e3a714412830ae4cd3724"
+    },
+    {
+      "path": "echo-of-year.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "98f5f6d3bb8c3c46151ef531ef81ef08dcc2bdf9"
+    },
+    {
+      "path": "echoes-alert.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "9d43037fe1d17cd5d3c363058135d00f14c9d6b9"
+    },
+    {
+      "path": "echoes-missing.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "6c5b3309dd30f625c8772183ab9e9b5321304365"
+    },
+    {
+      "path": "echoes-response-demo/alert.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "0c092eead3ca5760223ccf61a6d378d1a42c8b76"
+    },
+    {
+      "path": "echoes-response-demo/coordinator.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "c5da141fabed099f32d3a2342f42c07879db1b8d"
+    },
+    {
+      "path": "echoes-response-demo/missing.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "038cecd1ea67f7dc13f268ca16b9a8664ef471f2"
+    },
+    {
+      "path": "echoes.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "6995a5324d3ed7ecaeac13c0a8b7d79b2df71370"
+    },
+    {
+      "path": "governance-argos-phone-captions.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "947cf4fb247d3ed4e04bea947957f589637f965d"
+    },
+    {
+      "path": "governance-browser-stt-pilot.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "947cf4fb247d3ed4e04bea947957f589637f965d"
+    },
+    {
+      "path": "governance-browser-translation-pilot.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "947cf4fb247d3ed4e04bea947957f589637f965d"
+    },
+    {
+      "path": "governance-center-caption-overlay-v4.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "947cf4fb247d3ed4e04bea947957f589637f965d"
+    },
+    {
+      "path": "governance-center-demo.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "947cf4fb247d3ed4e04bea947957f589637f965d"
+    },
+    {
+      "path": "governance-center-immersive-v5.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "947cf4fb247d3ed4e04bea947957f589637f965d"
+    },
+    {
+      "path": "governance-center-jaas-v10.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "947cf4fb247d3ed4e04bea947957f589637f965d"
+    },
+    {
+      "path": "governance-center-jaas-v11b.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "947cf4fb247d3ed4e04bea947957f589637f965d"
+    },
+    {
+      "path": "governance-center-jaas-v12-ct2-pilot.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "947cf4fb247d3ed4e04bea947957f589637f965d"
+    },
+    {
+      "path": "governance-center-jaas-v12.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "947cf4fb247d3ed4e04bea947957f589637f965d"
+    },
+    {
+      "path": "governance-center-jaas-v7.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "947cf4fb247d3ed4e04bea947957f589637f965d"
+    },
+    {
+      "path": "governance-center-jaas-v8.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "947cf4fb247d3ed4e04bea947957f589637f965d"
+    },
+    {
+      "path": "governance-center-multilingual-v3.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "947cf4fb247d3ed4e04bea947957f589637f965d"
+    },
+    {
+      "path": "governance-center-video-v2.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "947cf4fb247d3ed4e04bea947957f589637f965d"
+    },
+    {
+      "path": "governance-center.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "947cf4fb247d3ed4e04bea947957f589637f965d"
+    },
+    {
+      "path": "governance-documents.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "a513ffcb4e8b586f08f39f00b82c7ec163966a3e"
+    },
+    {
+      "path": "governance-live-interpretation-integration-contract.md",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "a483950c2c71f3199cfe9b8498d5f4666f972d88"
+    },
+    {
+      "path": "governance-six-month-zero-cost-infrastructure-plan.md",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "96bcac88eed8e70939d30e0d00c41a77be3062ff"
+    },
+    {
+      "path": "governance-translation-ct2/meeting.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "7dde3050243530649d526c2f6173bcd8b9c388bb"
+    },
+    {
+      "path": "governance-translation-ct2/pilot.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "7dde3050243530649d526c2f6173bcd8b9c388bb"
+    },
+    {
+      "path": "governance-translation-pilot.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "947cf4fb247d3ed4e04bea947957f589637f965d"
+    },
+    {
+      "path": "governance-tts-five-language-pilot.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "947cf4fb247d3ed4e04bea947957f589637f965d"
+    },
+    {
+      "path": "governance-v13b.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "947cf4fb247d3ed4e04bea947957f589637f965d"
+    },
+    {
+      "path": "governance-v14b.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "947cf4fb247d3ed4e04bea947957f589637f965d"
+    },
+    {
+      "path": "governance-v14c.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "947cf4fb247d3ed4e04bea947957f589637f965d"
+    },
+    {
+      "path": "governance-v15.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "947cf4fb247d3ed4e04bea947957f589637f965d"
+    },
+    {
+      "path": "governance.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "553d82c38a6bbff86f1282e3ab842c48409cbc77"
+    },
+    {
+      "path": "humanitarian-action.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "fa75d327b1e0ca3274bf59ae0f3fa34d0a67e3e7"
+    },
+    {
+      "path": "index.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "58c3e6e04b70d949e374d25f3ef18e1609c05c08"
+    },
+    {
+      "path": "join.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "2cbde7e771fec59ea8c6bc5786e1e446ad464153"
+    },
+    {
+      "path": "literature/culture-arts.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "0251d62b4431d4a59a499dbf008aba9d71d8b517"
+    },
+    {
+      "path": "literature/shorter-than-the-others.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "9f8b4efff0c1dea704c134ab436e1ab246d6408b"
+    },
+    {
+      "path": "living-blueprint-book.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "4e31d4a1394d68b46e0829071888dbf3e4b7d321"
+    },
+    {
+      "path": "locales/ar/components/footer.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "8a1718eb91f201fe48c0e5468b7ef7dd9dd3f759"
+    },
+    {
+      "path": "locales/ar/components/header.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "321e65beed32978f618b0ae3a2ed590e3b9aadc1"
+    },
+    {
+      "path": "locales/ar/pages/about.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "dcb077c072d62a951c4e040b405c7e53898e0d29"
+    },
+    {
+      "path": "locales/ar/pages/academy-campus.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "226efa5d9b5f88081595592752057a72f33b598a"
+    },
+    {
+      "path": "locales/ar/pages/academy.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "e493038a220ce888659e56c24a3b3dad2c685aa3"
+    },
+    {
+      "path": "locales/ar/pages/contact.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "fb762efd1c8f596ab8af432f55a46110a363d42b"
+    },
+    {
+      "path": "locales/ar/pages/echo-of-month.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "f1a969c6670c4980a5e4fbae69b2ae94c192340a"
+    },
+    {
+      "path": "locales/ar/pages/echo-of-year.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "c954dda825cd9413b99c5ca5b105990d0116c459"
+    },
+    {
+      "path": "locales/ar/pages/echoes.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "fab1a91adeacb5bf212ec341b00dc4f29e4b0cb1"
+    },
+    {
+      "path": "locales/ar/pages/governance.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "313a267364fa65b89d9abe2c75b4dd3c53c599e1"
+    },
+    {
+      "path": "locales/ar/pages/home.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "443596a9f7da819ac8121df636ccee4b8a3366ed"
+    },
+    {
+      "path": "locales/ar/pages/humanitarian-action.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "dc431f7ce8871895b4326d81ec7309f2d64ca140"
+    },
+    {
+      "path": "locales/ar/pages/join.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "ee1839d19b070cc92e916f2111cd5028db927f28"
+    },
+    {
+      "path": "locales/ar/pages/manifesto.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "849fd9eb117bd6100cd15200f3b36cb65003e3e9"
+    },
+    {
+      "path": "locales/ar/pages/marketplace-demo.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "76416fbe4ec095976448e41275774cfd9f1ede84"
+    },
+    {
+      "path": "locales/ar/pages/marketplace.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "86b18f7913f8395a73d4220283cd49c4e65d0efd"
+    },
+    {
+      "path": "locales/ar/pages/media.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "cb4abcfdb55747953d7a4bbb159fb7147a2c4713"
+    },
+    {
+      "path": "locales/ar/pages/merchandise.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "f1e64842f3cd85e66e7e031952f6a9f4f2400bd0"
+    },
+    {
+      "path": "locales/ar/pages/mission.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "32b0aeafc13e27b21ca6d03ade3f5270e422f12c"
+    },
+    {
+      "path": "locales/ar/pages/nexus.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "e2d09596e3104ca3069a05805732774f49dd4da9"
+    },
+    {
+      "path": "locales/ar/pages/partners.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "4e3e30c335f2f81efb22aacce32d07caaee7deea"
+    },
+    {
+      "path": "locales/ar/pages/projects.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "e80ed4e6149a616d8be36e6162550946d543ca8a"
+    },
+    {
+      "path": "locales/ar/pages/radio.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "6ed11fb59eca349336c09b0ff2c2f4a67e949b12"
+    },
+    {
+      "path": "locales/ar/pages/social-media.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "74b098ae4aa3903a79911ca65d7df4fcdc91b679"
+    },
+    {
+      "path": "locales/ar/pages/stories.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "557ecb1d47d3bbbf8d08cd2b129e7fb2d005913f"
+    },
+    {
+      "path": "locales/ar/pages/vision.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "f9784bffde55e71a7d935505068174b7bbf69cdf"
+    },
+    {
+      "path": "locales/ar/pages/volunteers.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "514593080c3811616c70c68b1b19bc3b673e7e4e"
+    },
+    {
+      "path": "locales/de/components/footer.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "26708b910c32bdfcc73f16bc3b32b57bb8590b29"
+    },
+    {
+      "path": "locales/de/components/header.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "60a325731ce0a2da9648dc9dc217e6c0d78e863b"
+    },
+    {
+      "path": "locales/de/pages/about.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "7cbd14fc3f9baa245a6ffbf5155db13e6fcf5d3b"
+    },
+    {
+      "path": "locales/de/pages/academy-campus.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "3c9728b81ada7dc4a85ca74bb04066766a8e6393"
+    },
+    {
+      "path": "locales/de/pages/academy.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "5ed4c26eeed996881a115b6f356418f9b1a38ea9"
+    },
+    {
+      "path": "locales/de/pages/contact.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "90fe679cf7b91d81940f0e5ba045de3ce70f83cc"
+    },
+    {
+      "path": "locales/de/pages/echo-of-month.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "00d73646d9acfb3f242ff2486195354a5c035102"
+    },
+    {
+      "path": "locales/de/pages/echo-of-year.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "e50e3bb1528beee9c13c97cf4b1697e0586d8242"
+    },
+    {
+      "path": "locales/de/pages/echoes.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "66669abf08f1f00c9ec0843fd90d5680feaf0f5f"
+    },
+    {
+      "path": "locales/de/pages/governance.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "ee4f353219ba01c5040bffa257951a3318e7dc01"
+    },
+    {
+      "path": "locales/de/pages/home.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "bd87d2b0c452e85a1be35beaae77af88acd3e81a"
+    },
+    {
+      "path": "locales/de/pages/humanitarian-action.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "601060d31785b674c7da163500c741e494d2e494"
+    },
+    {
+      "path": "locales/de/pages/join.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "b8179c5716dc66d8188df4e0c986e5108c954d88"
+    },
+    {
+      "path": "locales/de/pages/manifesto.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "b6f9cda8729fcfa4edd072d8c936125793a85bcc"
+    },
+    {
+      "path": "locales/de/pages/marketplace-demo.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "2566acdc2888e6cf513953086adfe1c560661fdc"
+    },
+    {
+      "path": "locales/de/pages/marketplace.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "e6b51d93479d643d30d0aaf40e51c0a011997b67"
+    },
+    {
+      "path": "locales/de/pages/media.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "1ecce524f0366a5e16289073468724c492c3d26e"
+    },
+    {
+      "path": "locales/de/pages/merchandise.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "7a8bd9a904131463ad9f40ff49273ec29c98aeab"
+    },
+    {
+      "path": "locales/de/pages/mission.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "d8128a24957ba5989d05683df54d13ffa97fc3fe"
+    },
+    {
+      "path": "locales/de/pages/nexus.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "273df80485224a8a3f099621c111cf5ce27521df"
+    },
+    {
+      "path": "locales/de/pages/partners.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "945a77c653d59ab3ca98486378d1cb30c68e18d5"
+    },
+    {
+      "path": "locales/de/pages/projects.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "7360b4555df71dd519d02ad14330e82147697c0e"
+    },
+    {
+      "path": "locales/de/pages/radio.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "4276ffb1e8bc2939b30ec79909d7662ec33f576b"
+    },
+    {
+      "path": "locales/de/pages/social-media.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "7a48c4f44636226da39adaa31b3c86c03da495bb"
+    },
+    {
+      "path": "locales/de/pages/stories.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "124571fa352c0b8896d24f3548cafa991c9ac261"
+    },
+    {
+      "path": "locales/de/pages/vision.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "cbd989fabca3541c4e7e6d92230141e579c7fbe8"
+    },
+    {
+      "path": "locales/de/pages/volunteers.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "e1691e3e5db6aa52769c79bf5a74125d0a87c181"
+    },
+    {
+      "path": "locales/en/components/footer.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "acf5590becae4815a5a8db0a9f464432425d0c3a"
+    },
+    {
+      "path": "locales/en/components/header.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "b9125288cd842736f54fdfa6bac8ac4e734c1a47"
+    },
+    {
+      "path": "locales/en/pages/about.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "1e19d9611f89d889a02d20206564fa24eeab97e7"
+    },
+    {
+      "path": "locales/en/pages/academy-campus.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "0967ef424bce6791893e9a57bb952f80fd536e93"
+    },
+    {
+      "path": "locales/en/pages/academy-program.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "0967ef424bce6791893e9a57bb952f80fd536e93"
+    },
+    {
+      "path": "locales/en/pages/academy.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "6b97f31f0f9553831abdbb8af258b280a92f644d"
+    },
+    {
+      "path": "locales/en/pages/contact.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "155213a9aa175104171b7eec60c323f4917eaecc"
+    },
+    {
+      "path": "locales/en/pages/echo-of-month.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "621b59e5b6518a85621401c42ff1aac758f9a0eb"
+    },
+    {
+      "path": "locales/en/pages/echo-of-year.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "2c0dffc05045fd7d526f45a02ddc686b82bd6f33"
+    },
+    {
+      "path": "locales/en/pages/echoes.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "3ea7e7b21ca646dd267d1f9f35375597b85e9511"
+    },
+    {
+      "path": "locales/en/pages/governance.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "ff76ec0fa95b0bb5f95a332ec6f5655051d21b7e"
+    },
+    {
+      "path": "locales/en/pages/home.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "9720c3e96daf77ef21996b078d1f9a08fdf6bd2f"
+    },
+    {
+      "path": "locales/en/pages/humanitarian-action.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "d7ded005268989cd421163d4d6d0e9a8df8c0266"
+    },
+    {
+      "path": "locales/en/pages/join.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "e146759fc71fec33ffb3ed3e0a842279ea8efdd1"
+    },
+    {
+      "path": "locales/en/pages/manifesto.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "13e381e4cf78ac9be662fbf54b4c12ac2ca4093c"
+    },
+    {
+      "path": "locales/en/pages/marketplace.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "b57499be94a94a57e7993df380e3c564fd73912d"
+    },
+    {
+      "path": "locales/en/pages/media.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "e712cb4ecb9498c2a05306d278d958921b16c7d6"
+    },
+    {
+      "path": "locales/en/pages/merchandise.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "eefb8123f57d471defca1fdc3cd49ed94e07b784"
+    },
+    {
+      "path": "locales/en/pages/mission.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "5a42af6d151ba515a5507bc6fb2ca952975d1e03"
+    },
+    {
+      "path": "locales/en/pages/nexus.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "0b4cdc77c0e068bb69ebc0d439c3c94ec803ad65"
+    },
+    {
+      "path": "locales/en/pages/partners.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "39dab9ff6c2212eaf138191f5a389fe0cb1ed518"
+    },
+    {
+      "path": "locales/en/pages/projects.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "be2a6e8c2d0f0f303bf0dd6654b19df9b7f9c82b"
+    },
+    {
+      "path": "locales/en/pages/radio.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "96e66e58d2bebba158c7989b2942e0630bee4263"
+    },
+    {
+      "path": "locales/en/pages/social-media.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "806a750d7e0c6ff70cc168b90807098c67f0bf5f"
+    },
+    {
+      "path": "locales/en/pages/stories.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "81acc7b1929c18dd691bd1861df42c5ddb154913"
+    },
+    {
+      "path": "locales/en/pages/vision.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "bf230d221346d129c410f14f2efdc2b80d745966"
+    },
+    {
+      "path": "locales/en/pages/volunteers.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "5e373ff39a7a17276beadca9c041fe9e5ac5a8bd"
+    },
+    {
+      "path": "locales/es/components/footer.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "f565914ec6b9956f76886e1b632230265ef28b6f"
+    },
+    {
+      "path": "locales/es/components/header.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "d286a204c9db55a8b02054848a750c4fa5f0b350"
+    },
+    {
+      "path": "locales/es/pages/about.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "fbd21f04464b8cff60c3e2ebe400a66a03bd7666"
+    },
+    {
+      "path": "locales/es/pages/academy-campus.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "ede53765e399531cb9d76a612c95376ebed0a7e1"
+    },
+    {
+      "path": "locales/es/pages/academy.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "d7ed956d0bb9b12b0adafd9a1c7b4767d4843e15"
+    },
+    {
+      "path": "locales/es/pages/contact.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "cd020fd66e356623f6d0e510f561f084d6f2fa42"
+    },
+    {
+      "path": "locales/es/pages/echo-of-month.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "03afa680707a56d72e85fdae70f84d9c486bae92"
+    },
+    {
+      "path": "locales/es/pages/echo-of-year.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "a898f6960e84129c43ce311bb17d2c2021812f94"
+    },
+    {
+      "path": "locales/es/pages/echoes.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "bedf65f17efb8c1e1ff9bfbb242daa7c0bc1e204"
+    },
+    {
+      "path": "locales/es/pages/governance.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "429ebd925236cd2e26bab692d82245d2a084bcf6"
+    },
+    {
+      "path": "locales/es/pages/home.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "ace01b49138765a9466e940a45b20332beca07ec"
+    },
+    {
+      "path": "locales/es/pages/humanitarian-action.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "2b9545ec0fc2cdec104a429aab18bcaa7c062f49"
+    },
+    {
+      "path": "locales/es/pages/join.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "8c58961c4be28b64a39732114b3b72af497e409f"
+    },
+    {
+      "path": "locales/es/pages/manifesto.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "d82cbe944c360f218c5c5fadc96565f0f973e638"
+    },
+    {
+      "path": "locales/es/pages/marketplace-demo.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "e5eac37b801a4beadd7b6ad8933b36a7f9571e7c"
+    },
+    {
+      "path": "locales/es/pages/marketplace.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "d5514824c91e48c1f7849dd90fc5a5b1bf8ff2b1"
+    },
+    {
+      "path": "locales/es/pages/media.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "b8bf6808605506ef2f2d72e0ea4f03b8b97dd6a3"
+    },
+    {
+      "path": "locales/es/pages/merchandise.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "5d23f88b76478463e2965dc7fee76026230ef716"
+    },
+    {
+      "path": "locales/es/pages/mission.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "a638fdadb06e31361063aa25fba7ff8b9710ddd1"
+    },
+    {
+      "path": "locales/es/pages/nexus.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "9124a676612feba6c568ab3fdfdff1978d16d90a"
+    },
+    {
+      "path": "locales/es/pages/partners.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "8237e643c1f98cb9a3c0117a76455463ff85d5ce"
+    },
+    {
+      "path": "locales/es/pages/projects.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "b93298a180ebfcd3a75ec329e146a161d1dd5115"
+    },
+    {
+      "path": "locales/es/pages/radio.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "d858e1d52b8c73fbcafe28234173717970510d28"
+    },
+    {
+      "path": "locales/es/pages/social-media.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "b930799b12ed82bcf3895b230f9b6257b4d0f82d"
+    },
+    {
+      "path": "locales/es/pages/stories.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "7890afb4d975e3c3b779018a851034f4d9b34ba0"
+    },
+    {
+      "path": "locales/es/pages/vision.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "38286cf685fa03cd806548981eee9add3d22bbbc"
+    },
+    {
+      "path": "locales/es/pages/volunteers.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "42cb63c3da287994baa5be4225994483bd6b206c"
+    },
+    {
+      "path": "locales/fr/components/footer.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "f209ffa5eea1ad3a3dbeefb6e15a559d9c1d436a"
+    },
+    {
+      "path": "locales/fr/components/header.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "e5bd8f46e5db36f2ba568fefdb84c920099e5693"
+    },
+    {
+      "path": "locales/fr/pages/about.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "c4753d83a9c578fc597ad681d120c28439662856"
+    },
+    {
+      "path": "locales/fr/pages/academy-campus.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "9d204feca4e0eedfbbc29bbf0c8ceb73256c20a3"
+    },
+    {
+      "path": "locales/fr/pages/academy.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "5d78e57234da248698d5bf1dd5e0e688d2975931"
+    },
+    {
+      "path": "locales/fr/pages/contact.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "2458073c59604b74c7776c7c36e115526ba16b17"
+    },
+    {
+      "path": "locales/fr/pages/echo-of-month.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "b1262608b2d54ab96df2318811870d1fd9fa3746"
+    },
+    {
+      "path": "locales/fr/pages/echo-of-year.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "b19e7eb27849c93ecf9fde11edeafde148b9ffd4"
+    },
+    {
+      "path": "locales/fr/pages/echoes.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "64723f8929f8b7996e56d41bbec8fdbd8a338408"
+    },
+    {
+      "path": "locales/fr/pages/governance.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "a8318e809933b49efc54e2847b393ff5c513e127"
+    },
+    {
+      "path": "locales/fr/pages/home.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "d61959adf0a20cd5032d3bd22e0250b92c41aa6c"
+    },
+    {
+      "path": "locales/fr/pages/humanitarian-action.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "7828d3796e19ae27dde7200136c9d3fb61083995"
+    },
+    {
+      "path": "locales/fr/pages/join.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "7bb9a7c2055a680f6e5a3d66bb079e324d2058ca"
+    },
+    {
+      "path": "locales/fr/pages/manifesto.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "0c648b498169f1a9ceb666f36f0b96fe490a3ba9"
+    },
+    {
+      "path": "locales/fr/pages/marketplace-demo.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "55186b3536ab864e00de6e0495c4ded3d92a7eb0"
+    },
+    {
+      "path": "locales/fr/pages/marketplace.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "186c7e0925d5da165f90ea1ed45d4d427b7d90e6"
+    },
+    {
+      "path": "locales/fr/pages/media.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "aa38792f2d517d217c21195a77a8940d7598417a"
+    },
+    {
+      "path": "locales/fr/pages/merchandise.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "eb9565d86c7da2bf833b0df047d09f6bfb5f2bae"
+    },
+    {
+      "path": "locales/fr/pages/mission.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "78d55841e1c3af375378754c7cc715a23094cf09"
+    },
+    {
+      "path": "locales/fr/pages/nexus.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "73a7002fea5bd6c00935fda408f7fec93ae877b2"
+    },
+    {
+      "path": "locales/fr/pages/partners.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "1853a728e18c725db8f007b880f8637f94668bb3"
+    },
+    {
+      "path": "locales/fr/pages/projects.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "9fdc5ede93e2308ffcd93c99403b81985cf7385e"
+    },
+    {
+      "path": "locales/fr/pages/radio.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "15c9d911c7fa36d1b855dd15f2b977be78a7c816"
+    },
+    {
+      "path": "locales/fr/pages/social-media.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "0d01cef2584a1d4b8395e54a2a8ccb32e01e474a"
+    },
+    {
+      "path": "locales/fr/pages/stories.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "5c71de3a5235080e5e1cea9ddefa3817fb82208a"
+    },
+    {
+      "path": "locales/fr/pages/vision.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "4e75c8f9051f72ab2fe5ecc26587fbd5eb4b9a80"
+    },
+    {
+      "path": "locales/fr/pages/volunteers.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "2bd18ed5e23cba89a92c1dc566bdff1f33dd44d7"
+    },
+    {
+      "path": "locales/pt/components/footer.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "32dc9a5bc5feee53cf86edf65387b9941690433f"
+    },
+    {
+      "path": "locales/pt/components/header.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "4f5ca77fd0a1e779ced8a177a3d9e51d4bb11b51"
+    },
+    {
+      "path": "locales/pt/pages/about.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "4fa3e36cdd8356a762bba3f116fe2c2c497f2fcd"
+    },
+    {
+      "path": "locales/pt/pages/academy-campus.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "81a678458aa4f2a50ae17c0cd7917c0344a8151c"
+    },
+    {
+      "path": "locales/pt/pages/academy.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "8b2e72cac7e1f5ca0d0be6a92c620e759c2fb525"
+    },
+    {
+      "path": "locales/pt/pages/contact.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "0e41240b25b691ab4c5af462bcb9367f4f75c6b7"
+    },
+    {
+      "path": "locales/pt/pages/echo-of-month.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "7766d7bb47da30b0228af2785c14572477616dd4"
+    },
+    {
+      "path": "locales/pt/pages/echo-of-year.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "392cc21f9ba0e1544a3830072b13c4a1c386d6cd"
+    },
+    {
+      "path": "locales/pt/pages/echoes.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "60cc93ed959cb098d756b4e38450fdbd3782c101"
+    },
+    {
+      "path": "locales/pt/pages/governance.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "b6bd6addbf96260264aeeae5d5dc7a1fa71ce097"
+    },
+    {
+      "path": "locales/pt/pages/home.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "4bba97675c4d0ab52e21b28e78735ba13fbddd05"
+    },
+    {
+      "path": "locales/pt/pages/humanitarian-action.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "e05f6e11ce94758e1784a7ddd3682992fcdad19f"
+    },
+    {
+      "path": "locales/pt/pages/join.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "f4e5af8713a312bedef35c90d1ccabcd30ac7f45"
+    },
+    {
+      "path": "locales/pt/pages/manifesto.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "c57f0edc727ec84558d947e7eabf7129ecdfd54c"
+    },
+    {
+      "path": "locales/pt/pages/marketplace-demo.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "cb41438b0215ab3342b2616635c37222ddf68b25"
+    },
+    {
+      "path": "locales/pt/pages/marketplace.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "62b8de70eac6c3b1771cd4f6dd73aea92a74ed53"
+    },
+    {
+      "path": "locales/pt/pages/media.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "d4859a78aae758c6f578382a0d0a4429d71c2728"
+    },
+    {
+      "path": "locales/pt/pages/merchandise.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "d8496b066070e41b0db1a41f964f830d6a4180be"
+    },
+    {
+      "path": "locales/pt/pages/mission.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "eb41c425fa92d51e2498b09d984bff9cb51ad4ed"
+    },
+    {
+      "path": "locales/pt/pages/nexus.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "a1be6c9135fb3b70c2d07b4f7f1a7ddeec920649"
+    },
+    {
+      "path": "locales/pt/pages/partners.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "8206f76128b1ec0c881d138c1f7b91c0f76653d6"
+    },
+    {
+      "path": "locales/pt/pages/projects.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "30c284f28992d569e74f4d9254eb12cd7385f967"
+    },
+    {
+      "path": "locales/pt/pages/radio.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "d7cee7942c83adba236fd91fd61aa525ad1bf413"
+    },
+    {
+      "path": "locales/pt/pages/social-media.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "28582dee067d5e416fbb14227439ee3a9def968c"
+    },
+    {
+      "path": "locales/pt/pages/stories.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "b3bc769a17ed4e8ba1b3c4258b9987f0c4d71bdb"
+    },
+    {
+      "path": "locales/pt/pages/vision.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "53064952c73efa43b0690d7817e88ac23ab089b9"
+    },
+    {
+      "path": "locales/pt/pages/volunteers.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "73612ea46b491503023184d9fec01233c2cd63e5"
+    },
+    {
+      "path": "locales/ru/components/footer.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "358d7c3071f1d6ca309b38734f79071b9bd7f4f4"
+    },
+    {
+      "path": "locales/ru/components/header.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "2c87920e862130a59509fd6c789b847707090e7b"
+    },
+    {
+      "path": "locales/ru/pages/about.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "81d740a0583a063107432e125c500b266a91e59a"
+    },
+    {
+      "path": "locales/ru/pages/academy-campus.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "2fd0efcce13122fee4e30431a685d38d42db9604"
+    },
+    {
+      "path": "locales/ru/pages/academy.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "e9c41d275be89ed7aea8f5502e079f84fb8c847a"
+    },
+    {
+      "path": "locales/ru/pages/contact.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "258a8dcb030e59bc2d15cedebaee9fa18b5d25f2"
+    },
+    {
+      "path": "locales/ru/pages/echo-of-month.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "c7b058847a4a8fdb6a46a9bf15078bcae798d5eb"
+    },
+    {
+      "path": "locales/ru/pages/echo-of-year.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "3592a7f9719bfecf87fef878b0bff951a0d7158c"
+    },
+    {
+      "path": "locales/ru/pages/echoes.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "64bb1c2e5ab61758aa9334ec4f7493ed437d5701"
+    },
+    {
+      "path": "locales/ru/pages/governance.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "5f6c3fe3a71909a2e35d59d1fafbdfbb8d8aa8e1"
+    },
+    {
+      "path": "locales/ru/pages/home.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "d3a25d2440abcdf259cb44a54451fc2f8e9092a7"
+    },
+    {
+      "path": "locales/ru/pages/humanitarian-action.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "10463335522d8d33c663958c26dced8e57d38431"
+    },
+    {
+      "path": "locales/ru/pages/join.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "114302c137c5f7b0cd386be9148b7931ceb2d6fc"
+    },
+    {
+      "path": "locales/ru/pages/manifesto.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "d37d1f76e4e006714408bb1e6eb42abd00ee5d46"
+    },
+    {
+      "path": "locales/ru/pages/marketplace-demo.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "4aea18e003b8af054d950cd4f8e6c1a3ee0fac83"
+    },
+    {
+      "path": "locales/ru/pages/marketplace.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "89b4246078178b6d8b9d020e9d2c208f3677532e"
+    },
+    {
+      "path": "locales/ru/pages/media.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "a6bb8472fdd6ba91f54695390d42559bf33ef435"
+    },
+    {
+      "path": "locales/ru/pages/merchandise.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "5cc001f1a9c7f73f6b3b0d5d5ef0a17e5b72ff51"
+    },
+    {
+      "path": "locales/ru/pages/mission.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "90d92cc25c920ef00dfdcacb46e1a87f87850002"
+    },
+    {
+      "path": "locales/ru/pages/nexus.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "ab3c4c832b7e7fffdda88a8d011155aa4f2ab9ae"
+    },
+    {
+      "path": "locales/ru/pages/partners.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "68e359694a227c396c30fd62d2757855b59da0fc"
+    },
+    {
+      "path": "locales/ru/pages/projects.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "e07e9f807383ec45ae733ccfc06570232da95335"
+    },
+    {
+      "path": "locales/ru/pages/radio.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "9ab7d83b7c6c35d1ae3906e45a595a5e1b6f65ac"
+    },
+    {
+      "path": "locales/ru/pages/social-media.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "e9bfa14375aea02dab4d2876169a932c7db1bf25"
+    },
+    {
+      "path": "locales/ru/pages/stories.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "76d231e822973176a940bc48a4e1aebb030442f0"
+    },
+    {
+      "path": "locales/ru/pages/vision.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "8aba35fa1f03ff8b51e138b870f73b507a17894c"
+    },
+    {
+      "path": "locales/ru/pages/volunteers.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "abac85e07b9d7d1f08ae43d1b468d9dada5183fd"
+    },
+    {
+      "path": "locales/tr/components/footer.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "9c1871f0302e3080138e5d932f18ae93f9074a89"
+    },
+    {
+      "path": "locales/tr/components/header.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "caf80479b6904029b7e5e4cb7dbbb955eb658532"
+    },
+    {
+      "path": "locales/tr/pages/about.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "d55e9f5f4fb0dec3dec368eb2ab7ddc35e4f9335"
+    },
+    {
+      "path": "locales/tr/pages/academy-campus.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "0967ef424bce6791893e9a57bb952f80fd536e93"
+    },
+    {
+      "path": "locales/tr/pages/academy.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "f92887d6d1a4e9596ec491324f4969fa0ee7889b"
+    },
+    {
+      "path": "locales/tr/pages/contact.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "c1efca32e18b96d09c152decc8e50b1c0909fb01"
+    },
+    {
+      "path": "locales/tr/pages/echo-of-month.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "269460bc7552d4dadb113e3137d352511d7e877f"
+    },
+    {
+      "path": "locales/tr/pages/echo-of-year.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "55187f9b613172d398259f8e07dc9de66cbdbfd3"
+    },
+    {
+      "path": "locales/tr/pages/echoes.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "9708185451420504c20540c9a6c454d9483f69a5"
+    },
+    {
+      "path": "locales/tr/pages/governance.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "74d0d5b18a26d417dd86b8f9e0423327f81f3cbf"
+    },
+    {
+      "path": "locales/tr/pages/home.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "88088c3331a68ce512ad58aeb51e34bac6970451"
+    },
+    {
+      "path": "locales/tr/pages/humanitarian-action.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "18395ad1247ace1a242b0f32e1f0d7e3ef065830"
+    },
+    {
+      "path": "locales/tr/pages/join.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "36c2f73272d123f156d5448ba56c5c88221cb027"
+    },
+    {
+      "path": "locales/tr/pages/manifesto.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "4d177875116df21572803afc04db5bd479db7542"
+    },
+    {
+      "path": "locales/tr/pages/marketplace-demo.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "c23f1e89a39422f9822e111c2146b832d06da7bf"
+    },
+    {
+      "path": "locales/tr/pages/marketplace.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "d015cb50816edcbd557dc6349a31b46a01229fd5"
+    },
+    {
+      "path": "locales/tr/pages/media.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "93be032325abafd017f9a988f62570dfc038d8d1"
+    },
+    {
+      "path": "locales/tr/pages/merchandise.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "81a3d4eee10fd097d445ad301431f23b0ef47663"
+    },
+    {
+      "path": "locales/tr/pages/mission.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "4a32030f31ac15d6bd0ff74f6041421c277d0ad6"
+    },
+    {
+      "path": "locales/tr/pages/nexus.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "ffcd033c3f40dd0c79a39914fc094e07e6fbdb1a"
+    },
+    {
+      "path": "locales/tr/pages/partners.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "0d2ff166895698a951b27e3baa85a6758ac6ca84"
+    },
+    {
+      "path": "locales/tr/pages/projects.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "c3f2369bc629ea4bad504af6146cb946442c8eef"
+    },
+    {
+      "path": "locales/tr/pages/radio.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "2c92b218dcceda48b25161482d6a2e28115389b0"
+    },
+    {
+      "path": "locales/tr/pages/social-media.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "e7d3e73ce78d26593e68150ecb5c8b2139b72415"
+    },
+    {
+      "path": "locales/tr/pages/stories.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "884eed336379cffe72b9a8f2d07e42dbb28fdeaa"
+    },
+    {
+      "path": "locales/tr/pages/vision.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "149e9c953504868e47934a7f7c329fc5fbb64a0c"
+    },
+    {
+      "path": "locales/tr/pages/volunteers.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "f49ed08145e196637ae63c8bdf6e5a6969031341"
+    },
+    {
+      "path": "locales/zh/components/footer.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "e2e6e881f3fba47083c178c3168eb79b5a35c29f"
+    },
+    {
+      "path": "locales/zh/components/header.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "784738b26000273ec6bb1cbb0cec7ed81832059c"
+    },
+    {
+      "path": "locales/zh/pages/about.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "da390be5a1d054a861cdd35ca056a6384982ca9a"
+    },
+    {
+      "path": "locales/zh/pages/academy-campus.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "eea0d35f082983d9717eb3437c20851ad3b77734"
+    },
+    {
+      "path": "locales/zh/pages/academy.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "d72668256f6e8a12ba8b5f84e87f1335c3351a76"
+    },
+    {
+      "path": "locales/zh/pages/contact.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "bbc989e4f28e5285fb336cb51b4f3e33d5b2ed17"
+    },
+    {
+      "path": "locales/zh/pages/echo-of-month.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "d2cc24594c05c0e34c851e3d678bcb1f93d1d049"
+    },
+    {
+      "path": "locales/zh/pages/echo-of-year.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "52cf51f640f1d273d77ad057c91b4b164d26ef2b"
+    },
+    {
+      "path": "locales/zh/pages/echoes.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "77d34882f84c2ae6d4cc720334d423d0d8164954"
+    },
+    {
+      "path": "locales/zh/pages/governance.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "dd397f210e177a74d7a3d871ebc69c3c6f73bb8f"
+    },
+    {
+      "path": "locales/zh/pages/home.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "4297f6ce9d301e433ae12497750434772dda977b"
+    },
+    {
+      "path": "locales/zh/pages/humanitarian-action.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "9785a02941c72648d508494b54907c141845895e"
+    },
+    {
+      "path": "locales/zh/pages/join.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "af02c2ff9005b07b4d62700d3a05577ab63357f9"
+    },
+    {
+      "path": "locales/zh/pages/manifesto.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "d5d8cd098687c05a02137240beb32b0797e485eb"
+    },
+    {
+      "path": "locales/zh/pages/marketplace-demo.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "2aaf5ffa687ddf4d3fbcf8310a458f3a2c7fa893"
+    },
+    {
+      "path": "locales/zh/pages/marketplace.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "f0bb86a22d75bdacc649911e4cc9246b55cb83dd"
+    },
+    {
+      "path": "locales/zh/pages/media.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "fb64efc5b85cddda2c1843d18fdae572cbf323d5"
+    },
+    {
+      "path": "locales/zh/pages/merchandise.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "e9b150139e4392734de932cd97f6644c8b69f7ae"
+    },
+    {
+      "path": "locales/zh/pages/mission.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "26801e7d9e082da7b6a09bd7dddc76b70bb728d6"
+    },
+    {
+      "path": "locales/zh/pages/nexus.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "9a0141d77bfc29365475f6e31fae87436e7e85c4"
+    },
+    {
+      "path": "locales/zh/pages/partners.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "b84576f51a10661d8067257ddfe669a0e55ecfd0"
+    },
+    {
+      "path": "locales/zh/pages/projects.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "2430851094987219e9b8d147b95cd265029b8337"
+    },
+    {
+      "path": "locales/zh/pages/radio.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "cb6aee18ebf35d2bb20801c80f6e74d2605dad3b"
+    },
+    {
+      "path": "locales/zh/pages/social-media.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "002e0dc54357110128d841f934caade51921e945"
+    },
+    {
+      "path": "locales/zh/pages/stories.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "802f4de179a46975beacbcf63834b8965b73be06"
+    },
+    {
+      "path": "locales/zh/pages/vision.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "93c097145af6b7e8562f8145e61498ddda8d560f"
+    },
+    {
+      "path": "locales/zh/pages/volunteers.json",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "460cc97ce08a0c6252dd486f0c652b1fdde5f4fc"
+    },
+    {
+      "path": "manifesto.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "afc80aa0deeae403da6a2cc1f34f46afddc79711"
+    },
+    {
+      "path": "marketplace-v2-standalone-preview.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "9d9d4c0d8c7279262ca023aba3f3fb1d7226a555"
+    },
+    {
+      "path": "marketplace.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "1d7514f68da006c4421524ab394c48d71415e5b2"
+    },
+    {
+      "path": "media.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "7fbf2785081377f4e067adf3db19fb64504e1f3e"
+    },
+    {
+      "path": "meeting-launch.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "69ab1d4093290903cfe61030a092f06ab08f2995"
+    },
+    {
+      "path": "merchandise.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "95779cb9464834a52612995cbc3d9235f974dffe"
+    },
+    {
+      "path": "mission.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "0280b530f1029f96c796b5fcb5f32f945f69a735"
+    },
+    {
+      "path": "nexus.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "2cb382421dcfce516b9e3c46ceb0a75c9d4f5881"
+    },
+    {
+      "path": "partners.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "9cb933eb805ee11e56f7502ab63dfb142bc3c375"
+    },
+    {
+      "path": "privacy.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "104df89f01d7b03fb62ea7cfac145738ecf764d5"
+    },
+    {
+      "path": "producer-end-to-end-v1-synthetic.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "9d9d4c0d8c7279262ca023aba3f3fb1d7226a555"
+    },
+    {
+      "path": "producer-image-policy-integration-v1-synthetic-test.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "9d9d4c0d8c7279262ca023aba3f3fb1d7226a555"
+    },
+    {
+      "path": "producer-image-upload-v1-isolated-preview.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "9d9d4c0d8c7279262ca023aba3f3fb1d7226a555"
+    },
+    {
+      "path": "producer-product-image-link-v1-synthetic-test.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "9d9d4c0d8c7279262ca023aba3f3fb1d7226a555"
+    },
+    {
+      "path": "producer-product-portal-v1.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "9d9d4c0d8c7279262ca023aba3f3fb1d7226a555"
+    },
+    {
+      "path": "producer-role-policy-v1-synthetic-test.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "9d9d4c0d8c7279262ca023aba3f3fb1d7226a555"
+    },
+    {
+      "path": "producer-storefront-handoff-v1-synthetic.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "9d9d4c0d8c7279262ca023aba3f3fb1d7226a555"
+    },
+    {
+      "path": "producer-storefront-v1-synthetic-preview.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "9d9d4c0d8c7279262ca023aba3f3fb1d7226a555"
+    },
+    {
+      "path": "producer-unified-flow-v1-synthetic-test.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "9d9d4c0d8c7279262ca023aba3f3fb1d7226a555"
+    },
+    {
+      "path": "projects.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "2961f48bf82071450a241e9f4fb6c81a8409c093"
+    },
+    {
+      "path": "radio-earth-test.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "d1956d7aa49a178eb63e8bd6686ae01d11162cc8"
+    },
+    {
+      "path": "radio.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "61f77a79e4acceb8973a8125fbc3922abdf6869f"
+    },
+    {
+      "path": "radio.webmanifest",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "298fda90f00eaf6166972ba17112323de7725c85"
+    },
+    {
+      "path": "sections/about/cta.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "64dd938db430e918b1b27f2c1b8a49830bc42772"
+    },
+    {
+      "path": "sections/about/hero.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "07ece6e3f04fcc1201fa6293b140f77a0bb71932"
+    },
+    {
+      "path": "sections/about/section-01.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "a8907e7d1e0c8223071ebe04a274ba699ad066ab"
+    },
+    {
+      "path": "sections/about/section-02.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "68e0337f44b752a1808b3d32713a3257718a2fae"
+    },
+    {
+      "path": "sections/about/section-03.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "174e2b7d65d7b61882756715fd9e25e9101b8cc2"
+    },
+    {
+      "path": "sections/academy/cta.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "440213eefb2b83d61f394a458f7e03c020b478fe"
+    },
+    {
+      "path": "sections/academy/hero.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "6fe606183baa86d7f49580f4c377bd96210b5c32"
+    },
+    {
+      "path": "sections/academy/section-01.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "2df17fdd4f455c680d3565f475c6760a9c3f98f8"
+    },
+    {
+      "path": "sections/academy/section-02.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "5a06ec181619a19cb0bb7f950ed89b511e243b0e"
+    },
+    {
+      "path": "sections/academy/section-03.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "1f822fe06b808e6a2501c01d8e589ff24f38a66c"
+    },
+    {
+      "path": "sections/contact/cta.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "887c2644d6d838d0cd97a6582c409f97e02381ba"
+    },
+    {
+      "path": "sections/contact/hero.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "8e0dce8c2e8519ca83a7d382fad95003edd134ee"
+    },
+    {
+      "path": "sections/contact/section-01.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "f0855815a5fe180fd18957248969d2eb09606118"
+    },
+    {
+      "path": "sections/contact/section-02.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "5e2796a63e0b4b89831a16cb99a73ce62a2933dd"
+    },
+    {
+      "path": "sections/contact/section-03.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "f5d28308f855501240bc4579b0bccaafc878988e"
+    },
+    {
+      "path": "sections/echo-of-month/cta.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "5f7dbb219ff8cbe6d832e80618da2ec9368def7e"
+    },
+    {
+      "path": "sections/echo-of-month/hero.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "840ec8b82f9a0bc013cedfcd7ced32adc22b9e06"
+    },
+    {
+      "path": "sections/echo-of-month/section-01.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "595e8a7a28ac090b8b30f580776b5eba08eb704e"
+    },
+    {
+      "path": "sections/echo-of-month/section-02.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "bfe48573f22545748d060e3f542afdad22c1a62f"
+    },
+    {
+      "path": "sections/echo-of-month/section-03.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "d491fcf89337f207526f52a62c94918e32b625f2"
+    },
+    {
+      "path": "sections/echo-of-year/cta.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "13d4b43220a4a79d9ea78d3029fee44629d62980"
+    },
+    {
+      "path": "sections/echo-of-year/hero.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "7acb8e437a9200423e30123296e5991cb1092c89"
+    },
+    {
+      "path": "sections/echo-of-year/section-01.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "9d0c774d2e2ad4c8031fa36522d8d95e2c7491af"
+    },
+    {
+      "path": "sections/echo-of-year/section-02.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "0b72172940ba20eaf23a0391a75cf0500f49d1bb"
+    },
+    {
+      "path": "sections/echo-of-year/section-03.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "39e876766d8bf9574cb350033f60da7083d6e45e"
+    },
+    {
+      "path": "sections/echoes/cta.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "064d5724efb9798e261172b4b8d5d0502d7efcbe"
+    },
+    {
+      "path": "sections/echoes/hero.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "fe116a6ac394de1ab251d9b9f2a376c320351a96"
+    },
+    {
+      "path": "sections/echoes/section-01.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "eeb58d79e782a2ae19a07a218a26a0ac10eaed71"
+    },
+    {
+      "path": "sections/echoes/section-02.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "e8587397ced34e1e034688128af57e64de7625f9"
+    },
+    {
+      "path": "sections/echoes/section-03.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "1ce52601aba9abc6d652169fbca45d098b971eb5"
+    },
+    {
+      "path": "sections/governance/cta.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "c66017732b1249346a4fdd2f329bd1c3edd0b47a"
+    },
+    {
+      "path": "sections/governance/hero.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "4549a9444593422aa4e4ee603dc3226caf794ee7"
+    },
+    {
+      "path": "sections/governance/section-01.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "33ad22eb89a032fc9615eebbcc9484e214f6e959"
+    },
+    {
+      "path": "sections/governance/section-02.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "ae18ad437d5cfdd24c76b6542e61bde1b26d16e1"
+    },
+    {
+      "path": "sections/governance/section-03.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "7249bc51a17c9834811bdb7e9a5ec0a1bfecb6cf"
+    },
+    {
+      "path": "sections/home/cta.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "57f0f75c7105780c3d6047886eb6b53114e73b34"
+    },
+    {
+      "path": "sections/home/hero.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "6f2889fcfc67f02aa2e99e04c7dab2571a27fe88"
+    },
+    {
+      "path": "sections/home/section-01.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "8bc34efbbd09c7fb23932ce44ba965d65776b1c0"
+    },
+    {
+      "path": "sections/home/section-02.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "75268f235b0a8476945b5d500f55271b6f2cd2a4"
+    },
+    {
+      "path": "sections/home/section-03.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "68d8e6cd68eb376a933fe76aecf2533d9dfd9a6a"
+    },
+    {
+      "path": "sections/humanitarian-action/cta.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "12126a25d178327af919d531c249b6eb01dcfe05"
+    },
+    {
+      "path": "sections/humanitarian-action/hero.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "1cdc2aefe1a32e4d9c94e5061f08615126bfc963"
+    },
+    {
+      "path": "sections/humanitarian-action/section-01.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "8d7596225bdb4a9fe554c1e962f09ab7171e93bd"
+    },
+    {
+      "path": "sections/humanitarian-action/section-02.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "bb1ea3fc940af2ad8dba0a19b6fd69090e6a6d5f"
+    },
+    {
+      "path": "sections/humanitarian-action/section-03.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "f88e5fed7c8a7faca932d6da877a4143038dc1b6"
+    },
+    {
+      "path": "sections/join/cta.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "f77edda59deb1efa7231c63dd44112410c5a71ac"
+    },
+    {
+      "path": "sections/join/hero.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "9d905a9563cbcbfd5febb3685f1cc4889be376a1"
+    },
+    {
+      "path": "sections/join/section-01.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "ac70e33cc349d467cede52a97b51cf85ea7a9a34"
+    },
+    {
+      "path": "sections/join/section-02.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "0a89f14fb58d24b9a8cb856d3097567337a9b43d"
+    },
+    {
+      "path": "sections/join/section-03.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "320d566339d112ed8b2da3cd35fc7c1b46040372"
+    },
+    {
+      "path": "sections/manifesto/cta.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "80a7fc4e71f234b3fce9e78a57329932246bbfc5"
+    },
+    {
+      "path": "sections/manifesto/hero.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "83e9331561116d9e1885d5caa2d752a7251e6dce"
+    },
+    {
+      "path": "sections/manifesto/section-01.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "03c4abb6af199a02f50cff7a5689e450b5acb58b"
+    },
+    {
+      "path": "sections/manifesto/section-02.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "60eebbf3041c1095519668cf79fab4918673f132"
+    },
+    {
+      "path": "sections/manifesto/section-03.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "08567e1c5dc8509883183eeeeed2d7a0e5c0e7da"
+    },
+    {
+      "path": "sections/marketplace/collections.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "1bdd43d4aaf85399d21fba95cd6c24ac25d121a6"
+    },
+    {
+      "path": "sections/marketplace/cta.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "03c422483dcbe4b2bd4f0987aa27392fd03738e5"
+    },
+    {
+      "path": "sections/marketplace/economy.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "4b6bf2f6221a36c4887bf4f21fe678fb4dfc6798"
+    },
+    {
+      "path": "sections/marketplace/featured.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "a90efcbfd015a92a1f49ba609e049b4ce52da6be"
+    },
+    {
+      "path": "sections/marketplace/hero.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "4026d263fbe620a365b6c7c91bb79eb29d8b1381"
+    },
+    {
+      "path": "sections/marketplace/library.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "825959ce7eba7c518af633ab7f62d5ce6066a3d9"
+    },
+    {
+      "path": "sections/marketplace/products.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "284d1ce910f73ac501c1eefdeb3c65c987474d43"
+    },
+    {
+      "path": "sections/marketplace/search.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "9ed9a39541bc2e4c2a0e6c2ed18550a96a585702"
+    },
+    {
+      "path": "sections/marketplace/section-01.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "96ba86e2405b92c7a9a88f825a405e7d4e7878ac"
+    },
+    {
+      "path": "sections/marketplace/section-02.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "ab2625ae6193f1d2192e561d3e1cf196d79c0198"
+    },
+    {
+      "path": "sections/marketplace/section-03.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "2449aa656ddb8bddf0f525aaaeb03ab816f2778d"
+    },
+    {
+      "path": "sections/marketplace/storefronts.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "3597e6b47d57d0142da098eb2d61fc0f60cd357b"
+    },
+    {
+      "path": "sections/marketplace/stores.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "f0d2a61903b3f573b0e8fa5e4b631f0186e498a0"
+    },
+    {
+      "path": "sections/media/cta.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "496edb6622c259655c445ae59fbeb56cd04645c0"
+    },
+    {
+      "path": "sections/media/hero.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "74b061966a9554ebe746c36a48d647265c61688a"
+    },
+    {
+      "path": "sections/media/section-01.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "65207e88ffbc8e3137751515cc468b63a630b52e"
+    },
+    {
+      "path": "sections/media/section-02.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "166390aab3ee9e5bd72ed65f6f178cf26b0dfb86"
+    },
+    {
+      "path": "sections/media/section-03.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "a130ebdabbed69831de2a8f5f5b2713dd75c47c6"
+    },
+    {
+      "path": "sections/media/section-04.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "3d96f1f4aba6a47153a7b98a70febc8831d8f947"
+    },
+    {
+      "path": "sections/merchandise/cta.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "900ce01b21ce77fbd9c3988e481b97b726f3acc8"
+    },
+    {
+      "path": "sections/merchandise/hero.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "7469091452413cfc7f78d4d1a0d1b3a5b571e9c5"
+    },
+    {
+      "path": "sections/merchandise/products.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "e6afa095c65b4add6028ba8eb1a8efc0c4a35207"
+    },
+    {
+      "path": "sections/merchandise/section-01.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "0686fcf80c03659e3313e63ddf05f7a28188e30e"
+    },
+    {
+      "path": "sections/merchandise/section-02.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "1d7bc6c955833b97bb9bc3526e67d7778c9fe71f"
+    },
+    {
+      "path": "sections/merchandise/section-03.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "a8235c922e56d96d12ce42bc0bab0571e3639bde"
+    },
+    {
+      "path": "sections/mission/cta.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "3cfe10f01e026e1868c77ee42f3138e1b9a2afe5"
+    },
+    {
+      "path": "sections/mission/hero.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "69ba9b7733ddc5fb15a88b66e65c9c9356f99782"
+    },
+    {
+      "path": "sections/mission/section-01.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "01d9b547e21f76a18e344c9134d94cbbb0feec4d"
+    },
+    {
+      "path": "sections/mission/section-02.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "b8a46338733a04911ede90d8ce1cdb97bc1e0c03"
+    },
+    {
+      "path": "sections/mission/section-03.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "e0b1c54de5e1cb26abfdb9130c1d8fb8c9d7fae4"
+    },
+    {
+      "path": "sections/nexus/cta.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "1c6fd22413ced40ae1f80021e7a85eda43211781"
+    },
+    {
+      "path": "sections/nexus/hero.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "30172a5a10c1f094c9d2093d24cfcc7f7d8ad849"
+    },
+    {
+      "path": "sections/nexus/section-01.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "69686bbd04cce30a11ba9864967ddcdb72bacbc1"
+    },
+    {
+      "path": "sections/nexus/section-02.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "bd4c66c56815fb957abccfe7807ec9029bd0ff14"
+    },
+    {
+      "path": "sections/nexus/section-03.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "c0f6f41dff785f9a1af79438e420ae24aa698078"
+    },
+    {
+      "path": "sections/partners/cta.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "ab5db89460379dcc44ed2866bf93360ebb0f0ed3"
+    },
+    {
+      "path": "sections/partners/hero.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "8060d8b8984b31971af7cd17f07c58002fca1711"
+    },
+    {
+      "path": "sections/partners/partnership-action.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "d243b084593eed468d823bae41bba8b7dd597602"
+    },
+    {
+      "path": "sections/partners/section-01.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "24f28283adec3a2610f24dc1a05f5bba24bac8ec"
+    },
+    {
+      "path": "sections/partners/section-02.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "47d5f1fac032bd74d26fb69efd3e5c657125cd77"
+    },
+    {
+      "path": "sections/partners/section-03.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "611dfc55947ab980c5e0c0884ab0e9617097bb08"
+    },
+    {
+      "path": "sections/projects/cta.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "827beb412e4caec227ea23fae54c197ab05a1d71"
+    },
+    {
+      "path": "sections/projects/hero.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "4d0039e664f5e6442a34d8bcc4396ba980ecca0c"
+    },
+    {
+      "path": "sections/projects/section-01.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "8b4601d3c345bc9a51411b5162b83aec99e11e3d"
+    },
+    {
+      "path": "sections/projects/section-02.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "8e3d02c719eee6a49ac76a5ed64f704d6b252c81"
+    },
+    {
+      "path": "sections/projects/section-03.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "7aa283acc172882278a89b1c32024ecddeed9a4d"
+    },
+    {
+      "path": "sections/social-media/cta.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "3fac21630315e6c9ec65468c097120cb7ea56555"
+    },
+    {
+      "path": "sections/social-media/hero.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "a958752155973706ac809e3901f09d5fb3cfd0de"
+    },
+    {
+      "path": "sections/social-media/section-01.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "d76d3ff368ee0715a7d9e584ec34cd3978b416a5"
+    },
+    {
+      "path": "sections/social-media/section-02.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "a2a4c3dc4b0b86b4761f4165c17f8542c6db6631"
+    },
+    {
+      "path": "sections/social-media/section-03.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "d2263b243712418ba5afa3f343b0b0e3e7f8ca3b"
+    },
+    {
+      "path": "sections/stories/cta.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "7ba8266ea7b7c629822583c9477e9829ac287c37"
+    },
+    {
+      "path": "sections/stories/hero.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "99dec760efafba263c39610b851fa862e2b78cee"
+    },
+    {
+      "path": "sections/stories/section-01.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "fa4da254c046c490b74ac87475063e92c5528e76"
+    },
+    {
+      "path": "sections/stories/section-02.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "990b4ec6f267515d7a133dc292fe5090e79560dc"
+    },
+    {
+      "path": "sections/stories/section-03.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "5219778ed7fbf0e95e4da4f2ea030b3f3f2413d3"
+    },
+    {
+      "path": "sections/vision/cta.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "3146f178aac56b6f65825367350038ee1ba72e1c"
+    },
+    {
+      "path": "sections/vision/hero.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "63255d5d2fcb1bbb8cd280decb79654caba99c03"
+    },
+    {
+      "path": "sections/vision/section-01.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "ded5e1342d0ec07a3a9bd3539472253b73c91aa3"
+    },
+    {
+      "path": "sections/vision/section-02.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "f1fffa46342ac1899a7930eb3b850320c172c4e0"
+    },
+    {
+      "path": "sections/vision/section-03.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "4effcdd819f855c6e61d35b562f0ec497c59ca9f"
+    },
+    {
+      "path": "sections/volunteers/cta.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "e66d3a49c5402efc70a11c2cfe73a8bf7f042d1b"
+    },
+    {
+      "path": "sections/volunteers/hero.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "707fbe0df0dbf4b54b13e0ef7eefd225c8bb826b"
+    },
+    {
+      "path": "sections/volunteers/section-01.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "b5e66652e6227c633a9828045b95a8c687a23c74"
+    },
+    {
+      "path": "sections/volunteers/section-02.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "55a8467ef3e901d66be10fc15f2799788c0f2c45"
+    },
+    {
+      "path": "sections/volunteers/section-03.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "4e80c3f8e4dbd2f0af80fa6158036c672ee18658"
+    },
+    {
+      "path": "social-media.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "81517ee301ee4ab591790205ad0069b0a04d9fae"
+    },
+    {
+      "path": "staging-commerce/index.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "5e7dc456c72edd41f58a4188fb4fa0a412bbbf0a"
+    },
+    {
+      "path": "staging-commerce/shared.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "5e7dc456c72edd41f58a4188fb4fa0a412bbbf0a"
+    },
+    {
+      "path": "staging-commerce/viewport-acceptance.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "5e7dc456c72edd41f58a4188fb4fa0a412bbbf0a"
+    },
+    {
+      "path": "staging-creator/creator.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "70c4150a3c7759cd239e1dd9f2bd7766c80d3dc5"
+    },
+    {
+      "path": "staging-creator/editor.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "70c4150a3c7759cd239e1dd9f2bd7766c80d3dc5"
+    },
+    {
+      "path": "staging-creator/shared.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "70c4150a3c7759cd239e1dd9f2bd7766c80d3dc5"
+    },
+    {
+      "path": "storefront.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "5f1d12f3bda00a5e5c6a0b12960f34cd7767bf21"
+    },
+    {
+      "path": "stories.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "cf8a984eb3fef7c80103e2ce0daeaa0cca21c881"
+    },
+    {
+      "path": "tv-control/catalog-panel.js",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "39127199834b6bbdf0fef0c84776f3b8067be444"
+    },
+    {
+      "path": "tv-control/content-workspace.css",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "e8811126763062974cfdfec0f6e5029ffb49c82f"
+    },
+    {
+      "path": "tv-control/content-workspace.mjs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "ec0a9a9781d17f7dd4b8818153ec01731b266639"
+    },
+    {
+      "path": "tv-control/draft-storage.mjs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "277475188687edf84d8704cfe918b3e19765ffb1"
+    },
+    {
+      "path": "tv-control/editorial-model.mjs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "93da177a432ed44592acbfde0084a72c592f99f5"
+    },
+    {
+      "path": "tv-control/index.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "6e575b28cc7d6821489681bfbd15c27498615cf8"
+    },
+    {
+      "path": "tv-control/live-model.mjs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "5e250f4e27944a2606767fba0d31374efc5ed91f"
+    },
+    {
+      "path": "tv-control/promotion-model.mjs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "c043b7a5265152f70ada4cc1849c39fbb82ad741"
+    },
+    {
+      "path": "tv-control/schedule-model.mjs",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "46239891f7adbc1d8635724231800e820c832c99"
+    },
+    {
+      "path": "tv.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "691280d317c5a7d91d54a3e6a6ebe63649fdb6a7"
+    },
+    {
+      "path": "vision.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "198bedb477e1661747a7ec0921350a89cdae7f86"
+    },
+    {
+      "path": "volunteers.html",
+      "type": "blob",
+      "mode": "100644",
+      "sha": "2df6c10dfb10c6f0493774a94741015792a4e0eb"
+    }
+  ],
+  "verification": {
+    "html_routes": 275,
+    "static_closed_routes": 105,
+    "preserved_or_link_adjusted_html": 170,
+    "link_adjustments": 6,
+    "omitted_non_html": 607,
+    "exact_tree_blobs": 675,
+    "unmodified_blob_count": 564,
+    "local_html_parser": "PASS",
+    "actual_tree_mismatch_count": 0,
+    "retained_direct_reference_losses": 0,
+    "published": false
+  }
+}

@@ -1,0 +1,14 @@
+# Public opening — test and demo URL isolation
+
+29 December 2026 · Source snapshot `1d033eca0a6d7052bf968fd84a6aa06cffbc8578`.
+
+The launch artifact is an independently prepared **unpublished** branch, `release/public-opening-isolated-20261229`, commit `c8749097d644fa39d1053cafefdd07df5cdcbe9b`. It contains 675 tracked files. Main and the existing rollback backup were verified unchanged; no production configuration, data, Oracle service, Radio/TV source or Admin V3 source was changed.
+
+## Verified scope
+- 275 HTML addresses classified: 105 replaced in the release tree only with static nine-language noindex notices, CSP default-src none / form-action none, no forms, scripts, third-party loads or synthetic user interaction; all return links resolve to approved public sections. 170 HTML pages/fragments remain, of which six have limited entry-link/text adjustments (Academy, Media, Market and Collection aliases, governance hero, governance document return links).
+- 607 non-HTML test/internal files omitted from the release tree; content-reader runtime dependencies preserved; checked 610 static href/src references from the 170 kept HTML files, no removed direct dependency. Existing public description and read-only information retained. Staging workspace source files, database drafts, test suites and TV-server implementation are retained in the integration source rather than served as release files.
+- The actual GitHub release tree was retrieved and compared with all 675 expected blob identifiers: zero mismatches. 564 release blobs byte-identical to source; local static parser verified all 105 closed notices in nine languages and all targets. This does not certify real browser, network, backend authorization, or deployed behavior.
+- The companion JSON is the full exact route and file decision record. A separate source snapshot remains available; new development must rebuild and reverify the release tree rather than merge this reduced artifact back into Main.
+
+## Publication decision and remaining gates
+GitHub Pages currently serves Main root; release branch creation **does not publish it**. Do not merge the reduced release tree into Main, switch the Pages source, or launch without the explicit final release authorization. At final freeze, recheck the current source SHA and regenerate if changed; confirm Pages publication from the independently verified release branch (or an equivalent verified artifact), exact deployed SHA, production public/anonymous routes and real mobile/RTL smoke tests. Confirm synthetic fixtures/records are not returned by production readers, keep contact/account/commerce/meeting intake closed, and keep TV test fallback labeled until real HTTPS is verified. Confirm active public content and original page integrity before launch. Repository source history is not a confidential storage or an authorization boundary.
