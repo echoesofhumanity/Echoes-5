@@ -1,74 +1,12 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#071218">
-<meta name="robots" content="noindex,nofollow">
-<title>Echoes Alert — Synthetic Demo</title>
-<style>
-:root{color-scheme:dark;font-family:system-ui,-apple-system,sans-serif;background:#071218;color:#e9f7f7}
-*{box-sizing:border-box}body{margin:0}.shell{max-width:720px;margin:auto;padding:32px 18px 80px}
-a{color:#82d9d2}h1{font-size:clamp(2.2rem,8vw,3.7rem);margin:16px 0}h2{font-size:1.12rem}
-.eyebrow{letter-spacing:.19em;text-transform:uppercase;color:#82d9d2;font-size:.75rem;font-weight:700}
-.lead{color:#b9cccf;line-height:1.7}.notice{border:1px solid #4b8d8a;border-radius:16px;padding:16px;line-height:1.6;background:#112c32}
-.panel{margin-top:22px;padding:22px;border:1px solid #27555b;border-radius:20px;background:linear-gradient(145deg,#17323a,#0a1b22)}
-label{display:block;margin:16px 0 8px;font-weight:600}select,button{width:100%;font:inherit;border-radius:12px;min-height:48px;padding:11px 14px}
-select{background:#0a2028;color:#e9f7f7;border:1px solid #528b8c}
-button{margin-top:20px;background:#78d7cd;color:#062028;border:0;font-weight:750;cursor:pointer}
-button:focus-visible,select:focus-visible{outline:3px solid #fff;outline-offset:3px}
-.output{margin-top:20px;border-top:1px solid #31585d;padding-top:18px;line-height:1.65}
-dl{display:grid;grid-template-columns:1fr 1fr;gap:12px}dt{color:#9dbdc0}dd{margin:3px 0 0;font-weight:700;overflow-wrap:anywhere}
-small{color:#a9c2c3}footer{margin-top:30px;color:#a9c2c3;font-size:.85rem;line-height:1.6}
-</style>
-</head>
-<body>
-<main class="shell">
-<a href="../echoes-alert.html">← Echoes Alert</a>
-<p class="eyebrow">Echoes of Humanity / Isolated prototype</p>
-<h1>Alert — Synthetic Case Lab</h1>
-<p class="lead">A controlled demonstration of personal safety and humanitarian triage. No names, contact details, location, or personal narratives are collected.</p>
-<div class="notice" role="note"><strong>DEMO ONLY — NOT AN EMERGENCY SERVICE.</strong> Nothing is submitted, saved, dispatched, or shared. In a real emergency, contact official local emergency services directly.</div>
-<section class="panel" aria-labelledby="form-title">
-<h2 id="form-title">Create a fictional scenario</h2>
-<form id="scenario">
-<label for="pathway">Scenario pathway</label>
-<select id="pathway" required>
-<option value="Personal safety">Personal safety — fictional threat</option>
-<option value="Humanitarian response">Humanitarian response — fictional urgent need</option>
-</select>
-<label for="priority">Synthetic priority</label>
-<select id="priority" required>
-<option value="Review">Review required</option>
-<option value="Elevated">Elevated review</option>
-</select>
-<button type="submit">Generate synthetic case</button>
-</form>
-<div id="result" class="output" role="status" aria-live="polite" hidden>
-<h2>Fictional case created locally</h2>
-<dl>
-<div><dt>Demo reference</dt><dd id="reference"></dd></div>
-<div><dt>Pathway</dt><dd id="selected-pathway"></dd></div>
-<div><dt>Priority</dt><dd id="selected-priority"></dd></div>
-<div><dt>Status</dt><dd>Awaiting synthetic review</dd></div>
-</dl>
-<small>Browser memory only. Refreshing the page clears this scenario. No backend connection.</small>
-</div>
-</section>
-<footer>This isolated page is not linked from the public portal. All scenarios are fictional; real case intake and coordinator operations remain disabled.</footer>
-</main>
-<script>
-"use strict";
-const form=document.getElementById("scenario");
-let counter=0;
-form.addEventListener("submit",event=>{
-  event.preventDefault();
-  counter+=1;
-  document.getElementById("reference").textContent="DEMO-ALERT-"+String(counter).padStart(3,"0");
-  document.getElementById("selected-pathway").textContent=document.getElementById("pathway").selectedOptions[0].textContent;
-  document.getElementById("selected-priority").textContent=document.getElementById("priority").value;
-  document.getElementById("result").hidden=false;
-});
-</script>
-</body>
-</html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'; object-src 'none'"><title>Echoes of Humanity</title><style>html{background:#071827;color:#eef7f9;font:16px/1.6 system-ui,sans-serif}body{margin:0}main{max-width:680px;margin:auto;padding:24px}h1{font-size:clamp(1.45rem,4vw,2.1rem)} section{border-top:1px solid #345560;padding:12px 0}p{margin:0 0 5px}a{color:#70e4db;display:inline-block;padding:8px 0;min-height:30px}a:focus-visible{outline:2px solid white}</style></head><body><main><h1>Echoes of Humanity</h1>
+<section lang="tr" dir="ltr"><p>Bu çalışma alanı kamuya açık açılışta kullanıma sunulmamıştır.</p><a href="../echoes-alert.html?lang=tr">Kamuya açık bölüme git</a></section>
+<section lang="en" dir="ltr"><p>This workspace is not available in the public opening release.</p><a href="../echoes-alert.html?lang=en">Go to the public section</a></section>
+<section lang="de" dir="ltr"><p>Dieser Arbeitsbereich ist in der öffentlichen Startversion nicht verfügbar.</p><a href="../echoes-alert.html?lang=de">Zum öffentlichen Bereich</a></section>
+<section lang="fr" dir="ltr"><p>Cet espace de travail n’est pas disponible dans la version publique de lancement.</p><a href="../echoes-alert.html?lang=fr">Accéder à la section publique</a></section>
+<section lang="es" dir="ltr"><p>Este espacio de trabajo no está disponible en la versión pública de lanzamiento.</p><a href="../echoes-alert.html?lang=es">Ir a la sección pública</a></section>
+<section lang="pt" dir="ltr"><p>Este espaço de trabalho não está disponível na versão pública de lançamento.</p><a href="../echoes-alert.html?lang=pt">Ir para a secção pública</a></section>
+<section lang="ru" dir="ltr"><p>Это рабочее пространство недоступно в публичной стартовой версии.</p><a href="../echoes-alert.html?lang=ru">Перейти в публичный раздел</a></section>
+<section lang="zh" dir="ltr"><p>此工作区暂不在公开启动版本中提供。</p><a href="../echoes-alert.html?lang=zh">前往公开页面</a></section>
+<section lang="ar" dir="rtl"><p>مساحة العمل هذه غير متاحة في الإصدار العام الافتتاحي.</p><a href="../echoes-alert.html?lang=ar">الانتقال إلى القسم العام</a></section>
+</main></body></html>

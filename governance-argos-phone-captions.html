@@ -1,93 +1,12 @@
 <!doctype html>
-<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Echoes Governance — Beş Dilli Altyazı Önizlemesi</title>
-<style>
-:root{color-scheme:dark;font-family:system-ui,-apple-system,sans-serif;background:#071a2a;color:#f0f8fb}
-*{box-sizing:border-box}body{margin:0;padding:20px 14px 50px;background:radial-gradient(circle at 80% 0%,#164e59 0%,#071a2a 54%)}
-main{max-width:720px;margin:auto}header{text-align:center;padding:22px 4px}h1{font-size:clamp(1.45rem,5vw,2rem);line-height:1.25}p{line-height:1.55;color:#c1dce0}
-.panel{background:#102c3d;border:1px solid #397a86;border-radius:20px;padding:18px;margin:14px 0}
-label{display:block;font-weight:700;margin:0 0 8px}select,button{font:inherit;border-radius:12px;padding:14px;color:#f7ffff;background:#194858;border:1px solid #65bdbb;width:100%}
-button{cursor:pointer;font-weight:700}button:disabled{opacity:.5;cursor:not-allowed}button:focus-visible,select:focus-visible{outline:3px solid #a5f0e3;outline-offset:2px}
-small{color:#b6d7db}.caption{border-left:3px solid #75d8d2;padding:12px 14px;background:#092332;border-radius:8px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:1.15rem}
-.meta{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
-.tag{font-size:.78rem;color:#a4e5de;border:1px solid #4d9c9d;border-radius:99px;padding:5px 9px}
-.actions{display:flex;gap:10px;margin-top:12px}.actions button{flex:1}
-</style></head><body><main>
-<header><small>ECHOES OF HUMANITY · GOVERNANCE</small><h1>Beş dilli altyazı önizlemesi</h1><p>GitHub Actions tarafından üretilen gerçek Argos test çevirileri.</p></header>
-<section class="panel"><strong>Test sınırı</strong><p>Yalnızca herkese açık test sonuçlarını görüntüler. Canlı mikrofon, gerçek zamanlı çeviri veya JaaS bağlantısı yoktur. Özel toplantı metni kullanmayın.</p></section>
-<section class="panel"><div class="meta"><strong id="sourceTitle">Örnek kaynak konuşma · Türkçe</strong><span class="tag" id="dataTag">Önceki örnek</span></div><div class="caption" id="sourceCaption" lang="tr">İnsan onurunu korumak ortak sorumluluğumuzdur.</div></section>
-<section class="panel"><button type="button" id="refresh">Son gerçek çeviriyi yükle</button><p id="loadStatus" role="status">Test verisi bekleniyor.</p></section>
-<section class="panel"><label for="language">Altyazı dili</label><select id="language">
-<option value="en">English</option><option value="ru">Русский</option><option value="es">Español</option><option value="de">Deutsch</option><option value="tr">Türkçe</option>
-</select><p><small>Yükleme başarılıysa GitHub Actions tarafından üretilen son gerçek Argos test sonucu gösterilir. Dilsel doğruluk uzman onayı bekliyor.</small></p></section>
-<section class="panel" aria-live="polite"><div class="meta"><strong id="heading">English</strong><span class="tag" id="captionTag">Önceki örnek</span></div><div id="caption" class="caption" lang="en"></div><div class="actions"><button type="button" id="speak">▶ Altyazıyı dinle</button><button type="button" id="stop">■ Durdur</button></div><p id="status" role="status"><small>Seslendirme, telefonun mevcut tarayıcı TTS motorunu kullanır; Azure sesi değildir.</small></p></section>
-<section class="panel"><strong>Canlı mikrofon / konuşma tanıma denemesi</strong><p><small>Yalnızca açık izninle mikrofon açılır. Tarayıcının konuşma tanıma hizmeti sesi uzak sunucularda işleyebilir. Özel toplantı bilgisi söyleme. Bu adım Argos çevirisi değildir.</small></p><label for="micLanguage">Konuşma dili</label><select id="micLanguage"><option value="tr">Türkçe</option><option value="en">English</option><option value="ru">Русский</option><option value="es">Español</option><option value="de">Deutsch</option></select><div class="actions"><button type="button" id="micStart">🎙 Mikrofonu başlat</button><button type="button" id="micStop" disabled>■ Mikrofonu durdur</button></div><p id="micStatus" role="status">Mikrofon kapalı.</p><label for="recognized">Tanınan konuşma (çeviri değil)</label><div id="recognized" class="caption" aria-live="polite">Henüz konuşma tanınmadı.</div></section>
-<p><small>Gizlilik: Bu sayfa ses kaydetmez; tarayıcı konuşma tanıma hizmeti sesi işleyebilir. GitHub Actions test girdileri ve sonuçları herkese açıktır. Gerçek zamanlı kullanım için ayrı, güvenli bir hizmet gerekir.</small></p>
-</main><script>
-"use strict";
-const entries={
-tr:{label:"Türkçe",locale:"tr-TR",text:"İnsan onurunu korumak ortak sorumluluğumuzdur."},
-en:{label:"English",locale:"en-US",text:"It is our common responsibility to protect human dignity."},
-ru:{label:"Русский",locale:"ru-RU",text:"Наша общая ответственность заключается в защите человеческого достоинства."},
-es:{label:"Español",locale:"es-ES",text:"Es nuestra responsabilidad común proteger la dignidad humana."},
-de:{label:"Deutsch",locale:"de-DE",text:"Es ist unsere gemeinsame Verantwortung, die Menschenwürde zu schützen."}
-};
-let active=entries;
-let isLatest=false;
-const picker=document.getElementById("language"),caption=document.getElementById("caption"),heading=document.getElementById("heading"),status=document.getElementById("status");
-function render(){if("speechSynthesis" in window)speechSynthesis.cancel();const e=active[picker.value];heading.textContent=e.label;caption.textContent=e.text;caption.lang=e.locale;status.textContent=isLatest?"Son Argos test çıktısı görüntüleniyor.":"Önceki örnek görüntüleniyor."}
-picker.addEventListener("change",render);
-document.getElementById("speak").addEventListener("click",()=>{
-if(!("speechSynthesis" in window)){status.textContent="Bu tarayıcıda seslendirme desteklenmiyor.";return}
-speechSynthesis.cancel();const e=active[picker.value],u=new SpeechSynthesisUtterance(e.text);
-u.lang=e.locale;u.rate=1;u.pitch=1;u.onstart=()=>status.textContent="Seslendirme başladı.";
-u.onerror=()=>status.textContent="Cihaz bu dilde seslendirme yapamadı.";
-u.onend=()=>status.textContent="Seslendirme tamamlandı.";
-speechSynthesis.speak(u);
-});
-document.getElementById("stop").addEventListener("click",()=>{if("speechSynthesis" in window)speechSynthesis.cancel();status.textContent="Seslendirme durduruldu."});
-
-async function loadLatest(){
- const el=document.getElementById("loadStatus");el.textContent="Yükleniyor…";
- try{
-  const response=await fetch("./governance-argos-latest-captions.json?ts="+Date.now(),{cache:"no-store"});
-  if(!response.ok)throw Error("Henüz sonuç yayımlanmadı (HTTP "+response.status+").");
-  const data=await response.json();
-  if(data.schemaVersion!==1||data.type!=="public-test-only"||data.live!==false||!entries[data.source])throw Error("Geçersiz test verisi.");
-  for(const lang of Object.keys(entries))if(typeof data.captions?.[lang]!=="string"||!data.captions[lang].trim())throw Error("Eksik altyazı: "+lang);
-  isLatest=true;
-  document.getElementById("dataTag").textContent="Gerçek Argos test çıktısı";
-  document.getElementById("captionTag").textContent="Gerçek Argos çevirisi";
-  active=Object.fromEntries(Object.keys(entries).map(lang=>[lang,{...entries[lang],text:data.captions[lang]}]));
-  document.getElementById("sourceTitle").textContent="Örnek kaynak konuşma · "+entries[data.source].label;
-  document.getElementById("sourceCaption").textContent=data.captions[data.source];
-  document.getElementById("sourceCaption").lang=entries[data.source].locale;
-  render();el.textContent="Gerçek Argos test sonucu yüklendi · "+new Date(data.generatedAt).toLocaleString("tr-TR");
- }catch(err){el.textContent="Yeni sonuç yüklenemedi: "+err.message+" Önceki örnek korunuyor.";}
-}
-document.getElementById("refresh").addEventListener("click",loadLatest);
-
-// Explicit user-initiated browser speech recognition pilot; no Argos or meeting bridge.
-const SpeechRecognitionAPI=window.SpeechRecognition||window.webkitSpeechRecognition;
-const micStart=document.getElementById("micStart"),micStop=document.getElementById("micStop");
-const micStatus=document.getElementById("micStatus"),recognized=document.getElementById("recognized");
-let recognition=null;
-function micIdle(message){micStart.disabled=!SpeechRecognitionAPI;micStop.disabled=true;recognition=null;micStatus.textContent=message;}
-if(!SpeechRecognitionAPI)micIdle("Bu tarayıcı konuşma tanımayı desteklemiyor. Android Chrome ile deneyebilirsin.");
-micStart.addEventListener("click",()=>{
- if(!SpeechRecognitionAPI||recognition)return;
- const rec=new SpeechRecognitionAPI();recognition=rec;
- rec.lang=entries[document.getElementById("micLanguage").value].locale;
- rec.continuous=false;rec.interimResults=true;rec.maxAlternatives=1;
- micStart.disabled=true;micStop.disabled=false;
- recognized.textContent="Dinleniyor…";micStatus.textContent="Mikrofon izni isteniyor / konuşma bekleniyor…";
- rec.onresult=event=>{let parts=[];for(let i=0;i<event.results.length;i++)parts.push(event.results[i][0].transcript);recognized.textContent=parts.join(" ").trim()||"Konuşma bekleniyor…";};
- rec.onerror=event=>{micStatus.textContent="Konuşma tanıma hatası: "+event.error+" (mikrofon izni ve tarayıcı desteğini kontrol et).";};
- rec.onend=()=>{micIdle(micStatus.textContent.startsWith("Konuşma tanıma hatası")?micStatus.textContent:"Mikrofon kapandı. Tanınan metin yukarıda; henüz çevrilmedi.");};
- try{rec.start();}catch(error){micIdle("Mikrofon başlatılamadı: "+error.message);}
-});
-micStop.addEventListener("click",()=>{if(recognition){recognition.stop();micStatus.textContent="Mikrofon durduruluyor…";}});
-window.addEventListener("pagehide",()=>{if(recognition)recognition.abort();});
-render();
-loadLatest();
-</script></body></html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'; object-src 'none'"><title>Echoes of Humanity</title><style>html{background:#071827;color:#eef7f9;font:16px/1.6 system-ui,sans-serif}body{margin:0}main{max-width:680px;margin:auto;padding:24px}h1{font-size:clamp(1.45rem,4vw,2.1rem)} section{border-top:1px solid #345560;padding:12px 0}p{margin:0 0 5px}a{color:#70e4db;display:inline-block;padding:8px 0;min-height:30px}a:focus-visible{outline:2px solid white}</style></head><body><main><h1>Echoes of Humanity</h1>
+<section lang="tr" dir="ltr"><p>Bu çalışma alanı kamuya açık açılışta kullanıma sunulmamıştır.</p><a href="meeting-launch.html?lang=tr">Kamuya açık bölüme git</a></section>
+<section lang="en" dir="ltr"><p>This workspace is not available in the public opening release.</p><a href="meeting-launch.html?lang=en">Go to the public section</a></section>
+<section lang="de" dir="ltr"><p>Dieser Arbeitsbereich ist in der öffentlichen Startversion nicht verfügbar.</p><a href="meeting-launch.html?lang=de">Zum öffentlichen Bereich</a></section>
+<section lang="fr" dir="ltr"><p>Cet espace de travail n’est pas disponible dans la version publique de lancement.</p><a href="meeting-launch.html?lang=fr">Accéder à la section publique</a></section>
+<section lang="es" dir="ltr"><p>Este espacio de trabajo no está disponible en la versión pública de lanzamiento.</p><a href="meeting-launch.html?lang=es">Ir a la sección pública</a></section>
+<section lang="pt" dir="ltr"><p>Este espaço de trabalho não está disponível na versão pública de lançamento.</p><a href="meeting-launch.html?lang=pt">Ir para a secção pública</a></section>
+<section lang="ru" dir="ltr"><p>Это рабочее пространство недоступно в публичной стартовой версии.</p><a href="meeting-launch.html?lang=ru">Перейти в публичный раздел</a></section>
+<section lang="zh" dir="ltr"><p>此工作区暂不在公开启动版本中提供。</p><a href="meeting-launch.html?lang=zh">前往公开页面</a></section>
+<section lang="ar" dir="rtl"><p>مساحة العمل هذه غير متاحة في الإصدار العام الافتتاحي.</p><a href="meeting-launch.html?lang=ar">الانتقال إلى القسم العام</a></section>
+</main></body></html>

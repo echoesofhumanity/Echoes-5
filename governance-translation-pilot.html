@@ -1,49 +1,12 @@
 <!doctype html>
-<html lang="tr"><head><script src="assets/js/qa-meeting-gate.js"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow"><title>Echoes Governance · Çeviri Pilotu v2</title>
-<style>:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#17465b,#061827 70%);color:#eafafa;font:16px/1.55 system-ui,sans-serif}main{max-width:700px;margin:auto;padding:28px 18px}h1{line-height:1.2}section{background:#102b3c;border:1px solid #3d6976;border-radius:18px;padding:20px;margin:16px 0}button,a{color:#eaffff}button{border:1px solid #7ce7e0;border-radius:12px;background:#12666c;padding:12px 18px;font:inherit;cursor:pointer}button:disabled{opacity:.5}a{display:inline-block;margin-top:20px}.muted{color:#b8cfd4}.warning{color:#ffdbab}output{display:block;white-space:pre-wrap;overflow-wrap:anywhere;font-size:1.12rem}</style></head>
-<body><main><a href="governance-center-demo.html">← Governance Center</a><h1>Çeviri Pilot Testi</h1>
-<p class="muted">Türkçe → İngilizce · yalnızca sentetik örnek · gerçek toplantı değildir</p>
-<section><strong>Türkçe test cümlesi</strong><p>İnsan onurunu korumak ortak sorumluluğumuzdur.</p></section>
-<button id="run" type="button">Render'da doğrulanmış çeviriyi göster</button>
-<section aria-live="polite"><strong>İngilizce sonuç</strong><output id="result">Test başlatılmadı.</output><p id="latency" class="muted"></p></section>
-<p class="warning">Bu ekran kişisel konuşmaları veya serbest metinleri göndermez. Ses, kamera ve toplantı erişimi yoktur.</p>
-</main><script>
-const button=document.getElementById('run'), result=document.getElementById('result'), latency=document.getElementById('latency');
-const endpoint='https://echoes-governance-argos.onrender.com/demo-translation';
-const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
-button.addEventListener('click',async()=>{
- button.disabled=true;
- latency.textContent='';
- try{
-  for(let attempt=1;attempt<=5;attempt++){
-   result.textContent='Render servisi kontrol ediliyor… ('+attempt+'/5). Ücretsiz sunucunun uyanması birkaç dakika sürebilir.';
-   const controller=new AbortController();
-   const timer=setTimeout(()=>controller.abort(),25000);
-   try{
-    const response=await fetch(endpoint,{signal:controller.signal,cache:'no-store'});
-    if(response.status===503){
-     const info=await response.json().catch(()=>({}));
-     if(info.verificationStatus==='failed'||info.verificationStatus==='missing-key'){
-      throw new Error('Sunucu çeviri doğrulaması başarısız: '+info.verificationStatus);
-     }
-     if(attempt===5)throw new Error('Sunucu henüz hazır değil (503).');
-    }else{
-     if(!response.ok)throw new Error('Servis yanıtı: '+response.status);
-     const data=await response.json();
-     if(data.synthetic!==true||data.verifiedCachedResult!==true||data.source!=='tr'||data.target!=='en'||!data.translatedText)throw new Error('Geçersiz pilot yanıtı');
-     result.textContent=data.translatedText;
-     latency.textContent='Sunucuda ölçülen çeviri süresi: '+(Number.isFinite(data.serverTranslationDurationMs)?data.serverTranslationDurationMs+' ms':'henüz mevcut değil')+' · Önceden doğrulanmış sentetik sonuç; canlı çeviri değildir.';
-     break;
-    }
-   }catch(error){
-    if(error.message.startsWith('Sunucu çeviri doğrulaması başarısız')||error.message.startsWith('Geçersiz pilot')||error.message.startsWith('Servis yanıtı:'))throw error;
-    if(attempt===5)throw error;
-   }finally{clearTimeout(timer)}
-   await wait(15000);
-  }
- }catch(error){
-  result.textContent='Test tamamlanamadı: '+error.message+'. Lütfen daha sonra yeniden deneyin.';
- }finally{button.disabled=false}
-});
-</script></body></html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'; object-src 'none'"><title>Echoes of Humanity</title><style>html{background:#071827;color:#eef7f9;font:16px/1.6 system-ui,sans-serif}body{margin:0}main{max-width:680px;margin:auto;padding:24px}h1{font-size:clamp(1.45rem,4vw,2.1rem)} section{border-top:1px solid #345560;padding:12px 0}p{margin:0 0 5px}a{color:#70e4db;display:inline-block;padding:8px 0;min-height:30px}a:focus-visible{outline:2px solid white}</style></head><body><main><h1>Echoes of Humanity</h1>
+<section lang="tr" dir="ltr"><p>Bu çalışma alanı kamuya açık açılışta kullanıma sunulmamıştır.</p><a href="meeting-launch.html?lang=tr">Kamuya açık bölüme git</a></section>
+<section lang="en" dir="ltr"><p>This workspace is not available in the public opening release.</p><a href="meeting-launch.html?lang=en">Go to the public section</a></section>
+<section lang="de" dir="ltr"><p>Dieser Arbeitsbereich ist in der öffentlichen Startversion nicht verfügbar.</p><a href="meeting-launch.html?lang=de">Zum öffentlichen Bereich</a></section>
+<section lang="fr" dir="ltr"><p>Cet espace de travail n’est pas disponible dans la version publique de lancement.</p><a href="meeting-launch.html?lang=fr">Accéder à la section publique</a></section>
+<section lang="es" dir="ltr"><p>Este espacio de trabajo no está disponible en la versión pública de lanzamiento.</p><a href="meeting-launch.html?lang=es">Ir a la sección pública</a></section>
+<section lang="pt" dir="ltr"><p>Este espaço de trabalho não está disponível na versão pública de lançamento.</p><a href="meeting-launch.html?lang=pt">Ir para a secção pública</a></section>
+<section lang="ru" dir="ltr"><p>Это рабочее пространство недоступно в публичной стартовой версии.</p><a href="meeting-launch.html?lang=ru">Перейти в публичный раздел</a></section>
+<section lang="zh" dir="ltr"><p>此工作区暂不在公开启动版本中提供。</p><a href="meeting-launch.html?lang=zh">前往公开页面</a></section>
+<section lang="ar" dir="rtl"><p>مساحة العمل هذه غير متاحة في الإصدار العام الافتتاحي.</p><a href="meeting-launch.html?lang=ar">الانتقال إلى القسم العام</a></section>
+</main></body></html>

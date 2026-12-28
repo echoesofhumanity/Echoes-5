@@ -1,80 +1,12 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#071218"><meta name="robots" content="noindex,nofollow">
-<title>Echoes Response — Synthetic Coordinator Lab</title>
-<style>
-:root{color-scheme:dark;font-family:system-ui,-apple-system,sans-serif;background:#071218;color:#eaf7f7}*{box-sizing:border-box}body{margin:0}
-main{max-width:780px;margin:auto;padding:32px 18px 80px}a{color:#83dad2}h1{font-size:clamp(2rem,7vw,3.5rem);line-height:1.12}h2{font-size:1.18rem}
-p{line-height:1.65;color:#bdd1d3}.eyebrow{color:#82d9d2;font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;font-weight:700}
-.notice,.card{padding:20px;border-radius:20px;border:1px solid #356a6b;background:linear-gradient(145deg,#17343c,#0b2027);margin:20px 0}
-.notice{border-color:#6a9895}button,select{width:100%;min-height:48px;border-radius:12px;padding:12px;font:inherit}
-button{background:#79d8cd;color:#062028;border:0;font-weight:750;margin-top:12px;cursor:pointer}
-select{background:#091f27;color:#f2ffff;border:1px solid #548e8d}label{display:block;margin:14px 0 8px;font-weight:650}
-button:focus-visible,select:focus-visible{outline:3px solid white;outline-offset:3px}
-.meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.meta span{display:block;color:#9fbfc1;font-size:.85rem}.meta strong{display:block;margin-top:6px;overflow-wrap:anywhere}
-#queue{margin-top:24px}footer{font-size:.88rem;margin-top:30px;color:#b5cacc;line-height:1.65}
-</style>
-</head>
-<body>
-<main>
-<a href="../humanitarian-action.html">← Humanitarian Action</a>
-<p class="eyebrow">Echoes of Humanity / Offline synthetic lab</p>
-<h1>Response Coordinator Lab</h1>
-<p>A fictional case queue for testing review workflows. The queue supports fixed fictional presets and a strictly validated synthetic handoff link. No personal information is accepted.</p>
-<div class="notice" role="note"><strong>DEMO ONLY — NO LIVE RESPONSE.</strong> No real cases, identities, staff access, notifications, database writes, dispatch, or emergency response. Do not enter personal information.</div>
-<section class="card">
-<h2>Load fictional queue</h2>
-<p>Preset cases exist only in this page's browser memory. Refresh to reset.</p>
-<button id="load" type="button">Load two synthetic cases</button>
-</section>
-<section id="queue" aria-live="polite" aria-label="Synthetic case queue"></section>
-<footer>This is an unprotected public demonstration, not a real coordinator dashboard. No authorization or confidentiality is provided. Live intake remains disabled.</footer>
-</main>
-<script>
-"use strict";
-const presets=[
- {ref:"LAB-ALERT-001",type:"Echoes Alert",pathway:"Personal safety — fictional threat",priority:"Review"},
- {ref:"LAB-MISSING-001",type:"Echoes Missing",pathway:"Adult needing cognitive support — fictional scenario",priority:"Elevated"}
-];
-const allowed=["Awaiting synthetic review","Under synthetic review","Synthetic review complete"];
-const queue=document.getElementById("queue");
-function render(items){
- queue.replaceChildren();
- for(const item of items){
-  const section=document.createElement("section");section.className="card";
-  const title=document.createElement("h2");title.textContent=item.ref;
-  const meta=document.createElement("div");meta.className="meta";
-  for(const [label,value] of [["Application",item.type],["Scenario",item.pathway],["Priority",item.priority]]){
-   const cell=document.createElement("div"),small=document.createElement("span"),strong=document.createElement("strong");
-   small.textContent=label;strong.textContent=value;cell.append(small,strong);meta.append(cell);
-  }
-  const label=document.createElement("label");label.textContent="Synthetic workflow status";
-  const select=document.createElement("select");select.id="status-"+item.ref;label.htmlFor=select.id;
-  for(const status of allowed){const option=document.createElement("option");option.value=status;option.textContent=status;select.append(option)}
-  select.value=item.status;
-  select.addEventListener("change",()=>{item.status=select.value});
-  section.append(title,meta,label,select);queue.append(section);
- }
-}
-// Only these fixed demo tokens may cross the page boundary. No free text or PII.
-const handoffCatalog=Object.freeze({
- "alert-personal-review":{ref:"DEMO-ALERT-TRANSFER",type:"Echoes Alert",pathway:"Personal safety — fictional threat",priority:"Review"},
- "alert-humanitarian-elevated":{ref:"DEMO-ALERT-TRANSFER",type:"Echoes Alert",pathway:"Humanitarian response — fictional urgent need",priority:"Elevated"},
- "missing-cognitive-review":{ref:"DEMO-MISSING-TRANSFER",type:"Echoes Missing",pathway:"Adult needing cognitive support — fictional scenario",priority:"Review"},
- "missing-child-elevated":{ref:"DEMO-MISSING-TRANSFER",type:"Echoes Missing",pathway:"Child safeguarding — fictional scenario",priority:"Elevated"}
-});
-const params=new URLSearchParams(window.location.search);
-const token=params.get("demo");
-if(params.size===1 && token && Object.hasOwn(handoffCatalog,token)){
- render([{...handoffCatalog[token],status:allowed[0]}]);
-}
-// Remove query tokens from browser history after processing.
-if(window.location.search)window.history.replaceState(null,"",window.location.pathname+window.location.hash);
-document.getElementById("load").addEventListener("click",()=>{
- const items=presets.map(item=>({...item,status:allowed[0]}));render(items);
-});
-</script>
-</body>
-</html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'; object-src 'none'"><title>Echoes of Humanity</title><style>html{background:#071827;color:#eef7f9;font:16px/1.6 system-ui,sans-serif}body{margin:0}main{max-width:680px;margin:auto;padding:24px}h1{font-size:clamp(1.45rem,4vw,2.1rem)} section{border-top:1px solid #345560;padding:12px 0}p{margin:0 0 5px}a{color:#70e4db;display:inline-block;padding:8px 0;min-height:30px}a:focus-visible{outline:2px solid white}</style></head><body><main><h1>Echoes of Humanity</h1>
+<section lang="tr" dir="ltr"><p>Bu çalışma alanı kamuya açık açılışta kullanıma sunulmamıştır.</p><a href="../humanitarian-action.html?lang=tr">Kamuya açık bölüme git</a></section>
+<section lang="en" dir="ltr"><p>This workspace is not available in the public opening release.</p><a href="../humanitarian-action.html?lang=en">Go to the public section</a></section>
+<section lang="de" dir="ltr"><p>Dieser Arbeitsbereich ist in der öffentlichen Startversion nicht verfügbar.</p><a href="../humanitarian-action.html?lang=de">Zum öffentlichen Bereich</a></section>
+<section lang="fr" dir="ltr"><p>Cet espace de travail n’est pas disponible dans la version publique de lancement.</p><a href="../humanitarian-action.html?lang=fr">Accéder à la section publique</a></section>
+<section lang="es" dir="ltr"><p>Este espacio de trabajo no está disponible en la versión pública de lanzamiento.</p><a href="../humanitarian-action.html?lang=es">Ir a la sección pública</a></section>
+<section lang="pt" dir="ltr"><p>Este espaço de trabalho não está disponível na versão pública de lançamento.</p><a href="../humanitarian-action.html?lang=pt">Ir para a secção pública</a></section>
+<section lang="ru" dir="ltr"><p>Это рабочее пространство недоступно в публичной стартовой версии.</p><a href="../humanitarian-action.html?lang=ru">Перейти в публичный раздел</a></section>
+<section lang="zh" dir="ltr"><p>此工作区暂不在公开启动版本中提供。</p><a href="../humanitarian-action.html?lang=zh">前往公开页面</a></section>
+<section lang="ar" dir="rtl"><p>مساحة العمل هذه غير متاحة في الإصدار العام الافتتاحي.</p><a href="../humanitarian-action.html?lang=ar">الانتقال إلى القسم العام</a></section>
+</main></body></html>
