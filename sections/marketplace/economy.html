@@ -1,57 +1,12 @@
-<style>
-  .marketplace-economy .ec-rates { display: grid; gap: 12px; margin-top: 10px; }
-  .marketplace-economy .ec-rates p { margin: 0; }
-  .marketplace-economy .ec-rates-table-wrap { max-width: 100%; overflow-x: auto; }
-  .marketplace-economy .ec-rates-table { width: 100%; border-collapse: collapse; font-size: .8rem; font-variant-numeric: tabular-nums; }
-  .marketplace-economy .ec-rates-table th, .marketplace-economy .ec-rates-table td { padding: 9px 5px; text-align: start; border-bottom: 1px solid rgba(127, 214, 216, .22); white-space: nowrap; }
-  .marketplace-economy .ec-rates-table td { text-align: end; }
-  .marketplace-economy .ec-rates-table th { font-weight: 600; }
-  .marketplace-economy .ec-demo-access { margin-top: 30px; padding: 24px; border: 1px solid rgba(127,214,216,.24); border-radius: 24px; background: rgba(8,24,36,.35); text-align: center; } 
-  .marketplace-economy .ec-demo-access .hero-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: 20px; }
-  .marketplace-economy .ec-demo-access .cinematic-btn { min-height: 54px; }
-  @media (max-width: 699px) {
-    .marketplace-economy .ec-demo-access { padding: 22px 16px; }
-    .marketplace-economy .ec-demo-access .hero-actions { flex-direction: column; }
-    .marketplace-economy .card-grid { margin-top: 32px; gap: 16px; }
-    .marketplace-economy .cinematic-card { min-height: 0; padding: 20px 18px; gap: 12px; }
-    .marketplace-economy .cinematic-card .card-icon { margin-bottom: 0; }
-    .marketplace-economy .cinematic-card h3,
-    .marketplace-economy .cinematic-card > p { margin-block: 0; }
-    .marketplace-economy .ec-rates { gap: 10px; }
-  }
-</style>
-<section class="page-section marketplace-economy" id="marketplace-economy">
-  <p class="section-label"><span data-i18n="economy.text001">MARKETPLACE ECONOMY</span></p>
-  <h2><span data-i18n="economy.text002">A Shared Economy Built for People</span></h2>
-  <p class="page-section-lead"><span data-i18n="economy.text003">Products are priced in Echoes Credits (EC). USD, TRY, EUR and GBP are used only when purchasing credits. Credit purchases and checkout are not yet active.</span></p>
-  <div class="card-grid">
-    <article class="cinematic-card"><span class="card-icon" aria-hidden="true">◇</span><h3><span data-i18n="economy.text004">Clear Pricing</span></h3><p><span data-i18n="economy.text005">Products and works can later display understandable local pricing alongside ecosystem value where applicable.</span></p></article>
-    <article class="cinematic-card"><span class="card-icon" aria-hidden="true">◎</span><h3><span data-i18n="economy.text007">Echoes Credits</span></h3><p><span data-i18n="economy.text008">EC is designed as prepaid ecosystem credit for eligible purchases and services, not as cryptocurrency or an investment asset.</span></p><div class="ec-rates" aria-label="Echoes Credits fixed purchase rates">
-      <p><strong>1 USD = 100 EC</strong></p>
-      <p>1 EC = 0.01 USD</p>
-      <div class="ec-rates-table-wrap"><table class="ec-rates-table">
-        <thead><tr><th scope="col"><span data-i18n="economy.rateCurrency">Currency</span></th><th scope="col"><span data-i18n="economy.rateCost">100 EC costs</span></th><th scope="col"><span data-i18n="economy.ratePerUnit">EC per 1 unit</span></th></tr></thead>
-        <tbody>
-          <tr><th scope="row">USD</th><td>$1.00</td><td>100 EC</td></tr>
-          <tr><th scope="row">TRY</th><td>₺49.29</td><td>≈ 2.03 EC</td></tr>
-          <tr><th scope="row">EUR</th><td>€0.893</td><td>≈ 111.98 EC</td></tr>
-          <tr><th scope="row">GBP</th><td>£0.755</td><td>≈ 132.45 EC</td></tr>
-        </tbody>
-      </table></div>
-      <p><small data-i18n="economy.ratesNote">Fixed reference rates from 12 October 2026. Credit purchases are not yet available.</small></p>
-    </div></article>
-  </div>
-  <div class="ec-demo-access" aria-label="EC staging demo">
-    <p class="section-label"><span data-i18n="economy.ecDemoHeading">EC TEST ENVIRONMENT</span></p>
-    <p><span data-i18n="economy.ecDemoNotice">Synthetic test credits only. No real payments, purchases or cash refunds.</span></p>
-    <div class="hero-actions">
-      <a class="cinematic-btn cinematic-btn-secondary" href="ec-wallet-preview.html"><span data-i18n="cta.ecWalletDemo">EC Test Wallet</span></a>
-      <a class="cinematic-btn cinematic-btn-secondary" href="ec-checkout-test.html"><span data-i18n="cta.ecCheckoutDemo">EC Test Checkout &amp; Refund</span></a>
-    </div>
-  </div>
-  <div class="card-grid">
-    <article class="cinematic-card"><span class="card-icon" aria-hidden="true">◉</span><h3><span data-i18n="economy.text010">Secure Checkout</span></h3><p><span data-i18n="economy.text011">A future protected checkout layer can validate pricing and payment before an order enters fulfilment.</span></p></article>
-    <article class="cinematic-card"><span class="card-icon" aria-hidden="true">↗</span><h3><span data-i18n="economy.text013">Value in Motion</span></h3><p><span data-i18n="economy.text014">Echoes Market activity can support creators, participating stores and the wider Echoes ecosystem through transparent flows of value.</span></p></article>
-  </div>
-
-</section>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'; object-src 'none'"><title>Echoes of Humanity</title><style>html{background:#071827;color:#eef7f9;font:16px/1.6 system-ui,sans-serif}body{margin:0}main{max-width:680px;margin:auto;padding:24px}h1{font-size:clamp(1.45rem,4vw,2.1rem)} section{border-top:1px solid #345560;padding:12px 0}p{margin:0 0 5px}a{color:#70e4db;display:inline-block;padding:8px 0;min-height:30px}a:focus-visible{outline:2px solid white}</style></head><body><main><h1>Echoes of Humanity</h1>
+<section lang="tr" dir="ltr"><p>Bu çalışma alanı kamuya açık açılışta kullanıma sunulmamıştır.</p><a href="../../commerce-launch.html?lang=tr">Kamuya açık bölüme git</a></section>
+<section lang="en" dir="ltr"><p>This workspace is not available in the public opening release.</p><a href="../../commerce-launch.html?lang=en">Go to the public section</a></section>
+<section lang="de" dir="ltr"><p>Dieser Arbeitsbereich ist in der öffentlichen Startversion nicht verfügbar.</p><a href="../../commerce-launch.html?lang=de">Zum öffentlichen Bereich</a></section>
+<section lang="fr" dir="ltr"><p>Cet espace de travail n’est pas disponible dans la version publique de lancement.</p><a href="../../commerce-launch.html?lang=fr">Accéder à la section publique</a></section>
+<section lang="es" dir="ltr"><p>Este espacio de trabajo no está disponible en la versión pública de lanzamiento.</p><a href="../../commerce-launch.html?lang=es">Ir a la sección pública</a></section>
+<section lang="pt" dir="ltr"><p>Este espaço de trabalho não está disponível na versão pública de lançamento.</p><a href="../../commerce-launch.html?lang=pt">Ir para a secção pública</a></section>
+<section lang="ru" dir="ltr"><p>Это рабочее пространство недоступно в публичной стартовой версии.</p><a href="../../commerce-launch.html?lang=ru">Перейти в публичный раздел</a></section>
+<section lang="zh" dir="ltr"><p>此工作区暂不在公开启动版本中提供。</p><a href="../../commerce-launch.html?lang=zh">前往公开页面</a></section>
+<section lang="ar" dir="rtl"><p>مساحة العمل هذه غير متاحة في الإصدار العام الافتتاحي.</p><a href="../../commerce-launch.html?lang=ar">الانتقال إلى القسم العام</a></section>
+</main></body></html>
