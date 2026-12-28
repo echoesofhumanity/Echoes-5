@@ -6,17 +6,17 @@
 </head><body><main>
 <p class="eyebrow">ECHOES OF HUMANITY · EDITORIAL</p><h1>Editör İnceleme Alanı</h1><p class="muted">Creator Portal başvuruları için yetki kontrollü, salt okunur ön inceleme ekranı.</p>
 <section class="panel" id="gate"><h2>Editör girişi</h2><p class="muted">Yalnızca Creator Portal için ayrıca yetkilendirilmiş hesaplar erişebilir.</p><form id="login"><label for="email">E-posta</label><input id="email" type="email" autocomplete="username" required><label for="password">Şifre</label><input id="password" type="password" autocomplete="current-password" required><button type="submit">Giriş yap</button></form><p id="message" role="status" aria-live="polite"></p></section>
-<section id="workspace" hidden><div class="panel"><h2>Gelen başvurular</h2><p class="muted">Yetkili editör dosyaları indirebilir ve değerlendirme notu ekleyebilir. Kararlar ilk aşamada yalnızca sentetik test başvurusunda kullanılabilir; yayınlama kapalıdır.</p><button id="reload" type="button">Listeyi yenile</button><button id="logout" type="button">Çıkış yap</button><p id="workspace-status" role="status" aria-live="polite"></p></div><ul id="items"></ul></section>
+<section id="workspace" hidden><div class="panel"><h2>Gelen başvurular</h2><p class="muted">Mevcut kayıt ve dosyaları burada inceleyebilirsin. Yeni yazılı içerik kararları ve yayın işlemleri yalnız ayrı sunucu yetkisiyle açılır. <a href="creator-workflow-v2.html">Yeni içerik akışını aç</a></p><button id="reload" type="button">Listeyi yenile</button><button id="logout" type="button">Çıkış yap</button><p id="workspace-status" role="status" aria-live="polite"></p></div><ul id="items"></ul></section>
 <footer><a href="creator-portal.html">Creator Portal'a dön</a></footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.min.js"></script><script src="assets/js/supabase-config.js"></script>
 <script>
 (function(){
 'use strict';
 const db=window.db,gate=document.getElementById('gate'),workspace=document.getElementById('workspace'),form=document.getElementById('login'),message=document.getElementById('message'),items=document.getElementById('items'),ws=document.getElementById('workspace-status');
-const statuses={submitted:'Başvuru alındı',in_review:'İncelemede',revision_requested:'Düzeltme istendi',approved:'Onaylandı',rejected:'Uygun bulunmadı',published:'Yayımlandı'};
+const statuses={submitted:'Başvuru alındı',in_review:'İncelemede',revision_requested:'Düzeltme istendi',approved:'Onaylandı',rejected:'Uygun bulunmadı',published:'Yayımlandı',archived:'Arşivlendi'};
 const types={story:'Hikâye',article:'Makale',photo:'Fotoğraf',video:'Video',music:'Müzik',drama:'Drama'};
 const platforms={instagram:'Instagram',tiktok:'TikTok',youtube:'YouTube',facebook:'Facebook',x:'X',linkedin:'LinkedIn',editor_choice:'Platformu editör seçsin'};
-const events={received:'Başvuru alındı',in_review:'İncelemeye alındı',revision_requested:'Düzeltme istendi',approved:'Onaylandı',rejected:'Uygun bulunmadı',published:'Yayımlandı',editor_note:'Editör notu'};
+const events={received:'Başvuru alındı',in_review:'İncelemeye alındı',revision_requested:'Düzeltme istendi',approved:'Onaylandı',rejected:'Uygun bulunmadı',published:'Yayımlandı',editor_note:'Editör notu',archived:'Arşivlendi'};
 const channels={radio:'Radio',tv:'TV',news:'Haber Merkezi',social:'Sosyal Medya',stories:'Stories / Media',academy:'Academy',editor_choice:'Editör değerlendirsin'};
 function line(parent,tag,cls,value){const e=document.createElement(tag);if(cls)e.className=cls;e.textContent=value;parent.append(e);return e;}
 async function load(){
@@ -127,47 +127,7 @@ older.append(heading);body.append(older);
 for(const event of history.slice(0,-3).reverse())renderEvent(older,event);
 }
 }
-const noteHeading=line(body,'h4','','Editör notu ekle');
-const note=document.createElement('textarea');note.maxLength=4000;note.rows=4;note.placeholder='Yalnızca değerlendirme notu; başvuru durumunu değiştirmez.';note.setAttribute('aria-label','Editör notu');note.style.cssText='width:100%;max-width:620px;display:block;margin:10px auto;padding:12px;border:1px solid #517a81;border-radius:12px;background:#081b27;color:white;font:inherit;';
-const save=document.createElement('button');save.type='button';save.textContent='Notu kaydet';const feedback=line(body,'p','detail-note','');
-body.append(note,save);
-save.addEventListener('click',async()=>{
-const content=note.value.trim();if(!content){feedback.textContent='Önce bir not yaz.';return;}
-save.disabled=true;feedback.textContent='Not kaydediliyor...';
-try{
-const {data:auth,error:authError}=await db.auth.getUser();if(authError||!auth?.user)throw Error('Oturum doğrulanamadı');
-const {data:member,error:memberError}=await db.from('creator_editor_members').select('active').eq('user_id',auth.user.id).eq('active',true).maybeSingle();
-if(memberError||!member)throw Error('Editör yetkisi bulunamadı');
-const {error:insertError}=await db.from('creator_review_events').insert({submission_id:item.id,event_type:'editor_note',message:content,editor_user_id:auth.user.id});
-if(insertError)throw Error('Not kaydedilemedi');
-note.value='';feedback.textContent='Not kaydedildi. Güncel geçmiş için ayrıntıları kapatıp listeyi yenile.';
-line(body,'p','detail-row',new Date().toLocaleString('tr-TR')+' · Editör notu');
-line(body,'p','detail-note',content);
-}catch(e){feedback.textContent=e.message||'Not kaydedilemedi';}finally{save.disabled=false;}
-});
-if(item.title==='ECHOES TEST — Sentetik başvuru'){
-line(body,'h4','','Kontrollü karar testi');
-const allowed={submitted:[['in_review','İncelemeye al']],in_review:[['revision_requested','Düzeltme iste'],['approved','Onayla'],['rejected','Reddet']],revision_requested:[['in_review','Yeniden incelemeye al']]};
-const choices=allowed[item.status]||[];
-if(!choices.length){line(body,'p','detail-note','Bu durum için yeni karar seçeneği bulunmuyor.');}
-else{
-const select=document.createElement('select');select.setAttribute('aria-label','Editör kararı');select.style.cssText='display:block;margin:10px auto;padding:12px;max-width:100%;background:#081b27;color:white;border:1px solid #517a81;border-radius:12px;font:inherit;';
-for(const [value,label] of choices){const option=document.createElement('option');option.value=value;option.textContent=label;select.append(option);}
-const reason=document.createElement('textarea');reason.rows=3;reason.maxLength=4000;reason.placeholder='Karar gerekçesi (düzeltme ve ret için zorunlu)';reason.setAttribute('aria-label','Karar gerekçesi');reason.style.cssText='width:100%;max-width:620px;display:block;margin:10px auto;padding:12px;border:1px solid #517a81;border-radius:12px;background:#081b27;color:white;font:inherit;';
-const decisionButton=document.createElement('button');decisionButton.type='button';decisionButton.textContent='Test kararını kaydet';const decisionFeedback=line(body,'p','detail-note','');body.append(select,reason,decisionButton);
-decisionButton.addEventListener('click',async()=>{
-const newStatus=select.value;const message=reason.value.trim();
-if(['revision_requested','rejected'].includes(newStatus)&&!message){decisionFeedback.textContent='Bu karar için gerekçe zorunludur.';return;}
-if(!window.confirm('Yalnızca sentetik test başvurusunun durumunu değiştirmek istiyor musun?'))return;
-decisionButton.disabled=true;decisionFeedback.textContent='Karar güvenli biçimde kaydediliyor...';
-try{
-const {error}=await db.rpc('creator_editor_decide_v1',{p_submission_id:item.id,p_expected_status:item.status,p_new_status:newStatus,p_message:message||null});
-if(error)throw Error(error.message||'Karar kaydedilemedi');
-decisionFeedback.textContent='Karar ve geçmiş birlikte kaydedildi. Liste yenileniyor...';await load();
-}catch(e){decisionFeedback.textContent='Karar kaydedilemedi: '+e.message;}finally{decisionButton.disabled=false;}
-});
-}
-}
+line(body,'p','detail-note','Karar, not ve yayın işlemleri yeni yazılı akışta yapılır.');
 }catch(_){body.replaceChildren();line(body,'p','detail-row','Ayrıntılar yüklenemedi.');fetched=false;}
 });
 
