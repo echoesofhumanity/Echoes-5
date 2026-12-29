@@ -776,6 +776,7 @@
             }
         }
     </style>
+    <link rel="stylesheet" href="assignments/host.css">
 </head>
 
 <body>
@@ -794,6 +795,7 @@
         </div>
 
         <div class="admin-header-actions">
+            <button type="button" id="centralAppointmentButton" class="action-button primary" hidden>Central appointments</button>
             <a href="login.html" class="action-button">Login</a>
             <button type="button" id="adminLogoutButton" class="action-button danger">
                 Logout
@@ -1654,6 +1656,11 @@
 
 </div>
 
+<dialog id="centralAppointmentDialog" aria-label="Central appointments">
+    <header><button type="button" id="centralAppointmentClose" class="action-button">Close</button></header>
+    <div id="centralAppointmentFrame"></div>
+</dialog>
+
 <!--
     Admin V3 JavaScript modules will be loaded
     in a controlled sequence.
@@ -1674,5 +1681,9 @@
     <script src="admins/admins.js?v=20260919-5"></script>
 
 <script src="admin.js?v=20260919-1"></script>
+<script src="assignments/client.js"></script>
+<script src="assignments/locale.js"></script>
+<script src="assignments/session.js"></script>
+<script src="assignments/host.js"></script>
 </body>
 </html>
