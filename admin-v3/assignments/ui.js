@@ -37,7 +37,7 @@ function render(){
   }
  }
  if(!view.clusters.length)el('p',t.empty,$('clusters'));
- for(const c of view.clusters){const card=el('article','',$('clusters'));el('strong',c.title+' · '+(names[c.department]||c.department),card);el('p',t.leader+': '+name(c.leader)+' · '+t.version+' '+c.version+' · '+window.EchoesCentralAdminUI.words(lang)[c.active?'active':'suspended'],card)}
+ for(const c of view.clusters){const card=el('article','',$('clusters'));el('strong',c.title+' · '+(names[c.department]||c.department),card);el('p',t.leader+': '+name(c.leader)+' · '+t.version+' '+c.version+' · '+window.EchoesCentralAdminUI.words(lang)[c.active?'active':'suspended'],card);if(c.work){el('p',c.work.linked?t.linked:t.unlinked,card);el('p',[t.pendingApplications+': '+c.work.pending_applications,t.activeMembers+': '+c.work.active_members,t.openTasks+': '+c.work.open_tasks,t.completedTasks+': '+c.work.completed_tasks].join(' · '),card)}}
 }
 async function refresh(){if(busy||!api)return;busy=true;$('refresh').disabled=true;try{const who=api.who();if(!who)throw Error();view=C.safeSnapshot(await api.snapshot(),who.actor);uncertain=false;status(view.role==='none'?t.denied:'')}catch{view=null;status(t.unavailable,true)}finally{busy=false;$('refresh').disabled=false;render()}}
 async function submit(op,input){

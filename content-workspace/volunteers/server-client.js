@@ -18,17 +18,17 @@ const lang=x=>['en','tr','ru','de','es','fr','pt','zh','ar'].includes(x);
 const area=x=>['community','education','media','technology','research','translation'].includes(x);
 const isState=(r,states)=>states.includes(r.state);
 const list=(v,n,check)=>{assert(Array.isArray(v)&&v.length<=n&&v.every(check)&&new Set(v.map(r=>r.id??r)).size===v.length);return v};
-function safeSnapshot(s,me){
+function safeSnapshot(s,me,{scoped=false}={}){
  assert(exact(s,['actor','role','leads','clusters','applications','members','tasks','notices','docs','events'])&&s.actor===me&&['applicant','coordinator','lead'].includes(s.role));
  list(s.leads,100,isUUID);assert(s.role==='coordinator'||s.leads.length===0);
  const rec=r=>isUUID(r.id)&&isVersion(r.version);
- list(s.clusters,12,r=>exact(r,['id','title','area','state','version','created_at',...(Object.hasOwn(r,'lead')?['lead']:[])])&&rec(r)&&str(r.title,100)&&area(r.area)&&isState(r,['active','archived'])&&Number.isFinite(Date.parse(r.created_at))&&(!Object.hasOwn(r,'lead')||isUUID(r.lead)));
- const manages=c=>s.role==='coordinator'||s.clusters.some(r=>r.id===c&&r.lead===me&&r.state==='active');
+ list(s.clusters,132,r=>(!scoped||Object.hasOwn(r,'managed'))&&exact(r,['id','title','area','state','version','created_at',...(Object.hasOwn(r,'lead')?['lead']:[]),...(Object.hasOwn(r,'managed')?['managed','department']:[])])&&rec(r)&&str(r.title,100)&&area(r.area)&&isState(r,['active','archived'])&&Number.isFinite(Date.parse(r.created_at))&&(!Object.hasOwn(r,'lead')||isUUID(r.lead))&&(!Object.hasOwn(r,'managed')||(typeof r.managed==='boolean'&&(r.department===null||/^[a-z_]{1,40}$/.test(r.department))&&(r.department===null?r.managed===(s.role==='coordinator'||r.lead===me&&r.state==='active'):r.managed===(r.lead===me&&r.state==='active')))));
+ const manages=c=>{const r=s.clusters.find(x=>x.id===c);return r&&Object.hasOwn(r,'managed')?r.managed:!scoped&&(s.role==='coordinator'||!!(r&&r.lead===me&&r.state==='active'))};
  // Own historic records may refer to archived clusters not in the active-only projection.
  const clusterRef=r=>rec(r)&&isUUID(r.cluster);
  list(s.applications,40,r=>exact(r,['id','actor','cluster','state','alias','language','skills','availability','consent','review_note','version','created_at'])&&clusterRef(r)&&isUUID(r.actor)&&str(r.alias,60)&&lang(r.language)&&str(r.skills,500)&&str(r.availability,180)&&typeof r.consent==='boolean'&&str(r.review_note,500,true)&&Number.isFinite(Date.parse(r.created_at))&&isState(r,['draft','submitted','returned','approved','rejected','withdrawn'])&&(r.actor===me||(r.state!=='draft'&&manages(r.cluster))));
  list(s.members,40,r=>exact(r,['id','actor','cluster','application','state','version'])&&clusterRef(r)&&isUUID(r.actor)&&isUUID(r.application)&&isState(r,['orientation','active','revoked'])&&(r.actor===me||manages(r.cluster)));
- const member=c=>s.members.some(m=>m.cluster===c&&m.actor===me&&m.state==='active');
+ const member=c=>s.clusters.some(r=>r.id===c&&r.state==='active')&&s.members.some(m=>m.cluster===c&&m.actor===me&&m.state==='active');
  list(s.tasks,80,r=>exact(r,['id','cluster','assignee','title','description','area','state','feedback','review_note','version'])&&clusterRef(r)&&isUUID(r.assignee)&&str(r.title,120)&&str(r.description,800)&&area(r.area)&&str(r.feedback,500,true)&&str(r.review_note,500,true)&&isState(r,['assigned','in_progress','review','done','cancelled'])&&(manages(r.cluster)||(member(r.cluster)&&r.assignee===me)));
  list(s.notices,40,r=>exact(r,['id','cluster','title','body','language','state','version'])&&clusterRef(r)&&str(r.title,120)&&str(r.body,1000)&&lang(r.language)&&isState(r,['draft','published','withdrawn'])&&(manages(r.cluster)||(member(r.cluster)&&r.state==='published')));
  list(s.docs,10,r=>{const base=['id','cluster','title','language','bytes','state','version'];const manager=manages(r.cluster);return exact(r,manager?[...base,'uploader','path','sha256','expires_at']:base)&&clusterRef(r)&&str(r.title,120)&&lang(r.language)&&Number.isSafeInteger(r.bytes)&&r.bytes>=8&&r.bytes<=524288&&isState(r,['reserved','confirmed','published','withdrawn','released'])&&(manager?isUUID(r.uploader)&&r.path===r.uploader+'/'+r.cluster+'/'+r.id+'.pdf'&&sha.test(r.sha256)&&Number.isFinite(Date.parse(r.expires_at)):member(r.cluster)&&r.state==='published')});

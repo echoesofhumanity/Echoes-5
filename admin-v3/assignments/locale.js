@@ -11,6 +11,16 @@ ru:['Назначения в группах','Обновить','Предлож�
 zh:['小组任命','刷新','小组提案','部门','操作','新建小组','更换负责人','小组','小组名称','负责人候选人','提交审批','提案与决定','活动小组','超级管理员','部门管理员','待审批','已批准','已拒绝','已撤回','批准','拒绝','撤回','决定理由','暂无记录','已保存','连接未验证，请刷新。','访问未验证','提议人','审核人','版本','请选择'],
 ar:['تعيينات المجموعات','تحديث','اقتراح مجموعة','القسم','الإجراء','مجموعة جديدة','تغيير القائد','المجموعة','اسم المجموعة','مرشح القيادة','إرسال للموافقة','المقترحات والقرارات','المجموعات النشطة','المشرف العام','مشرف القسم','بانتظار الموافقة','تمت الموافقة','مرفوض','مسحوب','موافقة','رفض','سحب','سبب القرار','لا توجد سجلات','تم الحفظ','لم يتم التحقق من الاتصال. حدّث الصفحة.','لم يتم التحقق من الوصول','مقدم الاقتراح','المراجع','الإصدار','اختر']
 };
-const build=Object.fromEntries(Object.entries(rows).map(([lang,values])=>{if(values.length!==keys.length)throw Error('locale_parity');return [lang,Object.freeze(Object.fromEntries(keys.map((k,i)=>[k,values[i]])))]}));
+const workLabels={
+tr:['Gönüllü sistemi bağlı','Bağlantı doğrulanamadı','Bekleyen başvuru','Aktif üye','Açık görev','Tamamlanan görev'],
+en:['Volunteer system linked','Link not verified','Pending applications','Active members','Open tasks','Completed tasks'],
+ru:['Система волонтёров подключена','Связь не подтверждена','Заявки на рассмотрении','Активные участники','Открытые задачи','Завершённые задачи'],
+de:['Freiwilligensystem verbunden','Verbindung nicht bestätigt','Offene Bewerbungen','Aktive Mitglieder','Offene Aufgaben','Abgeschlossene Aufgaben'],
+es:['Sistema de voluntariado conectado','Conexión no verificada','Solicitudes pendientes','Miembros activos','Tareas abiertas','Tareas completadas'],
+fr:['Système de bénévolat lié','Lien non vérifié','Candidatures en attente','Membres actifs','Tâches ouvertes','Tâches terminées'],
+pt:['Sistema de voluntariado ligado','Ligação não verificada','Candidaturas pendentes','Membros ativos','Tarefas abertas','Tarefas concluídas'],
+zh:['志愿者系统已连接','连接未验证','待处理申请','活跃成员','待完成任务','已完成任务'],
+ar:['نظام التطوع مرتبط','لم يتم التحقق من الربط','طلبات معلقة','أعضاء نشطون','مهام مفتوحة','مهام مكتملة']};
+const build=Object.fromEntries(Object.entries(rows).map(([lang,values])=>{if(values.length!==keys.length)throw Error('locale_parity');return [lang,Object.freeze({...Object.fromEntries(keys.map((k,i)=>[k,values[i]])),...Object.fromEntries(['linked','unlinked','pendingApplications','activeMembers','openTasks','completedTasks'].map((k,i)=>[k,workLabels[lang][i]]))})]}));
 const api=Object.freeze(build);if(typeof module==='object')module.exports=api;else root.EchoesAssignmentsLocale=api;
 })(globalThis);
