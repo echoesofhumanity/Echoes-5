@@ -1,16 +1,21 @@
 /* Isolated shared-session adapters; server authorization remains authoritative. */
 (function(root){'use strict';
-function create(broker,academy,broadcast,{allowWrites=false,cms=null,volunteers=null,delegation=null,moduleDelegation=null,sectionScopes=null}={}){
+function create(broker,academy,broadcast,{allowWrites=false,cms=null,volunteers=null,delegation=null,moduleDelegation=null,sectionScopes=null,salkim=null}={}){
 let epoch=0;const unsubscribe=broker.onClear(()=>{epoch++});
-function validator(section){const v=section==='academy'?academy:section==='broadcast'?broadcast:['shared','identity'].includes(section)?cms:section==='volunteers'?volunteers:section==='delegation'?delegation:section==='module_delegation'?moduleDelegation:section==='section_admin'?sectionScopes?.admin:section==='section_catalog'?sectionScopes?.manager:null;if(!v)throw Error('invalid_section');return v}
+function validator(section){const v=section==='academy'?academy:section==='broadcast'?broadcast:['shared','identity'].includes(section)?cms:section==='volunteers'?volunteers:section==='delegation'?delegation:section==='module_delegation'?moduleDelegation:section==='section_admin'?sectionScopes?.admin:section==='section_catalog'?sectionScopes?.manager:section==='salkim'?salkim:null;if(!v)throw Error('invalid_section');return v}
 function guard(){const actor=broker.identity(),g=epoch;if(!actor)throw Error('session_required');return ()=>{if(g!==epoch||broker.identity()!==actor)throw Error('session_changed');return actor}}
-async function read(section){const check=guard(),v=validator(section);const result=await broker.rpc('eoh_stage_'+(section==='identity'?'shared':section)+'_snapshot');const snapshot=v.safeSnapshot(result,check());if(section==='shared'&&snapshot.role==='identity_admin')throw Error('identity_management_deferred');if(section==='identity'){return {...snapshot,categories:[],items:[],media:snapshot.media.filter(m=>m.purpose==='avatar'),events:snapshot.events.filter(e=>e.op.startsWith('role.')||e.op==='identity.disable'||e.op==='profile.save'||snapshot.media.some(m=>m.purpose==='avatar'&&m.id===e.target))}}return snapshot}
+async function read(section){const check=guard(),v=validator(section);const result=section==='salkim'?await broker.salkimSnapshot():await broker.rpc('eoh_stage_'+(section==='identity'?'shared':section)+'_snapshot');const snapshot=v.safeSnapshot(result,check());if(section==='salkim'&&snapshot.role==='none')throw Error('assignment_denied');if(section==='shared'&&snapshot.role==='identity_admin')throw Error('identity_management_deferred');if(section==='identity'){return {...snapshot,categories:[],items:[],media:snapshot.media.filter(m=>m.purpose==='avatar'),events:snapshot.events.filter(e=>e.op.startsWith('role.')||e.op==='identity.disable'||e.op==='profile.save'||snapshot.media.some(m=>m.purpose==='avatar'&&m.id===e.target))}}return snapshot}
 const protectedPublication=['P23','P24','P25','P31','P35'],roleChannels=['P10','P11','P12','P16','P17','P19','P21','P23','P24','P25','P31','P35'],deny=()=>Object.assign(Error('operation_denied'),{definite:true,confirmedRejected:true});
 const text=(x,n)=>typeof x==='string'&&x.trim().length>0&&x.length<=n;
 
 async function write(section,...args){
  if(allowWrites!==true)throw Error('read_only');
  const check=guard(),v=validator(section),frozenArgs=structuredClone(args);
+ if(section==='salkim'){
+  const [op,input]=frozenArgs,s=await read('salkim');check();
+  let data;try{data=v.request(s,op,input)}catch(e){e.definite=true;throw e}
+  const result=await broker.salkimChange(op,data);check();return v.receipt(s,op,input,result);
+ }
  if(section==='identity'){
   const [op,target,expected,requestId,values={}]=frozenArgs,s=await read('identity'),me=check();
   if(op==='role.request'){

@@ -41,6 +41,7 @@ function lock(flag){busy=flag;$('refresh').disabled=flag;$('logout').disabled=fl
 async function refresh(){if(busy||!api)return;lock(true);try{view=await api.snapshot();pending=null;status('Güncel yetkiler alındı.')}catch{view=null;status('Bu bölüm için yetki doğrulanamadı.',true)}finally{lock(false);render()}}
 async function submit(op,target,expected,value){
  if(busy||!view||!api?.writable)return;
+ if(api.salkimApprovalRequired&&op!=='scope.set'){status('Salkım atamaları Admin V3 onay kuyruğundan yapılır.',true);return}
  if(pending){status('Önce Yenile düğmesiyle son durumu doğrulayın.',true);return}
  const request=crypto.randomUUID();pending={op,target,request,expected,value};lock(true);
  try{await api.change(op,target,request,expected,value);view=await api.snapshot();pending=null;status('Yetki değişikliği kaydedildi ve doğrulandı.')}
@@ -52,5 +53,6 @@ $('scope-form').onsubmit=e=>{e.preventDefault();const c=candidate(),section=$('s
 $('lead-form').onsubmit=e=>{e.preventDefault();const c=candidate();if(c&&$('lead-confirm').checked)submit('lead.set',c.id,c.state,{active:$('lead-mode').value==='true'})};
 $('cluster-form').onsubmit=e=>{e.preventDefault();const c=view?.clusters.find(c=>c.id===$('cluster').value);if(c&&$('cluster-confirm').checked)submit('cluster.assign',c.id,{lead:c.lead,version:c.version},{lead:$('new-lead').value})};
 $('refresh').onclick=refresh;$('logout').onclick=async()=>{if(!busy&&api)try{await api.logout()}catch{status('Oturum kapatıldı veya bağlantı kesildi.',true)}};
+if(api?.salkimApprovalRequired){$('lead-form').closest('section').hidden=true;$('cluster-form').closest('section').hidden=true;}
 if(api)refresh();else{status('Yalnızca yetkili ortak oturum içinden açılabilir.',true);$('refresh').disabled=true;$('logout').disabled=true}
 })();

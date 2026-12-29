@@ -1,19 +1,38 @@
 /* Isolated staging session broker. One document, no persistent storage. */
 (function(root){'use strict';
-function create({origin='https://ymxpbkviadypsvahrqwt.supabase.co',key,transport=root.fetch,now=Date.now,allowWrites=false}={}){
+function create({origin='https://ymxpbkviadypsvahrqwt.supabase.co',key,transport=root.fetch,now=Date.now,allowWrites=false,mfaAuth=null}={}){
 if(origin!=='https://ymxpbkviadypsvahrqwt.supabase.co'||!/^sb_publishable_[\w-]{10,}$/.test(key||''))throw Error('disabled');
-let token=null,actor=null,expiry=0,generation=0;const listeners=new Set();
-function clear(){token=null;actor=null;expiry=0;generation++;for(const fn of listeners){try{fn()}catch{}}}
-function active(){if(!token||now()>=expiry){clear();throw Error('session_required')}return generation}
+let token=null,actor=null,expiry=0,generation=0,mfaBusy=false,mfaPending=false;const listeners=new Set();
+function clear(){token=null;actor=null;expiry=0;mfaPending=false;generation++;for(const fn of listeners){try{fn()}catch{}}}
+function active(){if(!token)throw Error('session_required');if(now()>=expiry){clear();if(mfaAuth)void mfaAuth.signOut().catch(()=>{});throw Error('session_required')}return generation}
 async function call(path,{method='POST',data,bearer=null,raw,headers={},timeout=12000,blob=false}={}){
  const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),timeout);
  try{const r=await transport(origin+path,{method,headers:{apikey:key,Accept:'application/json',...(bearer?{Authorization:'Bearer '+bearer}:{}),...(data!==undefined?{'Content-Type':'application/json'}:{}),...headers},body:data===undefined?raw:JSON.stringify(data),credentials:'omit',cache:'no-store',redirect:'error',referrerPolicy:'no-referrer',signal:ctrl.signal});
  if(!r.ok){const e=Error('request_rejected');e.status=r.status;e.definite=r.status>=400&&r.status<500&&![408,429].includes(r.status);e.confirmedRejected=e.definite;if(r.status===404)e.objectMissing=true;else if(/^\/storage\/v1\/object\/eoh-stage-(creator|projects|citizenship)-synthetic\//.test(path)&&method==='GET'){try{const detail=await r.json();e.objectMissing=String(detail?.statusCode)==='404'}catch{}}e.missing=e.objectMissing===true;throw e}return r.status===204?null:blob?await r.blob():await r.json()}finally{clearTimeout(timer)}
 }
-async function login(email,password){clear();const g=generation;try{const started=now();const t=await call('/auth/v1/token?grant_type=password',{data:{email,password}});if(g!==generation||typeof t?.access_token!=='string'||t.access_token.length<20||t.access_token.length>20000||!Number.isFinite(t.expires_in)||t.expires_in<=0)throw Error('invalid_session');const u=await call('/auth/v1/user',{method:'GET',bearer:t.access_token});if(g!==generation||now()>=started+t.expires_in*1000||! /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(u?.id||''))throw Error('invalid_identity');token=t.access_token;actor=u.id;expiry=started+t.expires_in*1000;return actor}catch(e){if(g===generation)clear();throw e}}
+async function login(email,password){if(mfaAuth)return mfaAction('login',email,password);clear();const g=generation;try{const started=now();const t=await call('/auth/v1/token?grant_type=password',{data:{email,password}});if(g!==generation||typeof t?.access_token!=='string'||t.access_token.length<20||t.access_token.length>20000||!Number.isFinite(t.expires_in)||t.expires_in<=0)throw Error('invalid_session');const u=await call('/auth/v1/user',{method:'GET',bearer:t.access_token});if(g!==generation||now()>=started+t.expires_in*1000||! /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(u?.id||''))throw Error('invalid_identity');token=t.access_token;actor=u.id;expiry=started+t.expires_in*1000;return actor}catch(e){if(g===generation)clear();throw e}}
+// In MFA mode no actor, token or panels exist until the *same* provider session passes a server probe.
+async function mfaAction(method,...args){
+ if(!mfaAuth||mfaBusy)throw Error('mfa_unavailable');
+ if(!['login','enroll','verify','cancel'].includes(method)||method!=='login'&&!mfaPending)throw Error('mfa_action_denied');
+ mfaBusy=true;const g=generation;
+ try{
+  if(token)throw Error('already_authenticated');
+  if(method==='login')mfaPending=true;await mfaAuth[method](...args);
+  if(g!==generation)throw Error('session_changed');
+  if(mfaAuth.state().phase!=='ready')return null;
+  const session=await mfaAuth.getVerifiedSession(),candidate=session?.access_token,until=session?.expires_at*1000;
+  if(typeof candidate!=='string'||candidate.length<20||candidate.length>20000||!Number.isFinite(until)||until<=now())throw Error('invalid_session');
+  const u=await call('/auth/v1/user',{method:'GET',bearer:candidate});
+  const proof=await call('/rest/v1/rpc/eoh_stage_admin_mfa_state',{bearer:candidate,data:{}});
+  if(g!==generation||until<=now()||! /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(u?.id||'')||session.user?.id!==u.id||proof?.contract!==1||proof.eligible!==true||proof.authorized!==true)throw Error('mfa_server_denied');
+  token=candidate;actor=u.id;expiry=until;mfaPending=false;return actor;
+ }catch(e){if(g===generation){clear();try{await mfaAuth.signOut()}catch{}}throw e}
+ finally{mfaBusy=false}
+}
 async function authorized(name,data){const g=active();try{const x=await call('/rest/v1/rpc/'+name,{data,bearer:token});if(g!==generation||now()>=expiry)throw Error('session_changed');return x}catch(e){if(g===generation&&e.status===401)clear();throw e}}
 async function rpc(name,data={}){if(/^eoh_stage_producer_(detail|history|storefront)$/.test(name)){const keys=Object.keys(data),validId=v=>typeof v==='string'&&/^[a-f0-9-]{36}$/i.test(v);if(name.endsWith('detail')&&(keys.length!==1||!validId(data.p_id))||name.endsWith('history')&&(keys.length!==2||!validId(data.p_id)||!Number.isInteger(data.p_version)||data.p_version<1)||name.endsWith('storefront')&&(keys.length!==1||!validId(data.p_product)))throw Error('invalid_rpc');return authorized(name,data)}if(!/^eoh_stage_(academy|broadcast|shared|volunteers|delegation|module_delegation|section_admin|section_catalog|producer|civic)_snapshot$/.test(name))throw Error('invalid_rpc');return authorized(name,data)}
-async function mutate(name,data){if(allowWrites!==true||!/^eoh_stage_(academy|broadcast|shared|volunteers|delegation|module_delegation|section_admin|section_catalog|producer|civic)_change$/.test(name))throw Error('invalid_rpc');return authorized(name,data)}
+async function mutate(name,data){if(mfaAuth&&(name==='eoh_stage_delegation_change'&&data?.p_op!=='scope.set'||name==='eoh_stage_volunteers_change'&&data?.p_op==='cluster.create'))throw Error('salkim_approval_required');if(allowWrites!==true||!/^eoh_stage_(academy|broadcast|shared|volunteers|delegation|module_delegation|section_admin|section_catalog|producer|civic)_change$/.test(name))throw Error('invalid_rpc');return authorized(name,data)}
 async function civicPublicRead(data){const g=active();if(!data||Object.keys(data).length!==2||!['P31','P35'].includes(data.p_channel)||!['en','tr','de','fr','es','pt','ru','zh','ar'].includes(data.p_language))throw Error('invalid_rpc');const result=await call('/rest/v1/rpc/eoh_stage_civic_read',{data});if(g!==generation||now()>=expiry)throw Error('session_changed');return result}
 async function cmsPublicRead(data){const g=active();const result=await call('/rest/v1/rpc/eoh_stage_shared_read',{data});if(g!==generation||now()>=expiry)throw Error('session_changed');return result}
 async function cmsStore(path,file){
@@ -109,7 +128,9 @@ async function moduleRequest(section,path,options={}){
  }else throw reject();
  try{const result=await call(path,params);if(g!==generation||now()>=expiry)throw Error('session_changed');return result}catch(e){if(g===generation&&e.status===401&&!e.missing)clear();throw e}
 }
-async function logout(){const old=token;clear();if(old)await call('/auth/v1/logout?scope=local',{bearer:old})}
-return Object.freeze({login,rpc,mutate,civicPublicRead,cmsPublicRead,cmsStore,businessRequest,editorialRequest,moduleRequest,logout,clear,identity:()=>{try{active();return actor}catch{return null}},onClear(fn){listeners.add(fn);return()=>listeners.delete(fn)}})}
+async function salkimSnapshot(){if(!mfaAuth)throw Error('mfa_required');return authorized('eoh_stage_salkim_snapshot',{})}
+async function salkimChange(op,data){if(!mfaAuth||!allowWrites||!['submit','decide'].includes(op))throw Error('operation_denied');return authorized('eoh_stage_salkim_'+op,data)}
+async function logout(){const old=token;clear();if(mfaAuth){await mfaAuth.signOut();return}if(old)await call('/auth/v1/logout?scope=local',{bearer:old})}
+return Object.freeze({login,rpc,mutate,salkimSnapshot,salkimChange,...(mfaAuth?{mfa:Object.freeze({state:mfaAuth.state,enroll:()=>mfaAction('enroll'),verify:(id,code)=>mfaAction('verify',id,code),cancel:()=>mfaAction('cancel')})}:{}),civicPublicRead,cmsPublicRead,cmsStore,businessRequest,editorialRequest,moduleRequest,logout,clear,identity:()=>{try{active();return actor}catch{return null}},onClear(fn){listeners.add(fn);return()=>listeners.delete(fn)}})}
 const api=Object.freeze({create});if(typeof module==='object')module.exports=api;else root.EchoesSharedSession=api;
 })(globalThis);

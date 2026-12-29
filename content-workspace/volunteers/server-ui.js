@@ -39,7 +39,7 @@ const v=view,admin=v.role==='coordinator',isApplicant=v.role==='applicant';$('ro
 const manage=c=>admin||c.lead===actor, active=v.clusters.filter(c=>c.state==='active'), managed=active.filter(manage), choices=managed.map(c=>[c.id,c.title]), cname=id=>v.clusters.find(c=>c.id===id)?.title||id, areas=M.AREAS.map(x=>[x,t(x)]);
 const cs=section('clusters');none(cs,v.clusters);
 if(embedded&&admin&&!v.leads.length)cs.append(el('p','Atanabilir Salkım lideri bulunmuyor. Lider yetkisi ayrı olarak tanımlanmalıdır.','muted'));
-if(admin&&v.leads.length)form(cs,'createCluster',[['title','title','text',100],['area','area','select',areas],['lead','lead','select',v.leads.map(id=>[id,idLabel(id)])]],p=>send('cluster.create',p));
+if(admin&&v.leads.length&&!client?.salkimApprovalRequired)form(cs,'createCluster',[['title','title','text',100],['area','area','select',areas],['lead','lead','select',v.leads.map(id=>[id,idLabel(id)])]],p=>send('cluster.create',p));
 for(const c of v.clusters){let a=card(cs,c.title,c.state);line(a,'area',t(c.area));if(c.lead)line(a,'lead',idLabel(c.lead));if(admin&&c.state==='active')simple(a,c,'archive','cluster.archive');
 if(isApplicant&&c.state==='active'&&!v.applications.some(r=>r.cluster===c.id&&!['withdrawn','rejected'].includes(r.state))&&!v.members.some(r=>r.cluster===c.id&&r.state==='revoked'))form(a,'apply',applicationFields(),p=>send('application.create',{...p,cluster:c.id}),'apply')}
 const as=section('applications');none(as,v.applications);

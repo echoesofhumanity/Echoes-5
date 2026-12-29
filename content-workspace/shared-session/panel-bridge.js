@@ -1,6 +1,6 @@
 /* Parent-only capability: one active panel; tokens never cross the frame boundary. */
 (function(root){'use strict';
-function create({identity,read,logout,write,publicRead,upload,resumeUpload,business,onBusy=()=>{}}){
+function create({identity,read,logout,write,publicRead,upload,resumeUpload,business,salkimApprovalRequired=false,onBusy=()=>{}}){
  let active=null,pending=false;
  const operational=['projects','citizenship','protection_P07','protection_P08','protection_P09'],protectedSection=s=>/^protection_P0[789]$/.test(s);
  const editorial=['editorial_P21','editorial_P22','editorial_P23','editorial_P24','editorial_P25'];
@@ -12,7 +12,7 @@ function create({identity,read,logout,write,publicRead,upload,resumeUpload,busin
  function revoke(){active=null}
  function bind({section,channel=null,caller,path,origin=null,snapshot}){
   const actor=identity();
-  if(pending||!actor||!['academy','broadcast','shared','commerce','creator','volunteers','delegation','module_delegation','section_admin','section_catalog','identity','home','about','institutional','producer_catalog',...civic,...operational,...editorial].includes(section)||!caller||snapshot?.actor!==actor||
+  if(pending||!actor||!['academy','broadcast','shared','commerce','creator','volunteers','delegation','salkim','module_delegation','section_admin','section_catalog','identity','home','about','institutional','producer_catalog',...civic,...operational,...editorial].includes(section)||!caller||snapshot?.actor!==actor||
    (section==='broadcast'&&(!['P16','P17','P19'].includes(channel)||!snapshot.channels?.includes(channel)))||(section==='shared'&&channel&&(!snapshot.scopes?.includes(channel)||!['editor','publisher'].includes(snapshot.role))))throw Error('panel_denied');
   active={section,channel,caller,path,origin,actor,snapshot,lastActive:Date.now()};
  }
@@ -38,7 +38,7 @@ function create({identity,read,logout,write,publicRead,upload,resumeUpload,busin
   async function identityState(){try{const v=await read('identity');if(!valid()||v.actor!==grant.actor||v.role!==grant.snapshot.role)throw Error('panel_revoked');return v}catch(e){if(active===grant)revoke();throw e}}
   function scopedSnapshot(value){if(!scopedShared)return value;if(!value.scopes?.includes(grant.channel)||!['editor','publisher'].includes(value.role))throw Error('panel_revoked');const categories=value.categories.filter(x=>x.channel===grant.channel),media=value.media.filter(x=>x.channel===grant.channel&&x.purpose==='content'),items=value.items.filter(x=>x.channel===grant.channel),ids=new Set([...categories,...media,...items].map(x=>x.id));return {...value,scopes:[grant.channel],categories,media,items,profile:null,requests:[],roles:[],events:value.events.filter(e=>ids.has(e.target))}}
   function reject(){throw Object.assign(Error('channel_denied'),{definite:true,confirmedRejected:true})}
-  return Object.freeze({channel:grant.channel,identityPanel:section==='identity',writable,who:()=>valid()?{actor:grant.actor}:null,
+  return Object.freeze({channel:grant.channel,identityPanel:section==='identity',salkimApprovalRequired:['delegation','volunteers'].includes(section)&&salkimApprovalRequired,writable,who:()=>valid()?{actor:grant.actor}:null,
    async snapshot(){if(!valid())throw Error('panel_revoked');const cached=grant.snapshot;if(section!=='identity')grant.snapshot=null;
     const value=section==='identity'?await identityState():cached??await read(section);
     if(!valid()||value?.actor!==grant.actor||(section==='broadcast'&&grant.channel&&!value.channels?.includes(grant.channel)))throw Error('panel_revoked');

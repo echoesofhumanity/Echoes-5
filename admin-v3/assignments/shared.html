@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'"><title>Echoes Admin V3</title><link rel="stylesheet" href="style.css"></head>
+<body><main><header><div><p class="brand">ECHOES OF HUMANITY · ADMIN V3</p><h1 data-t="title">Salkım atamaları</h1><p id="role"></p></div><button id="refresh" type="button" data-t="refresh">Yenile</button></header>
+<p id="status" role="status" aria-live="polite"></p>
+<section id="submit-panel" hidden><h2 data-t="proposal">Salkım teklifi</h2><form id="submit">
+<label><span data-t="department">Bölüm</span><select id="department"></select></label>
+<label><span data-t="action">İşlem</span><select id="operation"><option value="create" data-t="create">Yeni salkım</option><option value="replace" data-t="replace">Lider değişikliği</option></select></label>
+<label id="existing-label" hidden><span data-t="cluster">Salkım</span><select id="cluster"></select></label>
+<label id="title-label"><span data-t="name">Salkım adı</span><input id="name" maxlength="100" required></label>
+<label><span data-t="leader">Lider adayı</span><select id="leader"></select></label>
+<button type="submit" id="send" data-t="send">Onaya sun</button></form></section>
+<section id="queue-panel" hidden><h2 data-t="queue">Teklifler ve kararlar</h2><div id="queue"></div></section>
+<section id="clusters-panel" hidden><h2 data-t="active">Aktif salkımlar</h2><div id="clusters"></div></section>
+</main><script src="../../content-workspace/shared-session/panel-client.js"></script><script src="client.js"></script><script src="locale.js"></script><script src="ui.js"></script></body></html>
