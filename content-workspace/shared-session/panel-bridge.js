@@ -1,6 +1,6 @@
 /* Parent-only capability: one active panel; tokens never cross the frame boundary. */
 (function(root){'use strict';
-function create({identity,read,logout,write,publicRead,upload,resumeUpload,business,salkimApprovalRequired=false,onBusy=()=>{}}){
+function create({identity,read,logout,write,publicRead,upload,resumeUpload,business,salkimApprovalRequired=false,onNavigate=null,onBusy=()=>{}}){
  let active=null,pending=false;
  const operational=['projects','citizenship','protection_P07','protection_P08','protection_P09'],protectedSection=s=>/^protection_P0[789]$/.test(s);
  const editorial=['editorial_P21','editorial_P22','editorial_P23','editorial_P24','editorial_P25'];
@@ -44,6 +44,11 @@ function create({identity,read,logout,write,publicRead,upload,resumeUpload,busin
     if(!valid()||value?.actor!==grant.actor||(section==='broadcast'&&grant.channel&&!value.channels?.includes(grant.channel)))throw Error('panel_revoked');
     return structuredClone(scopedSnapshot(value))},
    async logout(){if(!valid())throw Error('panel_revoked');await logout()},
+   ...(section==='salkim'&&typeof onNavigate==='function'?{async assignmentPanel(id){
+    if(!valid()||pending||!['delegation','module_delegation','section_admin'].includes(id))throw Error('panel_denied');
+    const s=await read('salkim');if(!valid()||s?.actor!==grant.actor||s.role!=='super_admin')throw Error('panel_denied');
+    return onNavigate(id);
+   }}:{}),
    async change(...args){
     if(!writable||!valid()||pending)throw Error('panel_denied');
     if(section==='broadcast'&&args[2]?.channel!==grant.channel)throw Object.assign(Error('channel_denied'),{definite:true});

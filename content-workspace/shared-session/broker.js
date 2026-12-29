@@ -129,7 +129,7 @@ async function moduleRequest(section,path,options={}){
  try{const result=await call(path,params);if(g!==generation||now()>=expiry)throw Error('session_changed');return result}catch(e){if(g===generation&&e.status===401&&!e.missing)clear();throw e}
 }
 async function salkimSnapshot(){if(!mfaAuth)throw Error('mfa_required');return authorized('eoh_stage_salkim_snapshot',{})}
-async function salkimChange(op,data){if(!mfaAuth||!allowWrites||!['submit','decide'].includes(op))throw Error('operation_denied');return authorized('eoh_stage_salkim_'+op,data)}
+async function salkimChange(op,data){if(!mfaAuth||!allowWrites||!['submit','decide','central'].includes(op))throw Error('operation_denied');return authorized(op==='central'?'eoh_stage_central_appointment_change':'eoh_stage_salkim_'+op,data)}
 async function logout(){const old=token;clear();if(mfaAuth){await mfaAuth.signOut();return}if(old)await call('/auth/v1/logout?scope=local',{bearer:old})}
 return Object.freeze({login,rpc,mutate,salkimSnapshot,salkimChange,...(mfaAuth?{mfa:Object.freeze({state:mfaAuth.state,enroll:()=>mfaAction('enroll'),verify:(id,code)=>mfaAction('verify',id,code),cancel:()=>mfaAction('cancel')})}:{}),civicPublicRead,cmsPublicRead,cmsStore,businessRequest,editorialRequest,moduleRequest,logout,clear,identity:()=>{try{active();return actor}catch{return null}},onClear(fn){listeners.add(fn);return()=>listeners.delete(fn)}})}
 const api=Object.freeze({create});if(typeof module==='object')module.exports=api;else root.EchoesSharedSession=api;

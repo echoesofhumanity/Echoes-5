@@ -2,15 +2,15 @@
 const $=id=>document.getElementById(id),api=window.EchoesEmbeddedSession,C=window.EchoesSalkimAppointments,L=window.EchoesAssignmentsLocale;
 const requested=new URLSearchParams(location.search).get('lang')||navigator.language.split('-')[0],lang=Object.hasOwn(L,requested)?requested:'en',t=L[lang];document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';
 for(const el of document.querySelectorAll('[data-t]'))el.textContent=t[el.dataset.t];
-const names={radio:'Echoes Radio',tv:'Echoes TV',academy:'Echoes Academy',media:'Echoes Media',market:'Echoes Market',collection:'Echoes Collection',citizenship:'Digital Citizenship',humanitarian:'Humanitarian Action',social:'Social Media',stories:'Stories',literature:'Literature',partners:'Partners',nexus:'Nexus'};
+const names={radio:'Echoes Radio',tv:'Echoes TV',academy:'Echoes Academy',media:'Echoes Media',market:'Echoes Market',collection:'Echoes Collection',citizenship:'Digital Citizenship',humanitarian:'Humanitarian Action',social:'Social Media',stories:'Stories',literature:'Literature',partners:'Partners',nexus:'Nexus',institutional:'Institutional Content',projects:'Echoes Projects',volunteers:'Volunteers',recognition:'Echo of the Month / Year',creator:'Creator Portal',digital_economy:'EC Digital Economy',library:'Digital Library',governance:'Governance',meetings:'Meeting Room',contact:'Contact'};
 let view=null,busy=false,uncertain=false;
 const el=(tag,txt,host,cls)=>{const n=document.createElement(tag);if(txt)n.textContent=txt;if(cls)n.className=cls;if(host)host.append(n);return n};
 function status(message,error=false){$('status').textContent=message;$('status').className=error?'error':''}
 function options(node,items,chosen){node.replaceChildren();for(const [id,label] of items){const o=el('option',label,node);o.value=id}if(items.some(x=>x[0]===chosen))node.value=chosen}
-const name=id=>view?.people.find(x=>x.actor===id)?.label||view?.candidates.find(x=>x.actor===id)?.label||id?.slice(-8)||'—';
+const name=id=>view?.people.find(x=>x.actor===id)?.label||view?.central?.accounts.find(x=>x.actor===id)?.label||view?.candidates.find(x=>x.actor===id)?.label||id?.slice(-8)||'—';
 function fields(reset=false){
  if(view?.role!=='department_admin')return;
- const dept=$('department').value,replace=$('operation').value==='replace',cl=view.clusters.filter(c=>c.active&&c.department===dept&&!view.proposals.some(p=>p.state==='pending'&&p.cluster_id===c.id));
+ const dept=$('department').value,replace=$('operation').value==='replace',cl=view.clusters.filter(c=>c.department===dept&&!view.proposals.some(p=>p.state==='pending'&&p.cluster_id===c.id));
  options($('cluster'),cl.map(x=>[x.id,x.title]),$('cluster').value);
  $('existing-label').hidden=!replace;$('title-label').hidden=replace;$('name').disabled=replace;$('name').required=!replace;
  const old=cl.find(c=>c.id===$('cluster').value);
@@ -19,7 +19,7 @@ function fields(reset=false){
  $('send').disabled=busy||uncertain||!candidates.length||(replace&&!old);
 }
 function render(){
- const allowed=!!view&&view.role!=='none';$('submit-panel').hidden=view?.role!=='department_admin';$('queue-panel').hidden=!allowed;$('clusters-panel').hidden=!allowed;$('role').textContent=allowed?t[view.role==='super_admin'?'super':'manager']:'';
+ const allowed=!!view&&view.role!=='none';window.EchoesCentralAdminUI.render(view,{busy,uncertain,submit,navigate:id=>api.assignmentPanel(id),canNavigate:typeof api?.assignmentPanel==='function',lang,name});$('submit-panel').hidden=view?.role!=='department_admin';$('queue-panel').hidden=!allowed;$('clusters-panel').hidden=!allowed;$('role').textContent=allowed?t[view.role==='super_admin'?'super':'manager']:'';
  $('queue').replaceChildren();$('clusters').replaceChildren();if(!allowed)return;
  if(view.role==='department_admin'){options($('department'),view.departments.map(d=>[d,names[d]||d]),$('department').value);fields()}
  if(!view.proposals.length)el('p',t.empty,$('queue'));
@@ -37,7 +37,7 @@ function render(){
   }
  }
  if(!view.clusters.length)el('p',t.empty,$('clusters'));
- for(const c of view.clusters){const card=el('article','',$('clusters'));el('strong',c.title+' · '+(names[c.department]||c.department),card);el('p',t.leader+': '+name(c.leader)+' · '+t.version+' '+c.version,card)}
+ for(const c of view.clusters){const card=el('article','',$('clusters'));el('strong',c.title+' · '+(names[c.department]||c.department),card);el('p',t.leader+': '+name(c.leader)+' · '+t.version+' '+c.version+' · '+window.EchoesCentralAdminUI.words(lang)[c.active?'active':'suspended'],card)}
 }
 async function refresh(){if(busy||!api)return;busy=true;$('refresh').disabled=true;try{const who=api.who();if(!who)throw Error();view=C.safeSnapshot(await api.snapshot(),who.actor);uncertain=false;status(view.role==='none'?t.denied:'')}catch{view=null;status(t.unavailable,true)}finally{busy=false;$('refresh').disabled=false;render()}}
 async function submit(op,input){

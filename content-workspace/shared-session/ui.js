@@ -19,7 +19,7 @@ try{
  broker=EchoesSharedSession.create({key:cfg.publishableKey,allowWrites:true,mfaAuth:mfaProvider});
  sections=EchoesSharedSections.create(broker,EchoesAcademy,EchoesBroadcast,{allowWrites:true,cms:EchoesSharedServer,volunteers:EchoesVolunteerServer,delegation:EchoesDelegation,moduleDelegation:EchoesModuleDelegation,sectionScopes:EchoesSectionScopes,salkim:mfaProvider?window.EchoesSalkimAppointments:null});
  business=EchoesSharedBusiness.create(broker,EchoesStagingCommerce,EchoesStagingCreator);
- bridge=EchoesPanelBridge.create({identity:broker.identity,read:sections.read,write:sections.write,publicRead:sections.publicRead,upload:sections.upload,resumeUpload:sections.resumeUpload,business,salkimApprovalRequired:!!mfaProvider,logout:broker.logout,onBusy:flag=>{for(const id of Object.keys(choices))$(id).disabled=flag;$('closePanel').disabled=flag;for(const b of $('relatedUploads').querySelectorAll('button'))b.disabled=flag}});
+ bridge=EchoesPanelBridge.create({identity:broker.identity,read:sections.read,write:sections.write,publicRead:sections.publicRead,upload:sections.upload,resumeUpload:sections.resumeUpload,business,salkimApprovalRequired:!!mfaProvider,onNavigate:mfaProvider?async id=>{await openPanel(id)}:null,logout:broker.logout,onBusy:flag=>{for(const id of Object.keys(choices))$(id).disabled=flag;$('closePanel').disabled=flag;for(const b of $('relatedUploads').querySelectorAll('button'))b.disabled=flag}});
  Object.defineProperty(window,'EchoesSharedPanel',{value:Object.freeze({connect:bridge.connect,connectBound:bridge.connectBound})});
  broker.onClear(reset);
 }catch{$('login').hidden=true;status('Test bağlantısı devre dışı');return}

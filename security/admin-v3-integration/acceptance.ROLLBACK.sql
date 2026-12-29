@@ -42,6 +42,8 @@ begin
  if eoh_stage_salkim_approval_private.access_core(b,'tv',k) or eoh_stage_salkim_approval_private.access_core(b,'radio',k2) then raise exception '13 boundary failed';end if;
  -- 14 cross-department replacement denied.
  begin perform eoh_stage_salkim_approval_private.submit_core(c,p3,'tv','replace',k,'Test',b,1);raise exception '14 unexpected allow';exception when serialization_failure then null;end;
+ -- Remove the separate TV fixture role before nominating that account for Radio.
+ update eoh_stage_salkim_approval_private.department_admins set active=false where department='tv' and actor=c;
  -- 15 replacement pending preserves old lead and blocks new.
  perform eoh_stage_salkim_approval_private.submit_core(a,p3,'radio','replace',k,'Test',c,1);
  if not eoh_stage_salkim_approval_private.access_core(b,'radio',k) or eoh_stage_salkim_approval_private.access_core(c,'radio',k) then raise exception '15 pending replacement grants';end if;

@@ -98,7 +98,7 @@ begin
   if found or p_version<>0 or exists(select 1 from eoh_stage_salkim_approval_private.clusters where department=p_department and lower(btrim(title))=lower(name_clean) and active)
   then raise exception 'cluster already exists' using errcode='40001';end if;
  else
-  if not found or not c.active or c.department<>p_department or c.version<>p_version or c.title<>name_clean or c.leader=p_lead
+  if not found or c.department<>p_department or c.version<>p_version or c.title<>name_clean or c.leader=p_lead
   then raise exception 'stale or out-of-scope cluster' using errcode='40001';end if;
  end if;
  insert into eoh_stage_salkim_approval_private.proposals(id,department,operation,cluster_id,title,proposed_lead,proposer,expected_version)
@@ -133,7 +133,7 @@ begin
    insert into eoh_stage_salkim_approval_private.clusters(id,department,title,leader,version,approved_proposal)
    values(p.cluster_id,p.department,p.title,p.proposed_lead,1,p.id);
   else
-   if not found or not c.active or c.department<>p.department or c.version<>p.expected_version or c.title<>p.title or c.leader=p.proposed_lead
+   if not found or c.department<>p.department or c.version<>p.expected_version or c.title<>p.title or c.leader=p.proposed_lead
    then raise exception 'stale or out-of-scope cluster' using errcode='40001';end if;
    update eoh_stage_salkim_approval_private.clusters set leader=p.proposed_lead,version=version+1,approved_proposal=p.id where id=p.cluster_id;
   end if;
