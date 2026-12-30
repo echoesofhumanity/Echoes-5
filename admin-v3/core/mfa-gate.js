@@ -15,7 +15,12 @@ async function inspect(db){
   if(state.eligible===false&&state.authorized===false){
    state=unwrap(await db.rpc('eoh_admin_v3_appointments_access_state'));
    workspace='appointments';
-   if(state?.contract!==1||state.actor!==id||state.eligible!==true||state.workspace!=='appointments'||typeof state.authorized!=='boolean')return {phase:'blocked'};
+   if(state?.contract!==1||state.actor!==id||typeof state.eligible!=='boolean'||state.workspace!=='appointments'||typeof state.authorized!=='boolean')return {phase:'blocked'};
+   if(state.eligible===false&&state.authorized===false){
+    state=unwrap(await db.rpc('eoh_admin_v3_volunteers_access_state'));
+    workspace='volunteers';
+    if(state?.contract!==1||state.actor!==id||state.workspace!=='volunteers'||state.eligible!==true||typeof state.authorized!=='boolean')return {phase:'blocked'};
+   }
   }
   if(state.eligible!==true)return {phase:'blocked'};
   const levels=unwrap(await db.auth.mfa.getAuthenticatorAssuranceLevel());

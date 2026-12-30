@@ -777,7 +777,7 @@
         }
     </style>
 <style>html:not([data-admin-authorized="true"]) .admin-app{display:none!important}html[data-admin-authorized="true"] #adminGatePanel{display:none!important}#adminGatePanel{max-width:34rem;margin:12vh auto;padding:24px}#adminGatePanel button{padding:12px}</style>
-    <link rel="stylesheet" href="assignments/host.css?v=20261230-scope">
+    <link rel="stylesheet" href="assignments/host.css?v=20261230-volunteers">
 </head>
 
 <body>
@@ -798,6 +798,7 @@
 
         <div class="admin-header-actions">
             <button type="button" id="centralAppointmentButton" class="action-button primary" hidden>Central appointments</button>
+            <button type="button" id="volunteerWorkButton" class="action-button" hidden>Salkım ve gönüllüler</button>
             <a href="mfa.html" class="action-button">MFA</a>
             <a href="login.html" class="action-button">Login</a>
             <button type="button" id="adminLogoutButton" class="action-button danger">
@@ -1672,8 +1673,8 @@
     <header><button type="button" id="centralAppointmentClose" class="action-button">Close</button></header>
     <div id="centralAppointmentFrame"></div>
 </dialog>
-    <script src="core/mfa-gate.js?v=20261230-scope"></script>
-    <script src="core/auth.js?v=20261230-scope"></script>
+    <script src="core/mfa-gate.js?v=20261230-volunteers"></script>
+    <script src="core/auth.js?v=20261230-volunteers"></script>
 
 <script src="core/roles.js?v=20260918"></script>
 <script src="core/permissions.js?v=20260918"></script>
@@ -1692,6 +1693,7 @@
 <script src="assignments/locale.js?v=20261230-scope"></script>
 <script src="assignments/session.js?v=20261230-scope"></script>
 <script src="assignments/host.js?v=20261230-scope"></script>
+<script src="volunteers/link.js?v=20261230-volunteers"></script>
 </body>
 </html>
 

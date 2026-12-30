@@ -5,7 +5,7 @@ const pending=(id=F)=>({id,factor_type:'totp',status:'unverified'});
 function harness(opts={}){
  let uid=A,role=opts.role??'super_admin',all=opts.all??[],current=opts.current??'aal1',next=opts.next??'aal1',last,events=[],fail=false;
  const ok=data=>({data,error:null}),calls=[];
- const db={supabaseUrl:'https://nlawhidxubnmoxtcxbiq.supabase.co',rpc:async(name)=>{assert.ok(['eoh_admin_v3_access_state','eoh_creator_editor_mfa_state','eoh_admin_v3_appointments_access_state'].includes(name));const eligible=role!=='member';return ok({contract:1,actor:uid,eligible,authorized:eligible&&current==='aal2',...(name==='eoh_admin_v3_appointments_access_state'?{workspace:opts.wrongWorkspace?'legacy':'appointments'}:{})});},auth:{getUser:async()=>ok({user:{id:uid}}),mfa:{
+ const db={supabaseUrl:'https://nlawhidxubnmoxtcxbiq.supabase.co',rpc:async(name)=>{assert.ok(['eoh_admin_v3_access_state','eoh_creator_editor_mfa_state','eoh_admin_v3_appointments_access_state','eoh_admin_v3_volunteers_access_state'].includes(name));const eligible=role!=='member';return ok({contract:1,actor:uid,eligible,authorized:eligible&&current==='aal2',...(name==='eoh_admin_v3_appointments_access_state'?{workspace:opts.wrongWorkspace?'legacy':'appointments'}:name==='eoh_admin_v3_volunteers_access_state'?{workspace:opts.wrongWorkspace?'appointments':'volunteers'}:{})});},auth:{getUser:async()=>ok({user:{id:uid}}),mfa:{
   getAuthenticatorAssuranceLevel:async()=>ok({currentLevel:current,nextLevel:next}),
   listFactors:async()=>ok({all:[...all]}),
   enroll:async()=>{calls.push('enroll');all=[pending()];return ok({id:F,totp:{secret:'SYNTHETIC-TEST-ONLY'}})},
@@ -38,3 +38,6 @@ test('server denial despite local AAL2 stays blocked',async()=>{let h=harness({a
 
 test('scoped enrollment/challenge uses only scope contract and cannot become legacy admin',async()=>{const h=harness({entry:'appointments',all:[verified()],next:'aal2'});await h.flow.start();assert.equal(h.s.phase,'challenge');await h.flow.verify(F,'123456');assert.equal(h.s.phase,'verified');assert.deepEqual(h.calls,[['verify',F]]);});
 test('wrong workspace scope MFA cannot enroll or verify',async()=>{const h=harness({entry:'appointments',wrongWorkspace:true});await h.flow.start();assert.equal(h.s.phase,'closed');assert.equal(await h.flow.enroll(),false);});
+
+test('leader MFA challenge and final proof use only volunteer scope contract',async()=>{const h=harness({entry:'volunteers',all:[verified()],next:'aal2'});await h.flow.start();assert.equal(h.s.phase,'challenge');await h.flow.verify(F,'123456');assert.equal(h.s.phase,'verified');assert.deepEqual(h.calls,[['verify',F]])});
+test('volunteer MFA denies a department-only workspace proof',async()=>{const h=harness({entry:'volunteers',wrongWorkspace:true});await h.flow.start();assert.equal(h.s.phase,'closed');assert.equal(await h.flow.enroll(),false)});

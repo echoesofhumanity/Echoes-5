@@ -7,8 +7,8 @@ let ready=false,generation=0,actor=null;
 const status=t=>{const e=document.getElementById(loginPage?'loginStatus':'adminGateStatus');if(e){e.textContent=t;e.classList.add('visible');}};
 const loginExit=show=>{if(!loginPage)return;const e=document.getElementById('adminGateExit');if(e)e.hidden=!show;};
 const hide=()=>{document.documentElement.removeAttribute('data-admin-authorized');document.documentElement.removeAttribute('data-appointments-authorized');};
-const destination=s=>s.workspace==='appointments'?'appointments.html':'index.html';
-const mfaDestination=s=>s.workspace==='appointments'?'mfa.html?entry=appointments':'mfa.html';
+const destination=s=>s.workspace==='appointments'?'appointments.html':s.workspace==='volunteers'?'volunteers.html':'index.html';
+const mfaDestination=s=>s.workspace==='appointments'?'mfa.html?entry=appointments':s.workspace==='volunteers'?'mfa.html?entry=volunteers':'mfa.html';
 const go=path=>location.replace(path);
 const signIn=async(email,password)=>{const r=await db.auth.signInWithPassword({email,password});if(r.error)throw Error('login_failed');return r.data;};
 async function getSession(){try{const r=await db.auth.getSession();return r.error?null:r.data.session||null}catch{return null}}
@@ -21,7 +21,7 @@ async function check({reveal=false}={}){
  if(s.phase==='mfa'){hide();go(mfaDestination(s));return false}
  if(s.phase!=='ready'||actor&&actor!==s.actor){hide();ready=false;loginExit(true);status('Bu oturumun yönetici erişimi doğrulanamadı. Oturumu kapatıp doğru hesapla tekrar deneyin.');return false}
  actor=s.actor;
- if(loginPage||scopePage!==(s.workspace==='appointments')){hide();go(destination(s));return false;}
+ if(loginPage||s.workspace==='volunteers'||scopePage!==(s.workspace==='appointments')){hide();go(destination(s));return false;}
  if(reveal&&ready)document.documentElement.setAttribute(scopePage?'data-appointments-authorized':'data-admin-authorized','true');
  return true;
 }
