@@ -1,10 +1,11 @@
-// Optional onboarding only. This module never grants roles or opens privileged routes.
+// Required MFA; final access is independently checked by the server.
 const PROJECT = 'https://nlawhidxubnmoxtcxbiq.supabase.co';
 const uuid = x => typeof x === 'string' && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(x);
 const result = r => { if (!r || r.error) throw Error('request_failed'); return r.data; };
 const factorOK = f => uuid(f?.id) && f.factor_type === 'totp';
-export function createEnrollment(db, emit = () => {}) {
+export function createEnrollment(db, emit = () => {}, entry = 'admin') {
   if (db?.supabaseUrl !== PROJECT || !db.auth?.mfa) throw Error('wrong_project');
+  const stateRPC=entry==='creator'?'eoh_creator_editor_mfa_state':'eoh_admin_v3_access_state';
   let actor = null, generation = 0, running = false, dead = false;
   let state = { phase:'checking', factors:[], pending:null, busy:false, error:'' };
   const set = patch => { state = {...state, ...patch}; emit({...state, factors:state.factors.map(f=>({...f})), pending:state.pending&&{...state.pending}}); };
@@ -15,9 +16,8 @@ export function createEnrollment(db, emit = () => {}) {
     const id = result(await db.auth.getUser())?.user?.id;fence(g);
     if (!uuid(id) || (actor && actor !== id)) { close();throw Error('session_changed'); }
     actor=id;
-    // Existing server-filtered own role assignment; never trust user-editable metadata.
-    const roles=result(await db.from('admin_user_roles').select('admin_roles!inner(slug)').eq('user_id',id));fence(g);
-    if (!Array.isArray(roles) || !roles.some(r=>['super_admin','content_admin'].includes(r?.admin_roles?.slug))) {close();throw Error('not_eligible');}
+    const access=result(await db.rpc(stateRPC));fence(g);
+    if(access?.contract!==1||access.actor!==id||access.eligible!==true){close();throw Error('not_eligible');}
     return id;
   }
   async function factors(g){
@@ -31,7 +31,7 @@ export function createEnrollment(db, emit = () => {}) {
     const all=await factors(g);
     const verified=all.filter(f=>factorOK(f)&&f.status==='verified').map(f=>({id:f.id,label:String(f.friendly_name||'TOTP').slice(0,80)}));
     const waiting=all.filter(f=>factorOK(f)&&f.status==='unverified').map(f=>({id:f.id,label:String(f.friendly_name||'TOTP').slice(0,80)}));
-    if(levels?.currentLevel==='aal2'&&levels?.nextLevel==='aal2'&&verified.length) {wipe('verified');return;}
+    if(levels?.currentLevel==='aal2'&&levels?.nextLevel==='aal2'&&verified.length) {const a=result(await db.rpc(stateRPC));fence(g);if(a?.contract===1&&a.actor===actor&&a.authorized===true){wipe('verified');return;}wipe('blocked');return;}
     if(levels?.currentLevel!=='aal1'){wipe('blocked');return;}
     if(verified.length&&levels.nextLevel==='aal2'){set({phase:'challenge',factors:verified,pending:null,error:''});return;}
     if(levels.nextLevel!=='aal1'||all.some(f=>f.status==='verified')){wipe('blocked');return;}

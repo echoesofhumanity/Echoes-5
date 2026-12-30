@@ -15,7 +15,7 @@
     >
 
     <!-- Supabase -->
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0" integrity="sha384-xPlYsSCG/gQjLwknZeAPdZpraBh7KIZ+GVbdBo3yzz8sCINvO7Kj215CUGYANena" crossorigin="anonymous"></script>
 
     <!-- Existing Supabase configuration -->
     <script src="../assets/js/supabase-config.js"></script>
@@ -776,10 +776,12 @@
             }
         }
     </style>
+<style>html:not([data-admin-authorized="true"]) .admin-app{display:none!important}html[data-admin-authorized="true"] #adminGatePanel{display:none!important}#adminGatePanel{max-width:34rem;margin:12vh auto;padding:24px}#adminGatePanel button{padding:12px}</style>
 </head>
 
 <body>
 
+<section id="adminGatePanel" aria-live="polite"><h1>Yönetici erişimi</h1><p id="adminGateStatus">Güvenli oturum ve yetki kontrol ediliyor…</p><button id="adminGateExit" type="button">Çıkış</button></section>
 <div class="admin-app">
 
     <header class="admin-header">
@@ -1660,7 +1662,8 @@
     in a controlled sequence.
 -->
 
-    <script src="core/auth.js?v=20260918"></script>
+    <script src="core/mfa-gate.js?v=20261230"></script>
+    <script src="core/auth.js?v=20261230"></script>
 
 <script src="core/roles.js?v=20260918"></script>
 <script src="core/permissions.js?v=20260918"></script>
@@ -1674,6 +1677,6 @@
 <script src="content/library.js?v=20260918-2"></script>
     <script src="admins/admins.js?v=20260919-5"></script>
 
-<script src="admin.js?v=20260919-1"></script>
+<script src="admin.js?v=20261230"></script>
 </body>
 </html>

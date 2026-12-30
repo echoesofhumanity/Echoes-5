@@ -41,6 +41,8 @@
         console.error("Admin V3: Bootstrap failed at " + stage + ".", error);
 
         const main = document.querySelector(".admin-main");
+        const gate = document.getElementById("adminGateStatus");
+        if (gate) gate.textContent = "Yönetici modülleri açılamadı. Oturumu kapatıp tekrar deneyin.";
 
         if (!main) {
             return;
@@ -273,6 +275,7 @@
          * Notify the rest of Admin V3
          */
 
+        if (!await window.EchoesAdminAuth.reveal()) return;
         document.dispatchEvent(
             new CustomEvent(
                 "echoes-admin-ready",
