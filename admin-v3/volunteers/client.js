@@ -3,7 +3,7 @@ const PROJECT='https://nlawhidxubnmoxtcxbiq.supabase.co';
 const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const departments=['institutional','projects','volunteers','citizenship','humanitarian','academy','media','tv','radio','social','stories','literature','recognition','market','collection','creator','digital_economy','library','partners','governance','meetings','contact','nexus'];
 const rules={
-'application.create':['draft',['alias','language','skills','availability','consent']],'application.save':[['draft','returned'],['alias','language','skills','availability','consent']],'application.submit':['submitted',[]],'application.approve':['approved',['note']],'application.reject':['rejected',['note']],'application.return':['returned',['note']],'application.withdraw':['withdrawn',[]],
+'application.create':['draft',['alias','language','skills','availability','consent','notice_revision']],'application.save':[['draft','returned'],['alias','language','skills','availability','consent','notice_revision']],'application.submit':['submitted',['notice_revision']],'application.approve':['approved',['note']],'application.reject':['rejected',['note']],'application.return':['returned',['note']],'application.withdraw':['withdrawn',[]],
 'member.activate':['active',['orientation']],'member.revoke':['revoked',[]],
 'task.create':['assigned',['assignee','title','description','area']],'task.start':['in_progress',[]],'task.finish':['review',['note']],'task.accept':['done',['note']],'task.return':['in_progress',['note']],'task.cancel':['cancelled',[]],
 'notice.create':['draft',['title','body','language']],'notice.publish':['published',[]],'notice.withdraw':['withdrawn',[]]};
@@ -17,15 +17,23 @@ const lang=x=>['en','tr','ru','de','es','fr','pt','zh','ar'].includes(x);
 const area=x=>['community','education','media','technology','research','translation'].includes(x);
 const isState=(r,states)=>states.includes(r.state);
 const list=(v,n,check)=>{assert(Array.isArray(v)&&v.length<=n&&v.every(check)&&new Set(v.map(r=>r.id??r)).size===v.length);return v};
+function safeIntake(s){
+ assert(exact(s,['contract','workspace_available','intake_open','notice_revision','notices'])&&s.contract===1&&typeof s.workspace_available==='boolean'&&typeof s.intake_open==='boolean');
+ if(s.intake_open)assert(s.workspace_available&&str(s.notice_revision,100)&&exact(s.notices,['en','tr','ru','de','es','fr','pt','zh','ar'])&&Object.values(s.notices).every(v=>str(v,12000)));
+ else assert(s.notice_revision===null&&s.notices===null);
+ return s;
+}
+async function availability(db){assert(db?.supabaseUrl===PROJECT,'session_required');return safeIntake(unwrap(await db.rpc('eoh_admin_v3_volunteers_intake_state')))}
 function safeSnapshot(s,me,mode){
- assert(exact(s,['actor','role','leads','clusters','applications','members','tasks','notices','docs','events'])&&s.actor===me&&['applicant','lead'].includes(mode)&&s.role===mode);
+ assert(exact(s,['actor','role','leads','clusters','applications','members','tasks','notices','docs','events',...(mode==='applicant'?['intake']:[])])&&s.actor===me&&['applicant','lead'].includes(mode)&&s.role===mode);
+ if(mode==='applicant')assert(safeIntake(s.intake).workspace_available);
  assert(Array.isArray(s.leads)&&s.leads.length===0);
  const rec=r=>isUUID(r.id)&&isVersion(r.version);
  list(s.clusters,500,r=>exact(r,['id','title','area','state','version','created_at','managed','department',...(mode==='lead'?['lead']:[])])&&rec(r)&&str(r.title,100)&&area(r.area)&&r.state==='active'&&Number.isFinite(Date.parse(r.created_at))&&departments.includes(r.department)&&r.managed===(mode==='lead')&&(mode!=='lead'||r.lead===me));
  const manages=c=>mode==='lead'&&s.clusters.some(r=>r.id===c&&r.managed);
  // Own historic records may refer to archived clusters not in the active-only projection.
  const clusterRef=r=>rec(r)&&isUUID(r.cluster);
- list(s.applications,500,r=>exact(r,['id','actor','cluster','state','alias','language','skills','availability','consent','review_note','version','created_at'])&&clusterRef(r)&&isUUID(r.actor)&&str(r.alias,60)&&lang(r.language)&&str(r.skills,500)&&str(r.availability,180)&&typeof r.consent==='boolean'&&str(r.review_note,500,true)&&Number.isFinite(Date.parse(r.created_at))&&isState(r,['draft','submitted','returned','approved','rejected','withdrawn'])&&(mode==='applicant'?r.actor===me:r.state!=='draft'&&manages(r.cluster)));
+ list(s.applications,500,r=>exact(r,['id','actor','cluster','state','alias','language','skills','availability','consent','notice_revision','review_note','version','created_at'])&&clusterRef(r)&&isUUID(r.actor)&&str(r.alias,60)&&lang(r.language)&&str(r.skills,500)&&str(r.availability,180)&&typeof r.consent==='boolean'&&str(r.notice_revision,100)&&str(r.review_note,500,true)&&Number.isFinite(Date.parse(r.created_at))&&isState(r,['draft','submitted','returned','approved','rejected','withdrawn'])&&(mode==='applicant'?r.actor===me:r.state!=='draft'&&manages(r.cluster)));
  list(s.members,500,r=>exact(r,['id','actor','cluster','application','state','version'])&&clusterRef(r)&&isUUID(r.actor)&&isUUID(r.application)&&isState(r,['orientation','active','revoked'])&&(mode==='applicant'?r.actor===me:manages(r.cluster)));
  const member=c=>s.clusters.some(r=>r.id===c&&r.state==='active')&&s.members.some(m=>m.cluster===c&&m.actor===me&&m.state==='active');
  list(s.tasks,500,r=>exact(r,['id','cluster','assignee','title','description','area','state','feedback','review_note','version'])&&clusterRef(r)&&isUUID(r.assignee)&&str(r.title,120)&&str(r.description,800)&&area(r.area)&&str(r.feedback,500,true)&&str(r.review_note,500,true)&&isState(r,['assigned','in_progress','review','done','cancelled'])&&(manages(r.cluster)||(member(r.cluster)&&r.assignee===me)));
@@ -38,7 +46,7 @@ function changeRequest(op,id,version,requestId,data={}){
   assert(Object.hasOwn(rules,op)&&isUUID(requestId),'invalid_request');
   const create=creates.includes(op);assert(isUUID(id),'invalid_request');assert(create?version===null:isVersion(version),'invalid_request');
   assert(exact(data,rules[op][1]),'invalid_request');
-  for(const [key,value] of Object.entries(data)){if(['consent','orientation'].includes(key))assert(typeof value==='boolean','invalid_request');else if(key==='assignee')assert(isUUID(value),'invalid_request');else if(key==='language')assert(lang(value),'invalid_request');else if(key==='area')assert(area(value),'invalid_request');else assert(str(value,({title:120,alias:60,skills:500,availability:180,note:500,description:800,body:1000})[key]||0),'invalid_request')}
+  for(const [key,value] of Object.entries(data)){if(['consent','orientation'].includes(key))assert(typeof value==='boolean','invalid_request');else if(key==='assignee')assert(isUUID(value),'invalid_request');else if(key==='language')assert(lang(value),'invalid_request');else if(key==='area')assert(area(value),'invalid_request');else assert(str(value,({title:120,alias:60,skills:500,availability:180,note:500,description:800,body:1000,notice_revision:100})[key]||0),'invalid_request')}
   return {p_op:op,p_id:id,p_expected:version,p_request:requestId,p_data:data};
 }
 function changeReceipt(r,op,id,version){
@@ -76,6 +84,7 @@ async function open(db,mode){
     const v=await read(g);
     const own=['application.create','application.save','application.submit','application.withdraw','task.start','task.finish'].includes(op);
     assert((mode==='applicant')===own,'denied');
+    if(['application.create','application.save','application.submit'].includes(op))assert(v.intake?.intake_open&&data.notice_revision===v.intake.notice_revision,'denied');
     const managed=cid=>v.clusters.some(c=>c.id===cid&&c.managed===true);
     if(mode==='lead'){
      const target=['task.create','notice.create'].includes(op)?id:op.startsWith('application.')?v.applications.find(x=>x.id===id)?.cluster:op.startsWith('member.')?v.members.find(x=>x.id===id)?.cluster:op.startsWith('task.')?v.tasks.find(x=>x.id===id)?.cluster:v.notices.find(x=>x.id===id)?.cluster;
@@ -91,6 +100,6 @@ async function open(db,mode){
   async logout(){close();unwrap(await db.auth.signOut());}
  });
 }
-const api=Object.freeze({open,safeSnapshot,changeRequest,changeReceipt});
+const api=Object.freeze({open,availability,safeIntake,safeSnapshot,changeRequest,changeReceipt});
 if(typeof module==='object')module.exports=api;else root.EchoesVolunteerServer=api;
 })(globalThis);

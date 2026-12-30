@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self'; connect-src https://nlawhidxubnmoxtcxbiq.supabase.co; img-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'">
+<title>Echoes of Humanity · Volunteers</title>
+<link rel="stylesheet" href="admin-v3/volunteers/style.css">
+<link rel="stylesheet" href="volunteer/style.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0" integrity="sha384-xPlYsSCG/gQjLwknZeAPdZpraBh7KIZ+GVbdBo3yzz8sCINvO7Kj215CUGYANena" crossorigin="anonymous"></script>
+<script src="assets/js/supabase-config.js"></script>
+</head>
+<body>
+<header><p class="brand">ECHOES OF HUMANITY</p><h1 id="appTitle" data-app="heading">Volunteer workspace</h1>
+<a href="volunteers.html" data-app="back">Back to Volunteers</a>
+<label id="gateLanguage"><span data-app="language">Language</span><select id="language"></select></label>
+<section id="gate"><p id="gateStatus" role="status" aria-live="polite">Checking availability…</p>
+<form id="login" hidden autocomplete="on"><p data-app="existing">Use your existing verified Echoes account.</p>
+<label><span data-app="email">Email</span><input id="email" name="email" type="email" autocomplete="username" required maxlength="254"></label>
+<label><span data-app="password">Password</span><input id="password" name="password" type="password" autocomplete="current-password" required></label>
+<button id="signIn" type="submit" data-app="signIn">Sign in</button>
+</form>
+<div class="actions"><button id="recheck" type="button" class="secondary" data-app="refresh">Refresh</button><button id="gateExit" type="button" class="secondary" data-app="signOut" hidden>Sign out</button></div></section>
+<div id="controls" hidden><label><span data-ui="ui">Language</span><select id="ui"></select></label>
+<div id="session" hidden><p id="role"></p><div class="actions"><button id="refresh" type="button" data-ui="refresh">Refresh</button><button id="retry" type="button" data-ui="retry" hidden></button><button id="logout" type="button" class="secondary" data-ui="signOut">Sign out</button></div></div>
+<p id="status" role="status" aria-live="polite"></p></div></header>
+<main id="workspace" hidden></main>
+<script src="admin-v3/volunteers/client.js?v=20261230-intake"></script><script src="admin-v3/volunteers/labels.js"></script><script src="admin-v3/volunteers/i18n.js"></script><script src="admin-v3/volunteers/server-l10n.js"></script><script src="volunteer/labels.js"></script><script src="admin-v3/volunteers/ui.js?v=20261230-intake"></script><script src="volunteer/entry.js?v=20261230-intake"></script>
+</body></html>

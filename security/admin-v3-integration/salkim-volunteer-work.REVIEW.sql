@@ -4,9 +4,11 @@
 begin;
 create schema eoh_admin_v3_volunteers_private;
 revoke all on schema eoh_admin_v3_volunteers_private from public,anon,authenticated;
-grant usage on schema eoh_admin_v3_volunteers_private to authenticated;
+grant usage on schema eoh_admin_v3_volunteers_private to authenticated,anon;
 create table eoh_admin_v3_volunteers_private.release_control(
- singleton boolean primary key default true check(singleton),enabled boolean not null default false
+ singleton boolean primary key default true check(singleton),enabled boolean not null default false,
+ intake_open boolean not null default false, notice_revision text, notices jsonb,
+ check(not intake_open or (enabled and notice_revision is not null and char_length(notice_revision) between 1 and 100 and notices is not null))
 );
 insert into eoh_admin_v3_volunteers_private.release_control(singleton,enabled) values(true,false);
 create function eoh_admin_v3_volunteers_private.valid_text(p text,n integer) returns boolean language sql immutable set search_path='' as $$
@@ -17,7 +19,7 @@ create table eoh_admin_v3_volunteers_private.applications(
  cluster uuid not null references eoh_admin_v3_appointments_private.clusters(id), state text not null default 'draft' check(state in ('draft','submitted','returned','approved','rejected','withdrawn')),
  alias text not null check(eoh_admin_v3_volunteers_private.valid_text(alias,60)), language text not null check(language in ('en','tr','ru','de','es','fr','pt','zh','ar')),
  skills text not null check(eoh_admin_v3_volunteers_private.valid_text(skills,500)), availability text not null check(eoh_admin_v3_volunteers_private.valid_text(availability,180)),
- consent boolean not null default false, review_note text not null default '' check(char_length(review_note)<=500), version integer not null default 1 check(version>0),
+ consent boolean not null default false, notice_revision text not null check(char_length(notice_revision) between 1 and 100), review_note text not null default '' check(char_length(review_note)<=500), version integer not null default 1 check(version>0),
  created_at timestamptz not null default now()
 );
 create index p05_app_actor on eoh_admin_v3_volunteers_private.applications(actor);
@@ -86,6 +88,23 @@ language sql stable set search_path='' as $$
  select eoh_admin_v3_appointments_private.feature_ready() and
  coalesce((select enabled from eoh_admin_v3_volunteers_private.release_control where singleton),false)
 $$;
+-- Anonymous availability discloses only release status and the approved public notice.
+-- Intake requires a reviewed revision and all nine translations. No default legal text.
+create function eoh_admin_v3_volunteers_private.intake_state() returns jsonb
+language sql stable security definer set search_path='' as $$
+ select jsonb_build_object('contract',1,'workspace_available',q.ready,'intake_open',q.open,
+ 'notice_revision',case when q.open then q.notice_revision else null end,
+ 'notices',case when q.open then q.notices else null end)
+ from (select r.notice_revision,r.notices,eoh_admin_v3_volunteers_private.feature_ready() ready,
+ eoh_admin_v3_volunteers_private.feature_ready() and r.intake_open and
+ eoh_admin_v3_volunteers_private.valid_text(r.notice_revision,100) and
+ case when jsonb_typeof(r.notices)='object' then
+ (select count(*)=9 from jsonb_object_keys(r.notices)) and not exists(
+ select 1 from unnest(array['en','tr','ru','de','es','fr','pt','zh','ar']) k
+ where jsonb_typeof(r.notices->k) is distinct from 'string' or not eoh_admin_v3_volunteers_private.valid_text(r.notices->>k,12000))
+ else false end as open
+ from eoh_admin_v3_volunteers_private.release_control r where r.singleton) q
+$$;
 create function eoh_admin_v3_volunteers_private.manages(c uuid) returns boolean
 language sql stable set search_path='' as $$
  select eoh_admin_v3_volunteers_private.feature_ready() and exists(
@@ -140,14 +159,14 @@ begin
  or (p_mode='lead' and eoh_admin_v3_volunteers_private.manages(e.cluster) and not exists(select 1 from eoh_admin_v3_volunteers_private.applications a where a.id=e.record_id and a.state='draft'))
  order by e.happened_at desc,e.id limit 300) e),'[]'::jsonb)) into j;
  if jsonb_array_length(j->'clusters')>500 or jsonb_array_length(j->'applications')>500 or jsonb_array_length(j->'members')>500 or jsonb_array_length(j->'tasks')>500 or jsonb_array_length(j->'notices')>500 then raise exception 'volunteer paging required' using errcode='54000';end if;
- return j;
+ return j || case when p_mode='applicant' then jsonb_build_object('intake',eoh_admin_v3_volunteers_private.intake_state()) else '{}'::jsonb end;
 end $$;
 create function eoh_admin_v3_volunteers_private.change(p_mode text,p_op text,p_id uuid,p_expected integer,p_request uuid,p_data jsonb,p_expected_actor uuid) returns jsonb
 language plpgsql security definer set search_path='' as $$
 declare me uuid; role_name text:=p_mode; prior eoh_admin_v3_volunteers_private.requests;
  a eoh_admin_v3_volunteers_private.applications; m eoh_admin_v3_volunteers_private.memberships;
  t eoh_admin_v3_volunteers_private.tasks; n eoh_admin_v3_volunteers_private.notices;
- rid uuid; cid uuid; ver integer; st text; res jsonb; who uuid; keys text[]; allowed text[];
+ rid uuid; cid uuid; ver integer; st text; res jsonb; who uuid; keys text[]; allowed text[]; intake jsonb;
 begin
  if p_request is null or p_op is null or p_id is null or jsonb_typeof(p_data) is distinct from 'object' or octet_length(p_data::text)>6000 then raise exception 'P05 invalid' using errcode='22023';end if;
  -- Same lock as central approval, handoff and suspension: authorization is checked after it.
@@ -162,6 +181,11 @@ begin
  when p_op like 'task.%' then (select cluster from eoh_admin_v3_volunteers_private.tasks where id=p_id)
  when p_op like 'notice.%' then (select cluster from eoh_admin_v3_volunteers_private.notices where id=p_id)
  else null end;
+ if p_op in ('application.create','application.save','application.submit') then
+  intake:=eoh_admin_v3_volunteers_private.intake_state();
+  if (intake->>'intake_open')::boolean is distinct from true then raise exception 'intake closed' using errcode='42501';end if;
+  if p_data->>'notice_revision' is distinct from intake->>'notice_revision' then raise exception 'notice changed' using errcode='22023';end if;
+ end if;
  if cid is null then raise exception 'P05 scope denied' using errcode='42501';end if;
  if p_mode='lead' then
   if p_op in ('application.create','application.save','application.submit','application.withdraw','task.start','task.finish')
@@ -183,14 +207,14 @@ begin
   return prior.receipt;
  end if;
  allowed:=case p_op
- when 'application.create' then array['alias','language','skills','availability','consent']
- when 'application.save' then array['alias','language','skills','availability','consent']
+ when 'application.create' then array['alias','language','skills','availability','consent','notice_revision']
+ when 'application.save' then array['alias','language','skills','availability','consent','notice_revision']
  when 'application.return' then array['note'] when 'application.reject' then array['note'] when 'application.approve' then array['note']
  when 'member.activate' then array['orientation']
  when 'task.create' then array['assignee','title','description','area']
  when 'task.finish' then array['note'] when 'task.return' then array['note'] when 'task.accept' then array['note']
  when 'notice.create' then array['title','body','language']
- when 'application.submit' then array[]::text[] when 'application.withdraw' then array[]::text[]
+ when 'application.submit' then array['notice_revision'] when 'application.withdraw' then array[]::text[]
  when 'member.revoke' then array[]::text[] when 'task.start' then array[]::text[] when 'task.cancel' then array[]::text[]
  when 'notice.publish' then array[]::text[] when 'notice.withdraw' then array[]::text[]
  else null end;
@@ -207,7 +231,7 @@ begin
  if p_op='application.create' then
   if role_name<>'applicant' or not exists(select 1 from eoh_admin_v3_volunteers_private.clusters where id=p_id and state='active') then raise exception 'P05 denied' using errcode='42501';end if;
   if exists(select 1 from eoh_admin_v3_volunteers_private.memberships where cluster=p_id and actor=me) then raise exception 'P05 quota/duplicate' using errcode='22023';end if;
-  insert into eoh_admin_v3_volunteers_private.applications(actor,cluster,alias,language,skills,availability,consent) values(me,p_id,p_data->>'alias',p_data->>'language',p_data->>'skills',p_data->>'availability',(p_data->>'consent')::boolean) returning * into a;
+  insert into eoh_admin_v3_volunteers_private.applications(actor,cluster,alias,language,skills,availability,consent,notice_revision) values(me,p_id,p_data->>'alias',p_data->>'language',p_data->>'skills',p_data->>'availability',(p_data->>'consent')::boolean,p_data->>'notice_revision') returning * into a;
   rid:=a.id;cid:=a.cluster;ver:=a.version;st:=a.state;
  elsif p_op like 'application.%' then
   select * into a from eoh_admin_v3_volunteers_private.applications where id=p_id;
@@ -219,8 +243,8 @@ begin
   end if;
   if (p_op<>'application.withdraw' and not exists(select 1 from eoh_admin_v3_volunteers_private.clusters where id=a.cluster and state='active')) or a.version<>p_expected then raise exception 'P05 stale/transition' using errcode='22023';end if;
   if p_op='application.save' and a.state in ('draft','returned') then
-   update eoh_admin_v3_volunteers_private.applications set alias=p_data->>'alias',language=p_data->>'language',skills=p_data->>'skills',availability=p_data->>'availability',consent=(p_data->>'consent')::boolean,version=version+1 where id=a.id returning * into a;
-  elsif p_op='application.submit' and a.state in ('draft','returned') and a.consent then
+   update eoh_admin_v3_volunteers_private.applications set alias=p_data->>'alias',language=p_data->>'language',skills=p_data->>'skills',availability=p_data->>'availability',consent=(p_data->>'consent')::boolean,notice_revision=p_data->>'notice_revision',version=version+1 where id=a.id returning * into a;
+  elsif p_op='application.submit' and a.state in ('draft','returned') and a.consent and a.notice_revision=p_data->>'notice_revision' then
    update eoh_admin_v3_volunteers_private.applications set state='submitted',review_note='',version=version+1 where id=a.id returning * into a;
   elsif p_op='application.withdraw' and a.state not in ('withdrawn','rejected') then
    update eoh_admin_v3_volunteers_private.applications set state='withdrawn',version=version+1 where id=a.id returning * into a;
@@ -302,6 +326,10 @@ begin
 end $$;
 revoke all on all functions in schema eoh_admin_v3_volunteers_private from public,anon,authenticated;
 grant execute on function eoh_admin_v3_volunteers_private.access_state(),eoh_admin_v3_volunteers_private.snapshot(text,uuid),eoh_admin_v3_volunteers_private.change(text,text,uuid,integer,uuid,jsonb,uuid) to authenticated;
+grant execute on function eoh_admin_v3_volunteers_private.intake_state() to anon,authenticated;
+create function public.eoh_admin_v3_volunteers_intake_state() returns jsonb language sql stable security invoker set search_path='' as $$select eoh_admin_v3_volunteers_private.intake_state()$$;
+revoke all on function public.eoh_admin_v3_volunteers_intake_state() from public,anon,authenticated;
+grant execute on function public.eoh_admin_v3_volunteers_intake_state() to anon,authenticated;
 create function public.eoh_admin_v3_volunteers_access_state() returns jsonb language sql stable security invoker set search_path='' as $$select eoh_admin_v3_volunteers_private.access_state()$$;
 create function public.eoh_admin_v3_volunteers_snapshot(p_mode text,p_expected_actor uuid) returns jsonb language sql stable security invoker set search_path='' as $$select eoh_admin_v3_volunteers_private.snapshot(p_mode,p_expected_actor)$$;
 create function public.eoh_admin_v3_volunteers_change(p_mode text,p_op text,p_id uuid,p_expected integer,p_request uuid,p_data jsonb,p_expected_actor uuid) returns jsonb language sql security invoker set search_path='' as $$select eoh_admin_v3_volunteers_private.change(p_mode,p_op,p_id,p_expected,p_request,p_data,p_expected_actor)$$;

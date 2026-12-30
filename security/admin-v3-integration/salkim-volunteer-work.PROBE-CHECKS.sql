@@ -10,6 +10,14 @@ do $test$ declare a uuid:='10000000-0000-0000-0000-000000000001'; begin
 end $test$;
 reset role;
 update eoh_work_vol_20261230.release_control set enabled=true;
+set local role anon;
+do $test$ declare x jsonb; begin
+ x:=eoh_work_probe_20261230.eoh_admin_v3_volunteers_intake_state();
+ if x is distinct from '{"contract":1,"workspace_available":true,"intake_open":false,"notice_revision":null,"notices":null}'::jsonb then raise exception 'closed public availability';end if;
+ if has_function_privilege('anon','eoh_work_probe_20261230.eoh_admin_v3_volunteers_snapshot(text,uuid)','EXECUTE') or has_function_privilege('anon','eoh_work_probe_20261230.eoh_admin_v3_volunteers_change(text,text,uuid,integer,uuid,jsonb,uuid)','EXECUTE') then raise exception 'anonymous data access';end if;
+end $test$;
+reset role;
+update eoh_work_vol_20261230.release_control set intake_open=true,notice_revision='fixture-only',notices=(select jsonb_object_agg(k,'SYNTHETIC NOTICE ONLY'::text) from unnest(array['en','tr','ru','de','es','fr','pt','zh','ar']) k);
 set local role authenticated;
 do $test$
 declare a uuid:='10000000-0000-0000-0000-000000000001'; m uuid:='10000000-0000-0000-0000-000000000002';
@@ -20,7 +28,7 @@ declare a uuid:='10000000-0000-0000-0000-000000000001'; m uuid:='10000000-0000-0
  reject_c uuid:='30000000-0000-0000-0000-000000000003'; p uuid:=gen_random_uuid(); pr uuid:=gen_random_uuid();
  rp uuid:=gen_random_uuid(); handoff uuid:=gen_random_uuid(); app uuid; member_id uuid; task_id uuid; task2 uuid; notice_id uuid;
  req uuid:=gen_random_uuid(); notice_req uuid:=gen_random_uuid(); x jsonb; y jsonb; before_date text;
- draft jsonb:='{"alias":"Fixture volunteer","language":"tr","skills":"Education","availability":"One hour","consent":false}'::jsonb;
+ draft jsonb:='{"alias":"Fixture volunteer","language":"tr","skills":"Education","availability":"One hour","consent":false,"notice_revision":"fixture-only"}'::jsonb;
 begin
  perform eoh_work_probe_20261230.eoh_admin_v3_appointments_change('department_admin','academy',m,true,0,gen_random_uuid(),'manager',a);
  perform eoh_work_probe_20261230.eoh_admin_v3_appointments_change('department_admin','radio',m2,true,0,gen_random_uuid(),'manager',a);
@@ -61,16 +69,17 @@ begin
  if jsonb_array_length(x->'clusters')<>2 or exists(select 1 from jsonb_array_elements(x->'clusters') v where v?'lead') or jsonb_array_length(x->'docs')<>0 then raise exception 'applicant list/privacy';end if;
  begin perform eoh_work_probe_20261230.eoh_admin_v3_volunteers_change('applicant','application.create',reject_c,null,gen_random_uuid(),draft,u);raise exception 'rejected Salkim allowed';exception when insufficient_privilege then null;end;
  begin perform eoh_work_probe_20261230.eoh_admin_v3_volunteers_change('applicant','application.create',c,null,gen_random_uuid(),draft,l);raise exception 'expected actor mismatch';exception when insufficient_privilege then null;end;
+ begin perform eoh_work_probe_20261230.eoh_admin_v3_volunteers_change('applicant','application.create',c,null,gen_random_uuid(),draft||'{"notice_revision":"outdated"}',u);raise exception 'stale notice accepted';exception when invalid_parameter_value then null;end;
  x:=eoh_work_probe_20261230.eoh_admin_v3_volunteers_change('applicant','application.create',c,null,req,draft,u);
  y:=eoh_work_probe_20261230.eoh_admin_v3_volunteers_change('applicant','application.create',c,null,req,draft,u);
  if x is distinct from y or x->>'state' is distinct from 'draft' then raise exception 'draft replay';end if;app:=(x->>'id')::uuid;
- begin perform eoh_work_probe_20261230.eoh_admin_v3_volunteers_change('applicant','application.submit',app,1,gen_random_uuid(),'{}',u);raise exception 'consent required';exception when invalid_parameter_value then null;end;
+ begin perform eoh_work_probe_20261230.eoh_admin_v3_volunteers_change('applicant','application.submit',app,1,gen_random_uuid(),'{"notice_revision":"fixture-only"}',u);raise exception 'consent required';exception when invalid_parameter_value then null;end;
  perform set_config('eoh_test.actor',l::text,true);perform set_config('eoh_test.aal','aal2',true);
  x:=eoh_work_probe_20261230.eoh_admin_v3_volunteers_snapshot('lead',l);
  if jsonb_array_length(x->'applications')<>0 or jsonb_array_length(x->'events')<>0 then raise exception 'private draft visibility';end if;
  perform set_config('eoh_test.actor',u::text,true);perform set_config('eoh_test.aal','aal1',true);
  perform eoh_work_probe_20261230.eoh_admin_v3_volunteers_change('applicant','application.save',app,1,gen_random_uuid(),draft||'{"consent":true}'::jsonb,u);
- perform eoh_work_probe_20261230.eoh_admin_v3_volunteers_change('applicant','application.submit',app,2,gen_random_uuid(),'{}',u);
+ perform eoh_work_probe_20261230.eoh_admin_v3_volunteers_change('applicant','application.submit',app,2,gen_random_uuid(),'{"notice_revision":"fixture-only"}',u);
  perform set_config('eoh_test.actor',o::text,true);
  x:=eoh_work_probe_20261230.eoh_admin_v3_volunteers_snapshot('applicant',o);
  if jsonb_array_length(x->'applications')<>0 then raise exception 'other applicant data';end if;
@@ -127,3 +136,21 @@ do $test$ begin
  if (select count(*) from eoh_work_probe_20261230.admin_user_roles)<>1 then raise exception 'legacy role mutation';end if;
  if (select count(*) from eoh_work_vol_20261230.applications)<>1 or (select count(*) from eoh_work_vol_20261230.memberships)<>1 or (select count(*) from eoh_work_vol_20261230.tasks)<>2 or (select count(*) from eoh_work_vol_20261230.notices)<>1 then raise exception 'duplicate history';end if;
 end $test$;
+-- A released member workspace can remain available while new intake is paused.
+set local role authenticated;
+select set_config('eoh_test.actor','10000000-0000-0000-0000-000000000009',true),set_config('eoh_test.aal','aal1',true);
+select eoh_work_probe_20261230.eoh_admin_v3_volunteers_change('applicant','application.create','30000000-0000-0000-0000-000000000002',null,gen_random_uuid(),'{"alias":"Paused fixture","language":"tr","skills":"Education","availability":"One hour","consent":true,"notice_revision":"fixture-only"}','10000000-0000-0000-0000-000000000009');
+reset role;
+update eoh_work_vol_20261230.release_control set intake_open=false;
+set local role authenticated;
+do $test$ declare u uuid:='10000000-0000-0000-0000-000000000009'; a uuid; x jsonb; payload jsonb:='{"alias":"Paused fixture","language":"tr","skills":"Education","availability":"One hour","consent":true,"notice_revision":"fixture-only"}';begin
+ x:=eoh_work_probe_20261230.eoh_admin_v3_volunteers_snapshot('applicant',u);
+ a:=(x->'applications'->0->>'id')::uuid;
+ if a is null or (x->'intake'->>'intake_open')::boolean is distinct from false then raise exception 'paused own snapshot';end if;
+ begin perform eoh_work_probe_20261230.eoh_admin_v3_volunteers_change('applicant','application.create','30000000-0000-0000-0000-000000000001',null,gen_random_uuid(),payload,u);raise exception 'paused create';exception when insufficient_privilege then null;end;
+ begin perform eoh_work_probe_20261230.eoh_admin_v3_volunteers_change('applicant','application.save',a,1,gen_random_uuid(),payload,u);raise exception 'paused save';exception when insufficient_privilege then null;end;
+ begin perform eoh_work_probe_20261230.eoh_admin_v3_volunteers_change('applicant','application.submit',a,1,gen_random_uuid(),'{"notice_revision":"fixture-only"}',u);raise exception 'paused submit';exception when insufficient_privilege then null;end;
+ x:=eoh_work_probe_20261230.eoh_admin_v3_volunteers_change('applicant','application.withdraw',a,1,gen_random_uuid(),'{}',u);
+ if x->>'state' is distinct from 'withdrawn' then raise exception 'paused withdrawal';end if;
+end $test$;
+reset role;
