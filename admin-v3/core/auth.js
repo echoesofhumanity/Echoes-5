@@ -1,7 +1,8 @@
 (function(){
 'use strict';
 const db=window.db, gate=window.EchoesAdminMfaGate;
-const loginPage=location.pathname.endsWith('/login.html');
+// Static hosts may redirect login.html to an extensionless route. Identify the form, not its URL.
+let loginPage=false;
 let ready=false,generation=0,actor=null;
 const status=t=>{const e=document.getElementById(loginPage?'loginStatus':'adminGateStatus');if(e){e.textContent=t;e.classList.add('visible');}};
 const loginExit=show=>{if(!loginPage)return;const e=document.getElementById('adminGateExit');if(e)e.hidden=!show;};
@@ -24,8 +25,11 @@ async function check({reveal=false}={}){
 }
 async function protectAdminPage(){hide();return check();}
 async function protectLoginPage(){
- if(!db||!gate){status('Güvenli giriş şu an kullanılamıyor.');return false}
- const s=await gate.inspect(db);
+ if(!db||!gate){status('Güvenli giriş yüklenemedi. Sayfayı yenileyip tekrar deneyin.');return false}
+ let timer,s;
+ try{s=await Promise.race([gate.inspect(db),new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('timeout')),12000)})]);}
+ catch{status('Güvenli giriş kontrolü tamamlanamadı. Sayfayı yenileyip tekrar deneyin.');return false}
+ finally{clearTimeout(timer);}
  if(s.phase==='login'){loginExit(false);return true;}
  if(s.phase==='mfa'){go('mfa.html');return false}
  if(s.phase==='ready'){go('index.html');return false}
@@ -36,11 +40,13 @@ function bindLogin(){
  if(!form||!email||!password||!button)return;
  form.addEventListener('submit',async e=>{e.preventDefault();if(button.disabled)return;button.disabled=true;status('Giriş kontrol ediliyor…');try{await signIn(email.value.trim(),password.value);password.value='';await check()}catch{password.value='';status('Giriş başarısız. E-posta ve parolanızı kontrol edin.')}finally{button.disabled=document.getElementById('adminGateExit')?.hidden===false}});
  button.disabled=false;
+ const message=document.getElementById('loginStatus');if(message){message.textContent='';message.classList.remove('visible');}
 }
 async function reveal(){ready=true;return check({reveal:true});}
 function revoke(){hide();generation++;ready=false;actor=null;}
 window.EchoesAdminAuth={getSession,login:signIn,logout,protectAdminPage,protectLoginPage,reveal};
 document.addEventListener('DOMContentLoaded',async()=>{
+ loginPage=Boolean(document.getElementById('loginForm'));
  const exit=document.getElementById('adminGateExit');if(exit)exit.addEventListener('click',()=>logout().catch(()=>{}));
  if(loginPage){if(await protectLoginPage())bindLogin();return}
  if(!db||!gate)return;
