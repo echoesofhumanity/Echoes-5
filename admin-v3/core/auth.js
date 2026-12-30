@@ -4,6 +4,7 @@ const db=window.db, gate=window.EchoesAdminMfaGate;
 const loginPage=location.pathname.endsWith('/login.html');
 let ready=false,generation=0,actor=null;
 const status=t=>{const e=document.getElementById(loginPage?'loginStatus':'adminGateStatus');if(e){e.textContent=t;e.classList.add('visible');}};
+const loginExit=show=>{if(!loginPage)return;const e=document.getElementById('adminGateExit');if(e)e.hidden=!show;};
 const hide=()=>{document.documentElement.removeAttribute('data-admin-authorized');};
 const go=path=>location.replace(path);
 const signIn=async(email,password)=>{const r=await db.auth.signInWithPassword({email,password});if(r.error)throw Error('login_failed');return r.data;};
@@ -13,9 +14,9 @@ async function check({reveal=false}={}){
  const my=++generation;
  const s=gate&&db?await gate.inspect(db):{phase:'blocked'};
  if(my!==generation)return false;
- if(s.phase==='login'){hide();if(!loginPage)go('login.html');return false}
+ if(s.phase==='login'){hide();loginExit(false);if(!loginPage)go('login.html');return false}
  if(s.phase==='mfa'){hide();go('mfa.html');return false}
- if(s.phase!=='ready'||actor&&actor!==s.actor){hide();ready=false;status('Yönetici erişimi doğrulanamadı. Oturumu kapatıp tekrar deneyin.');return false}
+ if(s.phase!=='ready'||actor&&actor!==s.actor){hide();ready=false;loginExit(true);status('Bu oturumun yönetici erişimi doğrulanamadı. Oturumu kapatıp doğru hesapla tekrar deneyin.');return false}
  actor=s.actor;
  if(loginPage){go('index.html');return false;}
  if(reveal&&ready)document.documentElement.setAttribute('data-admin-authorized','true');
@@ -25,15 +26,16 @@ async function protectAdminPage(){hide();return check();}
 async function protectLoginPage(){
  if(!db||!gate){status('Güvenli giriş şu an kullanılamıyor.');return false}
  const s=await gate.inspect(db);
- if(s.phase==='login')return true;
+ if(s.phase==='login'){loginExit(false);return true;}
  if(s.phase==='mfa'){go('mfa.html');return false}
  if(s.phase==='ready'){go('index.html');return false}
- status('Yönetici erişimi doğrulanamadı. Oturumu kapatıp tekrar deneyin.');return false;
+ loginExit(true);status('Bu oturumun yönetici erişimi doğrulanamadı. Oturumu kapatıp doğru hesapla tekrar deneyin.');return false;
 }
 function bindLogin(){
  const form=document.getElementById('loginForm'),email=document.getElementById('email'),password=document.getElementById('password'),button=document.getElementById('loginButton');
  if(!form||!email||!password||!button)return;
- form.addEventListener('submit',async e=>{e.preventDefault();button.disabled=true;try{await signIn(email.value.trim(),password.value);password.value='';await check()}catch{status('Giriş başarısız. Bilgilerinizi kontrol edin.')}finally{button.disabled=false}});
+ form.addEventListener('submit',async e=>{e.preventDefault();if(button.disabled)return;button.disabled=true;status('Giriş kontrol ediliyor…');try{await signIn(email.value.trim(),password.value);password.value='';await check()}catch{password.value='';status('Giriş başarısız. E-posta ve parolanızı kontrol edin.')}finally{button.disabled=document.getElementById('adminGateExit')?.hidden===false}});
+ button.disabled=false;
 }
 async function reveal(){ready=true;return check({reveal:true});}
 function revoke(){hide();generation++;ready=false;actor=null;}
@@ -54,3 +56,4 @@ document.addEventListener('DOMContentLoaded',async()=>{
  document.addEventListener('visibilitychange',()=>{if(document.hidden)hide();else if(ready)check({reveal:true});});
 });
 })();
+
