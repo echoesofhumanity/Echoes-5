@@ -36,7 +36,9 @@ button.addEventListener('click',async()=>{
   const next=await sessionFactory.open(db,contract);
   if(g!==probeGeneration||!authorized()){next.close();return}
   s=next;
-  frame=document.createElement('iframe');frame.title=dictionary?.[lang]?.title||'Central appointments';frame.setAttribute('sandbox','allow-scripts allow-same-origin');
+  frame=document.createElement('iframe');frame.title=dictionary?.[lang]?.title||'Central appointments';// Permit native submit events (including keyboard submit). The panel CSP still
+  // blocks every network request and native form navigation; JS only uses the scoped parent bridge.
+  frame.setAttribute('sandbox','allow-scripts allow-same-origin allow-forms');
   frame.referrerPolicy='same-origin';frame.src=target.href;dialog.showModal();holder.replaceChildren(frame);
  }catch{stop()}finally{opening=false;button.disabled=false}
 });

@@ -58,3 +58,11 @@ test('scope launcher makes no calls before the page gate; revocation closes fram
  f.contentWindow.location.pathname='/admin-v3/assignments/panel';const b=x.win.EchoesProductionAppointments.connect(f.contentWindow,'/admin-v3/assignments/panel',x.location.origin);a.equal(b.who().actor,actor);
  x.setAuthorized(false);a.equal(b.who(),null);a.equal(x.map.centralAppointmentFrame.children.length,0);
 });
+
+test('mobile sandbox permits native submit events but panel disallows form navigation and network',()=>{
+ const host=fs.readFileSync(path.join(root,'admin-v3/assignments/host.js'),'utf8');
+ const panel=fs.readFileSync(path.join(root,'admin-v3/assignments/panel.html'),'utf8');
+ a.match(host,/setAttribute\('sandbox','allow-scripts allow-same-origin allow-forms'\)/);
+ a.match(panel,/connect-src 'none'; form-action 'none';/);
+ a.doesNotMatch(host,/allow-top-navigation|allow-popups|allow-downloads/);
+});
