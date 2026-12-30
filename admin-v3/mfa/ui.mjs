@@ -1,4 +1,4 @@
-import {createEnrollment} from './flow.mjs';
+import {createEnrollment} from './flow.mjs?v=20261230-scope';
 const panel=document.getElementById('panel');
 const add=(tag,txt,cls)=>{const el=document.createElement(tag);if(txt)el.textContent=txt;if(cls)el.className=cls;panel.append(el);return el};
 const errors={check_failed:'Oturum doğrulanamadı. Admin V3 girişini kontrol et.',enroll_failed:'Kayıt başlatılamadı. Yeniden kontrol et; yeni bir kayıt otomatik açılmayacak.',verify_failed:'Kod doğrulanamadı veya oturum değişti. Güncel kodu kontrol et; kurulum anahtarını yenileme.',cancel_failed:'Bekleyen kayıt iptal edilemedi. Doğrulanmış kayıtlar silinmedi.',failed:'İşlem doğrulanamadı.'};
@@ -40,8 +40,10 @@ function render(s){
  if(s.busy)panel.querySelectorAll('button,input,select').forEach(e=>e.disabled=true);
 }
 try{
- const entry=new URLSearchParams(location.search).get('entry')==='creator'?'creator':'admin';
+ const requested=new URLSearchParams(location.search).get('entry');
+ const entry=['creator','appointments'].includes(requested)?requested:'admin';
  if(entry==='creator') {const back=document.getElementById('adminMfaBack');back.href='../creator-editor.html';back.textContent='Creator editörüne dön';}
+ if(entry==='appointments'){const back=document.getElementById('adminMfaBack');back.href='appointments.html';back.textContent='Merkezi atamalara dön';}
  flow=createEnrollment(window.db,render,entry);
  window.db.auth.onAuthStateChange((event,session)=>{if(event==='SIGNED_OUT'||event==='USER_UPDATED')flow.close();else flow.observeSession(session?.user?.id)});
  window.addEventListener('pagehide',()=>flow.close());
@@ -49,3 +51,4 @@ try{
  document.getElementById('adminMfaExit').addEventListener('click',async()=>{try{const r=await window.db.auth.signOut();if(r.error)throw Error();location.replace('login.html')}catch{panel.textContent='Çıkış doğrulanamadı. Tekrar deneyin.'}});
  flow.start();
 }catch{panel.textContent='Doğrulama ekranı açılamadı. Mevcut Admin V3 oturumuna dön.';}
+

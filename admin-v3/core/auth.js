@@ -2,11 +2,13 @@
 'use strict';
 const db=window.db, gate=window.EchoesAdminMfaGate;
 // Static hosts may redirect login.html to an extensionless route. Identify the form, not its URL.
-let loginPage=false;
+let loginPage=false,scopePage=false;
 let ready=false,generation=0,actor=null;
 const status=t=>{const e=document.getElementById(loginPage?'loginStatus':'adminGateStatus');if(e){e.textContent=t;e.classList.add('visible');}};
 const loginExit=show=>{if(!loginPage)return;const e=document.getElementById('adminGateExit');if(e)e.hidden=!show;};
-const hide=()=>{document.documentElement.removeAttribute('data-admin-authorized');};
+const hide=()=>{document.documentElement.removeAttribute('data-admin-authorized');document.documentElement.removeAttribute('data-appointments-authorized');};
+const destination=s=>s.workspace==='appointments'?'appointments.html':'index.html';
+const mfaDestination=s=>s.workspace==='appointments'?'mfa.html?entry=appointments':'mfa.html';
 const go=path=>location.replace(path);
 const signIn=async(email,password)=>{const r=await db.auth.signInWithPassword({email,password});if(r.error)throw Error('login_failed');return r.data;};
 async function getSession(){try{const r=await db.auth.getSession();return r.error?null:r.data.session||null}catch{return null}}
@@ -16,11 +18,11 @@ async function check({reveal=false}={}){
  const s=gate&&db?await gate.inspect(db):{phase:'blocked'};
  if(my!==generation)return false;
  if(s.phase==='login'){hide();loginExit(false);if(!loginPage)go('login.html');return false}
- if(s.phase==='mfa'){hide();go('mfa.html');return false}
+ if(s.phase==='mfa'){hide();go(mfaDestination(s));return false}
  if(s.phase!=='ready'||actor&&actor!==s.actor){hide();ready=false;loginExit(true);status('Bu oturumun yönetici erişimi doğrulanamadı. Oturumu kapatıp doğru hesapla tekrar deneyin.');return false}
  actor=s.actor;
- if(loginPage){go('index.html');return false;}
- if(reveal&&ready)document.documentElement.setAttribute('data-admin-authorized','true');
+ if(loginPage||scopePage!==(s.workspace==='appointments')){hide();go(destination(s));return false;}
+ if(reveal&&ready)document.documentElement.setAttribute(scopePage?'data-appointments-authorized':'data-admin-authorized','true');
  return true;
 }
 async function protectAdminPage(){hide();return check();}
@@ -31,8 +33,8 @@ async function protectLoginPage(){
  catch{status('Güvenli giriş kontrolü tamamlanamadı. Sayfayı yenileyip tekrar deneyin.');return false}
  finally{clearTimeout(timer);}
  if(s.phase==='login'){loginExit(false);return true;}
- if(s.phase==='mfa'){go('mfa.html');return false}
- if(s.phase==='ready'){go('index.html');return false}
+ if(s.phase==='mfa'){go(mfaDestination(s));return false}
+ if(s.phase==='ready'){go(destination(s));return false}
  loginExit(true);status('Bu oturumun yönetici erişimi doğrulanamadı. Oturumu kapatıp doğru hesapla tekrar deneyin.');return false;
 }
 function bindLogin(){
@@ -47,6 +49,7 @@ function revoke(){hide();generation++;ready=false;actor=null;}
 window.EchoesAdminAuth={getSession,login:signIn,logout,protectAdminPage,protectLoginPage,reveal};
 document.addEventListener('DOMContentLoaded',async()=>{
  loginPage=Boolean(document.getElementById('loginForm'));
+ scopePage=Boolean(document.getElementById('appointmentsWorkspace'));
  const exit=document.getElementById('adminGateExit');if(exit)exit.addEventListener('click',()=>logout().catch(()=>{}));
  if(loginPage){if(await protectLoginPage())bindLogin();return}
  if(!db||!gate)return;

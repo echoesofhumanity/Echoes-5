@@ -5,7 +5,7 @@ const result = r => { if (!r || r.error) throw Error('request_failed'); return r
 const factorOK = f => uuid(f?.id) && f.factor_type === 'totp';
 export function createEnrollment(db, emit = () => {}, entry = 'admin') {
   if (db?.supabaseUrl !== PROJECT || !db.auth?.mfa) throw Error('wrong_project');
-  const stateRPC=entry==='creator'?'eoh_creator_editor_mfa_state':'eoh_admin_v3_access_state';
+  const stateRPC=entry==='creator'?'eoh_creator_editor_mfa_state':entry==='appointments'?'eoh_admin_v3_appointments_access_state':'eoh_admin_v3_access_state';
   let actor = null, generation = 0, running = false, dead = false;
   let state = { phase:'checking', factors:[], pending:null, busy:false, error:'' };
   const set = patch => { state = {...state, ...patch}; emit({...state, factors:state.factors.map(f=>({...f})), pending:state.pending&&{...state.pending}}); };
@@ -17,7 +17,7 @@ export function createEnrollment(db, emit = () => {}, entry = 'admin') {
     if (!uuid(id) || (actor && actor !== id)) { close();throw Error('session_changed'); }
     actor=id;
     const access=result(await db.rpc(stateRPC));fence(g);
-    if(access?.contract!==1||access.actor!==id||access.eligible!==true){close();throw Error('not_eligible');}
+    if(access?.contract!==1||access.actor!==id||access.eligible!==true||(entry==='appointments'&&access.workspace!=='appointments')){close();throw Error('not_eligible');}
     return id;
   }
   async function factors(g){
@@ -31,7 +31,7 @@ export function createEnrollment(db, emit = () => {}, entry = 'admin') {
     const all=await factors(g);
     const verified=all.filter(f=>factorOK(f)&&f.status==='verified').map(f=>({id:f.id,label:String(f.friendly_name||'TOTP').slice(0,80)}));
     const waiting=all.filter(f=>factorOK(f)&&f.status==='unverified').map(f=>({id:f.id,label:String(f.friendly_name||'TOTP').slice(0,80)}));
-    if(levels?.currentLevel==='aal2'&&levels?.nextLevel==='aal2'&&verified.length) {const a=result(await db.rpc(stateRPC));fence(g);if(a?.contract===1&&a.actor===actor&&a.authorized===true){wipe('verified');return;}wipe('blocked');return;}
+    if(levels?.currentLevel==='aal2'&&levels?.nextLevel==='aal2'&&verified.length) {const a=result(await db.rpc(stateRPC));fence(g);if(a?.contract===1&&a.actor===actor&&a.authorized===true&&(entry!=='appointments'||a.workspace==='appointments')){wipe('verified');return;}wipe('blocked');return;}
     if(levels?.currentLevel!=='aal1'){wipe('blocked');return;}
     if(verified.length&&levels.nextLevel==='aal2'){set({phase:'challenge',factors:verified,pending:null,error:''});return;}
     if(levels.nextLevel!=='aal1'||all.some(f=>f.status==='verified')){wipe('blocked');return;}
@@ -82,3 +82,4 @@ export function createEnrollment(db, emit = () => {}, entry = 'admin') {
   }
   return Object.freeze({start,enroll,verify,cancel,close,observeSession(id){if(actor&&id!==actor)close();},phase:()=>state.phase});
 }
+

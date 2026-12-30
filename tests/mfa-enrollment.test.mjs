@@ -5,14 +5,14 @@ const pending=(id=F)=>({id,factor_type:'totp',status:'unverified'});
 function harness(opts={}){
  let uid=A,role=opts.role??'super_admin',all=opts.all??[],current=opts.current??'aal1',next=opts.next??'aal1',last,events=[],fail=false;
  const ok=data=>({data,error:null}),calls=[];
- const db={supabaseUrl:'https://nlawhidxubnmoxtcxbiq.supabase.co',rpc:async(name)=>{assert.ok(['eoh_admin_v3_access_state','eoh_creator_editor_mfa_state'].includes(name));const eligible=role!=='member';return ok({contract:1,actor:uid,eligible,authorized:eligible&&current==='aal2'});},auth:{getUser:async()=>ok({user:{id:uid}}),mfa:{
+ const db={supabaseUrl:'https://nlawhidxubnmoxtcxbiq.supabase.co',rpc:async(name)=>{assert.ok(['eoh_admin_v3_access_state','eoh_creator_editor_mfa_state','eoh_admin_v3_appointments_access_state'].includes(name));const eligible=role!=='member';return ok({contract:1,actor:uid,eligible,authorized:eligible&&current==='aal2',...(name==='eoh_admin_v3_appointments_access_state'?{workspace:opts.wrongWorkspace?'legacy':'appointments'}:{})});},auth:{getUser:async()=>ok({user:{id:uid}}),mfa:{
   getAuthenticatorAssuranceLevel:async()=>ok({currentLevel:current,nextLevel:next}),
   listFactors:async()=>ok({all:[...all]}),
   enroll:async()=>{calls.push('enroll');all=[pending()];return ok({id:F,totp:{secret:'SYNTHETIC-TEST-ONLY'}})},
   challengeAndVerify:async({factorId,code})=>{calls.push(['verify',factorId]);if(fail||code!=='123456')return {error:'bad'};all=all.map(f=>f.id===factorId?verified(f.id):f);current=next='aal2';return ok({})},
   unenroll:async({factorId})=>{calls.push(['cancel',factorId]);all=all.filter(f=>f.id!==factorId);return ok({})}
  }}};
- const flow=createEnrollment(db,s=>{last=s;events.push(s)});
+ const flow=createEnrollment(db,s=>{last=s;events.push(s)},opts.entry||'admin');
  return {db,flow,calls,events,get s(){return last},setUid(id){uid=id},setRole(r){role=r},setAll(a){all=a},setFail(v){fail=v}};
 }
 test('reject a non-production client',()=>assert.throws(()=>createEnrollment({supabaseUrl:'https://staging.invalid'}),/wrong_project/));
@@ -35,3 +35,6 @@ test('duplicate calls while busy cannot create two factors',async()=>{let h=harn
 test('late response after close does not repopulate secret',async()=>{let h=harness();await h.flow.start();let resolve;h.db.auth.mfa.enroll=()=>new Promise(r=>resolve=r);const p=h.flow.enroll();while(!resolve)await new Promise(r=>setImmediate(r));h.flow.close();resolve({data:{id:F,totp:{secret:'NOT-TO-BE-DISPLAYED'}}});await p;assert.equal(h.s.phase,'closed');assert.equal(h.s.pending,null)});
 
 test('server denial despite local AAL2 stays blocked',async()=>{let h=harness({all:[verified()],current:'aal2',next:'aal2'});h.db.rpc=async()=>({data:{contract:1,actor:A,eligible:true,authorized:false}});await h.flow.start();assert.equal(h.s.phase,'blocked')});
+
+test('scoped enrollment/challenge uses only scope contract and cannot become legacy admin',async()=>{const h=harness({entry:'appointments',all:[verified()],next:'aal2'});await h.flow.start();assert.equal(h.s.phase,'challenge');await h.flow.verify(F,'123456');assert.equal(h.s.phase,'verified');assert.deepEqual(h.calls,[['verify',F]]);});
+test('wrong workspace scope MFA cannot enroll or verify',async()=>{const h=harness({entry:'appointments',wrongWorkspace:true});await h.flow.start();assert.equal(h.s.phase,'closed');assert.equal(await h.flow.enroll(),false);});

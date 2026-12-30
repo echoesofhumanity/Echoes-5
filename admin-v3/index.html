@@ -777,6 +777,7 @@
         }
     </style>
 <style>html:not([data-admin-authorized="true"]) .admin-app{display:none!important}html[data-admin-authorized="true"] #adminGatePanel{display:none!important}#adminGatePanel{max-width:34rem;margin:12vh auto;padding:24px}#adminGatePanel button{padding:12px}</style>
+    <link rel="stylesheet" href="assignments/host.css?v=20261230-scope">
 </head>
 
 <body>
@@ -796,6 +797,7 @@
         </div>
 
         <div class="admin-header-actions">
+            <button type="button" id="centralAppointmentButton" class="action-button primary" hidden>Central appointments</button>
             <a href="mfa.html" class="action-button">MFA</a>
             <a href="login.html" class="action-button">Login</a>
             <button type="button" id="adminLogoutButton" class="action-button danger">
@@ -1666,8 +1668,12 @@
     in a controlled sequence.
 -->
 
-    <script src="core/mfa-gate.js?v=20261230"></script>
-    <script src="core/auth.js?v=20261230-3"></script>
+<dialog id="centralAppointmentDialog" aria-label="Central appointments">
+    <header><button type="button" id="centralAppointmentClose" class="action-button">Close</button></header>
+    <div id="centralAppointmentFrame"></div>
+</dialog>
+    <script src="core/mfa-gate.js?v=20261230-scope"></script>
+    <script src="core/auth.js?v=20261230-scope"></script>
 
 <script src="core/roles.js?v=20260918"></script>
 <script src="core/permissions.js?v=20260918"></script>
@@ -1682,6 +1688,10 @@
     <script src="admins/admins.js?v=20261230-roles"></script>
 
 <script src="admin.js?v=20261230"></script>
+<script src="assignments/client.js?v=20261230-scope"></script>
+<script src="assignments/locale.js?v=20261230-scope"></script>
+<script src="assignments/session.js?v=20261230-scope"></script>
+<script src="assignments/host.js?v=20261230-scope"></script>
 </body>
 </html>
 
