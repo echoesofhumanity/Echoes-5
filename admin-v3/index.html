@@ -1463,7 +1463,7 @@
                     </h1>
 
                     <p class="module-description">
-                        Manage administrators, roles and access.
+                        Manage legacy operational roles. Department appointments and Salkım approvals are separate. Super Admin recovery accounts are protected.
                     </p>
                 </div>
 
@@ -1533,6 +1533,10 @@
                             </div>
                         </div>
 
+                        <div class="field">
+                            <label for="adminRoleReason">Reason for role change</label>
+                            <textarea id="adminRoleReason" maxlength="500" rows="3" required></textarea>
+                        </div>
                         <div id="adminFormMessage" class="form-message" role="status"></div>
 
                         <div class="form-actions">
@@ -1675,7 +1679,7 @@
 <script src="media/media.js?v=20260918-12"></script>
 <script src="content/content.js?v=20260918"></script>
 <script src="content/library.js?v=20260918-2"></script>
-    <script src="admins/admins.js?v=20260919-5"></script>
+    <script src="admins/admins.js?v=20261230-roles"></script>
 
 <script src="admin.js?v=20261230"></script>
 </body>
