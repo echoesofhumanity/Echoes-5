@@ -16,7 +16,8 @@ const words=lang=>dictionaries[lang]||dictionaries.en;
 let selected={kind:'department_admin',department:'',account:'',cluster:''};
 function render(view,{busy,uncertain,submit,navigate,canNavigate,lang,name}){
  const host=document.getElementById('central-admin');host.replaceChildren();host.hidden=view?.role!=='super_admin'||!view?.central;if(host.hidden)return;
- const c=view.central,t=words(lang),locked=busy||uncertain;
+ const c=view.central,t=words(lang),locked=busy||uncertain,drafts=root.EchoesFormState?.scope(view.actor,'assignments/super');
+ if(drafts)selected={kind:'department_admin',department:'',account:'',cluster:'',...drafts.get('selection')};
  const el=(tag,txt,parent,cls)=>{const n=document.createElement(tag);if(txt)n.textContent=txt;if(cls)n.className=cls;if(parent)parent.append(n);return n};
  const options=(node,items,chosen)=>{node.replaceChildren();for(const [value,label] of items){const o=el('option',label,node);o.value=value}if(items.some(x=>x[0]===chosen))node.value=chosen};
  const label=(parent,text,tag)=>el(tag,'',el('label',text,parent));
@@ -30,17 +31,22 @@ function render(view,{busy,uncertain,submit,navigate,canNavigate,lang,name}){
  const current=el('p','',form,'current-role'),button=el('button',t.grant,form);button.type='submit';
  options(kind,[['department_admin',t.manager],['candidate',t.candidate]],selected.kind);
  options(department,c.catalog.filter(d=>d.assignable).map(d=>[d.code,d.label]),selected.department);
+ let reasonKey=null;
  function update(){
   selected.kind=kind.value;selected.department=department.value;
   const old=account.value||selected.account;options(account,c.accounts.filter(a=>a.eligible||c.assignments.some(x=>x.kind===kind.value&&x.department===department.value&&x.actor===a.actor&&x.active)).map(a=>[a.actor,a.label]),old);
   selected.account=account.value;
   const r=c.assignments.find(x=>x.kind===kind.value&&x.department===department.value&&x.actor===account.value);
+  const nextKey='assignment/'+kind.value+'/'+department.value+'/'+account.value+'/'+(r?.version||0);
+  if(reasonKey!==nextKey){reasonKey=nextKey;reason.value=drafts?.get(reasonKey)?.reason||'';}
   current.textContent=status(!!r?.active)+' · '+t.version+' '+(r?.version||0);button.textContent=r?.active?t.revoke:t.grant;
-  button.disabled=locked||!account.value||!reason.value.trim();
+  button.disabled=locked||!account.value||!reason.value.trim();drafts?.put('selection',selected);
  }
- kind.onchange=department.onchange=account.onchange=update;reason.oninput=update;update();
+ kind.onchange=department.onchange=account.onchange=update;
+ reason.oninput=()=>{if(reasonKey)drafts?.put(reasonKey,{reason:reason.value});button.disabled=locked||!account.value||!reason.value.trim()};
+ update();
  for(const e of [kind,department,account,reason])e.disabled=locked;
- form.onsubmit=e=>{e.preventDefault();if(button.disabled)return;const r=c.assignments.find(x=>x.kind===kind.value&&x.department===department.value&&x.actor===account.value);submit('central',{kind:kind.value,department:department.value,target:account.value,active:!r?.active,expected:r?.version||0,request:crypto.randomUUID(),reason:reason.value.trim()})};
+ form.onsubmit=e=>{e.preventDefault();if(button.disabled)return;const r=c.assignments.find(x=>x.kind===kind.value&&x.department===department.value&&x.actor===account.value);submit('central',{kind:kind.value,department:department.value,target:account.value,active:!r?.active,expected:r?.version||0,request:crypto.randomUUID(),reason:reason.value.trim()},reasonKey)};
 
  const roster=el('section','',host);el('h2',t.assignment,roster);if(!c.assignments.length)el('p',t.empty,roster);
  for(const r of c.assignments){const card=el('article','',roster);el('strong',name(r.actor),card);el('p',dname(r.department)+' · '+kindName(r.kind)+' · '+status(r.active)+' · '+t.version+' '+r.version,card)}
@@ -49,9 +55,11 @@ function render(view,{busy,uncertain,submit,navigate,canNavigate,lang,name}){
   const f=el('form','',cb),cl=label(f,t.cluster,'select'),note=label(f,t.reason,'textarea');note.maxLength=500;note.required=true;
   options(cl,view.clusters.map(x=>[x.id,dname(x.department)+' · '+x.title]),selected.cluster);
   const msg=el('p','',f),btn=el('button',t.suspend,f);btn.type='submit';
-  const updateCluster=()=>{selected.cluster=cl.value;const v=view.clusters.find(x=>x.id===cl.value);msg.textContent=v?(v.active?t.active:t.suspended)+' · '+t.version+' '+v.version:'';btn.textContent=v?.active?t.suspend:t.resume;btn.disabled=locked||!v||!note.value.trim()};
-  cl.disabled=note.disabled=locked;cl.onchange=note.oninput=updateCluster;updateCluster();
-  f.onsubmit=e=>{e.preventDefault();const v=view.clusters.find(x=>x.id===cl.value);if(!v||btn.disabled)return;submit('central',{kind:'cluster_status',department:v.department,target:v.id,active:!v.active,expected:v.version,request:crypto.randomUUID(),reason:note.value.trim()})};
+  let noteKey=null;
+  const updateCluster=()=>{selected.cluster=cl.value;const v=view.clusters.find(x=>x.id===cl.value),nextKey=v?'cluster/'+v.id+'/'+v.version:null;if(noteKey!==nextKey){noteKey=nextKey;note.value=noteKey?drafts?.get(noteKey)?.reason||'':''}msg.textContent=v?(v.active?t.active:t.suspended)+' · '+t.version+' '+v.version:'';btn.textContent=v?.active?t.suspend:t.resume;btn.disabled=locked||!v||!note.value.trim();drafts?.put('selection',selected)};
+  cl.disabled=note.disabled=locked;cl.onchange=updateCluster;note.oninput=()=>{if(noteKey)drafts?.put(noteKey,{reason:note.value});btn.disabled=locked||!noteKey||!note.value.trim()};updateCluster();
+  f.onsubmit=e=>{e.preventDefault();const v=view.clusters.find(x=>x.id===cl.value);if(!v||btn.disabled)return;submit('central',{kind:'cluster_status',department:v.department,target:v.id,active:!v.active,expected:v.version,request:crypto.randomUUID(),reason:note.value.trim()},noteKey)};
+
  }
  if(canNavigate){const box=el('section','',host);el('h2',t.roleScopes,box);const controls=el('div','',box,'actions');for(const [id,text] of [['delegation',t.contentScopes],['module_delegation',t.moduleScopes],['section_admin',t.sectionScopes]]){const b=el('button',text,controls,'secondary');b.type='button';b.disabled=locked;b.onclick=async()=>{b.disabled=true;try{await navigate(id)}catch{b.disabled=false;el('p',t.error,box,'error')}}}}
  const events=el('section','',host);el('h2',t.audit,events);if(!c.events.length)el('p',t.empty,events);

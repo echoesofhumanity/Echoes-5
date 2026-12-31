@@ -4,7 +4,7 @@ const sessionFactory=window.EchoesProductionAppointmentSession,contract=window.E
 if(!button||!dialog||!holder||!closeBtn||!sessionFactory||!contract||!db||typeof dialog.showModal!=='function')return;
 const dictionary=window.EchoesAssignmentsLocale;
 let lang=(document.documentElement.lang||'en').split('-')[0].toLowerCase();
-const preferred=(navigator.language||'en').split('-')[0].toLowerCase();
+const preferred=window.EchoesFormState?.getLanguage((navigator.language||'en').split('-')[0].toLowerCase())||(navigator.language||'en').split('-')[0].toLowerCase();
 if(dictionary&&Object.hasOwn(dictionary,preferred))lang=preferred;
 if(!dictionary||!Object.hasOwn(dictionary,lang))lang='en';
 if(dictionary?.[lang]?.title){button.textContent=dictionary[lang].title;dialog.setAttribute('aria-label',dictionary[lang].title)}

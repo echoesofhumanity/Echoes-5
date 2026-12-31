@@ -1,8 +1,9 @@
 (function(){'use strict';
 const $=id=>document.getElementById(id), db=window.db, api=window.EchoesVolunteerServer,L=window.EchoesApplicantLabels;
 const names={en:'English',tr:'Türkçe',ru:'Русский',de:'Deutsch',es:'Español',fr:'Français',pt:'Português',zh:'简体中文',ar:'العربية'};
-let locale='en',generation=0,actor=null,view=null,client=null,busy=false,state='checking',authAvailable=false;
-try{const l=localStorage.getItem('echoes.language');if(Object.hasOwn(names,l))locale=l}catch{}
+const prefs=window.EchoesFormState;
+let locale=prefs?.getLanguage('en')||'en',generation=0,actor=null,view=null,client=null,busy=false,state='checking',authAvailable=false;
+
 const t=k=>L[locale][k]||k;
 function language(){
  document.documentElement.lang=locale;document.documentElement.dir=locale==='ar'?'rtl':'ltr';document.title='Echoes of Humanity · '+t('heading');
@@ -10,7 +11,7 @@ function language(){
  $('gateStatus').textContent=t(state);$('language').value=locale;
 }
 for(const [code,name] of Object.entries(names)){$('language').add(new Option(name,code))}
-$('language').addEventListener('change',()=>{locale=$('language').value;try{localStorage.setItem('echoes.language',locale)}catch{}language()});
+$('language').addEventListener('change',()=>{locale=$('language').value;prefs?.setLanguage(locale);language()});
 function clear(next='checking'){
  generation++;view?.close();client?.close();view=null;client=null;actor=null;state=next;
  $('workspace').hidden=true;$('workspace').replaceChildren();$('controls').hidden=true;$('gate').hidden=false;$('gateLanguage').hidden=false;
@@ -28,7 +29,7 @@ async function check(){
   if(!authAvailable){state=intake.intake_open?'ready':'paused';language();$('login').hidden=false;return}
   const u=await db.auth.getUser();if(g!==generation)return;if(u.error||!u.data?.user||u.data.user.id!==r.data.session.user.id)throw Error();
   const next=await api.open(db,'applicant');if(g!==generation){next.close();return}
-  actor=next.who().actor;client=next;view=window.EchoesVolunteerView.start(next,()=>{if(g===generation)fail()},locale);
+  actor=next.who().actor;client=next;locale=prefs?.getLanguage(locale)||locale;language();view=window.EchoesVolunteerView.start(next,()=>{if(g===generation)fail()},locale,l=>{locale=l;language()});
   $('gate').hidden=true;$('gateLanguage').hidden=true;$('controls').hidden=false;
  }catch{if(g===generation)fail()}
 }
@@ -43,11 +44,11 @@ $('login').addEventListener('submit',async e=>{
  }catch{if(g===generation){state='failed';language()}}
  finally{busy=false;$('signIn').disabled=false}
 });
-async function logout(){clear();try{const r=await db.auth.signOut();if(r.error)throw Error();authAvailable=false;await check()}catch{fail()}}
+async function logout(){prefs?.clear();clear();try{const r=await db.auth.signOut();if(r.error)throw Error();authAvailable=false;await check()}catch{fail()}}
 $('recheck').addEventListener('click',()=>{if(!busy)check()});$('gateExit').addEventListener('click',logout);$('logout').addEventListener('click',logout);
 if(db?.auth){
  db.auth.onAuthStateChange((event,s)=>{
-  if(event==='SIGNED_OUT'||(actor&&s?.user?.id!==actor)){authAvailable=false;clear();if(!busy)setTimeout(check,0)}
+  if(event==='SIGNED_OUT'||(actor&&s?.user?.id!==actor)){prefs?.clear();authAvailable=false;clear();if(!busy)setTimeout(check,0)}
   else if(actor&&['USER_UPDATED','TOKEN_REFRESHED'].includes(event)){clear();if(!busy)setTimeout(check,0)}
  });
  document.addEventListener('visibilitychange',()=>{if(document.hidden){if(!busy)clear()}else if(!busy)check()});

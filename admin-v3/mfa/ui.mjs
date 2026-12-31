@@ -49,7 +49,7 @@ try{
  window.db.auth.onAuthStateChange((event,session)=>{if(event==='SIGNED_OUT'||event==='USER_UPDATED')flow.close();else flow.observeSession(session?.user?.id)});
  window.addEventListener('pagehide',()=>flow.close());
  window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
- document.getElementById('adminMfaExit').addEventListener('click',async()=>{try{const r=await window.db.auth.signOut();if(r.error)throw Error();location.replace('login.html')}catch{panel.textContent='Çıkış doğrulanamadı. Tekrar deneyin.'}});
+ document.getElementById('adminMfaExit').addEventListener('click',async()=>{window.EchoesFormState?.clear();try{const r=await window.db.auth.signOut();if(r.error)throw Error();location.replace('login.html')}catch{panel.textContent='Çıkış doğrulanamadı. Tekrar deneyin.'}});
  flow.start();
 }catch{panel.textContent='Doğrulama ekranı açılamadı. Mevcut Admin V3 oturumuna dön.';}
 

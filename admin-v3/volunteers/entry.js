@@ -5,7 +5,7 @@ function revoke(message='Salkım yetkin doğrulanamadı.'){
  generation++;view?.close();session?.close();view=null;session=null;actor=null;
  $('adminReturn').hidden=true;$('workspace').hidden=true;$('workspace').replaceChildren();$('volunteerControls').hidden=true;$('volunteerGate').hidden=false;$('gateStatus').textContent=message;
 }
-async function logout(){revoke('Çıkış yapılıyor…');try{const r=await db.auth.signOut();if(r.error)throw Error();location.replace('login.html')}catch{$('gateStatus').textContent='Çıkış doğrulanamadı. Tekrar dene.'}}
+async function logout(){window.EchoesFormState?.clear();revoke('Çıkış yapılıyor…');try{const r=await db.auth.signOut();if(r.error)throw Error();location.replace('login.html')}catch{$('gateStatus').textContent='Çıkış doğrulanamadı. Tekrar dene.'}}
 $('gateExit').addEventListener('click',logout);$('logout').addEventListener('click',logout);
 async function check(){
  revoke('Salkım yetkin doğrulanıyor…');const g=generation;
@@ -20,7 +20,7 @@ async function check(){
   if(l.error)throw Error();if(l.data?.currentLevel==='aal1'&&p.authorized===false){location.replace('mfa.html?entry=volunteers');return}
   if(l.data?.currentLevel!=='aal2'||p.authorized!==true)throw Error();
   const next=await api.open(db,'lead');if(g!==generation){next.close();return}
-  actor=id;session=next;view=window.EchoesVolunteerView.start(next,()=>{if(g===generation)revoke('Çalışma alanı doğrulanamadı. Yeniden giriş yapıp işlem durumunu kontrol et.')});
+  actor=id;session=next;view=window.EchoesVolunteerView.start(next,()=>{if(g===generation)revoke('Çalışma alanı doğrulanamadı. Yeniden giriş yapıp işlem durumunu kontrol et.')},window.EchoesFormState?.getLanguage('tr')||'tr');
   $('volunteerGate').hidden=true;$('volunteerControls').hidden=false;
   // A dual-role account may return to its other verified workspace, without granting it here.
   try{const [legacy,scope]=await Promise.all([db.rpc('eoh_admin_v3_access_state'),db.rpc('eoh_admin_v3_appointments_access_state')]);
@@ -31,7 +31,7 @@ async function check(){
  }catch{if(g===generation)revoke()}
 }
 if(db?.auth){
- db.auth.onAuthStateChange((event,s)=>{if(event==='SIGNED_OUT'||(actor&&s?.user?.id!==actor)){revoke();location.replace('login.html')}else if(actor&&['USER_UPDATED','TOKEN_REFRESHED','SIGNED_IN'].includes(event)){revoke();setTimeout(check,0)}});
+ db.auth.onAuthStateChange((event,s)=>{if(event==='SIGNED_OUT'||(actor&&s?.user?.id!==actor)){window.EchoesFormState?.clear();revoke();location.replace('login.html')}else if(actor&&['USER_UPDATED','TOKEN_REFRESHED','SIGNED_IN'].includes(event)){revoke();setTimeout(check,0)}});
  document.addEventListener('visibilitychange',()=>{if(document.hidden)revoke();else check()});
  window.addEventListener('pagehide',()=>revoke());window.addEventListener('pageshow',e=>{if(e.persisted)check()});
 }

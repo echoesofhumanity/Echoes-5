@@ -12,7 +12,7 @@ const mfaDestination=s=>s.workspace==='appointments'?'mfa.html?entry=appointment
 const go=path=>location.replace(path);
 const signIn=async(email,password)=>{const r=await db.auth.signInWithPassword({email,password});if(r.error)throw Error('login_failed');return r.data;};
 async function getSession(){try{const r=await db.auth.getSession();return r.error?null:r.data.session||null}catch{return null}}
-async function logout(){hide();ready=false;generation++;actor=null;const r=await db.auth.signOut();if(r.error){status('Çıkış doğrulanamadı. Tekrar deneyin.');throw Error('signout_failed')}go('login.html');}
+async function logout(){window.EchoesFormState?.clear();hide();ready=false;generation++;actor=null;const r=await db.auth.signOut();if(r.error){status('Çıkış doğrulanamadı. Tekrar deneyin.');throw Error('signout_failed')}go('login.html');}
 async function check({reveal=false}={}){
  const my=++generation;
  const s=gate&&db?await gate.inspect(db):{phase:'blocked'};
@@ -55,7 +55,7 @@ document.addEventListener('DOMContentLoaded',async()=>{
  if(!db||!gate)return;
  db.auth.onAuthStateChange((event,session)=>{
   if(event==='SIGNED_OUT'||(actor&&session?.user?.id!==actor)){
-   revoke();go('login.html');
+   window.EchoesFormState?.clear();revoke();go('login.html');
   }else if(ready&&['TOKEN_REFRESHED','USER_UPDATED','SIGNED_IN'].includes(event)){
    hide();setTimeout(()=>check({reveal:true}),0);
   }

@@ -26,10 +26,10 @@ function details(d,selector,kind){
 function expand(e){ck(e,'Form bulunamadı');if(!e.open)$(e,'summary').click();return e.querySelector('form')}
 const keys=(d,k)=>d.defaultView.EchoesVolunteerServerI18n.tr[k]||d.defaultView.EchoesVolunteerI18n.tr[k]||k;
 async function leadPage(role='lead'){const d=await open('admin-v3/volunteers.html',role);await until(()=>visible($(d,'#workspace')),'Lider çalışma alanı açılmadı');layout(d);return d}
-async function applicant(role='volunteer'){localStorage.setItem('echoes.language','tr');const d=await open('volunteer-application.html',role,'aal1');await until(()=>visible($(d,'#workspace')),'Gönüllü alanı açılmadı');layout(d);return d}
+async function applicant(role='volunteer'){localStorage.setItem('echoes.language','tr');sessionStorage.setItem('echoes.language','tr');const d=await open('volunteer-application.html',role,'aal1');await until(()=>visible($(d,'#workspace')),'Gönüllü alanı açılmadı');layout(d);return d}
 async function refresh(d){button($(d,'#refresh'));await pause(150)}
 async function cycle(w){
- width=w;document.querySelector('#viewport').textContent='Mobil · '+w+' px';F.width=w;F.style.width=w+'px';Q.reset();localStorage.setItem('echoes.language','tr');
+ width=w;document.querySelector('#viewport').textContent='Mobil · '+w+' px';F.width=w;F.style.width=w+'px';Q.reset();sessionStorage.clear();localStorage.setItem('echoes.language','tr');sessionStorage.setItem('echoes.language','tr');
  let d,p;
  phase='1. Kapalı başvuru';
  d=await open('volunteer-application.html',null,'aal1');await until(()=>$(d,'#gateStatus')?.textContent.includes('henüz açılmadı'),'Kapalı hizmet uyarısı yok');ck(!visible($(d,'#login')),'Kapalı hizmette giriş formu açık');layout(d);log('Hizmet kapalıyken giriş ve başvuru formu görünmüyor');
@@ -45,11 +45,11 @@ async function cycle(w){
   await until(()=>state().assignments.some(x=>x.kind===kind&&x.actor===ids[actor]&&x.active),'Atama kaydedilmedi');
   await until(()=>$(p,'#central-admin form')&&!$(p,'#refresh').disabled,'Atama paneli güncellenmedi');
  };
- await grant('department_admin','department');await grant('candidate','lead');await grant('candidate','replacement');log('Süper Admin üç atamayı tamamlıyor; adaylar erişim kazanmıyor');
+ let draftForm=await until(()=>$(p,'#central-admin form'));input(draftForm.querySelectorAll('select')[1],'academy');input(draftForm.querySelectorAll('select')[2],ids.department);input($(draftForm,'textarea'),'TEST yenileme gerekçesi');button($(p,'#refresh'));await until(()=>!$(p,'#refresh').disabled&&$(p,'#central-admin textarea')?.value==='TEST yenileme gerekçesi','Atama gerekçesi yenilemede kayboldu');log('Atama gerekçesi yenilemede kalıcı');await grant('department_admin','department');await grant('candidate','lead');await grant('candidate','replacement');log('Süper Admin üç atamayı tamamlıyor; adaylar erişim kazanmıyor');
  phase='4. Bölüm teklifi';
  d=await open('admin-v3/appointments.html','department');p=await panel(d);ck(!visible($(p,'#central-admin')),'Bölüm yöneticisine merkez yetkisi açıldı');ck(visible($(p,'#submit-panel')),'Teklif formu yok');
  const propose=async(title)=>{input($(p,'#department'),'academy');input($(p,'#leader'),ids.lead);input($(p,'#name'),title);submit($(p,'#submit'));await until(()=>state().proposals.some(x=>x.title===title&&x.state==='pending'),'Teklif eklenmedi');await until(()=>!$(p,'#refresh').disabled,'Teklif paneli güncellenmedi')};
- await propose('TEST Academy Atölye');await propose('TEST Academy Ret');
+ input($(p,'#department'),'academy');input($(p,'#leader'),ids.lead);input($(p,'#name'),'TEST taslak teklif');button($(p,'#refresh'));await until(()=>!$(p,'#refresh').disabled&&$(p,'#name').value==='TEST taslak teklif','Teklif yenilemede kayboldu');log('Salkım teklifi yenilemede kalıcı');await propose('TEST Academy Atölye');await propose('TEST Academy Ret');
  ck(state().clusters.length===0,'Onay öncesinde Salkım açıldı');log('Bölüm yöneticisi teklif oluşturabiliyor; onay öncesi Salkım aktif değil');
  phase='5. Merkezi karar';
  d=await open('admin-v3/qa-super.html','super');p=await panel(d);ck(!visible($(p,'#submit-panel')),'Süper Admin teklif formuna yönlendi');
@@ -60,7 +60,11 @@ async function cycle(w){
  Q.service(true,true);d=await open('volunteer-application.html',null,'aal1');await until(()=>visible($(d,'#login')),'Mevcut hesapla giriş yok');input($(d,'#email'),'volunteer@example.invalid');input($(d,'#password'),'fixture-only');submit($(d,'#login'));await until(()=>visible($(d,'#workspace')),'Gönüllü girişi başarısız');
  ck(!d.body.innerText.includes('TEST Academy Ret'),'Reddedilen salkım gönüllüye açıldı');ck($(d,'.notice-text').textContent.startsWith('<script>')&&!$(d,'.notice-text script'),'Bildirim HTML olarak işlendi');layout(d);log('Gönüllü mevcut hesapla giriş yapıyor; yalnız aktif Salkım ve metin olarak güvenli bildirim');
  phase='7. Başvuru';
- let cl=card(d,'#workspace article','TEST Academy Atölye');let form=expand($(cl,'details'));input($(form,'input[type=text]'),'TEST Gönüllü');input($(form,'textarea'),'Eğitim desteği');input(form.querySelectorAll('input[type=text]')[1],'Haftada 1 saat');input($(form,'input[type=checkbox]'),true);submit(form);
+ let cl=card(d,'#workspace article','TEST Academy Atölye');let form=expand($(cl,'details'));input($(form,'input[type=text]'),'TEST Gönüllü');input($(form,'textarea'),'Eğitim desteği');input(form.querySelectorAll('input[type=text]')[1],'Haftada 1 saat');input($(form,'input[type=checkbox]'),true);
+ input($(d,'#ui'),'en');await until(()=>d.documentElement.lang==='en'&&d.querySelector('title').textContent.includes('Volunteer'),'Başlık dili değişmedi');
+ cl=card(d,'#workspace article','TEST Academy Atölye');form=expand($(cl,'details'));ck($(form,'input[type=text]').value==='TEST Gönüllü'&&$(form,'textarea').value==='Eğitim desteği','Dil değişiminde taslak kayboldu');
+ input($(d,'#ui'),'tr');d=await open('volunteer-application.html');await until(()=>visible($(d,'#workspace')),'Yenileme sonrası alan açılmadı');ck(d.documentElement.lang==='tr'&&$(d,'#ui').value==='tr'&&d.querySelector('title').textContent.includes('Gönüllü'),'Dil yenilemede kayboldu');cl=card(d,'#workspace article','TEST Academy Atölye');form=expand($(cl,'details'));ck($(form,'input[type=text]').value==='TEST Gönüllü'&&$(form,'textarea').value==='Eğitim desteği'&&form.querySelectorAll('input[type=text]')[1].value==='Haftada 1 saat','Tam yenilemede başvuru taslağı kayboldu');ck(!$(form,'input[type=checkbox]').checked,'Onay kutusu izinsiz geri yüklendi');ck(state().applications.length===0,'Taslak otomatik gönderildi');log('Dil ve başvuru alanları tam yenilemede korunuyor; onay yeniden gerekiyor');
+ input($(form,'input[type=checkbox]'),true);submit(form);
  await until(()=>state().applications.length===1&&card(d,'#workspace article','TEST Gönüllü'),'Taslak kaydedilmedi');
  let app=card(d,'#workspace article','TEST Gönüllü');button($(app,'.actions button'));await until(()=>state().applications[0].state==='submitted','Başvuru gönderilmedi');ck(state().applications[0].notice_revision==='fixture-v1','Bildirim sürümü bağlanmadı');log('Taslak ve başvuru ayrı; bildirim sürümü kayıtla birlikte gönderiliyor');
  phase='8. Kendi alanı';
@@ -89,4 +93,4 @@ async function cycle(w){
  phase='16. RTL ve çıkış';
  input($(d,'#ui'),'ar');ck(d.documentElement.dir==='rtl','Arapça RTL değil');layout(d);button($(d,'#logout'));await until(()=>visible($(d,'#login')),'Çıkış sonrası giriş gösterilmedi');ck(!visible($(d,'#workspace')),'Çıkış çalışma alanını temizlemedi');log('Arapça RTL, yatay taşma kontrolü, çıkışta çalışma alanı kapalı');
 }
-run.onclick=async()=>{run.disabled=true;list.replaceChildren();passes=0;try{await cycle(360);await cycle(390);summary.textContent='BAŞARILI — '+passes+'/32 mobil arayüz kontrolü geçti. Sunucu ve kimlik doğrulaması sentetik fixture; üretime bağlantı yok.';summary.className='pass'}catch(e){log(phase+': '+e.message,false);summary.className='fail';summary.textContent='KONTROL DURDU — '+passes+' başarılı; '+phase+': '+e.message}finally{run.disabled=false}};
+run.onclick=async()=>{run.disabled=true;list.replaceChildren();passes=0;try{await cycle(360);await cycle(390);summary.textContent='BAŞARILI — '+passes+'/38 mobil arayüz kontrolü geçti. Sunucu ve kimlik doğrulaması sentetik fixture; üretime bağlantı yok.';summary.className='pass'}catch(e){log(phase+': '+e.message,false);summary.className='fail';summary.textContent='KONTROL DURDU — '+passes+' başarılı; '+phase+': '+e.message}finally{run.disabled=false}};
