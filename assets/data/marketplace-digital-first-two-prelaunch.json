@@ -1,0 +1,69 @@
+{
+  "schema_version": 2,
+  "mode": "prelaunch_catalog",
+  "checkout_enabled": false,
+  "currency": "EC",
+  "collection_id": "echoes-literary-first-two",
+  "products": [
+    {
+      "id": "the-living-blueprint",
+      "type": "ebook",
+      "title_en": "The Living Blueprint",
+      "title_tr": "İnsanlığın Yaşayan Tasarısı",
+      "source_page": "storefront.html#living-blueprint",
+      "reading_edition_en": "books/the-living-blueprint-en.html",
+      "reading_edition_tr": "books/insanligin-yasayan-tasarisi-tr.html",
+      "public_preview": "storefront.html#living-blueprint",
+      "status": "prelaunch_review",
+      "sale_enabled": false,
+      "price_ec": 900,
+      "license_code": null,
+      "territory_policy": null,
+      "secure_delivery_asset": null,
+      "rights_approval": "pending",
+      "note": "Existing storefront offers free reading; do not expose existing full text as a paid exclusive.",
+      "price_status": "approved_reference_prelaunch"
+    },
+    {
+      "id": "shorter-than-the-others",
+      "type": "ebook",
+      "title_en": "Shorter Than the Others — A Story of a Lifetime",
+      "title_tr": "Süresi Ötekilerden Kısa — Bir Ömür Üzerine Bir Hikâye",
+      "source_page": "literature/shorter-than-the-others.html",
+      "public_preview": "literature/shorter-than-the-others.html",
+      "status": "prelaunch_review",
+      "sale_enabled": false,
+      "price_ec": 500,
+      "license_code": null,
+      "territory_policy": null,
+      "secure_delivery_asset": null,
+      "rights_approval": "pending",
+      "note": "Confirmed by publisher: the existing 14-section English work is the complete standalone work intended for sale. PDF/EPUB exports, licensing and private delivery remain pending.",
+      "price_status": "approved_reference_prelaunch",
+      "edition_scope": "standalone_14_section_work",
+      "edition_scope_approved": true,
+      "source_section_count": 14,
+      "source_language": "en"
+    }
+  ],
+  "pricing": {
+    "status": "approved_reference_prices_prelaunch",
+    "currency": "EC",
+    "usd_reference_per_100_ec": 1,
+    "allocation": {
+      "humanitarian_percent": 97,
+      "operations_percent": 3
+    },
+    "basis": "illustrative_gross_before_taxes_fees_refunds",
+    "checkout_enabled": false,
+    "bundle": {
+      "id": "echoes-literary-duo",
+      "product_ids": [
+        "the-living-blueprint",
+        "shorter-than-the-others"
+      ],
+      "price_ec": 1200,
+      "sale_enabled": false
+    }
+  }
+}

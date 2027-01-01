@@ -1,0 +1,27 @@
+const assert=require("node:assert/strict");
+const fs=require("node:fs");
+const vm=require("node:vm");
+const ctx={window:{}};vm.createContext(ctx);
+for(const p of ["assets/js/marketplace-cart.js","assets/js/marketplace-unified-demo-cart.js"])
+ vm.runInContext(fs.readFileSync(p,"utf8"),ctx,{filename:p});
+const calc=ctx.window.EchoesMarketplaceCart;
+const bridge=ctx.window.EchoesMarketplaceUnifiedDemoCart;
+const merch=[{product_id:"5fa95de9-7873-4f1a-a6dc-704ff8848f2e",concept_id:"one-humanity-tee",price_ec:1990,status:"concept",published:false,checkout_enabled:false}];
+const literary={mode:"prelaunch_catalog",checkout_enabled:false,currency:"EC",products:[{id:"shorter-than-the-others",title_en:"Shorter Than the Others",title_tr:"Süresi Ötekilerden Kısa",price_ec:500,status:"prelaunch_review",sale_enabled:false}],pricing:{bundle:{sale_enabled:false}}};
+const run=(m=merch,l=literary,s=[{concept_id:"one-humanity-tee",quantity:2}])=>bridge.project(m,l,s,calc);
+const result=run();
+assert.equal(result.merchandise_total_ec,3980);
+assert.equal(result.merchandise_lines.length,1);
+assert.equal(result.digital.length,1);
+assert.equal(result.digital[0].selectable,false);
+assert.equal(result.digital_total_ec,0);
+assert.equal(result.payable_total_ec,null);
+assert.equal(result.combined_checkout_enabled,false);
+assert.equal(run(merch,literary,[]).merchandise_total_ec,0);
+assert.throws(()=>run(merch,literary,[{concept_id:"shorter-than-the-others",quantity:1}]));
+assert.throws(()=>run(merch,{...literary,checkout_enabled:true}));
+assert.throws(()=>run(merch,{...literary,products:[{...literary.products[0],sale_enabled:true}]}));
+assert.throws(()=>run([{...merch[0],published:true}],literary));
+assert.throws(()=>run(merch,{...literary,pricing:{bundle:{sale_enabled:true}}}));
+assert.throws(()=>run(merch,literary,[{concept_id:"one-humanity-tee",quantity:100}]));
+console.log("Unified demo bridge: 12 assertions passed; no checkout enabled.");
