@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="tr"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self'; connect-src https://nlawhidxubnmoxtcxbiq.supabase.co; frame-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; img-src 'self'">
+<title>Echoes of Humanity · Admin V3 Bölüm Yönetimi</title>
+<link rel="stylesheet" href="assignments/scope.css"><link rel="stylesheet" href="assignments/host.css?v=20261230-volunteers">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0" integrity="sha384-xPlYsSCG/gQjLwknZeAPdZpraBh7KIZ+GVbdBo3yzz8sCINvO7Kj215CUGYANena" crossorigin="anonymous"></script>
+<script src="../assets/js/supabase-config.js"></script>
+</head><body>
+<main>
+<section id="adminGatePanel" aria-live="polite">
+<h1>Bölüm yönetimi</h1><p id="adminGateStatus">Güvenli oturum ve bölüm yetkisi kontrol ediliyor…</p>
+<button type="button" id="adminGateExit">Çıkış</button>
+</section>
+<section id="appointmentsWorkspace">
+<header><p class="brand">Echoes of Humanity · Admin V3</p><h1>Bölüm yönetimi</h1></header>
+<p>Yalnız atanmış olduğun bölümde Salkım tekliflerini ve kararlarını yönetebilirsin. Bu çalışma alanı genel yönetici yetkisi vermez.</p>
+<button type="button" id="centralAppointmentButton" class="action-button" hidden>Merkezi atamalar</button>
+            <button type="button" id="volunteerWorkButton" class="action-button" hidden>Salkım ve gönüllüler</button>
+<p id="appointmentUnavailable" role="status">Çalışma alanı sunucuda doğrulanıyor…</p>
+<button type="button" id="scopeLogout" class="secondary">Çıkış</button>
+</section>
+</main>
+<dialog id="centralAppointmentDialog" aria-label="Merkezi atamalar">
+<header><button type="button" id="centralAppointmentClose" class="action-button">Kapat</button></header>
+<div id="centralAppointmentFrame"></div>
+</dialog>
+<script src="../volunteer/form-state.js?v=20261231-drafts"></script><script src="core/mfa-gate.js?v=20261230-volunteers"></script>
+<script src="core/auth.js?v=20261231-drafts"></script>
+<script src="assignments/client.js?v=20261230-scope"></script>
+<script src="assignments/locale.js?v=20261230-scope"></script>
+<script src="assignments/session.js?v=20261230-scope"></script>
+<script src="assignments/host.js?v=20261231-drafts"></script>
+<script src="assignments/scope.js?v=20261230-scope"></script>
+<script src="volunteers/link.js?v=20261230-volunteers"></script>
+</body></html>

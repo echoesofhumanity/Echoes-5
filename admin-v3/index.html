@@ -15,7 +15,7 @@
     >
 
     <!-- Supabase -->
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0" integrity="sha384-xPlYsSCG/gQjLwknZeAPdZpraBh7KIZ+GVbdBo3yzz8sCINvO7Kj215CUGYANena" crossorigin="anonymous"></script>
 
     <!-- Existing Supabase configuration -->
     <script src="../assets/js/supabase-config.js"></script>
@@ -776,10 +776,13 @@
             }
         }
     </style>
+<style>html:not([data-admin-authorized="true"]) .admin-app{display:none!important}html[data-admin-authorized="true"] #adminGatePanel{display:none!important}#adminGatePanel{max-width:34rem;margin:12vh auto;padding:24px}#adminGatePanel button{padding:12px}</style>
+    <link rel="stylesheet" href="assignments/host.css?v=20261230-volunteers">
 </head>
 
 <body>
 
+<section id="adminGatePanel" aria-live="polite"><h1>Yönetici erişimi</h1><p id="adminGateStatus">Güvenli oturum ve yetki kontrol ediliyor…</p><button id="adminGateExit" type="button">Çıkış</button></section>
 <div class="admin-app">
 
     <header class="admin-header">
@@ -794,6 +797,8 @@
         </div>
 
         <div class="admin-header-actions">
+            <button type="button" id="centralAppointmentButton" class="action-button primary" hidden>Central appointments</button>
+            <button type="button" id="volunteerWorkButton" class="action-button" hidden>Salkım ve gönüllüler</button>
             <a href="mfa.html" class="action-button">MFA</a>
             <a href="login.html" class="action-button">Login</a>
             <button type="button" id="adminLogoutButton" class="action-button danger">
@@ -1461,7 +1466,7 @@
                     </h1>
 
                     <p class="module-description">
-                        Manage administrators, roles and access.
+                        Manage legacy operational roles. Department appointments and Salkım approvals are separate. Super Admin recovery accounts are protected.
                     </p>
                 </div>
 
@@ -1531,6 +1536,10 @@
                             </div>
                         </div>
 
+                        <div class="field">
+                            <label for="adminRoleReason">Reason for role change</label>
+                            <textarea id="adminRoleReason" maxlength="500" rows="3" required></textarea>
+                        </div>
                         <div id="adminFormMessage" class="form-message" role="status"></div>
 
                         <div class="form-actions">
@@ -1660,7 +1669,12 @@
     in a controlled sequence.
 -->
 
-    <script src="core/auth.js?v=20260918"></script>
+<dialog id="centralAppointmentDialog" aria-label="Central appointments">
+    <header><button type="button" id="centralAppointmentClose" class="action-button">Close</button></header>
+    <div id="centralAppointmentFrame"></div>
+</dialog>
+    <script src="../volunteer/form-state.js?v=20261231-drafts"></script><script src="core/mfa-gate.js?v=20261230-volunteers"></script>
+    <script src="core/auth.js?v=20261231-drafts"></script>
 
 <script src="core/roles.js?v=20260918"></script>
 <script src="core/permissions.js?v=20260918"></script>
@@ -1672,8 +1686,14 @@
 <script src="media/media.js?v=20260918-12"></script>
 <script src="content/content.js?v=20260918"></script>
 <script src="content/library.js?v=20260918-2"></script>
-    <script src="admins/admins.js?v=20260919-5"></script>
+    <script src="admins/admins.js?v=20261230-roles"></script>
 
-<script src="admin.js?v=20260919-1"></script>
+<script src="admin.js?v=20261230"></script>
+<script src="assignments/client.js?v=20261230-scope"></script>
+<script src="assignments/locale.js?v=20261230-scope"></script>
+<script src="assignments/session.js?v=20261230-scope"></script>
+<script src="assignments/host.js?v=20261231-drafts"></script>
+<script src="volunteers/link.js?v=20261230-volunteers"></script>
 </body>
 </html>
+

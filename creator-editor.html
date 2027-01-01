@@ -7,7 +7,7 @@
 <section class="panel" id="gate"><h2>Editör girişi</h2><p class="muted">Yalnızca Creator Portal için ayrıca yetkilendirilmiş hesaplar erişebilir.</p><form id="login"><label for="email">E-posta</label><input id="email" type="email" autocomplete="username" required><label for="password">Şifre</label><input id="password" type="password" autocomplete="current-password" required><button type="submit">Giriş yap</button></form><p id="message" role="status" aria-live="polite"></p></section>
 <section id="workspace" hidden><div class="panel"><h2>Gelen başvurular</h2><p class="muted">Yetkili editör dosyaları indirebilir ve değerlendirme notu ekleyebilir. Kararlar ilk aşamada yalnızca sentetik test başvurusunda kullanılabilir; yayınlama kapalıdır.</p><button id="reload" type="button">Listeyi yenile</button><button id="logout" type="button">Çıkış yap</button><p id="workspace-status" role="status" aria-live="polite"></p></div><ul id="items"></ul></section>
 <footer><a href="creator-portal.html">Creator Portal'a dön</a></footer>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.min.js"></script><script src="assets/js/supabase-config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0" integrity="sha384-xPlYsSCG/gQjLwknZeAPdZpraBh7KIZ+GVbdBo3yzz8sCINvO7Kj215CUGYANena" crossorigin="anonymous"></script><script src="assets/js/supabase-config.js"></script>
 <script>
 (function(){
 'use strict';
@@ -173,16 +173,24 @@ decisionFeedback.textContent='Karar ve geçmiş birlikte kaydedildi. Liste yenil
 }
 }
 async function check(){
+workspace.hidden=true;
 if(!db){message.textContent='Bağlantı servisi kullanılamıyor.';return;}
 const {data:{user},error}=await db.auth.getUser();
 if(error||!user){gate.hidden=false;workspace.hidden=true;return;}
 const {data:membership,error:membershipError}=await db.from('creator_editor_members').select('user_id,active').eq('user_id',user.id).eq('active',true).maybeSingle();
 if(membershipError||!membership){gate.hidden=false;workspace.hidden=true;message.textContent='Bu hesap için Creator editör yetkisi tanımlı değil.';return;}
+const state=await db.rpc('eoh_creator_editor_mfa_state');
+if(state.error||state.data?.contract!==1||state.data.actor!==user.id||state.data.eligible!==true){gate.hidden=false;message.textContent='Editör erişimi sunucuda doğrulanamadı.';return;}
+const assurance=await db.auth.mfa.getAuthenticatorAssuranceLevel();
+if(!assurance.error&&assurance.data?.currentLevel==='aal1'&&state.data.authorized===false){location.replace('admin-v3/mfa.html?entry=creator');return;}
+if(assurance.error||assurance.data?.currentLevel!=='aal2'||state.data.authorized!==true){gate.hidden=false;message.textContent='İki aşamalı doğrulama gerekli.';return;}
 gate.hidden=true;workspace.hidden=false;await load();
 }
 form.addEventListener('submit',async e=>{e.preventDefault();if(!db)return;message.textContent='Giriş kontrol ediliyor...';const button=form.querySelector('button');button.disabled=true;try{const {error}=await db.auth.signInWithPassword({email:document.getElementById('email').value.trim(),password:document.getElementById('password').value});if(error){message.textContent='Giriş başarısız. Bilgilerini kontrol et.';return;}message.textContent='';await check();}catch(_){message.textContent='Bağlantı hatası.';}finally{button.disabled=false;document.getElementById('password').value='';}});
 document.getElementById('reload').addEventListener('click',check);
 document.getElementById('logout').addEventListener('click',async()=>{await db.auth.signOut();items.replaceChildren();workspace.hidden=true;gate.hidden=false;message.textContent='Oturum kapatıldı.';});
-check();
+db?.auth.onAuthStateChange((event)=>{if(['SIGNED_OUT','TOKEN_REFRESHED','USER_UPDATED'].includes(event)){workspace.hidden=true;setTimeout(()=>check().catch(()=>{workspace.hidden=true}),0)}});
+window.addEventListener('pagehide',()=>{workspace.hidden=true;});window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
+check().catch(()=>{workspace.hidden=true;message.textContent='Erişim doğrulanamadı.';});
 })();
 </script></main></body></html>

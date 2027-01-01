@@ -9,12 +9,15 @@
 <link rel="stylesheet" href="mfa/style.css">
 <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0" integrity="sha384-xPlYsSCG/gQjLwknZeAPdZpraBh7KIZ+GVbdBo3yzz8sCINvO7Kj215CUGYANena" crossorigin="anonymous"></script>
 <script defer src="../assets/js/supabase-config.js"></script>
-<script type="module" src="mfa/ui.mjs"></script>
+<script defer src="../volunteer/form-state.js?v=20261231-drafts"></script>
+<script type="module" src="mfa/ui.mjs?v=20261231-drafts"></script>
 </head>
 <body><main>
 <header><span>Echoes of Humanity · Admin V3</span><h1>İki aşamalı doğrulama</h1></header>
 <p>Mevcut yönetici oturumunla doğrulayıcı bağla. Bu ekran şifreni istemez, sana yeni bir yetki vermez.</p>
 <section id="panel" aria-live="polite"><p>Oturum kontrol ediliyor…</p></section>
 <p class="muted">Kurulum anahtarını, doğrulama kodunu veya ekran görüntüsünü paylaşma.</p>
-<a class="back" href="index.html">Admin V3'e dön</a>
+<a id="adminMfaBack" class="back" href="index.html" hidden>Admin V3'e dön</a>
+<button id="adminMfaExit" type="button" class="secondary">Çıkış</button>
 </main></body></html>
+
