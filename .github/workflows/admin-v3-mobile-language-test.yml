@@ -1,0 +1,19 @@
+name: Admin V3 mobile language synthetic acceptance
+on:
+  push:
+    branches: [test/admin-v3-mobile-language-20270101]
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-save --ignore-scripts playwright@1.62.1
+      - run: npx playwright install --with-deps chromium
+      - run: node tests/admin-v3-mobile-language-focused.cjs
+      - run: node tests/admin-v3-mobile-language-regression.cjs
