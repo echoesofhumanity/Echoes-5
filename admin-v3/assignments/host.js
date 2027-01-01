@@ -3,24 +3,30 @@ const button=document.getElementById('centralAppointmentButton'),dialog=document
 const sessionFactory=window.EchoesProductionAppointmentSession,contract=window.EchoesSalkimAppointments,db=window.db;
 if(!button||!dialog||!holder||!closeBtn||!sessionFactory||!contract||!db||typeof dialog.showModal!=='function')return;
 const dictionary=window.EchoesAssignmentsLocale;
-let lang=(document.documentElement.lang||'en').split('-')[0].toLowerCase();
-const preferred=window.EchoesFormState?.getLanguage((navigator.language||'en').split('-')[0].toLowerCase())||(navigator.language||'en').split('-')[0].toLowerCase();
-if(dictionary&&Object.hasOwn(dictionary,preferred))lang=preferred;
-if(!dictionary||!Object.hasOwn(dictionary,lang))lang='en';
-if(dictionary?.[lang]?.title){button.textContent=dictionary[lang].title;dialog.setAttribute('aria-label',dictionary[lang].title)}
-if(lang==='ar')dialog.dir='rtl';
-const closeLabels={en:'Close',tr:'Kapat',de:'Schließen',fr:'Fermer',es:'Cerrar',pt:'Fechar',ru:'Закрыть',zh:'关闭',ar:'إغلاق'};closeBtn.textContent=closeLabels[lang]||closeLabels.en;
+const prefs=window.EchoesAdminLocale;
+let lang=prefs?.getLanguage()||window.EchoesFormState?.getLanguage((navigator.language||'en').split('-')[0].toLowerCase())||'en';
+const closeLabels={en:'Close',tr:'Kapat',de:'Schließen',fr:'Fermer',es:'Cerrar',pt:'Fechar',ru:'Закрыть',zh:'关闭',ar:'إغلاق'};
 let s=null,frame=null,probeGeneration=0,opening=false;
-const target=new URL('assignments/panel.html',location.href);target.searchParams.set('lang',lang);
+const target=new URL('assignments/panel.html',location.href);
+let availabilityKey='';
+function updateLanguage(){
+ const requested=prefs?.getLanguage()||lang;
+ lang=dictionary&&Object.hasOwn(dictionary,requested)?requested:'en';
+ if(dictionary?.[lang]?.title){button.textContent=dictionary[lang].title;dialog.setAttribute('aria-label',dictionary[lang].title);if(frame)frame.title=dictionary[lang].title;}
+ dialog.dir=lang==='ar'?'rtl':'ltr';closeBtn.textContent=closeLabels[lang]||closeLabels.en;
+ target.searchParams.set('lang',lang);target.searchParams.set('v','20270101-mobile-locale');
+ if(availabilityKey)availabilityText(availabilityKey);
+}
 const onScopedPage=Boolean(document.getElementById('appointmentsWorkspace'));
 const authorized=()=>document.documentElement.getAttribute(onScopedPage?'data-appointments-authorized':'data-admin-authorized')==='true';
 const exactPanelPath=p=>p===target.pathname||p===target.pathname.replace(/\.html$/,'');
 const availability=document.getElementById('appointmentUnavailable');
-function availabilityText(t){if(availability){availability.textContent=t;availability.hidden=!t;}}
+function availabilityText(key){availabilityKey=key;if(availability){availability.textContent=key?(prefs?.t(key)||key):'';availability.hidden=!key;}}
+updateLanguage();document.addEventListener('echoes-admin-language-change',updateLanguage);
 
 function removeFrame(){s?.close();s=null;frame=null;holder.replaceChildren();if(dialog.open)dialog.close()}
-function stop(){probeGeneration++;button.hidden=true;availabilityText("Çalışma alanı doğrulanamadı.");removeFrame()}
-async function probe(){if(!authorized()){stop();return}const g=++probeGeneration;button.hidden=true;availabilityText('Çalışma alanı sunucuda doğrulanıyor…');let temp=null;try{temp=await sessionFactory.open(db,contract);if(g===probeGeneration&&authorized()&&!dialog.open){button.hidden=false;availabilityText('')}}catch{if(g===probeGeneration)availabilityText('Çalışma alanı kullanılamıyor. Yetkini kontrol et.')}finally{temp?.close()}}
+function stop(){probeGeneration++;button.hidden=true;availabilityText("Workspace not verified");removeFrame()}
+async function probe(){if(!authorized()){stop();return}const g=++probeGeneration;button.hidden=true;availabilityText('Workspace checking');let temp=null;try{temp=await sessionFactory.open(db,contract);if(g===probeGeneration&&authorized()&&!dialog.open){button.hidden=false;availabilityText('')}}catch{if(g===probeGeneration)availabilityText('Workspace unavailable')}finally{temp?.close()}}
 Object.defineProperty(window,'EchoesProductionAppointments',{value:Object.freeze({
  connect(caller,path,origin){
   if(!authorized()||!s?.who()||!frame||caller!==frame.contentWindow||origin!==location.origin||!exactPanelPath(path)||!dialog.open)return null;

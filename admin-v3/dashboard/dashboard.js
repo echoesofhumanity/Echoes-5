@@ -206,6 +206,9 @@
             .replace(/'/g, "&#039;");
     }
 
+    const t = key => window.EchoesAdminLocale?.t(key) || key;
+    const tx = key => escapeHtml(t(key));
+
     function formatDate(value) {
         if (!value) {
             return "—";
@@ -217,7 +220,7 @@
             return "—";
         }
 
-        return date.toLocaleString();
+        return date.toLocaleString(window.EchoesAdminLocale?.getLanguage() || undefined);
     }
 
     function formatFileSize(value) {
@@ -243,7 +246,7 @@
         return (
             '<div class="dashboard-stat">' +
                 '<strong>' + escapeHtml(value) + '</strong>' +
-                '<span>' + escapeHtml(label) + '</span>' +
+                '<span>' + tx(label) + '</span>' +
             '</div>'
         );
     }
@@ -255,7 +258,7 @@
 
         return (
             '<div class="panel">' +
-                '<h2 class="panel-title">Content Overview</h2>' +
+                '<h2 class="panel-title">' + tx("Content Overview") + '</h2>' +
                 '<div class="dashboard-stat-grid">' +
                     statCard("Total Content", content.total) +
                     statCard("Draft", content.statuses.draft) +
@@ -274,7 +277,7 @@
 
         return (
             '<div class="panel">' +
-                '<h2 class="panel-title">Media Overview</h2>' +
+                '<h2 class="panel-title">' + tx("Media Overview") + '</h2>' +
                 '<div class="dashboard-stat-grid">' +
                     statCard("Total Media", media.total) +
                     statCard("Images", media.types.image) +
@@ -293,7 +296,7 @@
 
         return (
             '<div class="panel">' +
-                '<h2 class="panel-title">System Overview</h2>' +
+                '<h2 class="panel-title">' + tx("System Overview") + '</h2>' +
                 '<div class="dashboard-stat-grid">' +
                     statCard("Categories", system.categories) +
                     statCard("Administrators", system.administrators) +
@@ -317,7 +320,7 @@
                         '<div class="library-item-header">' +
                             '<div>' +
                                 '<h3 class="library-item-title">' +
-                                    escapeHtml(item.title || "Untitled") +
+                                    escapeHtml(item.title || t("Untitled")) +
                                 '</h3>' +
                                 '<div class="library-item-subtitle">' +
                                     escapeHtml(item.type || "—") +
@@ -325,24 +328,24 @@
                             '</div>' +
                         '</div>' +
                         '<div class="library-item-meta">' +
-                            '<span>Status: ' +
+                            '<span>' + tx("Status") + ': ' +
                                 escapeHtml(item.status || "—") +
                             '</span>' +
-                            '<span>Language: ' +
+                            '<span>' + tx("Language") + ': ' +
                                 escapeHtml(item.language || "—") +
                             '</span>' +
-                            '<span>Updated: ' +
+                            '<span>' + tx("Updated") + ': ' +
                                 escapeHtml(formatDate(item.updated_at)) +
                             '</span>' +
                         '</div>' +
                     '</div>'
                 );
             }).join("")
-            : '<div class="library-empty">No recent content.</div>';
+            : '<div class="library-empty">' + tx("No recent content.") + '</div>';
 
         return (
             '<div class="panel">' +
-                '<h2 class="panel-title">Recent Content</h2>' +
+                '<h2 class="panel-title">' + tx("Recent Content") + '</h2>' +
                 '<div class="library-list">' +
                     items +
                 '</div>' +
@@ -362,7 +365,7 @@
                 const name =
                     item.display_name ||
                     item.original_name ||
-                    "Unnamed media";
+                    t("Unnamed media");
 
                 return (
                     '<div class="library-item">' +
@@ -377,24 +380,24 @@
                             '</div>' +
                         '</div>' +
                         '<div class="library-item-meta">' +
-                            '<span>Size: ' +
+                            '<span>' + tx("Size") + ': ' +
                                 escapeHtml(formatFileSize(item.file_size)) +
                             '</span>' +
-                            '<span>Type: ' +
+                            '<span>' + tx("Type") + ': ' +
                                 escapeHtml(item.mime_type || "—") +
                             '</span>' +
-                            '<span>Added: ' +
+                            '<span>' + tx("Added") + ': ' +
                                 escapeHtml(formatDate(item.created_at)) +
                             '</span>' +
                         '</div>' +
                     '</div>'
                 );
             }).join("")
-            : '<div class="library-empty">No recent media.</div>';
+            : '<div class="library-empty">' + tx("No recent media.") + '</div>';
 
         return (
             '<div class="panel">' +
-                '<h2 class="panel-title">Recent Media</h2>' +
+                '<h2 class="panel-title">' + tx("Recent Media") + '</h2>' +
                 '<div class="library-list">' +
                     items +
                 '</div>' +
@@ -423,18 +426,18 @@
 
         return (
             '<div class="panel">' +
-                '<h2 class="panel-title">System Health</h2>' +
+                '<h2 class="panel-title">' + tx("System Health") + '</h2>' +
                 '<div class="library-list">' +
-                    '<div class="status"><strong>Database</strong><br>Connected and dashboard queries completed.</div>' +
-                    '<div class="status"><strong>Authentication</strong><br>' +
-                        (hasSession ? "Active session." : "No active session.") +
+                    '<div class="status"><strong>' + tx("Database") + '</strong><br>' + tx("Connected and dashboard queries completed.") + '</div>' +
+                    '<div class="status"><strong>' + tx("Authentication") + '</strong><br>' +
+                        (hasSession ? tx("Active session.") : tx("No active session.")) +
                     '</div>' +
-                    '<div class="status"><strong>Authorization</strong><br>' +
+                    '<div class="status"><strong>' + tx("Authorization") + '</strong><br>' +
                         (rolesReady && permissionsReady
-                            ? "Roles and permissions loaded."
-                            : "Authorization state is not fully initialized.") +
+                            ? tx("Roles and permissions loaded.")
+                            : tx("Authorization state is not fully initialized.")) +
                     '</div>' +
-                    '<div class="status"><strong>Storage</strong><br>Private bucket: echoes-media.</div>' +
+                    '<div class="status"><strong>' + tx("Storage") + '</strong><br>' + tx("Private bucket: echoes-media.") + '</div>' +
                 '</div>' +
             '</div>'
         );
@@ -530,6 +533,10 @@
         renderDashboard(data);
         return data;
     }
+
+    document.addEventListener("echoes-admin-language-change", function () {
+        if (state.initialized && state.data) renderDashboard(state.data);
+    });
 
     window.EchoesAdminDashboard = {
         initialize,

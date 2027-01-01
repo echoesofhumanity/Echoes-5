@@ -1,0 +1,29 @@
+/* Admin-only responsive chrome. Keep authorization-controlled [hidden] intact. */
+.admin-language{display:flex;align-items:center;gap:8px;min-width:0;max-width:100%;font-size:.875rem;color:#9caec4}
+.admin-language select{font:inherit;min-height:44px;min-width:0;max-width:100%;padding:8px 10px;background:#0f192a;color:#f4f7fb;border:1px solid #26344d;border-radius:8px;color-scheme:dark}
+.admin-header{gap:16px;flex-wrap:wrap;padding-block:12px}
+.admin-header .brand{flex:1 1 180px;min-width:0}
+.admin-header .brand-title{overflow-wrap:normal}
+.admin-header .admin-header-actions{flex:0 1 auto;min-width:0;max-width:100%;flex-wrap:wrap}
+.admin-header .admin-header-actions .action-button{min-width:0;max-width:100%;min-height:44px;white-space:normal;overflow-wrap:anywhere;text-align:center;display:inline-flex;align-items:center;justify-content:center}
+.admin-header .admin-header-actions [hidden]{display:none!important}
+.admin-nav .nav-button{text-align:start;min-width:0;overflow-wrap:anywhere}
+[dir=rtl] .admin-sidebar{border-right:0;border-left:1px solid var(--border)}
+#centralAppointmentDialog header{gap:8px}
+#assignmentLanguageLabel{margin:0}
+#assignmentLanguageLabel select{width:auto;max-width:100%}
+@media(max-width:800px){
+ .admin-header{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px;padding:12px 14px}
+ .admin-header .brand{grid-column:1;min-width:0}
+ .admin-header>.admin-language{grid-column:2;flex-direction:column;align-items:flex-start;gap:3px;max-width:130px}
+ .admin-header>.admin-language select{width:100%}
+ .admin-header .admin-header-actions{grid-column:1/-1;width:100%;gap:7px;justify-content:flex-start}
+ .admin-header .admin-header-actions .action-button{flex:1 1 auto}
+ .admin-nav .nav-button{text-align:center}
+ [dir=rtl] .admin-sidebar{border-left:0}
+}
+@media(max-width:360px){
+ .admin-header{padding-inline:10px;gap:8px}
+ .admin-header>.admin-language{max-width:112px}
+ .admin-header .admin-header-actions .action-button{padding-inline:8px}
+}
