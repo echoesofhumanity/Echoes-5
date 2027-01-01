@@ -1,7 +1,7 @@
 (function(){'use strict';
 const button=document.getElementById('volunteerWorkButton'),db=window.db,root=document.documentElement;
 if(!button||!db)return;
-const labels={en:'Clusters and volunteers',tr:'Salkım ve gönüllüler',de:'Gruppen und Freiwillige',fr:'Groupes et volontaires',es:'Grupos y voluntarios',pt:'Grupos e voluntários',ru:'Группы и волонтёры',zh:'小组与志愿者',ar:'المجموعات والمتطوعون'};button.textContent=labels[(navigator.language||'tr').split('-')[0]]||labels.en;
+const labels={en:'Clusters and volunteers',tr:'Salkım ve gönüllüler',de:'Gruppen und Freiwillige',fr:'Groupes et volontaires',es:'Grupos y voluntarios',pt:'Grupos e voluntários',ru:'Группы и волонтёры',zh:'小组与志愿者',ar:'المجموعات والمتطوعون'};function localize(){const lang=window.EchoesAdminLocale?.getLanguage()||window.EchoesFormState?.getLanguage((navigator.language||'en').split('-')[0])||'en';button.textContent=labels[lang]||labels.en;}localize();document.addEventListener('echoes-admin-language-change',localize);
 const scope=Boolean(document.getElementById('appointmentsWorkspace')),attr=scope?'data-appointments-authorized':'data-admin-authorized';
 let generation=0;const revoke=()=>{generation++;button.hidden=true;};
 async function check(){

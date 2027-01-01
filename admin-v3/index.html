@@ -778,11 +778,12 @@
     </style>
 <style>html:not([data-admin-authorized="true"]) .admin-app{display:none!important}html[data-admin-authorized="true"] #adminGatePanel{display:none!important}#adminGatePanel{max-width:34rem;margin:12vh auto;padding:24px}#adminGatePanel button{padding:12px}</style>
     <link rel="stylesheet" href="assignments/host.css?v=20261230-volunteers">
+    <link rel="stylesheet" href="core/ui-language.css?v=20270101-mobile-locale">
 </head>
 
 <body>
 
-<section id="adminGatePanel" aria-live="polite"><h1>Yönetici erişimi</h1><p id="adminGateStatus">Güvenli oturum ve yetki kontrol ediliyor…</p><button id="adminGateExit" type="button">Çıkış</button> <a class="action-button" href="../index.html">Main portal</a></section>
+<section id="adminGatePanel" aria-live="polite"><h1 data-admin-label="Admin access">Yönetici erişimi</h1><p id="adminGateStatus">Güvenli oturum ve yetki kontrol ediliyor…</p><button id="adminGateExit" type="button" data-admin-label="Logout">Çıkış</button> <a class="action-button" href="../index.html" data-admin-label="Main portal">Main portal</a></section>
 <div class="admin-app">
 
     <header class="admin-header">
@@ -791,17 +792,17 @@
                 Echoes of Humanity
             </div>
 
-            <div class="brand-version">
-                Administration — V3
+            <div class="brand-version"><span data-admin-label="Administration">Administration</span> — V3
             </div>
         </div>
 
+        <label class="admin-language"><span data-admin-label="Language">Language</span><select id="adminLanguage" aria-label="Language"></select></label>
         <div class="admin-header-actions">
             <button type="button" id="centralAppointmentButton" class="action-button primary" hidden>Central appointments</button>
             <button type="button" id="volunteerWorkButton" class="action-button" hidden>Salkım ve gönüllüler</button>
             <a href="mfa.html" class="action-button">MFA</a>
-            <a href="../index.html" class="action-button">Main portal</a>
-            <button type="button" id="adminLogoutButton" class="action-button danger">
+            <a href="../index.html" class="action-button" data-admin-label="Main portal">Main portal</a>
+            <button type="button" id="adminLogoutButton" class="action-button danger" data-admin-label="Logout">
                 Logout
             </button>
         </div>
@@ -811,7 +812,7 @@
 
         <aside class="admin-sidebar">
 
-            <div class="nav-label">
+            <div class="nav-label" data-admin-label="Administration">
                 Administration
             </div>
 
@@ -823,7 +824,7 @@
                 <button
                     type="button"
                     class="nav-button active"
-                    data-module="dashboard"
+                    data-module="dashboard" data-admin-label="Dashboard"
                 >
                     Dashboard
                 </button>
@@ -831,7 +832,7 @@
                 <button
                     type="button"
                     class="nav-button"
-                    data-module="content"
+                    data-module="content" data-admin-label="New Content"
                 >
                     New Content
                 </button>
@@ -839,7 +840,7 @@
                 <button
                     type="button"
                     class="nav-button"
-                    data-module="library"
+                    data-module="library" data-admin-label="Library"
                 >
                     Library
                 </button>
@@ -847,7 +848,7 @@
                 <button
                     type="button"
                     class="nav-button"
-                    data-module="media"
+                    data-module="media" data-admin-label="Media"
                 >
                     Media
                 </button>
@@ -855,7 +856,7 @@
                 <button
                     type="button"
                     class="nav-button"
-                    data-module="categories"
+                    data-module="categories" data-admin-label="Categories"
                 >
                     Categories
                 </button>
@@ -863,7 +864,7 @@
                 <button
                     type="button"
                     class="nav-button"
-                    data-module="admins"
+                    data-module="admins" data-admin-label="Admins"
                 >
                     Admins
                 </button>
@@ -871,7 +872,7 @@
                 <button
                     type="button"
                     class="nav-button"
-                    data-module="settings"
+                    data-module="settings" data-admin-label="Settings"
                 >
                     Settings
                 </button>
@@ -888,13 +889,9 @@
                 class="module active"
             >
                 <div class="module-header">
-                    <h1 class="module-title">
-                        Dashboard
-                    </h1>
+                    <h1 class="module-title" data-admin-label="Dashboard">Dashboard</h1>
 
-                    <p class="module-description">
-                        Echoes of Humanity administration dashboard.
-                    </p>
+                    <p class="module-description" data-admin-label="Echoes of Humanity administration dashboard.">Echoes of Humanity administration dashboard.</p>
                 </div>
 
                 <div class="panel">
@@ -915,13 +912,9 @@
                 class="module"
             >
                 <div class="module-header">
-                    <h1 class="module-title">
-                        New Content
-                    </h1>
+                    <h1 class="module-title" data-admin-label="New Content">New Content</h1>
 
-                    <p class="module-description">
-                        Create and manage multilingual content.
-                    </p>
+                    <p class="module-description" data-admin-label="Create and manage multilingual content.">Create and manage multilingual content.</p>
                 </div>
 
                 <div class="panel">
@@ -1016,13 +1009,9 @@
                 class="module"
             >
                 <div class="module-header">
-                    <h1 class="module-title">
-                        Library
-                    </h1>
+                    <h1 class="module-title" data-admin-label="Library">Library</h1>
 
-                    <p class="module-description">
-                        Browse, filter and manage content records.
-                    </p>
+                    <p class="module-description" data-admin-label="Browse, filter and manage content records.">Browse, filter and manage content records.</p>
                 </div>
 
                 <div class="panel">
@@ -1125,13 +1114,9 @@
                 class="module"
             >
                 <div class="module-header">
-                    <h1 class="module-title">
-                        Media
-                    </h1>
+                    <h1 class="module-title" data-admin-label="Media">Media</h1>
 
-                    <p class="module-description">
-                        Upload and manage images, videos, audio and documents.
-                    </p>
+                    <p class="module-description" data-admin-label="Upload and manage images, videos, audio and documents.">Upload and manage images, videos, audio and documents.</p>
                 </div>
 
                 <div class="media-layout">
@@ -1355,13 +1340,9 @@
                 class="module"
             >
                 <div class="module-header">
-                    <h1 class="module-title">
-                        Categories
-                    </h1>
+                    <h1 class="module-title" data-admin-label="Categories">Categories</h1>
 
-                    <p class="module-description">
-                        Manage the centralized content category system.
-                    </p>
+                    <p class="module-description" data-admin-label="Manage the centralized content category system.">Manage the centralized content category system.</p>
                 </div>
 
                 <div class="media-layout">
@@ -1461,13 +1442,9 @@
                 class="module"
             >
                 <div class="module-header">
-                    <h1 class="module-title">
-                        Admins
-                    </h1>
+                    <h1 class="module-title" data-admin-label="Admins">Admins</h1>
 
-                    <p class="module-description">
-                        Manage legacy operational roles. Department appointments and Salkım approvals are separate. Super Admin recovery accounts are protected.
-                    </p>
+                    <p class="module-description" data-admin-label="Manage legacy operational roles. Department appointments and Salkım approvals are separate. Super Admin recovery accounts are protected.">Manage legacy operational roles. Department appointments and Salkım approvals are separate. Super Admin recovery accounts are protected.</p>
                 </div>
 
                 <div class="media-layout">
@@ -1572,13 +1549,9 @@
                 class="module"
             >
                 <div class="module-header">
-                    <h1 class="module-title">
-                        Settings
-                    </h1>
+                    <h1 class="module-title" data-admin-label="Settings">Settings</h1>
 
-                    <p class="module-description">
-                        Administration system status and configuration reference.
-                    </p>
+                    <p class="module-description" data-admin-label="Administration system status and configuration reference.">Administration system status and configuration reference.</p>
                 </div>
 
                 <div class="media-layout">
@@ -1673,13 +1646,13 @@
     <header><button type="button" id="centralAppointmentClose" class="action-button">Close</button></header>
     <div id="centralAppointmentFrame"></div>
 </dialog>
-    <script src="../volunteer/form-state.js?v=20261231-drafts"></script><script src="core/mfa-gate.js?v=20261230-volunteers"></script>
+    <script src="../volunteer/form-state.js?v=20261231-drafts"></script><script src="core/ui-language.js?v=20270101-mobile-locale"></script><script src="core/mfa-gate.js?v=20261230-volunteers"></script>
     <script src="core/auth.js?v=20270101-portal-entry"></script>
 
 <script src="core/roles.js?v=20260918"></script>
 <script src="core/permissions.js?v=20260918"></script>
 <script src="core/navigation.js?v=20260918"></script>
-<script src="dashboard/dashboard.js?v=20260919-3"></script>
+<script src="dashboard/dashboard.js?v=20270101-mobile-locale"></script>
 <script src="categories/categories.js?v=20260919"></script>
 <script src="settings/settings.js?v=20260919-2"></script>
 <script src="https://cdn.jsdelivr.net/npm/tus-js-client@4.3.1/dist/tus.min.js"></script>
@@ -1692,8 +1665,8 @@
 <script src="assignments/client.js?v=20261230-scope"></script>
 <script src="assignments/locale.js?v=20261230-scope"></script>
 <script src="assignments/session.js?v=20261230-scope"></script>
-<script src="assignments/host.js?v=20261231-drafts"></script>
-<script src="volunteers/link.js?v=20261230-volunteers"></script>
+<script src="assignments/host.js?v=20270101-mobile-locale"></script>
+<script src="volunteers/link.js?v=20270101-mobile-locale"></script>
 </body>
 </html>
 
