@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="form-action 'none'; base-uri 'none'; object-src 'none'">
 
     <title>Echoes of Humanity — Admin Login</title>
 
@@ -11,7 +12,7 @@
         content="Echoes of Humanity Administration Login"
     >
 
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0" integrity="sha384-xPlYsSCG/gQjLwknZeAPdZpraBh7KIZ+GVbdBo3yzz8sCINvO7Kj215CUGYANena" crossorigin="anonymous"></script>
     <script src="../assets/js/supabase-config.js"></script>
 
     <style>
@@ -254,6 +255,17 @@
                 font-size: 24px;
             }
         }
+        [hidden] { display: none !important; }
+        .login-page { flex: 0 1 440px; min-width: 0; }
+        .login-secondary { background: transparent; color: var(--text); margin-top: 14px; }
+        .login-secondary:hover { background: #172238; }
+        @media (max-width: 480px) {
+            body { padding: 16px; align-items: flex-start; }
+            .login-page { margin: 28px auto; }
+            .login-panel { padding: 22px; }
+            .login-brand { margin-bottom: 20px; }
+            .field input { font-size: 16px; }
+        }
     </style>
 </head>
 
@@ -281,7 +293,7 @@
                 Sign in to access the Echoes of Humanity administration system.
             </p>
 
-            <form id="loginForm">
+            <form id="loginForm" method="post">
 
                 <div class="field">
                     <label for="email">
@@ -316,19 +328,20 @@
                 <button
                     type="submit"
                     id="loginButton"
-                    class="login-button"
+                    class="login-button" disabled
                 >
                     Sign In
                 </button>
 
                 <div
                     id="loginStatus"
-                    class="login-status"
+                    class="login-status visible"
                     role="status"
                     aria-live="polite"
-                ></div>
+                >Güvenli giriş hazırlanıyor… Düğme açılmazsa sayfayı yenileyin.</div>
 
             </form>
+            <button id="adminGateExit" type="button" class="login-button login-secondary" hidden>Oturumu kapat</button>
 
         </section>
 
@@ -338,8 +351,10 @@
 
     </main>
 
-    <script src="core/auth.js"></script>
+    <script src="../volunteer/form-state.js?v=20261231-drafts"></script><script src="core/mfa-gate.js?v=20261230-volunteers"></script>
+    <script src="core/auth.js?v=20261231-drafts"></script>
     
 
 </body>
 </html>
+

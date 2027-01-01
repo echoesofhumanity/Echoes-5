@@ -245,220 +245,56 @@
         return admin;
     }
 
-    async function assignRole(
-        userId,
-        roleId
-    ) {
+    function roleIds(list) {
+        if (!Array.isArray(list)) throw new Error("Role IDs must be an array.");
+        return Array.from(new Set(list.map(validateRoleId))).sort();
+    }
+
+    async function setRoles(userId, roles, reason, expectedRoles) {
         requireSuperAdmin();
-
-        const normalizedUserId =
-            validateUserId(userId);
-
-        const normalizedRoleId =
-            validateRoleId(roleId);
-
+        if (state.saving) throw new Error("A role operation is already running.");
+        const target = validateUserId(userId);
+        const desired = roleIds(roles);
+        const rationale = typeof reason === "string" ? reason.trim() : "";
+        if (rationale.length < 5 || rationale.length > 500) {
+            throw new Error("Enter a reason (5–500 characters).");
+        }
+        if (!Array.isArray(expectedRoles)) {
+            throw new Error("Reload the account before changing roles.");
+        }
+        const expected = roleIds(expectedRoles);
         state.saving = true;
-
         try {
-            const {
-                data: existing,
-                error: lookupError
-            } = await db
-                .from("admin_user_roles")
-                .select(`
-                    user_id,
-                    role_id
-                `)
-                .eq(
-                    "user_id",
-                    normalizedUserId
-                )
-                .eq(
-                    "role_id",
-                    normalizedRoleId
-                )
-                .maybeSingle();
-
-            if (lookupError) {
-                console.error(
-                    "Admin V3 Admins: Failed to check existing role assignment.",
-                    lookupError
-                );
-
-                throw lookupError;
+            const {data, error} = await db.rpc("eoh_admin_v3_set_operational_roles", {
+                p_target: target, p_expected: expected, p_roles: desired, p_reason: rationale
+            });
+            if (error) throw error;
+            if (data?.contract !== 1 || typeof data.changed !== "boolean" ||
+                JSON.stringify(roleIds(data.roles)) !== JSON.stringify(desired)) {
+                throw new Error("Server receipt could not be verified. Reload the account.");
             }
-
-            if (existing) {
-                return existing;
+            try {
+                await loadAdmins();
+                return await getAdminByUserId(target);
+            } catch {
+                throw new Error("Role change was committed. Reload the administrator list before another change.");
             }
-
-            const {
-                data,
-                error
-            } = await db
-                .from("admin_user_roles")
-                .insert({
-                    user_id:
-                        normalizedUserId,
-
-                    role_id:
-                        normalizedRoleId
-                })
-                .select(`
-                    user_id,
-                    role_id,
-                    created_at
-                `)
-                .single();
-
-            if (error) {
-                console.error(
-                    "Admin V3 Admins: Failed to assign role.",
-                    error
-                );
-
-                throw error;
-            }
-
-            await loadAdmins();
-
-            return data;
         } finally {
             state.saving = false;
         }
     }
 
-    async function removeRole(
-        userId,
-        roleId
-    ) {
-        requireSuperAdmin();
-
-        const normalizedUserId =
-            validateUserId(userId);
-
-        const normalizedRoleId =
-            validateRoleId(roleId);
-
-        state.saving = true;
-
-        try {
-            const {
-                error
-            } = await db
-                .from("admin_user_roles")
-                .delete()
-                .eq(
-                    "user_id",
-                    normalizedUserId
-                )
-                .eq(
-                    "role_id",
-                    normalizedRoleId
-                );
-
-            if (error) {
-                console.error(
-                    "Admin V3 Admins: Failed to remove role.",
-                    error
-                );
-
-                throw error;
-            }
-
-            await loadAdmins();
-
-            return true;
-        } finally {
-            state.saving = false;
-        }
+    // Legacy callers use the same atomic, reason-required endpoint.
+    async function assignRole(userId, roleId, reason) {
+        const current = await getAdminByUserId(userId);
+        const ids = current.roles.map(role => role.id);
+        return setRoles(userId, [...ids, validateRoleId(roleId)], reason, ids);
     }
 
-    async function setRoles(
-        userId,
-        roleIds
-    ) {
-        requireSuperAdmin();
-
-        const normalizedUserId =
-            validateUserId(userId);
-
-        if (!Array.isArray(roleIds)) {
-            throw new Error(
-                "Admin V3 Admins: Role IDs must be an array."
-            );
-        }
-
-        const normalizedRoleIds =
-            Array.from(
-                new Set(
-                    roleIds.map(function (
-                        roleId
-                    ) {
-                        return validateRoleId(
-                            roleId
-                        );
-                    })
-                )
-            );
-
-        const current =
-            await getAdminByUserId(
-                normalizedUserId
-            );
-
-        const currentRoleIds =
-            current.roles.map(
-                function (role) {
-                    return role.id;
-                }
-            );
-
-        const rolesToAdd =
-            normalizedRoleIds.filter(
-                function (roleId) {
-                    return !currentRoleIds.includes(
-                        roleId
-                    );
-                }
-            );
-
-        const rolesToRemove =
-            currentRoleIds.filter(
-                function (roleId) {
-                    return !normalizedRoleIds.includes(
-                        roleId
-                    );
-                }
-            );
-
-        state.saving = true;
-
-        try {
-            for (
-                const roleId of rolesToAdd
-            ) {
-                await assignRole(
-                    normalizedUserId,
-                    roleId
-                );
-            }
-
-            for (
-                const roleId of rolesToRemove
-            ) {
-                await removeRole(
-                    normalizedUserId,
-                    roleId
-                );
-            }
-
-            return await getAdminByUserId(
-                normalizedUserId
-            );
-        } finally {
-            state.saving = false;
-        }
+    async function removeRole(userId, roleId, reason) {
+        const current = await getAdminByUserId(userId);
+        const ids = current.roles.map(role => role.id);
+        return setRoles(userId, ids.filter(id => id !== validateRoleId(roleId)), reason, ids);
     }
 
     async function searchAuthUsers(search, page) {
@@ -654,6 +490,8 @@
 
             item.addEventListener("click", function () {
                 setCurrentAdmin(admin);
+                const reasonInput = getElement("adminRoleReason");
+                if (reasonInput) reasonInput.value = "";
                 renderAdminList();
                 renderAdminDetails();
             });
@@ -698,7 +536,11 @@
             if (clearButton) {
                 clearButton.disabled = true;
             }
-
+            const reasonInput = getElement("adminRoleReason");
+            if (reasonInput) {
+                reasonInput.disabled = true;
+                reasonInput.value = "";
+            }
             return;
         }
 
@@ -712,6 +554,10 @@
 
         roleList.innerHTML = "";
 
+        const protectedAccount = state.currentAdmin.roles.some(role => role.slug === "super_admin");
+        if (protectedAccount) {
+            details.textContent += " · Super Admin recovery account — protected";
+        }
         state.roles.forEach(function (role) {
             const label = document.createElement("label");
             label.className = "library-item";
@@ -722,6 +568,7 @@
             checkbox.checked =
                 assignedRoleIds.includes(role.id);
             checkbox.dataset.adminRole = "true";
+            checkbox.disabled = protectedAccount || role.slug === "super_admin";
 
             const text = document.createElement("span");
             text.textContent = role.name;
@@ -732,8 +579,10 @@
         });
 
         if (saveButton) {
-            saveButton.disabled = false;
+            saveButton.disabled = protectedAccount;
         }
+        const reasonInput = getElement("adminRoleReason");
+        if (reasonInput) reasonInput.disabled = protectedAccount;
 
         if (clearButton) {
             clearButton.disabled = false;
@@ -763,13 +612,19 @@
                 return checkbox.value;
             });
 
-        if (roleIds.length === 0) {
-            if (message) {
-                message.textContent =
-                    "At least one role must remain assigned.";
-            }
+        if (state.currentAdmin.roles.some(role => role.slug === "super_admin")) {
+            if (message) message.textContent = "Super Admin recovery accounts are protected.";
             return;
         }
+        const expected = state.currentAdmin.roles.map(role => role.id);
+        const reasonInput = getElement("adminRoleReason");
+        const reason = reasonInput?.value?.trim() || "";
+        if (reason.length < 5 || reason.length > 500) {
+            if (message) message.textContent = "Enter a reason (5–500 characters).";
+            return;
+        }
+        if (roleIds.length === 0 && expected.length > 0 &&
+            !window.confirm("Remove all operational roles from this account?")) return;
 
         const saveButton = getElement("adminSaveRolesButton");
 
@@ -785,10 +640,13 @@
         try {
             const updated = await setRoles(
                 state.currentAdmin.user_id,
-                roleIds
+                roleIds,
+                reason,
+                expected
             );
 
             state.currentAdmin = updated;
+            if (reasonInput) reasonInput.value = "";
 
             renderAdminList();
             renderAdminDetails();
@@ -818,11 +676,15 @@
             }
 
             renderAdminDetails();
+        } finally {
+            if (saveButton) saveButton.textContent = "Save Roles";
         }
     }
 
     function clearAdminSelection() {
         setCurrentAdmin(null);
+        const reasonInput = getElement("adminRoleReason");
+        if (reasonInput) reasonInput.value = "";
 
         const message = getElement("adminFormMessage");
 
@@ -880,6 +742,28 @@
             main.appendChild(userId);
             main.appendChild(roles);
             item.appendChild(main);
+            const edit = document.createElement("button");
+            edit.type = "button";
+            edit.className = "action-button";
+            edit.textContent = "Manage operational roles";
+            edit.addEventListener("click", async () => {
+                if (state.saving) return;
+                edit.disabled = true;
+                try {
+                    const selected = await getAdminByUserId(user.id);
+                    setCurrentAdmin(selected);
+                    const reasonInput = getElement("adminRoleReason");
+                    if (reasonInput) reasonInput.value = "";
+                    renderAdminList();
+                    renderAdminDetails();
+                } catch {
+                    const message = getElement("adminAuthUserMessage");
+                    if (message) message.textContent = "Could not load current role state. Try again.";
+                } finally {
+                    edit.disabled = false;
+                }
+            });
+            item.appendChild(edit);
             list.appendChild(item);
         });
     }
@@ -1122,3 +1006,4 @@
         getState
     };
 })();
+
