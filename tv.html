@@ -20,7 +20,7 @@
 <section id="tvTelemetry" class="tile" aria-live="polite"><p id="observedBroadcast"></p><div id="viewerStats"><div id="activeSessions"></div><div id="totalSessions"></div></div></section><h2 id="guide"></h2><p id="guideStatus"></p><ul id="programmeGuide"></ul>
 <h2 id="discover"></h2><div class="grid" id="categories"></div>
 <section id="archive"><h2 id="archiveHeading">The Living Archive</h2><label><span id="archiveSearchLabel"></span> <input id="archiveSearch" type="search" style="max-width:100%;font:inherit;padding:8px"></label> <label><span id="archiveCategoryLabel"></span> <select id="archiveCategory"></select></label><p id="archiveStatus" role="status"></p><div id="archiveItems" class="grid"></div><section id="archivePlayback" hidden><h3 id="archiveTitle"></h3><video id="archiveVideo" controls playsinline preload="none" style="width:100%;max-height:65vh;background:#000"></video><button id="archiveClose" type="button"></button></section></section>
-</main><footer>Echoes of Humanity</footer>
+</main><footer>Echoes of Humanity · <a href="privacy.html" data-privacy-notice style="color:inherit;text-decoration:underline">Privacy & cookies</a></footer>
 <script>
 "use strict";
 const translations={
@@ -113,4 +113,4 @@ document.addEventListener("visibilitychange",()=>{lastTime=null});
 window.addEventListener("pagehide",()=>{session=null;lastTime=null;lastProgress=0;lastSent=0});
 setInterval(heartbeat,10000);
 })();
-</script></body></html>
+</script><script src="assets/js/privacy-preferences.js?v=20270102"></script></body></html>
