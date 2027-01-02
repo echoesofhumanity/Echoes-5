@@ -779,6 +779,7 @@
 <style>html:not([data-admin-authorized="true"]) .admin-app{display:none!important}html[data-admin-authorized="true"] #adminGatePanel{display:none!important}#adminGatePanel{max-width:34rem;margin:12vh auto;padding:24px}#adminGatePanel button{padding:12px}</style>
     <link rel="stylesheet" href="assignments/host.css?v=20261230-volunteers">
     <link rel="stylesheet" href="core/ui-language.css?v=20270101-mobile-locale">
+    <link rel="stylesheet" href="invites/style.css?v=20270102">
 </head>
 
 <body>
@@ -1447,6 +1448,24 @@
                     <p class="module-description" data-admin-label="Manage legacy operational roles. Department appointments and Salkım approvals are separate. Super Admin recovery accounts are protected.">Manage legacy operational roles. Department appointments and Salkım approvals are separate. Super Admin recovery accounts are protected.</p>
                 </div>
 
+                <section id="invitePanel" class="panel invite-panel" hidden>
+                    <h2 class="panel-title" data-invite-text="title">Account invitations</h2>
+                    <p data-invite-text="intro"></p>
+                    <form id="inviteForm">
+                        <div class="field"><label for="inviteEmail" data-invite-text="email">Email address</label>
+                        <input id="inviteEmail" type="email" maxlength="254" autocomplete="off" required dir="ltr"></div>
+                        <div class="form-actions"><button type="submit" id="inviteCreate" class="action-button primary" data-invite-text="create"></button>
+                        <button type="button" id="inviteRefresh" class="action-button" data-invite-text="refresh"></button></div>
+                    </form>
+                    <div id="inviteStatus" role="status" aria-live="polite"></div>
+                    <div id="inviteOutput" hidden>
+                        <b id="inviteDeliveryEmail" dir="ltr"></b>
+                        <input id="inviteLink" type="text" readonly dir="ltr" autocomplete="off" aria-label="Invitation link">
+                        <button type="button" id="inviteCopy" class="action-button" data-invite-text="copy"></button>
+                    </div>
+                    <div id="inviteList"></div>
+                </section>
+
                 <div class="media-layout">
                     <div class="panel">
                         <h2 class="panel-title">Administrator List</h2>
@@ -1667,6 +1686,8 @@
 <script src="assignments/session.js?v=20261230-scope"></script>
 <script src="assignments/host.js?v=20270101-mobile-locale"></script>
 <script src="volunteers/link.js?v=20270101-mobile-locale"></script>
+    <script src="invites/l10n.js?v=20270102"></script>
+    <script src="invites/admin.js?v=20270102"></script>
 </body>
 </html>
 
