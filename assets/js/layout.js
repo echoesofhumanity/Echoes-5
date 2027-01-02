@@ -87,6 +87,12 @@
         document.addEventListener("echoes:languagechange",()=>window.EchoesI18n.translatePage());
       }
 
+      // Public privacy controls are independent of layout and authentication.
+      if (!document.querySelector('script[src^="assets/js/privacy-preferences.js"]')) {
+        const privacy = document.createElement("script");
+        privacy.src = "assets/js/privacy-preferences.js?v=20270102";
+        document.head.appendChild(privacy);
+      }
       document.dispatchEvent(new CustomEvent("echoes:layout-ready"));
     }catch(error){
       console.error(error);
