@@ -81,5 +81,9 @@
   "section02.placeholder_name": "Ваше имя",
   "section02.placeholder_email": "Ваша электронная почта",
   "section02.placeholder_subject": "Тема",
-  "section02.placeholder_message": "Напишите ваше сообщение..."
+  "section02.placeholder_message": "Напишите ваше сообщение...",
+  "section02.announcementsTitle": "Следите за объявлениями",
+  "section02.announcementsNote": "Следите за официальными объявлениями в центре социальных сетей. Эти каналы не заменяют проверенный канал связи или обработки запросов о правах на персональные данные. Не отправляйте туда личные данные, конфиденциальные сообщения или документы. Echoes не оказывает экстренную помощь.",
+  "section02.announcementsLink": "Центр социальных сетей",
+  "section02.privacyLink": "Конфиденциальность и cookie"
 }

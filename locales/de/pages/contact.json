@@ -81,5 +81,9 @@
   "section02.placeholder_name": "Dein Name",
   "section02.placeholder_email": "Deine E-Mail-Adresse",
   "section02.placeholder_subject": "Betreff",
-  "section02.placeholder_message": "Schreibe deine Nachricht ..."
+  "section02.placeholder_message": "Schreibe deine Nachricht ...",
+  "section02.announcementsTitle": "Ankündigungen verfolgen",
+  "section02.announcementsNote": "Offizielle Ankündigungen finden Sie im Social-Media-Zentrum. Diese Kanäle ersetzen keinen verifizierten Kontaktweg oder Kanal zur Ausübung von Datenschutzrechten. Senden Sie dort keine personenbezogenen Daten, vertraulichen Meldungen oder Dokumente. Echoes bietet keinen Notfalldienst.",
+  "section02.announcementsLink": "Social-Media-Zentrum",
+  "section02.privacyLink": "Datenschutz & Cookies"
 }
