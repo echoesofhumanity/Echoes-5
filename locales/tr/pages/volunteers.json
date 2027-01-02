@@ -3,7 +3,7 @@
   "hero.text02": "İnsanlığınız, Katkıya Dönüştürebileceğiniz Bir Değerdir.",
   "hero.text03": "Zaman. Bilgi. Beceri. Varlık. Özen.",
   "hero.text04": "Echoes gönüllüleri, misyonun dışında duran bir izleyici kitlesi değildir. Bildiklerini, yapabildiklerini ve önemsediklerini ortak bir insanlık ekosistemine taşıyan insanlardır.",
-  "hero.text05": "Yerini Bul",
+  "hero.text05": "Başvuru durumu",
   "hero.text06": "Projeleri Keşfet",
   "content.text07": "KEŞFET",
   "content.text08": "Gönüllüler",
@@ -85,6 +85,7 @@
   "cta.text84": "Yapabildiğini Getir. İhtiyacın Olanı Öğren. Ait Olduğun Yeri Bul.",
   "cta.text85": "Bir saatini ayır. Bir dili paylaş. Bir şey öğret. Bir araç geliştir. Bir hikâyeyi sorumlu biçimde anlat. Mesleki bilgini sun. Bir projeyi destekle. İnsanların bağ kurmasına yardımcı ol.",
   "cta.text86": "Katkının çok büyük olması gerekmez. Anlamlı olması gerekir.",
-  "cta.text87": "Yerini Bul",
-  "cta.text88": "Nerede Katkı Sunabileceğini Keşfet"
+  "cta.text87": "Başvuru durumu",
+  "cta.text88": "Nerede Katkı Sunabileceğini Keşfet",
+  "hero.launchStatus": "Halka açık gönüllü başvuruları henüz açık değil. Gerçek kişisel bilgi girmeyin."
 }

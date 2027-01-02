@@ -4,7 +4,7 @@
   "hero.text003": "Cooperate Without Losing Independence.",
   "hero.text004": "Echoes connects communities, civil society, education, public institutions, responsible businesses, technology, media, experts and cultural partners around work that protects human dignity and creates lasting human value.",
   "hero.text005": "Explore the Network",
-  "hero.text006": "Become a Partner",
+  "hero.text006": "Partnership information",
   "section01.text007": "COOPERATION · NOT CONTROL",
   "section01.text008": "Partnership Is More Than Funding",
   "section01.text009": "No single organization holds all the knowledge, trust, skills, infrastructure or local understanding required to address complex human needs. Partnership allows different strengths to meet without asking any partner to own the mission.",
@@ -98,7 +98,7 @@
   "cta.text114": "BUILD WITH HUMANITY",
   "cta.text115": "Bring What Your Organization Can Do Well.",
   "cta.text116": "If your institution, organization, company, professional network or community shares the commitment to human dignity, begin with a conversation about what useful value we could create together.",
-  "cta.text117": "Start a Partnership Conversation",
+  "cta.text117": "Contact status",
   "cta.text118": "Explore Governance & Transparency",
   "partnershipAction.text119": "PARTNERSHIP IN ACTION",
   "partnershipAction.text120": "What We Build Together",
@@ -114,5 +114,6 @@
   "partnershipAction.text130": "From partnership to action",
   "partnershipAction.text131": "Visible Accountability",
   "partnershipAction.text132": "Connect recognition with transparent responsibilities, material conditions and the outcomes of collaboration.",
-  "partnershipAction.text133": "Recognition with accountability"
+  "partnershipAction.text133": "Recognition with accountability",
+  "cta.launchStatus": "Direct partnership enquiries are not yet accepted through this portal."
 }

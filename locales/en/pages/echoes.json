@@ -4,7 +4,7 @@
   "hero.text003": "Discover Humanity. Preserve Its Story. Let Its Echo Travel.",
   "hero.text004": "Every day, people create moments of compassion, courage, protection, solidarity, creativity and hope. Echoes exists to discover the human acts we should not allow the world to forget.",
   "hero.text005": "Discover Echoes",
-  "hero.text006": "Nominate an Echo",
+  "hero.text006": "Nomination information",
   "section01.text007": "DISCOVER HUMANITY",
   "section01.text008": "Humanity Is Happening Everywhere",
   "section01.text009": "An Echo does not require fame, wealth or a grand gesture. It can begin with one decision, one act of care, one courageous voice, one useful idea or a community choosing not to leave someone behind.",
@@ -89,6 +89,7 @@
   "cta.text088": "HUMANITY CAN HELP DISCOVER HUMANITY",
   "cta.text089": "Know a Story We Should Not Let Disappear?",
   "cta.text090": "Bring forward a person, community, idea or everyday human act that deserves to be seen, understood and remembered.",
-  "cta.text091": "Nominate an Echo",
-  "cta.text092": "Discover Human Stories"
+  "cta.text091": "Nomination information",
+  "cta.text092": "Discover Human Stories",
+  "section02.launchStatus": "Public nominations are not open yet. Do not share personal or sensitive information."
 }

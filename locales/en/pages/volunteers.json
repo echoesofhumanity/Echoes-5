@@ -3,7 +3,7 @@
   "hero.text02": "Your Humanity Is Something You Can Contribute.",
   "hero.text03": "Time. Knowledge. Skill. Presence. Care.",
   "hero.text04": "Echoes volunteers are not an audience standing outside the mission. They are people who bring what they know, what they can do and what they care about into a shared human ecosystem.",
-  "hero.text05": "Find Your Place",
+  "hero.text05": "Application status",
   "hero.text06": "Explore Projects",
   "content.text07": "EXPLORE",
   "content.text08": "Volunteers",
@@ -85,6 +85,7 @@
   "cta.text84": "Bring What You Can. Learn What You Need. Find Where You Belong.",
   "cta.text85": "Give an hour. Share a language. Teach something. Build a tool. Tell a story responsibly. Offer professional knowledge. Support a project. Help people connect.",
   "cta.text86": "Your contribution does not have to be enormous. It has to be meaningful.",
-  "cta.text87": "Find Your Place",
-  "cta.text88": "Discover Where to Contribute"
+  "cta.text87": "Application status",
+  "cta.text88": "Discover Where to Contribute",
+  "hero.launchStatus": "Public volunteer applications are not open yet. Do not enter real personal information."
 }

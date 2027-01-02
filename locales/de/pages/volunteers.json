@@ -3,7 +3,7 @@
   "hero.text02": "Deine Menschlichkeit ist etwas, das du einbringen kannst.",
   "hero.text03": "Zeit. Wissen. Fähigkeiten. Präsenz. Fürsorge.",
   "hero.text04": "Die Freiwilligen von Echoes sind kein Publikum außerhalb der Mission. Sie bringen ihr Wissen, ihre Fähigkeiten und das, was ihnen am Herzen liegt, in ein gemeinsames menschliches Ökosystem ein.",
-  "hero.text05": "Finde deinen Platz",
+  "hero.text05": "Bewerbungsstatus",
   "hero.text06": "Projekte entdecken",
   "content.text07": "ENTDECKEN",
   "content.text08": "Freiwillige",
@@ -85,6 +85,7 @@
   "cta.text84": "Bring ein, was du kannst. Lerne, was du brauchst. Finde deinen Platz.",
   "cta.text85": "Schenke eine Stunde. Teile eine Sprache. Vermittle Wissen. Entwickle ein Werkzeug. Erzähle eine Geschichte verantwortungsvoll. Biete Fachwissen an. Unterstütze ein Projekt. Hilf Menschen, sich zu verbinden.",
   "cta.text86": "Dein Beitrag muss nicht riesig sein. Er muss sinnvoll sein.",
-  "cta.text87": "Finde deinen Platz",
-  "cta.text88": "Entdecke, wo du mitwirken kannst"
+  "cta.text87": "Bewerbungsstatus",
+  "cta.text88": "Entdecke, wo du mitwirken kannst",
+  "hero.launchStatus": "Öffentliche Bewerbungen für Freiwillige sind noch nicht möglich. Geben Sie keine echten personenbezogenen Daten ein."
 }

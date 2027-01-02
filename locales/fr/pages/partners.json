@@ -4,7 +4,7 @@
   "hero.text003": "Coopérer sans perdre son indépendance.",
   "hero.text004": "Echoes relie les communautés, la société civile, l’éducation, les institutions publiques, les entreprises responsables, la technologie, les médias, les experts et les partenaires culturels autour d’actions qui protègent la dignité humaine et créent une valeur humaine durable.",
   "hero.text005": "Découvrir le réseau",
-  "hero.text006": "Devenir partenaire",
+  "hero.text006": "Informations sur les partenariats",
   "section01.text007": "COOPÉRATION · PAS CONTRÔLE",
   "section01.text008": "Un partenariat va au-delà du financement",
   "section01.text009": "Aucune organisation ne possède à elle seule toutes les connaissances, la confiance, les compétences, les infrastructures ou la compréhension locale nécessaires pour répondre à des besoins humains complexes. Le partenariat permet de réunir différentes forces sans demander à quiconque de s’approprier la mission.",
@@ -98,7 +98,7 @@
   "cta.text114": "BÂTIR AVEC L’HUMANITÉ",
   "cta.text115": "Apportez ce que votre organisation sait faire de mieux.",
   "cta.text116": "Si votre institution, organisation, entreprise, réseau professionnel ou communauté partage notre engagement envers la dignité humaine, commençons par discuter de la valeur utile que nous pourrions créer ensemble.",
-  "cta.text117": "Engager une conversation de partenariat",
+  "cta.text117": "État du contact",
   "cta.text118": "Découvrir la gouvernance et la transparence",
   "partnershipAction.text119": "LE PARTENARIAT EN ACTION",
   "partnershipAction.text120": "Ce que nous bâtissons ensemble",
@@ -114,5 +114,6 @@
   "partnershipAction.text130": "Du partenariat à l’action",
   "partnershipAction.text131": "Responsabilité visible",
   "partnershipAction.text132": "Relier la reconnaissance à des responsabilités transparentes, aux conditions importantes et aux résultats de la collaboration.",
-  "partnershipAction.text133": "Une reconnaissance assortie de responsabilités"
+  "partnershipAction.text133": "Une reconnaissance assortie de responsabilités",
+  "cta.launchStatus": "Les demandes directes de partenariat ne sont pas encore acceptées via ce portail."
 }

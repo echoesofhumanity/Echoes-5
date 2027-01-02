@@ -3,7 +3,7 @@
   "hero.text02": "İnsanlık İnsanlıktan Öğreniyor.",
   "hero.text03": "Seni daha insan yapan bir şey öğren.",
   "hero.text04": "İnsanlığı daha güçlü kılan bir şey paylaş.",
-  "hero.text05": "Öğrenmeye Başla",
+  "hero.text05": "Öğrenme önizlemesini keşfet",
   "hero.text06": "Bildiklerini Paylaş",
   "hero.text07": "Öğren",
   "hero.text08": "İnsanlığı, korumayı, dijital yaşamı, kültürü ve insanların sorumlu davranmasına yardımcı olan becerileri anla.",
@@ -99,6 +99,7 @@
   "cta.text98": "BİLGİ HAREKET ETTİKÇE GÜÇLENİR",
   "cta.text99": "Bir Şey Öğren. Bir Şey Paylaş. İnsanlığı Güçlendir.",
   "cta.text100": "Anlamak için gel. Katkıda bulunmaya hazırlan. Bildiklerini getir. Bilmediklerini öğren. Sonra bu bilginin senin ötesinde de yararlı olmasına izin ver.",
-  "cta.text101": "Öğrenme Yolculuğuna Başla",
-  "cta.text102": "Bilgiyle Katkıda Bulun"
+  "cta.text101": "Öğrenme önizlemesini keşfet",
+  "cta.text102": "Bilgiyle Katkıda Bulun",
+  "hero.launchStatus": "Yalnızca öğrenme önizlemesi. Ders kaydı, canlı dersler ve sertifikalar henüz açık değil."
 }

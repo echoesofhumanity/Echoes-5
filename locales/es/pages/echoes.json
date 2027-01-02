@@ -4,7 +4,7 @@
   "hero.text003": "Descubre la humanidad. Preserva su historia. Deja que su eco viaje.",
   "hero.text004": "Cada día, las personas crean momentos de compasión, valentía, protección, solidaridad, creatividad y esperanza. Echoes existe para descubrir los actos humanos que no deberíamos permitir que el mundo olvide.",
   "hero.text005": "Descubre Echoes",
-  "hero.text006": "Propón un Echo",
+  "hero.text006": "Información sobre nominaciones",
   "section01.text007": "DESCUBRE LA HUMANIDAD",
   "section01.text008": "La humanidad sucede en todas partes",
   "section01.text009": "Un Echo no requiere fama, riqueza ni un gran gesto. Puede comenzar con una decisión, un acto de cuidado, una voz valiente, una idea útil o una comunidad que decide no dejar a nadie atrás.",
@@ -89,6 +89,7 @@
   "cta.text088": "LA HUMANIDAD PUEDE AYUDAR A DESCUBRIR LA HUMANIDAD",
   "cta.text089": "¿Conoces una historia que no deberíamos dejar desaparecer?",
   "cta.text090": "Presenta a una persona, comunidad, idea o acto humano cotidiano que merezca ser visto, comprendido y recordado.",
-  "cta.text091": "Propón un Echo",
-  "cta.text092": "Descubre historias humanas"
+  "cta.text091": "Información sobre nominaciones",
+  "cta.text092": "Descubre historias humanas",
+  "section02.launchStatus": "Las nominaciones públicas aún no están abiertas. No compartas información personal o sensible."
 }

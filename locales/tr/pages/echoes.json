@@ -4,7 +4,7 @@
   "hero.text003": "İnsanlığı Keşfet. Hikâyesini Koru. Yankısının Yayılmasına İzin Ver.",
   "hero.text004": "Her gün insanlar şefkat, cesaret, koruma, dayanışma, yaratıcılık ve umut anları yaratıyor. Echoes, dünyanın unutmasına izin vermememiz gereken insani eylemleri keşfetmek için var.",
   "hero.text005": "Echoes'u Keşfet",
-  "hero.text006": "Bir Echo Aday Göster",
+  "hero.text006": "Aday gösterme bilgileri",
   "section01.text007": "İNSANLIĞI KEŞFET",
   "section01.text008": "İnsanlık Her Yerde Yaşanıyor",
   "section01.text009": "Bir Echo için şöhret, servet ya da büyük bir jest gerekmez. Tek bir kararla, tek bir ilgi eylemiyle, cesur bir sesle, faydalı bir fikirle ya da bir topluluğun kimseyi geride bırakmamayı seçmesiyle başlayabilir.",
@@ -89,6 +89,7 @@
   "cta.text088": "İNSANLIK, İNSANLIĞI KEŞFETMEYE YARDIMCI OLABİLİR",
   "cta.text089": "Kaybolmasına İzin Vermememiz Gereken Bir Hikâye Biliyor musun?",
   "cta.text090": "Görülmeyi, anlaşılmayı ve hatırlanmayı hak eden bir kişiyi, topluluğu, fikri veya gündelik insani eylemi öne çıkar.",
-  "cta.text091": "Bir Echo Aday Göster",
-  "cta.text092": "İnsan Hikâyelerini Keşfet"
+  "cta.text091": "Aday gösterme bilgileri",
+  "cta.text092": "İnsan Hikâyelerini Keşfet",
+  "section02.launchStatus": "Halka açık aday gösterme henüz açılmadı. Kişisel veya hassas bilgi paylaşmayın."
 }

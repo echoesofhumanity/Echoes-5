@@ -3,7 +3,7 @@
   "hero.text02": "Humanity Learning From Humanity.",
   "hero.text03": "Learn something that makes you more human.",
   "hero.text04": "Share something that makes humanity stronger.",
-  "hero.text05": "Start Learning",
+  "hero.text05": "Explore learning preview",
   "hero.text06": "Share What You Know",
   "hero.text07": "Learn",
   "hero.text08": "Understand humanity, protection, digital life, culture and the skills that help people act responsibly.",
@@ -99,6 +99,7 @@
   "cta.text98": "KNOWLEDGE BECOMES STRONGER WHEN IT MOVES",
   "cta.text99": "Learn Something. Share Something. Strengthen Humanity.",
   "cta.text100": "Come to understand. Prepare to contribute. Bring what you know. Learn what you do not. Then allow that knowledge to become useful beyond yourself.",
-  "cta.text101": "Begin Your Learning Journey",
-  "cta.text102": "Contribute Knowledge"
+  "cta.text101": "Explore learning preview",
+  "cta.text102": "Contribute Knowledge",
+  "hero.launchStatus": "Learning preview only. Enrollment, live classes and certificates are not available yet."
 }
