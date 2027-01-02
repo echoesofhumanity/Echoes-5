@@ -4,7 +4,7 @@
   "hero.text003": "Bağımsızlığı Kaybetmeden İş Birliği Yap.",
   "hero.text004": "Echoes; insan onurunu koruyan ve kalıcı insani değer yaratan çalışmalar etrafında toplulukları, sivil toplumu, eğitimi, kamu kurumlarını, sorumlu işletmeleri, teknolojiyi, medyayı, uzmanları ve kültürel ortakları bir araya getirir.",
   "hero.text005": "Ağı Keşfet",
-  "hero.text006": "Ortak Ol",
+  "hero.text006": "Ortaklık bilgileri",
   "section01.text007": "İŞ BİRLİĞİ · KONTROL DEĞİL",
   "section01.text008": "Ortaklık Finansmandan Daha Fazlasıdır",
   "section01.text009": "Hiçbir kuruluş, karmaşık insani ihtiyaçları ele almak için gereken tüm bilgiye, güvene, becerilere, altyapıya veya yerel anlayışa tek başına sahip değildir. Ortaklık, hiçbir ortaktan misyonun sahibi olmasını istemeden farklı güçleri buluşturur.",
@@ -98,7 +98,7 @@
   "cta.text114": "İNSANLIKLA BİRLİKTE İNŞA ET",
   "cta.text115": "Kuruluşunun İyi Yaptığı Şeyi Ortaya Koy.",
   "cta.text116": "Kurumun, kuruluşun, şirketin, profesyonel ağın veya topluluğun insan onuruna bağlılığı paylaşıyorsa, birlikte hangi yararlı değeri yaratabileceğimiz üzerine bir konuşmayla başla.",
-  "cta.text117": "Ortaklık Görüşmesi Başlat",
+  "cta.text117": "İletişim durumu",
   "cta.text118": "Yönetişim ve Şeffaflığı Keşfet",
   "partnershipAction.text119": "EYLEMDE ORTAKLIK",
   "partnershipAction.text120": "Birlikte Ne İnşa Ediyoruz",
@@ -114,5 +114,6 @@
   "partnershipAction.text130": "Ortaklıktan eyleme",
   "partnershipAction.text131": "Görünür Hesap Verebilirlik",
   "partnershipAction.text132": "Takdiri; şeffaf sorumluluklar, maddi koşullar ve iş birliğinin sonuçlarıyla ilişkilendir.",
-  "partnershipAction.text133": "Hesap verebilirlikle birlikte takdir"
+  "partnershipAction.text133": "Hesap verebilirlikle birlikte takdir",
+  "cta.launchStatus": "Doğrudan ortaklık talepleri henüz bu portal üzerinden kabul edilmiyor."
 }

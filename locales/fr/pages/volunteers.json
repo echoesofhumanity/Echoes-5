@@ -3,7 +3,7 @@
   "hero.text02": "Votre humanité est une richesse que vous pouvez partager.",
   "hero.text03": "Temps. Savoir. Compétences. Présence. Attention.",
   "hero.text04": "Les bénévoles d’Echoes ne sont pas des spectateurs extérieurs à la mission. Ce sont des personnes qui mettent leurs connaissances, leurs capacités et leurs convictions au service d’un écosystème humain partagé.",
-  "hero.text05": "Trouvez votre place",
+  "hero.text05": "État des candidatures",
   "hero.text06": "Explorer les projets",
   "content.text07": "DÉCOUVRIR",
   "content.text08": "Bénévoles",
@@ -85,6 +85,7 @@
   "cta.text84": "Apportez ce que vous pouvez. Apprenez ce qu’il faut. Trouvez votre place.",
   "cta.text85": "Offrez une heure. Partagez une langue. Enseignez quelque chose. Construisez un outil. Racontez une histoire avec responsabilité. Transmettez votre expertise. Soutenez un projet. Aidez les personnes à se rencontrer.",
   "cta.text86": "Votre contribution n’a pas besoin d’être immense. Elle doit avoir du sens.",
-  "cta.text87": "Trouvez votre place",
-  "cta.text88": "Découvrez comment contribuer"
+  "cta.text87": "État des candidatures",
+  "cta.text88": "Découvrez comment contribuer",
+  "hero.launchStatus": "Les candidatures publiques au bénévolat ne sont pas encore ouvertes. Ne saisissez pas de données personnelles réelles."
 }

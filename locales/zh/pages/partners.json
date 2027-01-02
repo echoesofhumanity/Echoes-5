@@ -4,7 +4,7 @@
   "hero.text003": "在保持独立的同时开展合作。",
   "hero.text004": "Echoes 将社区、民间社会、教育机构、公共机构、负责任的企业、科技、媒体、专家及文化合作伙伴连接起来，共同开展维护人的尊严、创造持久人类价值的工作。",
   "hero.text005": "探索合作网络",
-  "hero.text006": "成为合作伙伴",
+  "hero.text006": "合作说明",
   "section01.text007": "合作，而非控制",
   "section01.text008": "合作伙伴关系不只是资金支持",
   "section01.text009": "面对复杂的人类需求，没有任何单一组织能够掌握全部知识、信任、技能、基础设施或地方经验。合作让不同优势相互补充，而不要求任何伙伴独占使命。",
@@ -98,7 +98,7 @@
   "cta.text114": "以人类福祉为共同目标",
   "cta.text115": "发挥你的组织最擅长的能力。",
   "cta.text116": "如果你的机构、组织、企业、专业网络或社区同样致力于维护人的尊严，欢迎从一场对话开始，探索我们能共同创造什么有益价值。",
-  "cta.text117": "开启合作对话",
+  "cta.text117": "联系渠道状态",
   "cta.text118": "了解治理与透明机制",
   "partnershipAction.text119": "合作付诸行动",
   "partnershipAction.text120": "我们共同建设什么",
@@ -114,5 +114,6 @@
   "partnershipAction.text130": "从合作走向行动",
   "partnershipAction.text131": "公开问责",
   "partnershipAction.text132": "将认可与透明的责任、重要条件及合作成果相联系。",
-  "partnershipAction.text133": "认可与问责并重"
+  "partnershipAction.text133": "认可与问责并重",
+  "cta.launchStatus": "本门户暂不接受直接合作申请。"
 }

@@ -3,7 +3,7 @@
   "hero.text02": "Tu humanidad es algo que puedes aportar.",
   "hero.text03": "Tiempo. Conocimiento. Habilidad. Presencia. Cuidado.",
   "hero.text04": "Los voluntarios de Echoes no son una audiencia situada fuera de la misión. Son personas que aportan lo que saben, lo que pueden hacer y aquello que les importa a un ecosistema humano compartido.",
-  "hero.text05": "Encuentra tu lugar",
+  "hero.text05": "Estado de las solicitudes",
   "hero.text06": "Explora proyectos",
   "content.text07": "EXPLORA",
   "content.text08": "Voluntarios",
@@ -85,6 +85,7 @@
   "cta.text84": "Aporta lo que puedas. Aprende lo que necesites. Encuentra dónde perteneces.",
   "cta.text85": "Ofrece una hora. Comparte un idioma. Enseña algo. Construye una herramienta. Cuenta una historia con responsabilidad. Aporta conocimiento profesional. Apoya un proyecto. Ayuda a conectar personas.",
   "cta.text86": "Tu contribución no tiene que ser enorme. Tiene que ser significativa.",
-  "cta.text87": "Encuentra tu lugar",
-  "cta.text88": "Descubre dónde contribuir"
+  "cta.text87": "Estado de las solicitudes",
+  "cta.text88": "Descubre dónde contribuir",
+  "hero.launchStatus": "Las solicitudes públicas de voluntariado aún no están abiertas. No introduzcas datos personales reales."
 }

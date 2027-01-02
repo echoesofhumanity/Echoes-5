@@ -4,7 +4,7 @@
   "hero.text003": "Menschlichkeit entdecken. Ihre Geschichte bewahren. Ihr Echo weitertragen.",
   "hero.text004": "Jeden Tag schaffen Menschen Augenblicke voller Mitgefühl, Mut, Schutz, Solidarität, Kreativität und Hoffnung. Echoes möchte jene menschlichen Taten entdecken, die die Welt nicht vergessen sollte.",
   "hero.text005": "Echoes entdecken",
-  "hero.text006": "Ein Echo vorschlagen",
+  "hero.text006": "Informationen zu Nominierungen",
   "section01.text007": "MENSCHLICHKEIT ENTDECKEN",
   "section01.text008": "Menschlichkeit begegnet uns überall",
   "section01.text009": "Ein Echo braucht weder Ruhm noch Reichtum oder eine große Geste. Es kann mit einer Entscheidung beginnen, einem Akt der Fürsorge, einer mutigen Stimme, einer nützlichen Idee oder einer Gemeinschaft, die beschließt, niemanden zurückzulassen.",
@@ -89,6 +89,7 @@
   "cta.text088": "DIE MENSCHHEIT KANN MENSCHLICHKEIT ENTDECKEN HELFEN",
   "cta.text089": "Kennst du eine Geschichte, die nicht verschwinden sollte?",
   "cta.text090": "Mach auf einen Menschen, eine Gemeinschaft, eine Idee oder eine alltägliche menschliche Tat aufmerksam, die es verdient, gesehen, verstanden und erinnert zu werden.",
-  "cta.text091": "Ein Echo vorschlagen",
-  "cta.text092": "Menschliche Geschichten entdecken"
+  "cta.text091": "Informationen zu Nominierungen",
+  "cta.text092": "Menschliche Geschichten entdecken",
+  "section02.launchStatus": "Öffentliche Nominierungen sind noch nicht möglich. Teilen Sie keine personenbezogenen oder sensiblen Informationen."
 }

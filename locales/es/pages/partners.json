@@ -4,7 +4,7 @@
   "hero.text003": "Cooperar sin perder la independencia.",
   "hero.text004": "Echoes conecta comunidades, sociedad civil, educación, instituciones públicas, empresas responsables, tecnología, medios, expertos y socios culturales en torno a un trabajo que protege la dignidad humana y crea valor humano duradero.",
   "hero.text005": "Explora la red",
-  "hero.text006": "Conviértete en partner",
+  "hero.text006": "Información sobre colaboraciones",
   "section01.text007": "COOPERACIÓN · NO CONTROL",
   "section01.text008": "Una alianza es más que financiación",
   "section01.text009": "Ninguna organización posee por sí sola todo el conocimiento, la confianza, las capacidades, la infraestructura o la comprensión local necesarios para responder a necesidades humanas complejas. Las alianzas permiten que diferentes fortalezas se encuentren sin pedir a ningún partner que se apropie de la misión.",
@@ -98,7 +98,7 @@
   "cta.text114": "CONSTRUIR CON LA HUMANIDAD",
   "cta.text115": "Aporta lo que tu organización sabe hacer bien.",
   "cta.text116": "Si tu institución, organización, empresa, red profesional o comunidad comparte el compromiso con la dignidad humana, comienza con una conversación sobre qué valor útil podríamos crear juntos.",
-  "cta.text117": "Iniciar una conversación de alianza",
+  "cta.text117": "Estado del contacto",
   "cta.text118": "Explora gobernanza y transparencia",
   "partnershipAction.text119": "ALIANZAS EN ACCIÓN",
   "partnershipAction.text120": "Lo que construimos juntos",
@@ -114,5 +114,6 @@
   "partnershipAction.text130": "De la alianza a la acción",
   "partnershipAction.text131": "Responsabilidad visible",
   "partnershipAction.text132": "Conectar el reconocimiento con responsabilidades transparentes, condiciones materiales y resultados de la colaboración.",
-  "partnershipAction.text133": "Reconocimiento con responsabilidad"
+  "partnershipAction.text133": "Reconocimiento con responsabilidad",
+  "cta.launchStatus": "Aún no se aceptan solicitudes directas de colaboración a través de este portal."
 }

@@ -4,7 +4,7 @@
   "hero.text003": "Zusammenarbeiten, ohne Unabhängigkeit aufzugeben.",
   "hero.text004": "Echoes verbindet Gemeinschaften, Zivilgesellschaft, Bildung, öffentliche Einrichtungen, verantwortungsvolle Unternehmen, Technologie, Medien, Fachleute und kulturelle Partner in Vorhaben, die Menschenwürde schützen und bleibenden menschlichen Wert schaffen.",
   "hero.text005": "Netzwerk entdecken",
-  "hero.text006": "Partner werden",
+  "hero.text006": "Informationen zur Partnerschaft",
   "section01.text007": "ZUSAMMENARBEIT · KEINE KONTROLLE",
   "section01.text008": "Partnerschaft ist mehr als Finanzierung",
   "section01.text009": "Keine einzelne Organisation verfügt über das gesamte Wissen, Vertrauen, Können, die Infrastruktur oder das lokale Verständnis, das komplexe menschliche Bedürfnisse erfordern. Partnerschaften bringen unterschiedliche Stärken zusammen, ohne dass ein Partner die Mission besitzen darf.",
@@ -98,7 +98,7 @@
   "cta.text114": "MIT DER MENSCHHEIT GESTALTEN",
   "cta.text115": "Bringt ein, was eure Organisation gut kann.",
   "cta.text116": "Wenn eure Einrichtung, Organisation, euer Unternehmen, berufliches Netzwerk oder eure Gemeinschaft sich der Menschenwürde verpflichtet fühlt, beginnt mit einem Gespräch darüber, welchen nützlichen Wert wir gemeinsam schaffen könnten.",
-  "cta.text117": "Ein Partnerschaftsgespräch beginnen",
+  "cta.text117": "Kontaktstatus",
   "cta.text118": "Governance und Transparenz entdecken",
   "partnershipAction.text119": "PARTNERSCHAFT IN AKTION",
   "partnershipAction.text120": "Was wir gemeinsam schaffen",
@@ -114,5 +114,6 @@
   "partnershipAction.text130": "Von der Partnerschaft zum Handeln",
   "partnershipAction.text131": "Sichtbare Rechenschaft",
   "partnershipAction.text132": "Anerkennung mit transparenten Verantwortlichkeiten, wesentlichen Bedingungen und Ergebnissen der Zusammenarbeit verbinden.",
-  "partnershipAction.text133": "Anerkennung mit Rechenschaft"
+  "partnershipAction.text133": "Anerkennung mit Rechenschaft",
+  "cta.launchStatus": "Direkte Partnerschaftsanfragen werden über dieses Portal noch nicht angenommen."
 }

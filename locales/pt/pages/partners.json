@@ -4,7 +4,7 @@
   "hero.text003": "Cooperar Sem Perder a Independência.",
   "hero.text004": "Echoes conecta comunidades, sociedade civil, educação, instituições públicas, empresas responsáveis, tecnologia, mídia, especialistas e parceiros culturais em torno de iniciativas que protegem a dignidade humana e criam valor humano duradouro.",
   "hero.text005": "Explore a Rede",
-  "hero.text006": "Torne-se Parceiro",
+  "hero.text006": "Informações sobre parcerias",
   "section01.text007": "COOPERAÇÃO · NÃO CONTROLE",
   "section01.text008": "Parceria É Mais do Que Financiamento",
   "section01.text009": "Nenhuma organização reúne sozinha todo o conhecimento, a confiança, as habilidades, a infraestrutura ou a compreensão local necessários para enfrentar necessidades humanas complexas. A parceria permite unir diferentes forças sem exigir que qualquer parceiro seja dono da missão.",
@@ -98,7 +98,7 @@
   "cta.text114": "CONSTRUA COM A HUMANIDADE",
   "cta.text115": "Traga o Que Sua Organização Faz de Melhor.",
   "cta.text116": "Se sua instituição, organização, empresa, rede profissional ou comunidade compartilha o compromisso com a dignidade humana, comece uma conversa sobre o valor útil que podemos criar juntos.",
-  "cta.text117": "Inicie uma Conversa sobre Parcerias",
+  "cta.text117": "Estado do contacto",
   "cta.text118": "Explore Governança e Transparência",
   "partnershipAction.text119": "PARCERIA EM AÇÃO",
   "partnershipAction.text120": "O Que Construímos Juntos",
@@ -114,5 +114,6 @@
   "partnershipAction.text130": "Da parceria à ação",
   "partnershipAction.text131": "Prestação de Contas Visível",
   "partnershipAction.text132": "Conecte o reconhecimento a responsabilidades transparentes, condições relevantes e resultados da colaboração.",
-  "partnershipAction.text133": "Reconhecimento com prestação de contas"
+  "partnershipAction.text133": "Reconhecimento com prestação de contas",
+  "cta.launchStatus": "Os pedidos diretos de parceria ainda não são aceites através deste portal."
 }
