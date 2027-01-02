@@ -1,0 +1,33 @@
+import assert from 'node:assert/strict';
+import {makeHandler,digest} from '../supabase/functions/admin-v3-invitations/handler.mjs';
+import {makeRedeemHandler} from '../supabase/functions/admin-v3-invitation-redeem/handler.mjs';
+const origin='https://echoesofhumanity.github.io',acceptUrl=origin+'/Echoes-5/admin-v3/invite.html',id='aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa',actor='bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb',target='cccccccc-cccc-4ccc-8ccc-cccccccccccc',email='candidate@example.invalid',providerToken='synthetic_provider_token_not_a_real_secret_12345';
+const body={email,request:id,resend:null};
+let calls=[],allowed=true,mode='ok',checks=0,pendingDigest=null;
+const deps={async authenticate(){return{actor,allowed:async()=>{checks++;return allowed&&!(mode==='lost'&&checks===2)},issue:async(e,r,resend,hash)=>{calls.push('issue_pending');if(mode==='duplicate')throw Error();pendingDigest=hash;return{contract:2,id:resend??r,issuer:actor,request:r,email:e,expires_at:new Date(Date.now()+86400000).toISOString()}}}}};
+const handler=makeHandler({origin,acceptUrl,testOnly:true},deps);
+const request=(body,options={})=>new Request(acceptUrl,{method:'POST',headers:{origin,authorization:'Bearer synthetic.token.value'},body:JSON.stringify(body),...options});
+async function check(label,status,options={},expectedCalls=[]){calls=[];checks=0;const response=await handler(request(body,options));assert.equal(response.status,status,label);assert.deepEqual(calls,expectedCalls,label);assert.equal(response.headers.get('cache-control'),'no-store');const result=await response.json();if(status===200){const u=new URL(result.link),params=new URLSearchParams(u.hash.slice(1));assert.equal(u.origin,origin);assert.equal(params.get('invite'),id);assert(/^[0-9a-f]{64}$/.test(params.get('code')));assert.equal(await digest(params.get('code')),pendingDigest);assert(!result.link.includes(providerToken));assert.equal(result.email,email);console.log('PASS',label);return params.get('code')}assert(!JSON.stringify(result).includes(providerToken));console.log('PASS',label)}
+await check('wrong origin',403,{headers:{origin:'https://example.invalid'}});
+await check('no bearer',401,{headers:{origin}});
+await check('wrong method',405,{method:'PUT'});
+await check('unsafe real address forbidden in staging',403,{body:JSON.stringify({...body,email:'real@example.com'})});
+allowed=false;await check('denied session or MFA',403);allowed=true;
+mode='duplicate';await check('existing account refused',409,{},['issue_pending']);
+mode='lost';await check('session lost after issue',409,{},['issue_pending']);
+mode='ok';const code=await check('manual invitation generates random application code only',200,{},['issue_pending']);
+let state='pending';let redemptionCalls=[];
+const redemption=makeRedeemHandler({origin,testOnly:true},{async claim(i,hash){redemptionCalls.push('claim');if(state!=='pending'||i!==id||hash!==pendingDigest)return null;state='claimed';return{contract:2,id,issuer:actor,request:id,email:mode==='real'?'real@example.com':email}},async generate(e){redemptionCalls.push('generate');if(mode==='provider')throw Error();return{user:{id:target,email:mode==='mismatch'?'wrong@example.invalid':e,email_confirmed_at:mode==='confirmed'?'yes':null},properties:{verification_type:'invite',hashed_token:providerToken}}},async recordIssue(){redemptionCalls.push('receipt');return mode!=='receipt'},async recordReview(){redemptionCalls.push('review');return true}});
+async function redeemCheck(label,expected,options={},expectedCalls=[]){redemptionCalls=[];const r=await redemption(request({id,code},options));assert.equal(r.status,expected,label);assert.deepEqual(redemptionCalls,expectedCalls,label);const data=await r.json();if(expected===200){assert.equal(data.token_hash,providerToken);assert.equal(data.actor,target)}else assert(!JSON.stringify(data).includes(providerToken));console.log('PASS',label)}
+await redeemCheck('redemption wrong origin',403,{headers:{origin:'https://example.invalid'}});
+await redeemCheck('invalid code shape rejected before claim',400,{body:JSON.stringify({id,code:'bad'})});
+await redeemCheck('wrong digest does not create Auth user',409,{body:JSON.stringify({id,code:'0'.repeat(64)})},['claim']);
+state='revoked';await redeemCheck('revoked code never generates Auth account',409,{},['claim']);
+state='expired';await redeemCheck('expired code never generates Auth account',409,{},['claim']);
+state='pending';mode='mismatch';await redeemCheck('wrong native recipient rejected',409,{},['claim','generate','review']);
+state='pending';mode='confirmed';await redeemCheck('existing confirmed identity rejected',409,{},['claim','generate','review']);
+state='pending';mode='provider';await redeemCheck('provider failure returns no native token',409,{},['claim','generate','review']);
+state='pending';mode='receipt';await redeemCheck('missing receipt returns no native token',409,{},['claim','generate','receipt','review']);
+state='pending';mode='real';await redeemCheck('stage recipient boundary enforced after claim',409,{},['claim','review']);
+state='pending';mode='ok';await redeemCheck('native invite only after atomic claim',200,{},['claim','generate','receipt']);
+await redeemCheck('second redemption denied',409,{},['claim']);
