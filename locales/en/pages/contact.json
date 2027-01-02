@@ -81,5 +81,9 @@
   "section02.placeholder_name": "Your name",
   "section02.placeholder_email": "Your email",
   "section02.placeholder_subject": "Subject",
-  "section02.placeholder_message": "Write your message..."
+  "section02.placeholder_message": "Write your message...",
+  "section02.announcementsTitle": "Follow announcements",
+  "section02.announcementsNote": "Follow official announcements in the Social Media Hub. These channels are not a substitute for a verified contact or privacy-rights channel. Do not send personal information, sensitive reports or documents there. Echoes does not provide an emergency response service.",
+  "section02.announcementsLink": "Social Media Hub",
+  "section02.privacyLink": "Privacy & cookies"
 }

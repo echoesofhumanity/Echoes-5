@@ -81,5 +81,9 @@
   "section02.placeholder_name": "Votre nom",
   "section02.placeholder_email": "Votre adresse e-mail",
   "section02.placeholder_subject": "Objet",
-  "section02.placeholder_message": "Écrivez votre message..."
+  "section02.placeholder_message": "Écrivez votre message...",
+  "section02.announcementsTitle": "Suivre les annonces",
+  "section02.announcementsNote": "Suivez les annonces officielles dans le Centre des réseaux sociaux. Ces canaux ne remplacent pas un canal de contact vérifié ou d'exercice des droits relatifs aux données personnelles. N'y envoyez ni données personnelles, ni signalements sensibles, ni documents. Echoes ne fournit pas de service d'urgence.",
+  "section02.announcementsLink": "Centre des réseaux sociaux",
+  "section02.privacyLink": "Confidentialité et cookies"
 }

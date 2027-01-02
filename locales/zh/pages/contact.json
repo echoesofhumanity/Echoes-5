@@ -81,5 +81,9 @@
   "section02.placeholder_name": "你的姓名",
   "section02.placeholder_email": "你的电子邮箱",
   "section02.placeholder_subject": "主题",
-  "section02.placeholder_message": "请输入你的消息……"
+  "section02.placeholder_message": "请输入你的消息……",
+  "section02.announcementsTitle": "关注公告",
+  "section02.announcementsNote": "请在社交媒体中心关注官方公告。这些渠道不能代替经核实的联系渠道或个人数据权利申请渠道。请勿在那里发送个人信息、敏感报告或文件。Echoes 不提供紧急响应服务。",
+  "section02.announcementsLink": "社交媒体中心",
+  "section02.privacyLink": "隐私与 Cookie"
 }

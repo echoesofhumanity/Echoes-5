@@ -81,5 +81,9 @@
   "section02.placeholder_name": "اسمك",
   "section02.placeholder_email": "بريدك الإلكتروني",
   "section02.placeholder_subject": "الموضوع",
-  "section02.placeholder_message": "اكتب رسالتك..."
+  "section02.placeholder_message": "اكتب رسالتك...",
+  "section02.announcementsTitle": "تابع الإعلانات",
+  "section02.announcementsNote": "تابع الإعلانات الرسمية في مركز التواصل الاجتماعي. لا تحل هذه القنوات محل قناة اتصال موثقة أو قناة لممارسة حقوق البيانات الشخصية. لا ترسل عبرها معلومات شخصية أو بلاغات حساسة أو وثائق. لا تقدم Echoes خدمة استجابة للطوارئ.",
+  "section02.announcementsLink": "مركز التواصل الاجتماعي",
+  "section02.privacyLink": "الخصوصية وملفات تعريف الارتباط"
 }

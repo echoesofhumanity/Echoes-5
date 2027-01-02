@@ -81,5 +81,9 @@
   "section02.placeholder_name": "Adınız",
   "section02.placeholder_email": "E-posta adresiniz",
   "section02.placeholder_subject": "Konu",
-  "section02.placeholder_message": "Mesajınızı yazın..."
+  "section02.placeholder_message": "Mesajınızı yazın...",
+  "section02.announcementsTitle": "Duyuruları takip edin",
+  "section02.announcementsNote": "Resmî duyuruları Sosyal Medya Merkezi'nden takip edebilirsiniz. Bu kanallar, doğrulanmış iletişim veya kişisel veri hak başvurusu kanalının yerine geçmez. Bu kanallara kişisel bilgi, hassas vaka bildirimi veya belge göndermeyin. Echoes acil müdahale hizmeti sunmaz.",
+  "section02.announcementsLink": "Sosyal Medya Merkezi",
+  "section02.privacyLink": "Gizlilik ve çerezler"
 }
