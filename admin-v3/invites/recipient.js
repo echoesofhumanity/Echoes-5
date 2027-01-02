@@ -15,7 +15,7 @@ if(!invite||window.ECHOES_SUPABASE_URL!=='https://nlawhidxubnmoxtcxbiq.supabase.
 client=window.supabase.createClient(window.ECHOES_SUPABASE_URL,window.ECHOES_SUPABASE_PUBLISHABLE_KEY,options);
 form.hidden=false;
 const checked=(r)=>{if(!r||r.error)throw Error('operation');return r.data};
-function receipt(r,id,actor){return r?.contract===1&&r.id===id&&r.actor===actor}
+function receipt(r,id,actor){return r?.contract===2&&r.id===id&&r.actor===actor}
 form.addEventListener('submit',async e=>{
  e.preventDefault();if(busy||!invite)return;let p=password.value;
  const count=new TextEncoder().encode(p).length;
@@ -24,7 +24,11 @@ form.addEventListener('submit',async e=>{
  try{
   if(!verified){
    const token=invite.token;invite.token=null;if(!token)throw Error('invalid');
-   const data=checked(await client.auth.verifyOtp({token_hash:token,type:'invite'}));
+   const redeemed=checked(await client.functions.invoke('admin-v3-invitation-redeem',{body:{id,code:token}}));
+   if(gen!==generation)return;
+   if(redeemed?.contract!==2||redeemed.id!==id||!(/^[0-9a-f-]{36}$/i.test(redeemed.actor||''))||!(/^[A-Za-z0-9_-]{32,256}$/.test(redeemed.token_hash||'')))throw Error('invalid');
+   const data=checked(await client.auth.verifyOtp({token_hash:redeemed.token_hash,type:'invite'}));
+   if(data.user?.id!==redeemed.actor)throw Error('invalid');
    if(gen!==generation)return;
    if(!data.session||!data.user?.id||!data.user.email)throw Error('invalid');
    const r=checked(await client.rpc(prefix+'recipient_state',{p_id:id}));
