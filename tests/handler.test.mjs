@@ -1,0 +1,20 @@
+import assert from 'node:assert/strict';
+import {makeHandler} from '../supabase/functions/admin-v3-invitations/handler.mjs';
+const origin='https://echoesofhumanity.github.io',acceptUrl=origin+'/Echoes-5/admin-v3/invite.html',id='aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa',actor='bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb',target='cccccccc-cccc-4ccc-8ccc-cccccccccccc',email='candidate@example.invalid',token='synthetic_token_for_unit_test_only_123456789';
+const body={email,request:id,resend:null};
+let calls=[],allowed=true,mode='ok',checks=0;
+const deps={async authenticate(){return{actor,allowed:async()=>{checks++;return allowed&&!(mode==='lost'&&checks===2)},reserve:async(e,r)=>{calls.push('reserve');if(mode==='duplicate')throw Error();return{contract:1,id,issuer:actor,request:r,email:e,target:null}}}},async generate(){calls.push('generate');if(mode==='provider')throw Error();return{user:{id:target,email:mode==='mismatch'?'wrong@example.invalid':email,email_confirmed_at:mode==='confirmed'?'yes':null},properties:{verification_type:'invite',hashed_token:token}}},async recordIssue(){calls.push('issue');return mode!=='receipt'},async recordReview(){calls.push('review');return true}};
+const handler=makeHandler({origin,acceptUrl,testOnly:true},deps);
+async function check(label,status,options={},expectedCalls=[]){calls=[];checks=0;const response=await handler(new Request(acceptUrl,{method:'POST',headers:{origin,authorization:'Bearer synthetic.token.value'},body:JSON.stringify(body),...options}));assert.equal(response.status,status,label);assert.deepEqual(calls,expectedCalls,label);assert.equal(response.headers.get('cache-control'),'no-store');if(status!==204){const result=await response.json();if(status===200){assert.equal(result.link,acceptUrl+'#invite='+id+'&token_hash='+token);assert.equal(result.email,email)}else assert(!JSON.stringify(result).includes(token))}console.log('PASS',label)}
+await check('wrong origin',403,{headers:{origin:'https://example.invalid'}});
+await check('no bearer',401,{headers:{origin}});
+await check('wrong method',405,{method:'PUT'});
+await check('unsafe real address forbidden in staging',403,{body:JSON.stringify({...body,email:'real@example.com'})});
+allowed=false;await check('denied session or MFA',403);allowed=true;
+mode='duplicate';await check('existing account refused',409,{},['reserve']);
+mode='mismatch';await check('wrong recipient refused',409,{},['reserve','generate','review']);
+mode='confirmed';await check('confirmed identity refused',409,{},['reserve','generate','review']);
+mode='provider';await check('provider failure never returns token',409,{},['reserve','generate','review']);
+mode='receipt';await check('unrecorded issue cannot return link',409,{},['reserve','generate','issue','review']);
+mode='lost';await check('session lost after issue',409,{},['reserve','generate','issue','review']);
+mode='ok';await check('valid manual invite returns single link',200,{},['reserve','generate','issue']);
