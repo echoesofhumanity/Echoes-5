@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self'; connect-src https://nlawhidxubnmoxtcxbiq.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>Echoes of Humanity — Invitation</title>
+<script src="invites/bootstrap.js?v=20270102-revocable"></script>
+<script src="../assets/js/supabase-config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0" integrity="sha384-xPlYsSCG/gQjLwknZeAPdZpraBh7KIZ+GVbdBo3yzz8sCINvO7Kj215CUGYANena" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="invites/style.css?v=20270102-revocable">
+</head>
+<body class="invite-accept">
+<main>
+<header><strong>Echoes of Humanity</strong><label><span data-invite-text="language">Language</span> <select id="recipientLanguage"></select></label></header>
+<h1 data-invite-text="accept">Accept invitation</h1>
+<p data-invite-text="introRecipient"></p>
+<form id="recipientForm" hidden>
+<label for="recipientPassword" data-invite-text="password">Password</label>
+<input type="password" id="recipientPassword" autocomplete="new-password" required maxlength="72">
+<label for="recipientRepeat" data-invite-text="repeat">Repeat password</label>
+<input type="password" id="recipientRepeat" autocomplete="new-password" required maxlength="72">
+<p data-invite-text="requirement"></p>
+<button id="recipientSubmit" type="submit" data-invite-text="submit">Create my account</button>
+</form>
+<p id="recipientStatus" role="status" aria-live="polite"></p>
+<a href="../" data-invite-text="portal">Main portal</a>
+</main>
+<script src="invites/l10n.js?v=20270102-revocable"></script>
+<script src="invites/recipient.js?v=20270102-revocable"></script>
+</body>
+</html>

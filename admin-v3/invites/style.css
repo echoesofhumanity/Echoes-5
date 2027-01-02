@@ -1,0 +1,20 @@
+.invite-panel[hidden],.invite-panel [hidden],.invite-accept [hidden]{display:none!important}
+.invite-panel{margin-block-end:24px;min-width:0;overflow-wrap:anywhere}
+.invite-panel p,.invite-panel #inviteStatus{margin-block:12px;color:#a6b4c5}
+.invite-panel #inviteOutput{border:1px solid #2b5260;border-radius:12px;padding:12px;margin-block:12px;display:grid;gap:12px}
+.invite-panel input{min-width:0;width:100%;box-sizing:border-box}
+.invite-record{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;border-top:1px solid #293548;padding-block:12px}
+.invite-record b{flex:1 1 200px;overflow-wrap:anywhere}
+.invite-record span{color:#a6b4c5}
+.invite-accept{color-scheme:dark;background:#0c1421;color:#edf4f8;font:16px system-ui,sans-serif;margin:0;min-height:100vh}
+.invite-accept *{box-sizing:border-box}
+.invite-accept main{max-width:32rem;margin:5vh auto;padding:24px}
+.invite-accept h1{font-size:1.8rem;margin-block:24px 12px}
+.invite-accept p{line-height:1.6;color:#a6b4c5}
+.invite-accept form{background:#151f30;border:1px solid #2a384d;border-radius:16px;padding:20px;display:grid;gap:12px}
+.invite-accept input,.invite-accept select,.invite-accept button{font:inherit;border-radius:10px;border:1px solid #33465c;padding:12px;background:#111b2a;color:#edf4f8;min-width:0}
+.invite-accept button{background:#3bbbc1;color:#081923;font-weight:bold;border:0;cursor:pointer}
+.invite-accept button:disabled{opacity:.55;cursor:wait}
+.invite-accept a{color:#69d2d2}
+.invite-accept header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.invite-accept #recipientStatus{color:#edf4f8;overflow-wrap:anywhere}
